@@ -808,6 +808,17 @@ void MainImageWindow::onModelUpdate(const EventBucket &b)
     // QTimer::singleShot(200, this, SLOT(UpdateMainLayout()));
     this->UpdateMainLayout();
 
+    // If the mouse is over one of the slice views that have just appeared, it
+    // should get the keyboard focus, as if the mouse had moved into it. This
+    // is done once the views are shown and laid out
+    if(m_Model->GetDriver()->IsMainImageLoaded())
+      {
+      QTimer::singleShot(0, this, [this]() {
+        for(unsigned int i = 0; i < 3; i++)
+          GetSlicePanel(i)->TakeKeyboardFocusIfUnderMouse();
+        });
+      }
+
     // If 4D main is loaded, get a new default interval from the model
     if(m_Model->GetDriver()->GetNumberOfTimePoints() > 1)
       {

@@ -573,6 +573,13 @@ void SliceViewPanel::on_btnZoomToFit_clicked()
   m_GlobalUI->GetSliceCoordinator()->ResetViewToFitInOneWindow(m_Index);
 }
 
+void SliceViewPanel::TakeKeyboardFocusIfUnderMouse()
+{
+  if(m_RendererCanvas->isVisible() &&
+     m_RendererCanvas->rect().contains(m_RendererCanvas->mapFromGlobal(QCursor::pos())))
+    m_RendererCanvas->setFocus();
+}
+
 void SliceViewPanel::UpdateZoomMenu()
 {
   // Only the targets that look different in this view can be picked, and the
