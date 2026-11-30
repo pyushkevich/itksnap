@@ -351,6 +351,49 @@ ProgressReportWidget::finishTask(const QString &id)
 }
 
 void
+ProgressReportWidget::showMessage(const QString &id, const QString &text, int msecs)
+{
+  fadeIn();
+
+  ProgressTask *task;
+  if (!m_tasks.contains(id))
+  {
+    task = new ProgressTask;
+    task->id = id;
+    task->useTimeout = false;
+    m_tasks[id] = task;
+    createTaskUI(*task);
+    task->widget->hideCancelButton();
+    task->widget->setObjectName(id);
+
+    // When the time is up, the row fades out and is removed. The animation
+    // belongs to the opacity effect, so if the message is shown again while
+    // fading, removing the effect stops the animation too
+    task->autoRemoveTimer.setSingleShot(true);
+    connect(&task->autoRemoveTimer, &QTimer::timeout, this, [=] {
+      auto *eff = new QGraphicsOpacityEffect(task->widget);
+      task->widget->setGraphicsEffect(eff);
+      auto *anim = new QPropertyAnimation(eff, "opacity", eff);
+      anim->setDuration(500);
+      anim->setStartValue(1.0);
+      anim->setEndValue(0.0);
+      connect(anim, &QPropertyAnimation::finished, this, [=] { removeTask(id); });
+      anim->start();
+    });
+  }
+  else
+  {
+    task = m_tasks[id];
+    task->widget->setGraphicsEffect(nullptr);
+  }
+
+  task->label = text;
+  task->widget->setLabel(text, ProgressTaskWidget::MAX_MESSAGE_WIDTH);
+  task->autoRemoveTimer.start(msecs);
+  recomputeSizeAndReposition();
+}
+
+void
 ProgressReportWidget::removeTask(const QString &id)
 {
   if (!m_tasks.contains(id))
@@ -379,6 +422,7 @@ ProgressTaskWidget::ProgressTaskWidget(const QString &label, QWidget *parent)
   auto *layout = new QHBoxLayout(this);
   layout->setContentsMargins(0,0,0,0);
   textLabel = new QLabel(this);
+  textLabel->setObjectName("textLabel");
   setLabel(label);
 
   // The bar is shown with the first percentage, the spinner until then
@@ -419,11 +463,11 @@ ProgressTaskWidget::ProgressTaskWidget(const QString &label, QWidget *parent)
 }
 
 void
-ProgressTaskWidget::setLabel(const QString &txt)
+ProgressTaskWidget::setLabel(const QString &txt, int maxWidth)
 {
   // Long labels (e.g. file names) are shortened in the middle so that the
   // progress indicator stays in view; the full text is in the tooltip
-  QString elided = textLabel->fontMetrics().elidedText(txt, Qt::ElideMiddle, MAX_LABEL_WIDTH);
+  QString elided = textLabel->fontMetrics().elidedText(txt, Qt::ElideMiddle, maxWidth);
   textLabel->setText(elided);
   textLabel->setToolTip(elided != txt ? txt : QString());
 }

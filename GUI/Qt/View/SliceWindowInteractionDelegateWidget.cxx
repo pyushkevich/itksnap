@@ -4,6 +4,9 @@
 #include "DisplayLayoutModel.h"
 #include "SliceViewPanel.h"
 #include "SNAPQtCommon.h"
+#include "LabelPickingModel.h"
+#include "IRISApplication.h"
+#include "GenericImageData.h"
 
 SliceWindowInteractionDelegateWidget ::SliceWindowInteractionDelegateWidget(QWidget *parent,
                                                                             QWidget *canvasWidget)
@@ -68,6 +71,40 @@ bool SliceWindowInteractionDelegateWidget::IsMouseOverLayerThumbnail()
 bool SliceWindowInteractionDelegateWidget::IsMouseOverFullLayer()
 {
   return m_HoverOverLayer != NULL && !m_HoverOverLayerIsThumbnail;
+}
+
+SliceWindowInteractionDelegateWidget::LabelPickKind
+SliceWindowInteractionDelegateWidget::GetLabelPickKind(QMouseEvent *ev)
+{
+  if(ev->button() != Qt::LeftButton || !IsMouseOverFullLayer())
+    return NO_LABEL_PICK;
+
+  // Only Ctrl and Shift may be held, so that other combinations keep working
+  Qt::KeyboardModifiers mods = ev->modifiers() &
+      (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+  if(mods == Qt::ControlModifier)
+    return PICK_ACTIVE_LABEL;
+  if(mods == (Qt::ControlModifier | Qt::ShiftModifier))
+    return PICK_PAINT_OVER;
+  return NO_LABEL_PICK;
+}
+
+void SliceWindowInteractionDelegateWidget::PickLabelAt(LabelPickKind kind, const Vector3d &xSlice)
+{
+  // The voxel is found the same way as when clicking moves the cursor there
+  Vector3i voxel = to_int(m_ParentModel->MapSliceToImage(xSlice));
+  auto region = m_ParentModel->GetDriver()->GetCurrentImageData()->GetFullExtentImageRegion();
+  itk::Index<3> index;
+  for(unsigned int d = 0; d < 3; d++)
+    index[d] = voxel[d];
+  if(!region.IsInside(index))
+    return;
+
+  LabelPickingModel *picker = m_ParentModel->GetParentUI()->GetLabelPickingModel();
+  if(kind == PICK_ACTIVE_LABEL)
+    picker->PickActiveLabel(voxel);
+  else if(kind == PICK_PAINT_OVER)
+    picker->PickPaintOver(voxel);
 }
 
 

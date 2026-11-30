@@ -58,6 +58,16 @@ void PolygonDrawingInteractionMode::onModelUpdate(const EventBucket &bucket)
 
 void PolygonDrawingInteractionMode::mousePressEvent(QMouseEvent *ev)
 {
+  // Ctrl+click picks a label instead of adding a point (#208)
+  LabelPickKind pick = this->GetLabelPickKind(ev);
+  if(pick != NO_LABEL_PICK)
+    {
+    this->PickLabelAt(pick, m_XSlice);
+    m_LabelPickInProgress = true;
+    ev->accept();
+    return;
+    }
+
   // Call the model's code
   if(ev->button() == Qt::LeftButton)
     {
@@ -73,6 +83,12 @@ void PolygonDrawingInteractionMode::mousePressEvent(QMouseEvent *ev)
 
 void PolygonDrawingInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    ev->accept();
+    return;
+    }
+
   ev->ignore();
   if(this->m_LeftStatus == PRESS_ACCEPTED)
     {
@@ -91,6 +107,13 @@ void PolygonDrawingInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 
 void PolygonDrawingInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    m_LabelPickInProgress = false;
+    ev->accept();
+    return;
+    }
+
   if(ev->button() == Qt::LeftButton)
     {
     if(m_Model->ProcessReleaseEvent(m_XSlice(0), m_XSlice(1)))

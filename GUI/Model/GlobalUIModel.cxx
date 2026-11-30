@@ -26,6 +26,7 @@
 
 #include "GlobalUIModel.h"
 #include "CursorHistoryModel.h"
+#include "LabelPickingModel.h"
 
 #include <IRISException.h>
 #include <IRISApplication.h>
@@ -210,6 +211,10 @@ GlobalUIModel::GlobalUIModel()
   // Cursor history model
   m_CursorHistoryModel = CursorHistoryModel::New();
   m_CursorHistoryModel->SetParentModel(this);
+
+  // Label picking model
+  m_LabelPickingModel = LabelPickingModel::New();
+  m_LabelPickingModel->SetParentModel(this);
 
   // Snake parameter model
   m_SnakeParameterModel = SnakeParameterModel::New();

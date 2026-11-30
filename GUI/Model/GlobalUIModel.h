@@ -67,6 +67,7 @@ class PolygonSettingsModel;
 class LayerGeneralPropertiesModel;
 class SynchronizationModel;
 class CursorHistoryModel;
+class LabelPickingModel;
 class SnakeParameterModel;
 class MeshExportModel;
 class MeshImportModel;
@@ -236,6 +237,9 @@ public:
 
   /** The history of cursor positions, for the back/forward/reset buttons */
   irisGetMacro(CursorHistoryModel, CursorHistoryModel *)
+
+  /** Picking the active and paint over labels by clicking on a voxel */
+  irisGetMacro(LabelPickingModel, LabelPickingModel *)
 
   /** Model for snake parameter editing */
   irisGetMacro(SnakeParameterModel, SnakeParameterModel *)
@@ -466,6 +470,9 @@ protected:
 
   // History of cursor positions
   SmartPtr<CursorHistoryModel> m_CursorHistoryModel;
+
+  // Picking labels by clicking on a voxel
+  SmartPtr<LabelPickingModel> m_LabelPickingModel;
 
   // Snake parameters
   SmartPtr<SnakeParameterModel> m_SnakeParameterModel;

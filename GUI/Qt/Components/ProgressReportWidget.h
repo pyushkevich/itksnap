@@ -40,9 +40,12 @@ class ProgressTaskWidget : public QWidget
 {
   Q_OBJECT
 public:
+  static constexpr int MAX_LABEL_WIDTH = 240; // pixels
+  static constexpr int MAX_MESSAGE_WIDTH = 480; // pixels, for messages
+
   explicit ProgressTaskWidget(const QString &label, QWidget *parent = nullptr);
 
-  void setLabel(const QString &txt);
+  void setLabel(const QString &txt, int maxWidth = MAX_LABEL_WIDTH);
   void showProgress(int pct);
   void showSpinner();
   void markSpinnerComplete();
@@ -55,8 +58,6 @@ signals:
   void cancelRequested();
 
 private:
-  static constexpr int MAX_LABEL_WIDTH = 240; // pixels
-
   QLabel       *textLabel;
   QProgressBar *progressBar;
   Spinner      *spinner;
@@ -93,6 +94,11 @@ public:
   bool updateTaskWithoutProgress(const QString &taskId);
   bool updateTaskProgress(const QString &taskId, int percent);
   void finishTask(const QString &taskId);
+
+  /** Show a short message, with no spinner or cancel button, that fades out
+   *  after a while. Showing a message with the same id again replaces the
+   *  text and starts the time over, rather than adding a row. */
+  void showMessage(const QString &messageId, const QString &text, int msecs = 2000);
 
   void setAutoRemoveSecs(int secs);
   void setSpinnerDelayMs(int ms);

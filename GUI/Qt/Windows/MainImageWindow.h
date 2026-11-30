@@ -439,6 +439,9 @@ private:
   // Update 4D Replay Timer and Interval
   void Update4DReplay();
 
+  // Say what was picked by clicking on a label in a slice view
+  void ShowLabelPickedMessage();
+
   // For convenience, an array of the four panels (3 slice/1 3D)
   QWidget *m_ViewPanels[4];
 
