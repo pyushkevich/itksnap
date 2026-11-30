@@ -38,6 +38,8 @@
 - In Image Free Rotation, and for overlays moved in Registration mode or with a different orientation, the area outside an image was drawn with the color map's color for intensity 0 instead of the background, covering the layers below (#193)
 - A DICOM series whose slice positions hold different numbers of images (e.g., a perfusion series with an extra image) failed to load with "vector too long". It now loads one image per slice, in file name order, with a warning (#202)
 - Opening Image Free Rotation no longer resets the registration of additional images made in Registration mode, and a workspace saved while rotated keeps that registration
+- In Image Free Rotation, a segmentation loaded while the image was rotated was not rotated with it until the rotation was changed, so it was drawn over the wrong anatomy and then seemed to jump (#176)
+- In Image Free Rotation, "Label under cursor" showed the label of the unrotated voxel, not of the one drawn under the cursor (#176)
 - After opening an image from the command line or the Recent panel, the arrow keys did nothing until the mouse was moved, even with the mouse over a slice view. That slice view now gets the keyboard focus (#324)
 - A workspace saved while a segmentation with a different grid than the main image was active did not restore the settings of the main image (label descriptions, label and bounding box settings) when opened
 
