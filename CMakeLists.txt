@@ -1430,6 +1430,7 @@ SET(GUI_TESTS
   DeformationGrid
   ZoomToFitCycle
   CursorNavigation
+  ZoomInOut
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush
@@ -2228,6 +2229,14 @@ TARGET_LINK_LIBRARIES(FreeRotationOverlayTest ${SNAP_EXTERNAL_LIBS} itksnapui_mo
 TARGET_INCLUDE_DIRECTORIES(FreeRotationOverlayTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME FreeRotationOverlay COMMAND FreeRotationOverlayTest ${TEMP})
+
+# Test: zooming in and out with the keyboard, and panning (#324)
+ADD_EXECUTABLE(ZoomShortcutsTest
+    Testing/GUI/Model/ZoomShortcutsTest.cxx)
+TARGET_LINK_LIBRARIES(ZoomShortcutsTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: images and workspaces reopen at the saved cursor and time point (#157)
 ADD_EXECUTABLE(CursorRestoreTest

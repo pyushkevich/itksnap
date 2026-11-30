@@ -82,6 +82,11 @@ void OrthogonalSliceCursorNavigationModel::ProcessKeyNavigation(Vector3i dx)
   app->SetCursorPosition(cursor);
 }
 
+void OrthogonalSliceCursorNavigationModel::ProcessKeyPan(Vector2d fraction)
+{
+  m_Parent->PanViewByFraction(fraction);
+}
+
 void OrthogonalSliceCursorNavigationModel::BeginZoom()
 {
   m_StartViewZoom = m_Parent->GetViewZoom();

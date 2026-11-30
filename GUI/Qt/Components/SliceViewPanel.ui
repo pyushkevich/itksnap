@@ -1054,39 +1054,6 @@ font-size:11px;
     <string>Ctrl+Return</string>
    </property>
   </action>
-  <action name="actionZoom_In">
-   <property name="icon">
-    <iconset resource="../Resources/SNAPResources.qrc">
-     <normaloff>:/root/icons8_zoomin_16.png</normaloff>:/root/icons8_zoomin_16.png</iconset>
-   </property>
-   <property name="text">
-    <string>Zoom In</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Up</string>
-   </property>
-   <property name="shortcutContext">
-    <enum>Qt::ShortcutContext::WidgetWithChildrenShortcut</enum>
-   </property>
-  </action>
-  <action name="actionZoom_Out">
-   <property name="icon">
-    <iconset resource="../Resources/SNAPResources.qrc">
-     <normaloff>:/root/icons8_zoomout_16.png</normaloff>:/root/icons8_zoomout_16.png</iconset>
-   </property>
-   <property name="text">
-    <string>Zoom Out</string>
-   </property>
-   <property name="toolTip">
-    <string>Zoom Out</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Down</string>
-   </property>
-   <property name="shortcutContext">
-    <enum>Qt::ShortcutContext::WidgetWithChildrenShortcut</enum>
-   </property>
-  </action>
   <action name="actionAnnotationAcceptLine">
    <property name="icon">
     <iconset resource="../Resources/SNAPResources.qrc">

@@ -686,6 +686,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <string>Zoom</string>
      </property>
      <addaction name="actionZoomToFitInAllViews"/>
+     <addaction name="actionZoomIn"/>
+     <addaction name="actionZoomOut"/>
      <addaction name="separator"/>
      <addaction name="actionZoom_to_100"/>
      <addaction name="actionZoom_to_200"/>
@@ -978,6 +980,22 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="shortcut">
     <string>Ctrl+F</string>
+   </property>
+  </action>
+  <action name="actionZoomIn">
+   <property name="text">
+    <string>Zoom In</string>
+   </property>
+   <property name="toolTip">
+    <string>Zoom in all views, keeping the cursor in place</string>
+   </property>
+  </action>
+  <action name="actionZoomOut">
+   <property name="text">
+    <string>Zoom Out</string>
+   </property>
+   <property name="toolTip">
+    <string>Zoom out in all views, keeping the cursor in place</string>
    </property>
   </action>
   <action name="actionCursorBack">

@@ -130,8 +130,15 @@ public:
   /** Make the whole scene the fit target again (e.g. for a new main image) */
   void ResetFitTargets();
 
-  /** Update zoom by a specified factor in a window */
-  void ZoomInOrOutInOneWindow(unsigned int window, double factor);
+  /** Zoom in or out in all windows, to the next of a series of round zoom
+   * levels (see GetNextZoomLevel). In each window the cursor stays in the
+   * same place on the screen, if it is in view */
+  void ZoomInOrOutInAllWindows(bool zoom_in);
+
+  /** The next zoom level up or down from the given one, in logical pixels per
+   * millimeter. The levels are round numbers about 1.25 times apart: 1, 1.25,
+   * 1.5, 2, 2.5, 3, 4, 5, 6 and 8, times a power of 10 */
+  static double GetNextZoomLevel(double zoom, bool zoom_in);
 
   /** Center the view on the cursor in all slice windows */
   void CenterViewOnCursorInAllWindows();

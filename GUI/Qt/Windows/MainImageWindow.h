@@ -197,6 +197,10 @@ private slots:
 
   void on_actionZoomToFitInAllViews_triggered();
 
+  void on_actionZoomIn_triggered();
+
+  void on_actionZoomOut_triggered();
+
   void on_actionCenter_on_Cursor_triggered();
 
   void on_actionCursorBack_triggered();

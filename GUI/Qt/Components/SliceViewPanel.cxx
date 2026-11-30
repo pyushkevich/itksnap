@@ -325,9 +325,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   ui->btnAnnotationDeleteSelected->setDefaultAction(ui->actionAnnotationDelete);
   ui->btnAnnotationNext->setDefaultAction(ui->actionAnnotationNext);
   ui->btnAnnotationPrevious->setDefaultAction(ui->actionAnnotationPrevious);
-
-  this->addAction(ui->actionZoom_In);
-  this->addAction(ui->actionZoom_Out);
 }
 
 SliceViewPanel::~SliceViewPanel()
@@ -676,18 +673,6 @@ void SliceViewPanel::on_btnScreenshot_clicked()
 void SliceViewPanel::on_btnToggleLayout_clicked()
 {
   m_GlobalUI->GetDisplayLayoutModel()->ToggleSliceViewLayerLayout();
-}
-
-void SliceViewPanel::on_actionZoom_In_triggered()
-{
-  // Zoom in
-  m_GlobalUI->GetSliceCoordinator()->ZoomInOrOutInOneWindow(m_Index, 1.1);
-}
-
-void SliceViewPanel::on_actionZoom_Out_triggered()
-{
-  // Zoom out
-  m_GlobalUI->GetSliceCoordinator()->ZoomInOrOutInOneWindow(m_Index, 1.0 / 1.1);
 }
 
 void SliceViewPanel::OnHoveredLayerChange(const EventBucket &eb)
