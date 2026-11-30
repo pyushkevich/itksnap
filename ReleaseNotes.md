@@ -21,6 +21,10 @@
   - They are in the new Edit > Navigation menu, with the standard shortcuts (⌘[ and ⌘] on the Mac, Alt+← and Alt+→ elsewhere), and next to "zoom to fit" in each slice view
   - Center Cursor in Image moves the cursor to the center of the main image, and Reset View (Ctrl+0, ⌘0 on the Mac) also zooms all slice views to fit, as when the image was first opened
   - The "zoom to fit" button has a menu to fit all layers, the main image or the segmentation, and to center the view or the cursor
+- Zooming and panning with the keyboard (#324):
+  - Zoom In (Ctrl++ or Ctrl+=) and Zoom Out (Ctrl+−), with ⌘ instead of Ctrl on the Mac, in the Edit > Zoom menu, zoom all slice views in steps of round zoom levels (1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, ...). The cursor stays in the same place on the screen if it is in view, otherwise the center of the view does. Zooming out goes past the zoom that fits the image
+  - Ctrl+arrow keys (⌘+arrow keys on the Mac) pan the slice view under the mouse by a tenth of its size, or by half with Shift, without moving the cursor
+  - The per-view Ctrl+↑ and Ctrl+↓ zoom shortcuts are replaced by Zoom In and Zoom Out
 - Synchronized ITK-SNAP sessions: opening an image no longer moves the other sessions, and an image opened in a new session starts at their cursor position (#157). This can be turned off in Preferences
 - `--color-scheme dark|light` command line option, to run ITK-SNAP in dark or light mode regardless of the system setting
 
@@ -33,6 +37,7 @@
 - In Image Free Rotation, and for overlays moved in Registration mode or with a different orientation, the area outside an image was drawn with the color map's color for intensity 0 instead of the background, covering the layers below (#193)
 - A DICOM series whose slice positions hold different numbers of images (e.g., a perfusion series with an extra image) failed to load with "vector too long". It now loads one image per slice, in file name order, with a warning (#202)
 - Opening Image Free Rotation no longer resets the registration of additional images made in Registration mode, and a workspace saved while rotated keeps that registration
+- After opening an image from the command line or the Recent panel, the arrow keys did nothing until the mouse was moved, even with the mouse over a slice view. That slice view now gets the keyboard focus (#324)
 - A workspace saved while a segmentation with a different grid than the main image was active did not restore the settings of the main image (label descriptions, label and bounding box settings) when opened
 
 ## Version 4.6.0
