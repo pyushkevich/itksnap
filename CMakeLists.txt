@@ -1431,6 +1431,7 @@ SET(GUI_TESTS
   ZoomToFitCycle
   CursorNavigation
   ZoomInOut
+  FreeRotationSegmentation
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush

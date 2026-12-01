@@ -149,13 +149,25 @@ void CursorInspectionModel::SetParentModel(GlobalUIModel *parent)
 
 }
 
+// The label under the cursor is sampled through the segmentation's transform,
+// like the intensities of the image layers. Otherwise, in free rotation mode,
+// we would show the label of the unrotated voxel, not the one drawn under the
+// cursor (#176)
+static LabelType LabelUnderCursor(IRISApplication *app, LabelImageWrapper *seg)
+{
+  vnl_vector<double> v;
+  seg->SampleIntensityAtReferenceIndex(
+        to_itkIndex(app->GetCursorPosition()), seg->GetTimePointIndex(), false, v);
+  return static_cast<LabelType>(v[0]);
+}
+
 bool CursorInspectionModel::GetLabelUnderTheCursorIdValue(LabelType &value)
 {
   IRISApplication *app = m_Parent->GetDriver();
   LabelImageWrapper *seg = app->GetSelectedSegmentationLayer();
   if(seg)
     {
-    value = seg->GetVoxel(to_itkIndex(app->GetCursorPosition()));
+    value = LabelUnderCursor(app, seg);
     return true;
     }
   return false;
@@ -167,7 +179,7 @@ bool CursorInspectionModel::GetLabelUnderTheCursorTitleValue(std::string &value)
   LabelImageWrapper *seg = app->GetSelectedSegmentationLayer();
   if(seg)
     {
-    LabelType label = seg->GetVoxel(to_itkIndex(app->GetCursorPosition()));
+    LabelType label = LabelUnderCursor(app, seg);
     value = app->GetColorLabelTable()->GetColorLabel(label).GetLabel();
     return true;
     }
