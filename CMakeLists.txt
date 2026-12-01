@@ -558,6 +558,7 @@ SET(UI_GENERIC_CXX
   GUI/Model/InteractiveRegistrationModel.cxx
   GUI/Model/InterpolateLabelModel.cxx
   GUI/Model/LabelEditorModel.cxx
+  GUI/Model/LabelPickingModel.cxx
   GUI/Model/LayerGeneralPropertiesModel.cxx
   GUI/Model/LayerTableRowModel.cxx
   GUI/Model/LayerSelectionModel.cxx
@@ -640,6 +641,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/InteractiveRegistrationModel.h
   GUI/Model/InterpolateLabelModel.h
   GUI/Model/LabelEditorModel.h
+  GUI/Model/LabelPickingModel.h
   GUI/Model/LayerGeneralPropertiesModel.h
   GUI/Model/LayerSelectionModel.h
   GUI/Model/LayerTableRowModel.h
@@ -1432,6 +1434,7 @@ SET(GUI_TESTS
   CursorNavigation
   ZoomInOut
   FreeRotationSegmentation
+  LabelPickingClicks
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush
@@ -2244,6 +2247,14 @@ TARGET_LINK_LIBRARIES(ZoomShortcutsTest ${SNAP_EXTERNAL_LIBS} itksnapui_model it
 TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
+
+# Test: picking the active and paint over labels by clicking on a voxel (#208)
+ADD_EXECUTABLE(LabelPickingTest
+    Testing/GUI/Model/LabelPickingTest.cxx)
+TARGET_LINK_LIBRARIES(LabelPickingTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(LabelPickingTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME LabelPicking COMMAND LabelPickingTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: images and workspaces reopen at the saved cursor and time point (#157)
 ADD_EXECUTABLE(CursorRestoreTest

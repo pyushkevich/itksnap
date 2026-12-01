@@ -664,21 +664,36 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
     QPointF localPos((int)(size.width() * rel_x), (int)(size.height() * rel_y));
     QPointF globalPos = widget->mapToGlobal(localPos); // added global pos to fix deprected QMouseEvent Constructor issue
 
+    // The button may come with modifiers, like "ctrl+shift+left"
     Qt::MouseButton btn = Qt::NoButton;
-    if(button == "left")
-      btn = Qt::LeftButton;
-    else if(button == "right")
-      btn = Qt::RightButton;
-    else if(button == "middle")
-      btn = Qt::MiddleButton;
+    Qt::KeyboardModifiers mods = Qt::NoModifier;
+    for(const QString &part : button.toLower().split("+"))
+      {
+      if(part == "left")
+        btn = Qt::LeftButton;
+      else if(part == "right")
+        btn = Qt::RightButton;
+      else if(part == "middle")
+        btn = Qt::MiddleButton;
+      else if(part == "ctrl")
+        mods |= Qt::ControlModifier;
+      else if(part == "shift")
+        mods |= Qt::ShiftModifier;
+      else if(part == "alt")
+        mods |= Qt::AltModifier;
+      }
 
     QEvent::Type type = QEvent::None;
     if(eventType == "press")
       type = QEvent::MouseButtonPress;
     else if(eventType == "release")
       type = QEvent::MouseButtonRelease;
+    else if(eventType == "move")
+      type = QEvent::MouseMove;
 
-    QMouseEvent *event = new QMouseEvent(type, localPos, globalPos, btn, btn, Qt::NoModifier);
+    // A move event has no button of its own, only the button held down
+    Qt::MouseButton evbtn = (type == QEvent::MouseMove) ? Qt::NoButton : btn;
+    QMouseEvent *event = new QMouseEvent(type, localPos, globalPos, evbtn, btn, mods);
     QApplication::postEvent(widget, event);
     }
 }

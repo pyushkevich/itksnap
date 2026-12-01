@@ -25,6 +25,11 @@
   - Zoom In (Ctrl++ or Ctrl+=) and Zoom Out (Ctrl+−), with ⌘ instead of Ctrl on the Mac, in the Edit > Zoom menu, zoom all slice views in steps of round zoom levels (1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, ...). The cursor stays in the same place on the screen if it is in view, otherwise the center of the view does. Zooming out goes past the zoom that fits the image
   - Ctrl+arrow keys (⌘+arrow keys on the Mac) pan the slice view under the mouse by a tenth of its size, or by half with Shift, without moving the cursor
   - The per-view Ctrl+↑ and Ctrl+↓ zoom shortcuts are replaced by Zoom In and Zoom Out
+- Picking labels by clicking on them in a slice view, in the crosshair, paintbrush and polygon modes (#208):
+  - Ctrl+click (⌘-click on the Mac) makes the label under the mouse the active label, or the clear label on background
+  - Ctrl+Shift+click (⇧⌘-click on the Mac) makes it the "paint over" label. On background, it goes back to the paint over mode used last (all labels, all visible labels or the clear label), and clicking again goes through the three
+  - A label is never left painted over itself: if a pick would do that, the other label is changed instead (e.g., painting over the active label makes the clear label active, so the label gets erased)
+  - A short message at the bottom of the window says what was picked. Picking does not move the cursor, paint or add polygon points. In the crosshair mode, Ctrl+drag (⌘-drag) still zooms
 - Synchronized ITK-SNAP sessions: opening an image no longer moves the other sessions, and an image opened in a new session starts at their cursor position (#157). This can be turned off in Preferences
 - `--color-scheme dark|light` command line option, to run ITK-SNAP in dark or light mode regardless of the system setting
 

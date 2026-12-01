@@ -37,6 +37,7 @@
         <file>Scripts/test_CursorNavigation.js</file>
         <file>Scripts/test_ZoomInOut.js</file>
         <file>Scripts/test_FreeRotationSegmentation.js</file>
+        <file>Scripts/test_LabelPickingClicks.js</file>
         <file>Scripts/test_4DToMC.js</file>
         <file>Scripts/test_MCTo4D.js</file>
         <file>Scripts/test_DeformationGrid.js</file>

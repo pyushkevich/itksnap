@@ -171,6 +171,10 @@ public slots:
   // precision < 0 means exact comparison; precision >= 0 means numeric comparison within tolerance
   void validateValue(QVariant v1, QVariant v2, double precision = -1.0);
 
+  // Post a mouse event ("press", "release", "click" or "move") at a position
+  // relative to the widget size. The button is "left", "right" or "middle",
+  // optionally with modifiers, e.g. "ctrl+shift+left". For "move", the button
+  // is the one held down during the move
   void postMouseEvent(QObject *widget, double rel_x, double rel_y, QString eventType, QString button);
 
   void postKeyEvent(QObject *object, QString key);

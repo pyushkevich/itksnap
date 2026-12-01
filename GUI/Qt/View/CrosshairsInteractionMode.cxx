@@ -91,38 +91,79 @@ void CrosshairsInteractionMode
   SetParentModel(model->GetParent());
 }
 
+void CrosshairsInteractionMode::BeginDrag(Qt::MouseButton btn)
+{
+  // Use model to envoke event
+  if(btn == m_BtnCursor)
+    {
+    m_Model->UpdateCursor(Vector2d(m_LastPressXSpace[0], m_LastPressXSpace[1]),
+                          IRISApplication::CURSOR_DRAG_START);
+    }
+  else if(btn == m_BtnZoom)
+    {
+    m_Model->BeginZoom();
+    }
+  else if(btn == m_BtnPan)
+    {
+    m_Model->BeginPan();
+    }
+}
+
 void CrosshairsInteractionMode::mousePressEvent(QMouseEvent *ev)
 {
   // Get the button after emulation
   Qt::MouseButton btn = this->GetButtonForEvent(ev);
+  m_LastPressEmulatedButton = btn;
+
+  // Shift+Ctrl+click picks the paint over label. Ctrl+click may pick the
+  // active label or zoom, and we only know which when the mouse moves or the
+  // button is released (#208)
+  LabelPickKind pick = this->GetLabelPickKind(ev);
+  if(pick == PICK_PAINT_OVER)
+    {
+    this->PickLabelAt(pick, m_XSlice);
+    m_LabelPickInProgress = true;
+    ev->accept();
+    return;
+    }
+  else if(pick == PICK_ACTIVE_LABEL)
+    {
+    m_ZoomOrPickPending = true;
+    ev->accept();
+    return;
+    }
 
   // We have to be careful to check that the event landed in the
   // region corresponding to an image view and not to a thumbnail
   if(this->IsMouseOverFullLayer())
     {
-    // Use model to envoke event
-    if(btn == m_BtnCursor)
-      {
-      m_Model->UpdateCursor(Vector2d(m_XSpace[0], m_XSpace[1]), IRISApplication::CURSOR_DRAG_START);
-      }
-    else if(btn == m_BtnZoom)
-      {
-      m_Model->BeginZoom();
-      }
-    else if(btn == m_BtnPan)
-      {
-      m_Model->BeginPan();
-      }
+    this->BeginDrag(btn);
 
     // Eat this event
     ev->accept();
     }
-
-  m_LastPressEmulatedButton = btn;
 }
 
 void CrosshairsInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    ev->accept();
+    return;
+    }
+
+  // Once the mouse has moved a few pixels after a Ctrl+click, it is a drag
+  if(m_ZoomOrPickPending)
+    {
+    if(GetNumberOfPixelsMoved(ev) < 4)
+      {
+      ev->accept();
+      return;
+      }
+    m_ZoomOrPickPending = false;
+    this->BeginDrag(m_LastPressEmulatedButton);
+    }
+
   if(isDragging())
     {
     Vector3d dx = m_XSpace - m_LastPressXSpace;
@@ -153,6 +194,22 @@ void CrosshairsInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 
 void CrosshairsInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    m_LabelPickInProgress = false;
+    ev->accept();
+    return;
+    }
+
+  // A Ctrl+click without moving the mouse picks the active label
+  if(m_ZoomOrPickPending)
+    {
+    m_ZoomOrPickPending = false;
+    this->PickLabelAt(PICK_ACTIVE_LABEL, m_LastPressXSlice);
+    ev->accept();
+    return;
+    }
+
   // Get the button after emulation
   Qt::MouseButton btn = this->GetButtonForEvent(ev);
 

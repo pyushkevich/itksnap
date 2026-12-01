@@ -78,6 +78,14 @@ protected:
   // Internal used to emulate right/middle button
   Qt::MouseButton GetButtonForEvent(QMouseEvent *ev);
   Qt::MouseButton m_LastPressEmulatedButton;
+
+  // Start what the (emulated) button does when dragged
+  void BeginDrag(Qt::MouseButton btn);
+
+  // Ctrl+click is used both to zoom (as the right button) and to pick the
+  // active label (#208). This is set from the press until we know which: a
+  // drag zooms, and a click without moving picks the label
+  bool m_ZoomOrPickPending = false;
 };
 
 #endif // CROSSHAIRSINTERACTIONMODE_H

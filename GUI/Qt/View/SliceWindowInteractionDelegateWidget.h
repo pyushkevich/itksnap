@@ -61,6 +61,21 @@ protected:
 
   bool IsMouseOverLayerThumbnail();
   bool IsMouseOverFullLayer();
+
+  // Ctrl+click (Cmd+click on the Mac) picks the active label from the voxel
+  // under the mouse, and Shift+Ctrl+click picks the paint over label (#208)
+  enum LabelPickKind { NO_LABEL_PICK, PICK_ACTIVE_LABEL, PICK_PAINT_OVER };
+
+  // Which label, if any, a mouse press should pick
+  LabelPickKind GetLabelPickKind(QMouseEvent *ev);
+
+  // Pick a label at the voxel at the given slice coordinates (where the mouse
+  // is or was pressed). Clicks outside of the image don't pick anything
+  void PickLabelAt(LabelPickKind kind, const Vector3d &xSlice);
+
+  // This is set while the button that picked a label is down, so that moving
+  // the mouse and letting go of the button don't paint or draw anything
+  bool m_LabelPickInProgress = false;
 };
 
 #endif // SLICEWINDOWINTERACTIONDELEGATEWIDGET_H

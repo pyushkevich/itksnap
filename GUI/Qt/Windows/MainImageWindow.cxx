@@ -65,6 +65,7 @@
 #include "AllPurposeProgressAccumulator.h"
 #include "LabelEditorModel.h"
 #include "RegistrationModel.h"
+#include "LabelPickingModel.h"
 
 #include "QtCursorOverride.h"
 #include "QtWarningDialog.h"
@@ -609,6 +610,11 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
         model->GetDriver()->GetGlobalState()->Get4DReplayIntervalModel(),
         ValueChangedEvent(), this, SLOT(onModelUpdate(EventBucket)));
 
+  // Listen to labels being picked in the slice views
+  LatentITKEventNotifier::connect(
+        model->GetLabelPickingModel(), LabelPickedEvent(),
+        this, SLOT(onModelUpdate(EventBucket)));
+
   // Set up activations - File menu
   activateOnFlag(ui->actionOpenMain, m_Model, UIF_IRIS_MODE);
   activateOnFlag(ui->menuRecent_Images, m_Model, UIF_IRIS_MODE);
@@ -799,6 +805,7 @@ void MainImageWindow::onModelUpdate(const EventBucket &b)
   bool replay_4d_changed = b.HasEvent(ValueChangedEvent(), m_Model->GetGlobalState()->Get4DReplayModel());
   bool replay_4d_interval_changed = b.HasEvent(ValueChangedEvent(),  m_Model->GetGlobalState()->Get4DReplayIntervalModel());
   bool ipc_uri_drop = b.HasEvent(IPCDropEvent(), m_Model->GetSynchronizationModel());
+  bool label_picked = b.HasEvent(LabelPickedEvent(), m_Model->GetLabelPickingModel());
 
   if(main_changed)
     {
@@ -857,6 +864,9 @@ void MainImageWindow::onModelUpdate(const EventBucket &b)
 
   if(replay_4d_changed || replay_4d_interval_changed)
     this->Update4DReplay();
+
+  if(label_picked)
+    this->ShowLabelPickedMessage();
 
   // The slide window coordinator is a model that is not connected to any widget,
   // so when it rebroadcasts events, these events are not responded to. Here we
@@ -2635,6 +2645,36 @@ void MainImageWindow::UpdateAutoCheck()
     {
     DoUpdateCheck(true);
     }
+}
+
+void MainImageWindow::ShowLabelPickedMessage()
+{
+  // We only say what the last pick did, since the message row is reused
+  LabelPickingModel *picker = m_Model->GetLabelPickingModel();
+  ColorLabelTable *clt = m_Model->GetDriver()->GetColorLabelTable();
+  GlobalState *gs = m_Model->GetGlobalState();
+  QString active = GetTitleForColorLabel(gs->GetDrawingColorLabel(), clt);
+  QString paint_over = GetTitleForDrawOverFilter(gs->GetDrawOverFilter(), clt);
+
+  QString text;
+  switch(picker->GetLastPickResult())
+    {
+    case LabelPickingModel::PICKED_ACTIVE_LABEL:
+      text = picker->GetLastPickChangedOtherLabel()
+               ? tr("Active label: %1, paint over: %2").arg(active, paint_over)
+               : tr("Active label: %1").arg(active);
+      break;
+    case LabelPickingModel::PICKED_PAINT_OVER:
+      text = picker->GetLastPickChangedOtherLabel()
+               ? tr("Paint over: %1, active label: %2").arg(paint_over, active)
+               : tr("Paint over: %1").arg(paint_over);
+      break;
+    case LabelPickingModel::PICKED_UNDEFINED_LABEL:
+      text = tr("Label %1 is not in the label table").arg(picker->GetLastPickedLabel());
+      break;
+    }
+
+  m_ProgressFader->showMessage("label-pick", text);
 }
 
 void MainImageWindow::Update4DReplay()

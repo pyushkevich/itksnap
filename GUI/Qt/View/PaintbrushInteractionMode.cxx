@@ -25,6 +25,16 @@ PaintbrushInteractionMode
 void
 PaintbrushInteractionMode::mousePressEvent(QMouseEvent *ev)
 {
+  // Ctrl+click picks a label instead of painting (#208)
+  LabelPickKind pick = this->GetLabelPickKind(ev);
+  if(pick != NO_LABEL_PICK)
+    {
+    this->PickLabelAt(pick, m_XSlice);
+    m_LabelPickInProgress = true;
+    ev->accept();
+    return;
+    }
+
   try
   {
     bool isleft = (ev->button() == Qt::LeftButton);
@@ -48,6 +58,12 @@ PaintbrushInteractionMode::mousePressEvent(QMouseEvent *ev)
 void
 PaintbrushInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    ev->accept();
+    return;
+    }
+
   ev->ignore();
   try
   {
@@ -77,6 +93,13 @@ PaintbrushInteractionMode::mouseMoveEvent(QMouseEvent *ev)
 void
 PaintbrushInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
 {
+  if(m_LabelPickInProgress)
+    {
+    m_LabelPickInProgress = false;
+    ev->accept();
+    return;
+    }
+
   try
   {
     if (m_Model->ProcessDragEvent(m_XSlice, m_LastPressXSlice, GetNumberOfPixelsMoved(ev), true))

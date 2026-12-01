@@ -20,6 +20,16 @@ LabelInspector::LabelInspector(QWidget *parent) :
   ui->inForeLabel->setIconSize(QSize(16,16));
   ui->inBackLabel->setIconSize(QSize(16,16));
 
+  // The tooltips say how to pick labels in the slice views, with the
+  // modifier keys of the platform
+#ifdef __APPLE__
+  QString pick_active = tr("\u2318-click"), pick_paint_over = tr("\u21E7\u2318-click");
+#else
+  QString pick_active = tr("Ctrl+click"), pick_paint_over = tr("Ctrl+Shift+click");
+#endif
+  ui->inForeLabel->setToolTip(ui->inForeLabel->toolTip().arg(pick_active));
+  ui->inBackLabel->setToolTip(ui->inBackLabel->toolTip().arg(pick_paint_over));
+
   // Find the label editor
   LabelEditorDialog *led =
     dynamic_cast<LabelEditorDialog *>(FindUpstreamDialog(this, "LabelEditorDialog"));

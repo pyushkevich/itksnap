@@ -174,6 +174,9 @@ itkEventMacro(SegmentationLabelPropertyChangeEvent, SegmentationLabelChangeEvent
 /** Label under cursor changed */
 itkEventMacro(LabelUnderCursorChangedEvent, IRISEvent)
 
+/** The active or paint over label was picked by clicking on a voxel */
+itkEventMacro(LabelPickedEvent, IRISEvent)
+
 /** Segmentation ROI changed */
 itkEventMacro(SegmentationROIChangedEvent, IRISEvent)
 
