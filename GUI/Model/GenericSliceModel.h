@@ -367,10 +367,18 @@ public:
   void SetViewZoomInLogicalPixels(double zoom);
 
   /**
-   * Zoom in/out by a specified factor. This method will 'stop' at the optimal
-   * zoom if it's between the old zoom and the new zoom
+   * Set the zoom in logical pixels, keeping the cursor in the same place on
+   * the screen if it is in view. If it is not, the center of the view stays
+   * where it is. This is used by the zoom in and zoom out shortcuts.
    */
-  void ZoomInOrOut(double factor);
+  void SetViewZoomInLogicalPixelsKeepingCursor(double zoom);
+
+  /**
+   * Pan the view by a fraction of its size. For example, (0.1, 0) moves the
+   * view to the right by a tenth of its width, so the image moves left, like
+   * when scrolling.
+   */
+  void PanViewByFraction(const Vector2d &fraction);
 
   /** Get the zoom factor (number of pixels on the screen per millimeter in
    * image space */

@@ -250,6 +250,16 @@ CrosshairsInteractionMode::keyPressEvent(QKeyEvent *ev)
       return;
   }
 
+  // With Ctrl (Cmd on the Mac), the arrow keys pan the view by a tenth of its
+  // size instead of moving the cursor, or by half of it with Shift
+  if ((ev->modifiers() & Qt::ControlModifier) && dx[2] == 0)
+  {
+    double step = (ev->modifiers() & Qt::ShiftModifier) ? 0.5 : 0.1;
+    m_Model->ProcessKeyPan(Vector2d(dx[0] * step, dx[1] * step));
+    ev->accept();
+    return;
+  }
+
   if (ev->modifiers() & Qt::ShiftModifier)
     dx *= 5;
 

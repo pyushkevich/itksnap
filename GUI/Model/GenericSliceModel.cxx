@@ -654,19 +654,34 @@ void GenericSliceModel::SetViewZoomInLogicalPixels(double zoom)
   this->SetViewZoom(zoom * m_SizeReporter->GetViewportPixelRatio());
 }
 
-void GenericSliceModel::ZoomInOrOut(double factor)
+void GenericSliceModel::SetViewZoomInLogicalPixelsKeepingCursor(double zoom)
 {
-  double oldzoom = m_ViewZoom;
-  double newzoom = oldzoom * factor;
+  double newzoom = zoom * m_SizeReporter->GetViewportPixelRatio();
+  if(newzoom == m_ViewZoom)
+    return;
 
-  double optzoom = GetOptimalZoom();
-  if( (oldzoom < optzoom && newzoom > optzoom) ||
-      (oldzoom > optzoom && newzoom < optzoom) )
+  // Find where the cursor is on the screen (the crosshairs are drawn in the
+  // middle of the voxel). If it's in view, the view position is changed so
+  // that the cursor stays in the same place after zooming
+  Vector3d xCursor = MapImageToSlice(to_double(m_Driver->GetCursorPosition()) + Vector3d(0.5));
+  Vector2d uvCursor = MapSliceToWindow(xCursor);
+  Vector2ui size = this->GetCanvasSize();
+  if(uvCursor[0] >= 0 && uvCursor[0] <= size[0] && uvCursor[1] >= 0 && uvCursor[1] <= size[1])
     {
-    newzoom = optzoom;
+    Vector2d p(xCursor[0] * m_RefSpaceSpacing[0], xCursor[1] * m_RefSpaceSpacing[1]);
+    SetViewPosition(p - (p - m_ViewPosition) * (m_ViewZoom / newzoom));
     }
 
   SetViewZoom(newzoom);
+}
+
+void GenericSliceModel::PanViewByFraction(const Vector2d &fraction)
+{
+  // The view position is in millimeters, so the offset on the screen is
+  // divided by the zoom
+  Vector2ui size = this->GetCanvasSize();
+  Vector2d offset(fraction[0] * size[0], fraction[1] * size[1]);
+  SetViewPosition(m_ViewPosition + offset / m_ViewZoom);
 }
 
 double GenericSliceModel::GetViewZoomInLogicalPixels() const

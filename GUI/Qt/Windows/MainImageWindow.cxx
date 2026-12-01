@@ -639,22 +639,39 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
   // Add actions that are not on the menu
   activateOnFlag(ui->actionZoomToFitInAllViews, m_Model, UIF_BASEIMG_LOADED);
   activateOnFlag(ui->actionCenter_on_Cursor, m_Model, UIF_BASEIMG_LOADED);
+  activateOnFlag(ui->actionZoomIn, m_Model, UIF_BASEIMG_LOADED);
+  activateOnFlag(ui->actionZoomOut, m_Model, UIF_BASEIMG_LOADED);
+
+  // Zooming in and out uses the standard shortcuts (Ctrl and plus or minus).
+  // Ctrl and equals is added, so that one does not need to press Shift to
+  // zoom in, like in web browsers
+  ui->actionZoomIn->setShortcuts(QKeySequence::keyBindings(QKeySequence::ZoomIn)
+                                 << QKeySequence(Qt::CTRL | Qt::Key_Equal));
+  ui->actionZoomOut->setShortcuts(QKeySequence::ZoomOut);
 
   // Going back and forward through the cursor history uses the standard
   // shortcuts of the platform (Cmd-[ and Cmd-] on the Mac, Alt+Left and
-  // Alt+Right elsewhere). On Windows, Qt also includes Backspace and
-  // Shift+Backspace, but Backspace is used to delete the last point of a
-  // polygon, so we leave those out
-  auto without_backspace = [](QKeySequence::StandardKey key) {
+  // Alt+Right elsewhere). Qt includes a few more that we leave out, because
+  // ITK-SNAP uses those keys for other things: Backspace and Shift+Backspace
+  // on Windows (Backspace deletes the last point of a polygon), and Cmd-Left
+  // and Cmd-Right on the Mac (Ctrl/Cmd and the arrow keys pan the view)
+  auto unused_keys = [](QKeySequence::StandardKey key) {
     QList<QKeySequence> keys;
     for(const QKeySequence &ks : QKeySequence::keyBindings(key))
-      if(ks.count() > 0 && ks[0].key() != Qt::Key_Backspace)
-        keys << ks;
+      {
+      if(ks.count() == 0)
+        continue;
+      Qt::Key k = ks[0].key();
+      bool ctrl = ks[0].keyboardModifiers() & Qt::ControlModifier;
+      if(k == Qt::Key_Backspace || (ctrl && (k == Qt::Key_Left || k == Qt::Key_Right)))
+        continue;
+      keys << ks;
+      }
     return keys;
   };
   CursorHistoryModel *chm = m_Model->GetCursorHistoryModel();
-  ui->actionCursorBack->setShortcuts(without_backspace(QKeySequence::Back));
-  ui->actionCursorForward->setShortcuts(without_backspace(QKeySequence::Forward));
+  ui->actionCursorBack->setShortcuts(unused_keys(QKeySequence::Back));
+  ui->actionCursorForward->setShortcuts(unused_keys(QKeySequence::Forward));
   UpdateIconsForColorScheme();
   activateOnFlag(ui->actionCursorBack, chm, CursorHistoryModel::UIF_CAN_GO_BACK);
   activateOnFlag(ui->actionCursorForward, chm, CursorHistoryModel::UIF_CAN_GO_FORWARD);
@@ -790,6 +807,17 @@ void MainImageWindow::onModelUpdate(const EventBucket &b)
     // TODO: figure out if we can avoid flashing altogether
     // QTimer::singleShot(200, this, SLOT(UpdateMainLayout()));
     this->UpdateMainLayout();
+
+    // If the mouse is over one of the slice views that have just appeared, it
+    // should get the keyboard focus, as if the mouse had moved into it. This
+    // is done once the views are shown and laid out
+    if(m_Model->GetDriver()->IsMainImageLoaded())
+      {
+      QTimer::singleShot(0, this, [this]() {
+        for(unsigned int i = 0; i < 3; i++)
+          GetSlicePanel(i)->TakeKeyboardFocusIfUnderMouse();
+        });
+      }
 
     // If 4D main is loaded, get a new default interval from the model
     if(m_Model->GetDriver()->GetNumberOfTimePoints() > 1)
@@ -1887,6 +1915,16 @@ void MainImageWindow::on_actionZoomToFitInAllViews_triggered()
 {
   // Reset the common zoom factor
   m_Model->GetSliceCoordinator()->CycleViewToFitInAllWindows();
+}
+
+void MainImageWindow::on_actionZoomIn_triggered()
+{
+  m_Model->GetSliceCoordinator()->ZoomInOrOutInAllWindows(true);
+}
+
+void MainImageWindow::on_actionZoomOut_triggered()
+{
+  m_Model->GetSliceCoordinator()->ZoomInOrOutInAllWindows(false);
 }
 
 void MainImageWindow::on_actionCenter_on_Cursor_triggered()

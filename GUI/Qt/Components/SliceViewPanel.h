@@ -57,6 +57,10 @@ public:
   // Save screenshot to file
   void SaveScreenshot(const std::string &filename);
 
+  // Give the slice view keyboard focus if the mouse is over it. Normally this
+  // happens when the mouse enters the view, but not when the view appears under
+  // a mouse that does not move (e.g., when an image is opened)
+  void TakeKeyboardFocusIfUnderMouse();
 
 private slots:
   void on_actionAnnotationEdit_triggered();
@@ -78,10 +82,6 @@ private slots:
   void on_btnScreenshot_clicked();
 
   void on_btnToggleLayout_clicked();
-
-  void on_actionZoom_In_triggered();
-
-  void on_actionZoom_Out_triggered();
 
   void OnHoveredLayerChange(const EventBucket &eb);
 

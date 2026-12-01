@@ -79,6 +79,9 @@ public:
 
   // Process arrow key and pageup/down commands
   void ProcessKeyNavigation(Vector3i dx);
+
+  // Process Ctrl+arrow keys, which pan the view by a fraction of its size
+  void ProcessKeyPan(Vector2d fraction);
 protected:
 
   OrthogonalSliceCursorNavigationModel() {}

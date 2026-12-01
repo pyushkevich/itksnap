@@ -40,6 +40,8 @@
 #include "IRISImageData.h"
 #include "GlobalUIModel.h"
 #include "DisplayLayoutModel.h"
+#include <algorithm>
+#include <cmath>
 #include <limits>
 
 SliceWindowCoordinator
@@ -377,21 +379,58 @@ SliceWindowCoordinator
     }
 }
 
+double SliceWindowCoordinator::GetNextZoomLevel(double zoom, bool zoom_in)
+{
+  static const double steps[] = { 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8 };
+  const int n = sizeof(steps) / sizeof(double);
+
+  // A zoom that is (almost) on one of the levels goes to the next one, so we
+  // allow for a little round-off
+  const double tol = 1e-3;
+
+  // The next level is in this decade or the one above (or below)
+  int decade = (int) std::floor(std::log10(zoom));
+  if(zoom_in)
+    {
+    for(int d = decade; d <= decade + 1; d++)
+      for(int k = 0; k < n; k++)
+        if(steps[k] * std::pow(10.0, d) > zoom * (1 + tol))
+          return steps[k] * std::pow(10.0, d);
+    }
+  else
+    {
+    for(int d = decade; d >= decade - 1; d--)
+      for(int k = n - 1; k >= 0; k--)
+        if(steps[k] * std::pow(10.0, d) < zoom * (1 - tol))
+          return steps[k] * std::pow(10.0, d);
+    }
+  return zoom;
+}
+
 void
 SliceWindowCoordinator
-::ZoomInOrOutInOneWindow(unsigned int window, double factor)
+::ZoomInOrOutInAllWindows(bool zoom_in)
 {
   // Only if initialized
   assert(m_WindowsRegistered);
 
-  // Apply in the current window
-  m_SliceModel[window]->ZoomInOrOut(factor);
-
-  // Reset zoom to fit in the current window
-  if(m_LinkedZoom)
+  // Each window goes to the next level from its own zoom. With linked zoom
+  // the windows all have the same zoom, so they end up at the same level
+  for(unsigned int i = 0; i < 3; i++)
     {
-    SetZoomLevelAllWindows(m_SliceModel[window]->GetViewZoom());
+    GenericSliceModel *sm = m_SliceModel[i];
+    double zoom = GetNextZoomLevel(sm->GetViewZoomInLogicalPixels(), zoom_in);
+
+    // Keep the zoom within the allowed range
+    double min_zoom, max_zoom;
+    GetZoomRangeInLogicalPixels(i, min_zoom, max_zoom);
+    zoom = std::max(min_zoom, std::min(max_zoom, zoom));
+
+    sm->SetViewZoomInLogicalPixelsKeepingCursor(zoom);
     }
+
+  if(m_LinkedZoom)
+    InvokeEvent(ZoomLevelUpdateEvent());
 }
 
 void SliceWindowCoordinator::CenterViewOnCursorInAllWindows()
