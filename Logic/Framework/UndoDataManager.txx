@@ -128,10 +128,10 @@ UndoDataManager<TPixel>
 template<typename TPixel>
 int
 UndoDataManager<TPixel>
-::CommitStaging(const char *text)
+::CommitStaging(const char *text, std::shared_ptr<UndoCommitPayload> payload)
 {
   // Create a commit that we will be adding
-  Commit new_commit(m_StagingList, text);
+  Commit new_commit(m_StagingList, text, payload);
 
   // Empty the staging list
   m_StagingList.clear();
@@ -141,8 +141,9 @@ UndoDataManager<TPixel>
 
   // If there are no new rles, the just bail out. This must happen before the
   // redo commits are pruned below, so that an edit that changed nothing (e.g.,
-  // a paintbrush click on voxels that already have the label) keeps them
-  if(n_new_rles == 0)
+  // a paintbrush click on voxels that already have the label) keeps them. A
+  // commit with a payload is kept anyway, since it changes the payload's state
+  if(n_new_rles == 0 && !payload)
     {
     new_commit.DeleteDeltas();
     return 0;
@@ -237,10 +238,12 @@ UndoDataManager<TPixel>::PeekCommit(unsigned int commit) const
 }
 
 template<typename TPixel>
-UndoDataManagerCommit<TPixel>::UndoDataManagerCommit(const DList &list, const char *name)
+UndoDataManagerCommit<TPixel>::UndoDataManagerCommit(const DList &list, const char *name,
+                                                     std::shared_ptr<UndoCommitPayload> payload)
 {
   m_Deltas = list;
   m_Name = name;
+  m_Payload = payload;
 }
 
 template<typename TPixel>

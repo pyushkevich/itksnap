@@ -1,0 +1,263 @@
+#include "DLSMask.h"
+#include <algorithm>
+#include <cassert>
+
+DLSMask::RegionType DLSMask::Union(const RegionType &a, const RegionType &b)
+{
+  if(a.GetNumberOfPixels() == 0)
+    return b;
+  if(b.GetNumberOfPixels() == 0)
+    return a;
+  itk::Index<3> lo;
+  itk::Size<3> sz;
+  for(unsigned int d = 0; d < 3; d++)
+    {
+    lo[d] = std::min(a.GetIndex(d), b.GetIndex(d));
+    auto hi = std::max(a.GetUpperIndex()[d], b.GetUpperIndex()[d]);
+    sz[d] = hi - lo[d] + 1;
+    }
+  return RegionType(lo, sz);
+}
+
+size_t DLSMask::Offset(const RegionType &region, const itk::Index<3> &index)
+{
+  auto o = region.GetIndex();
+  auto s = region.GetSize();
+  return (index[0] - o[0]) + s[0] * ((index[1] - o[1]) + s[1] * (index[2] - o[2]));
+}
+
+void DLSMask::Append(size_t, const itk::Index<3> &index)
+{
+  this->AppendRun(index, 1);
+}
+
+void DLSMask::AppendRun(const itk::Index<3> &start, size_t length)
+{
+  // The runs are made into the run-length image once, from runs in order
+  assert(!m_RLE);
+  if(length == 0)
+    return;
+
+  // A run that continues the last one makes it longer, so that each row is
+  // stored the same way however its voxels were added
+  Run *last = m_Pending.empty() ? nullptr : &m_Pending.back();
+  if(last && last->start[1] == start[1] && last->start[2] == start[2] &&
+     last->start[0] + (itk::IndexValueType) last->length == start[0])
+    last->length += length;
+  else
+    {
+    assert(!last || Offset(m_ImageRegion, start) > Offset(m_ImageRegion, last->start) + last->length - 1);
+    m_Pending.push_back({ start, length });
+    }
+
+  RegionType run(start, {{ (itk::SizeValueType) length, 1, 1 }});
+  m_BoundingBox = m_Count == 0 ? run : Union(m_BoundingBox, run);
+  m_Count += length;
+}
+
+void DLSMask::AppendOffsets(size_t offset, size_t length)
+{
+  // Split the voxels into runs along the rows of the image region
+  const auto &r = m_ImageRegion;
+  size_t nx = r.GetSize(0), ny = r.GetSize(1);
+  while(length > 0)
+    {
+    size_t x = offset % nx, row = offset / nx;
+    size_t n = std::min(length, nx - x);
+    itk::Index<3> start = {{ r.GetIndex(0) + (itk::IndexValueType) x,
+                             r.GetIndex(1) + (itk::IndexValueType) (row % ny),
+                             r.GetIndex(2) + (itk::IndexValueType) (row / ny) }};
+    this->AppendRun(start, n);
+    offset += n;
+    length -= n;
+    }
+}
+
+void DLSMask::Finish() const
+{
+  if(m_RLE || m_Count == 0)
+    return;
+
+  // The image covers the bounding box: each of its rows is a run-length line
+  // as long as the box is wide
+  m_RLE = RLEMaskImage::New();
+  m_RLE->SetRegions(m_BoundingBox);
+  m_RLE->Allocate();
+  auto *lines = m_RLE->GetBuffer().GetPointer();
+
+  typedef RLEMaskImage::RLLine RLLine;
+  const auto &bb = m_BoundingBox;
+  itk::IndexValueType x0 = bb.GetIndex(0), x_end = x0 + (itk::IndexValueType) bb.GetSize(0);
+  size_t p = 0, n = m_Pending.size();
+  for(itk::IndexValueType z = bb.GetIndex(2); z <= bb.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = bb.GetIndex(1); y <= bb.GetUpperIndex()[1]; y++)
+      {
+      RLLine line;
+      itk::IndexValueType x = x0;
+      for(; p < n && m_Pending[p].start[1] == y && m_Pending[p].start[2] == z; p++)
+        {
+        // A run of voxels in the set, after a run of voxels not in it
+        const Run &run = m_Pending[p];
+        if(run.start[0] > x)
+          line.emplace_back(run.start[0] - x, 0);
+        line.emplace_back(run.length, 1);
+        x = run.start[0] + (itk::IndexValueType) run.length;
+        }
+      if(x < x_end)
+        line.emplace_back(x_end - x, 0);
+      lines->SetPixel({{ y, z }}, line);
+      }
+
+  m_Pending.clear();
+  m_Pending.shrink_to_fit();
+}
+
+DLSMask DLSMask::FromImage(const MaskImage *image)
+{
+  DLSMask mask(image->GetBufferedRegion());
+  const unsigned char *p = image->GetBufferPointer();
+  size_t n = image->GetBufferedRegion().GetNumberOfPixels();
+  for(size_t i = 0; i < n; )
+    {
+    if(!p[i])
+      {
+      i++;
+      continue;
+      }
+    size_t j = i;
+    while(j < n && p[j])
+      j++;
+    mask.AppendOffsets(i, j - i);
+    i = j;
+    }
+  return mask;
+}
+
+DLSMask DLSMask::FromOffsets(const RegionType &image_region, std::vector<size_t> offsets)
+{
+  std::sort(offsets.begin(), offsets.end());
+  offsets.erase(std::unique(offsets.begin(), offsets.end()), offsets.end());
+  DLSMask mask(image_region);
+  for(size_t offset : offsets)
+    mask.AppendOffsets(offset, 1);
+  return mask;
+}
+
+const DLSMask::RLEMaskImage *DLSMask::GetRLEImage() const
+{
+  this->Finish();
+  return m_RLE;
+}
+
+bool DLSMask::Contains(size_t offset) const
+{
+  if(m_Count == 0)
+    return false;
+
+  itk::Index<3> idx;
+  size_t r = offset;
+  for(unsigned int d = 0; d < 3; d++)
+    {
+    idx[d] = m_ImageRegion.GetIndex(d) + r % m_ImageRegion.GetSize(d);
+    r /= m_ImageRegion.GetSize(d);
+    }
+  return this->Contains(idx);
+}
+
+bool DLSMask::Contains(const itk::Index<3> &index) const
+{
+  if(m_Count == 0 || !m_BoundingBox.IsInside(index))
+    return false;
+
+  this->Finish();
+  return m_RLE->GetPixel(index) != 0;
+}
+
+void DLSMask::FillRow(itk::IndexValueType y, itk::IndexValueType z,
+                      itk::IndexValueType x0, size_t width, unsigned char *out) const
+{
+  std::fill(out, out + width, 0);
+  const auto &bb = m_BoundingBox;
+  if(m_Count == 0 || y < bb.GetIndex(1) || y > bb.GetUpperIndex()[1] ||
+     z < bb.GetIndex(2) || z > bb.GetUpperIndex()[2])
+    return;
+
+  // Copy the part of each run that falls in [x0, x0 + width)
+  this->Finish();
+  itk::IndexValueType x = bb.GetIndex(0), x_end = x0 + (itk::IndexValueType) width;
+  for(const auto &seg : m_RLE->GetBuffer()->GetPixel({{ y, z }}))
+    {
+    itk::IndexValueType a = std::max(x, x0), b = std::min(x + (itk::IndexValueType) seg.first, x_end);
+    if(seg.second && a < b)
+      std::fill(out + (a - x0), out + (b - x0), 1);
+    x += seg.first;
+    if(x >= x_end)
+      break;
+    }
+}
+
+void DLSMask::ForEachRun(const RunCallback &f) const
+{
+  if(m_Count == 0)
+    return;
+  this->Finish();
+  const auto &bb = m_BoundingBox;
+  auto *lines = m_RLE->GetBuffer().GetPointer();
+  for(itk::IndexValueType z = bb.GetIndex(2); z <= bb.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = bb.GetIndex(1); y <= bb.GetUpperIndex()[1]; y++)
+      {
+      itk::IndexValueType x = bb.GetIndex(0);
+      for(const auto &seg : lines->GetPixel({{ y, z }}))
+        {
+        if(seg.second)
+          f(itk::Index<3>({{ x, y, z }}), (size_t) seg.first);
+        x += seg.first;
+        }
+      }
+}
+
+itk::Index<3> DLSMask::GetFirstVoxel() const
+{
+  assert(m_Count > 0);
+  bool found = false;
+  itk::Index<3> first = m_BoundingBox.GetIndex();
+  this->ForEachRun([&](const itk::Index<3> &start, size_t) {
+    if(!found)
+      first = start;
+    found = true;
+  });
+  return first;
+}
+
+SmartPtr<DLSMask::MaskImage> DLSMask::ToImage(const itk::ImageBase<3> *reference) const
+{
+  SmartPtr<MaskImage> image = MaskImage::New();
+  image->CopyInformation(reference);
+  image->SetRegions(m_ImageRegion);
+  image->Allocate();
+  image->FillBuffer(0);
+  unsigned char *p = image->GetBufferPointer();
+  this->ForEachRun([&](const itk::Index<3> &start, size_t length) {
+    size_t offset = Offset(m_ImageRegion, start);
+    std::fill(p + offset, p + offset + length, 1);
+  });
+  return image;
+}
+
+bool DLSMask::operator==(const DLSMask &other) const
+{
+  if(m_Count != other.m_Count || m_BoundingBox != other.m_BoundingBox)
+    return false;
+  if(m_Count == 0)
+    return true;
+
+  this->Finish();
+  other.Finish();
+  typedef DLSMask::RLEMaskImage::BufferType LineImage;
+  itk::ImageRegionConstIterator<LineImage> a(m_RLE->GetBuffer(), m_RLE->GetBuffer()->GetBufferedRegion());
+  itk::ImageRegionConstIterator<LineImage> b(other.m_RLE->GetBuffer(), other.m_RLE->GetBuffer()->GetBufferedRegion());
+  for(; !a.IsAtEnd(); ++a, ++b)
+    if(a.Get() != b.Get())
+      return false;
+  return true;
+}

@@ -9,6 +9,7 @@
 #include "itkCommand.h"
 #include <mutex>
 #include "AbstractProgressDelegate.h"
+#include "AbstractDLSBackend.h"
 
 class GlobalUIModel;
 class ImageWrapperBase;
@@ -95,6 +96,10 @@ struct RemoteModelMetadata
   int order = 0;
   bool supports_point = false, supports_box = false, supports_lasso = false, supports_scribble = false;
 
+  // Whether the server can put the model's state back (restore_state), which
+  // the AI brush's objects need for undo and redo
+  bool supports_restore = false;
+
   // Check if the given number of channels is supported by the model
   bool supports_channels(unsigned int k) const
   {
@@ -105,7 +110,8 @@ struct RemoteModelMetadata
   {
     return dimensions == o.dimensions && channels == o.channels && order == o.order &&
            supports_point == o.supports_point && supports_box == o.supports_box &&
-           supports_lasso == o.supports_lasso && supports_scribble == o.supports_scribble;
+           supports_lasso == o.supports_lasso && supports_scribble == o.supports_scribble &&
+           supports_restore == o.supports_restore;
   }
 };
 
@@ -218,7 +224,7 @@ using DeepLearningSegmentationProgressDelegate = AbstractProgressDelegate;
 
 
 
-class DeepLearningSegmentationModel : public AbstractModel
+class DeepLearningSegmentationModel : public AbstractModel, public AbstractDLSBackend
 {
 public:
   static const char *MINIMUM_SERVER_VERSION;
@@ -344,23 +350,32 @@ public:
   /** Reset interactions on the current layer */
   void ResetInteractions();
 
-  /** Perform a point interaction */
-  bool PerformPointInteraction(std::string model_id, ImageWrapperBase *layer, int axis, Vector3i pos, bool reverse);
-
-  /** Perform a scribble interaction */
-  bool PerformScribbleInteraction(std::string model_id, ImageWrapperBase *layer, int axis, LabelImageWrapper *seg, bool reverse)
-  {
-    return this->PerformScribbleOrLassoInteraction("process_scribble_interaction", model_id, layer, axis, seg, reverse);
-  }
-
-  /** Perform a lasso interaction */
-  bool PerformLassoInteraction(std::string model_id, ImageWrapperBase *layer, int axis, LabelImageWrapper *seg, bool reverse)
-  {
-    return this->PerformScribbleOrLassoInteraction("process_lasso_interaction", model_id, layer, axis, seg, reverse);
-  }
-
   /** Reset all statuses and proxy URL to inital state */
   void ResetConnection();
+
+  /** AbstractDLSBackend: the model to use and the image to segment */
+  void SetContext(const std::string &model_id, ImageWrapperBase *layer) override;
+
+  /** AbstractDLSBackend: the AI brush without objects (2D models, servers
+      that can't restore state): the server keeps its own state, and the
+      result replaces the voxels of the active label */
+  bool PerformSimpleInteraction(const Prompt &prompt, int axis) override;
+
+  /** AbstractDLSBackend: a session with the image to segment */
+  void Prepare() override;
+
+  /** AbstractDLSBackend: changes with a new session or image, or when the
+      server's state is changed by the interactions above */
+  unsigned long GetStateGeneration() const override { return m_ServerStateGeneration; }
+
+  /** AbstractDLSBackend: run a prompt and return the server's mask */
+  DLSMask Interact(const Prompt &prompt) override;
+
+  /** AbstractDLSBackend: start a new, empty object */
+  void Reset() override;
+
+  /** AbstractDLSBackend: put the server back to a state (restore_state) */
+  void RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts) override;
 
   /** Set a delegate for reporting progress */
   irisGetSetMacro(ProgressDelegate, AbstractProgressDelegate *)
@@ -449,13 +464,37 @@ protected:
   bool GetServerDisplayURLValue(std::string &value);
 
   bool ResetInteractionsIfNeeded();
+
+  // The model and image the AI brush works on (SetContext)
+  std::string m_ContextModelId;
+  SmartPtr<ImageWrapperBase> m_ContextLayer;
+
+  // Changes whenever the server may have lost the state of the AI brush's
+  // current object: a new session, a new image, or one of the older
+  // interactions above, which change the server's state without the objects
+  // knowing
+  unsigned long m_ServerStateGeneration = 1;
+
+  // Throw if the server's reply is an error. If the server ended our session,
+  // forget it (the next request starts a new one) and throw
+  // SessionLostException
+  void CheckServerReply(const char *json);
+
+  // The mask in a server's reply (base64 of gzipped bytes, one per voxel)
+  std::string DecodeMask(const char *json, size_t expected_size);
+
+  // The same, as runs, without the whole mask ever being in memory; throws
+  // if its size doesn't match the region
+  DLSMask DecodeMaskRuns(const char *json, const itk::ImageRegion<3> &region);
   bool UpdateSegmentation(const std::string &model_id, int axis, const char *json, const char *commit_name);
 
+  // The AI brush and lasso without objects (see PerformSimpleInteraction)
+  bool PerformPointInteraction(std::string model_id, ImageWrapperBase *layer, int axis, Vector3i pos, bool reverse);
   bool PerformScribbleOrLassoInteraction(const char        *target_url,
                                          std::string        model_id,
                                          ImageWrapperBase  *layer,
                                          int                axis,
-                                         LabelImageWrapper *seg,
+                                         const DLSMask     &mask,
                                          bool               reverse);
 
   // Get the server metadata for a model with a given ID or throw exception if model

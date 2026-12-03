@@ -24,6 +24,7 @@ public:
   virtual void mousePressEvent(QMouseEvent *ev) override;
   virtual void mouseMoveEvent(QMouseEvent *ev) override;
   virtual void mouseReleaseEvent(QMouseEvent *ev) override;
+  virtual void keyPressEvent(QKeyEvent *ev) override;
   virtual void enterEvent(QEnterEvent *) override;
   virtual void leaveEvent(QEvent *) override;
 

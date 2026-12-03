@@ -8,6 +8,8 @@
 
 class GenericSliceModel;
 class BrushWatershedPipeline;
+class DLSInteractionModel;
+class DLSMask;
 
 class PaintbrushModel : public AbstractModel
 {
@@ -40,6 +42,31 @@ public:
   // Get whether main image has been transformed
   bool HasMainImageTransformed();
 
+  /** The interaction model for the AI brush's deep learning model, or
+      nullptr if the brush isn't in AI mode */
+  DLSInteractionModel *GetActiveDLSInteractionModel();
+
+  /** Set at each press: the add modifier (Shift) adds to the selected object
+      without asking */
+  irisSetMacro(AddModifier, bool)
+
+  /** Whether the pick modifier (Ctrl/Cmd) is held, set as the mouse moves
+      and the key goes up or down: objects of all labels can be picked then,
+      so they are all highlighted */
+  void SetPickModifier(bool value);
+
+  /**
+    The object of the AI brush that a click under the mouse would select (or
+    pick, with the pick modifier), for the highlight; nullptr if there is none,
+    or the brush doesn't work with objects
+    */
+  const DLSMask *GetDLSHoverMask();
+
+  /** Ctrl/Cmd+click with the AI brush: select the object under the mouse
+      and make its label active. Returns false if the AI brush doesn't work
+      with objects, so that the click picks a label instead */
+  bool PickDLSObject(const Vector3d &xSlice);
+
   bool TestInside(const Vector2d &x, const PaintbrushSettings &ps);
   bool TestInside(const Vector3d &x, const PaintbrushSettings &ps);
 
@@ -58,7 +85,17 @@ protected:
 
   // Mouse position in voxel coordinates
   Vector3i  m_MousePosition;
+
+  // Where the last press was (where a stroke started), and the add modifier
+  Vector3i  m_PressPosition;
+  bool m_AddModifier = false;
+  bool m_PickModifier = false;
   bool      m_MouseInside;
+
+  // The voxels the AI brush went over (offsets in the segmentation), which make
+  // the scribble. Not what was painted, which leaves out voxels that already
+  // had the label, e.g., where the stroke goes over the selected object
+  std::vector<size_t> m_DLSStroke;
 
   // Mouse position in slice coordinates from which we need to draw the
   // next segment

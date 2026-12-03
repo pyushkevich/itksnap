@@ -1,0 +1,611 @@
+// Test: the AI brush's objects (DLSObjectInteractionModel, #217), with a fake
+// deep learning server. A click adds (or removes) a ball of radius 3, a
+// scribble or lasso adds (or removes) its voxels, and every call is recorded.
+//
+//   1. Clicks on background start objects; a click that touches no object
+//      while one is selected asks whether to add or start a new one.
+//   2. A click on an object selects it without running the model.
+//   3. Objects never merge: a stroke that runs into another object leaves its
+//      voxels alone, and a stroke that starts on another object works on it.
+//   4. The pick modifier selects an object of another label and makes its
+//      label active; a plain click inside it places a point instead.
+//   5. Undo and redo bring back the segmentation, the object ids and the
+//      selected object at its step, and its label.
+//   6. After an undo, the same click puts the server back to the earlier
+//      state (the mask and prompts so far) and gives the same result.
+//   7. A manual edit of the selected object becomes a step of its own.
+//   8. A session ended by the server is started again and the state restored.
+//   9. Exclude clicks with nothing selected, and cancelling, change nothing.
+//  10. Loading a segmentation forgets the objects.
+//  11. Without objects (DLSSimpleInteractionModel), the backend applies the
+//      result itself; a drawing is taken back and becomes a prompt
+//      (CaptureLastDrawing); models without restore get the simple model.
+
+#include "GlobalUIModel.h"
+#include "IRISApplication.h"
+#include "GenericImageData.h"
+#include "LabelImageWrapper.h"
+#include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
+#include "SegmentationUpdateIterator.h"
+#include "GlobalState.h"
+#include "UIReporterDelegates.h"
+#include "ImageIODelegates.h"
+#include "IRISException.h"
+#include "SystemInterface.h"
+#include "ColorMap.h"
+#include "itksys/SystemTools.hxx"
+#include <itkImageRegionIteratorWithIndex.h>
+#include <deque>
+#include <iostream>
+#include <sstream>
+
+class DummySystemInfoDelegate : public SystemInfoDelegate
+{
+public:
+  DummySystemInfoDelegate(const char *argv0, std::string dataDir)
+    : m_ExecutableName(argv0), m_DataDir(dataDir) {}
+
+  std::string GetApplicationDirectory() override
+  { return itksys::SystemTools::GetFilenamePath(m_ExecutableName); }
+
+  std::string GetApplicationFile() override { return m_ExecutableName; }
+  std::string GetApplicationPermanentDataLocation() override { return m_DataDir; }
+  std::string GetUserDocumentsLocation() override { return m_DataDir; }
+  std::string GetTempDirectory() override { return m_DataDir; }
+  std::string EncodeServerURL(const std::string &url) override { return url; }
+
+  void LoadResourceAsImage2D(std::string, GrayscaleImage *) override {}
+  void LoadResourceAsRegistry(std::string, Registry &) override {}
+  void WriteRGBAImage2D(std::string, RGBAImageType *) override {}
+
+protected:
+  std::string m_ExecutableName, m_DataDir;
+};
+
+class DummyColorMapPresetNameSource : public AbstractColorMapPresetNameSource
+{
+public:
+  std::string GetPresetName(ColorMap::SystemPreset preset, bool) override
+  { return "Color Map " + std::to_string(static_cast<int>(preset)); }
+};
+
+typedef DLSMask::MaskImage MaskImage;
+typedef DLSObjectInteractionModel Model;
+
+// A fake server: its state is a mask, and it records what it was asked
+class FakeBackend : public AbstractDLSBackend
+{
+public:
+  explicit FakeBackend(const itk::ImageBase<3> *reference) : m_Reference(reference) {}
+
+  // The segmentation was replaced: work on the new one
+  void SetReference(const itk::ImageBase<3> *reference) { m_Reference = reference; m_Mask = nullptr; }
+
+  void SetContext(const std::string &model_id, ImageWrapperBase *) override { context = model_id; }
+
+  // Without objects, the result (the ball or the stroke) is painted with the
+  // active label straight into the segmentation, like UpdateSegmentation does
+  bool PerformSimpleInteraction(const Prompt &p, int) override
+  {
+    calls.push_back(std::string("simple ") + (p.type == Prompt::POINT ? "point " : "stroke ") +
+                    (p.foreground ? "+" : "-"));
+    SmartPtr<MaskImage> result = this->Empty();
+    this->Paint(result, p, 1);
+    LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
+    GlobalState *gs = driver->GetGlobalState();
+    SegmentationUpdateIterator itVol(seg, seg->GetImageBase()->GetBufferedRegion(),
+                                     gs->GetDrawingColorLabel(), gs->GetDrawOverFilter());
+    const unsigned char *r = result->GetBufferPointer();
+    for(; !itVol.IsAtEnd(); ++itVol, ++r)
+      if(*r)
+        itVol.PaintAsForeground();
+    return itVol.Finalize("Fake simple interaction");
+  }
+
+  void Prepare() override
+  {
+    if(!m_Mask)
+      {
+      m_Mask = this->Empty();
+      m_Generation++;
+      calls.push_back("prepare (new session)");
+      }
+  }
+
+  unsigned long GetStateGeneration() const override { return m_Generation; }
+
+  DLSMask Interact(const Prompt &p) override
+  {
+    if(lose_session)
+      {
+      // The server ended the session: the next Prepare starts a new one
+      lose_session = false;
+      m_Mask = nullptr;
+      calls.push_back("interact: session lost");
+      throw SessionLostException();
+      }
+
+    this->Paint(m_Mask, p, p.foreground ? 1 : 0);
+    std::ostringstream oss;
+    oss << (p.type == Prompt::POINT ? "point " : "stroke ") << (p.foreground ? "+" : "-");
+    calls.push_back(oss.str());
+    return DLSMask::FromImage(m_Mask);
+  }
+
+  void Reset() override
+  {
+    m_Mask = this->Empty();
+    calls.push_back("reset");
+  }
+
+  void RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts) override
+  {
+    m_Mask = mask.IsEmpty() ? this->Empty() : mask.ToImage(m_Reference);
+    last_restore_voxels = Count(m_Mask);
+    last_restore_prompts = prompts.size();
+    calls.push_back("restore " + std::to_string(last_restore_voxels) + " voxels, " +
+                    std::to_string(prompts.size()) + " prompts");
+  }
+
+  static size_t Count(MaskImage *m)
+  {
+    size_t n = 0;
+    for(itk::ImageRegionConstIterator<MaskImage> it(m, m->GetBufferedRegion()); !it.IsAtEnd(); ++it)
+      n += it.Get() ? 1 : 0;
+    return n;
+  }
+
+  std::vector<std::string> calls;
+  std::string context;
+  IRISApplication *driver = nullptr;
+  bool lose_session = false;
+  size_t last_restore_voxels = 0, last_restore_prompts = 0;
+
+private:
+  // Set the ball of radius 3 around a point, or the stroke, to v
+  void Paint(MaskImage *m, const Prompt &p, unsigned char v)
+  {
+    SmartPtr<MaskImage> stroke = p.type == Prompt::POINT ? nullptr : p.mask.ToImage(m_Reference);
+    itk::ImageRegionIteratorWithIndex<MaskImage> it(m, m->GetBufferedRegion());
+    for(; !it.IsAtEnd(); ++it)
+      {
+      auto idx = it.GetIndex();
+      if(p.type == Prompt::POINT)
+        {
+        int d2 = 0;
+        for(unsigned int d = 0; d < 3; d++)
+          d2 += (idx[d] - p.point[d]) * (idx[d] - p.point[d]);
+        if(d2 <= 9)
+          it.Set(v);
+        }
+      else if(stroke->GetPixel(idx))
+        it.Set(v);
+      }
+  }
+
+  SmartPtr<MaskImage> Empty()
+  {
+    SmartPtr<MaskImage> m = MaskImage::New();
+    m->CopyInformation(m_Reference);
+    m->SetRegions(m_Reference->GetLargestPossibleRegion());
+    m->Allocate();
+    m->FillBuffer(0);
+    return m;
+  }
+
+  const itk::ImageBase<3> *m_Reference;
+  SmartPtr<MaskImage> m_Mask;
+  unsigned long m_Generation = 0;
+};
+
+// Answers the add-or-new question from a script
+class ScriptedChoices : public DLSObjectChoiceDelegate
+{
+public:
+  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override
+  {
+    asked++;
+    Choice c = answers.empty() ? ADD : answers.front();
+    if(!answers.empty())
+      answers.pop_front();
+    return c;
+  }
+  std::deque<Choice> answers;
+  int asked = 0;
+};
+
+static int n_failures = 0;
+
+static void check(bool condition, const std::string &what)
+{
+  std::cout << (condition ? "  ok    " : "  FAIL  ") << what << std::endl;
+  if(!condition)
+    n_failures++;
+}
+
+static Model::Interaction Click(const Vector3i &p, bool fg = true)
+{
+  Model::Interaction it;
+  it.point = p;
+  it.foreground = fg;
+  return it;
+}
+
+// A stroke along x, from a point, as a scribble mask
+static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &from, int length)
+{
+  Model::Interaction it;
+  it.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+  it.point = from;
+  it.mask = DLSMask(ref->GetLargestPossibleRegion());
+  it.mask.AppendRun(to_itkIndex(from), length);
+  return it;
+}
+
+int main(int argc, char *argv[])
+{
+  if(argc < 3)
+    {
+    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    return EXIT_FAILURE;
+    }
+
+  std::string datadir = argv[1];
+  std::string tmpdir = std::string(argv[2]) + "/DLSObjectInteractionModelTest";
+  itksys::SystemTools::RemoveADirectory(tmpdir);
+  itksys::SystemTools::MakeDirectory(tmpdir);
+
+  DummySystemInfoDelegate sidel(argv[0], tmpdir);
+  SystemInterface::SetSystemInfoDelegate(&sidel);
+  DummyColorMapPresetNameSource color_map_source;
+  ColorMap::SetColorMapPresetNameSource(&color_map_source);
+
+  try
+    {
+    SmartPtr<GlobalUIModel> gui = GlobalUIModel::New();
+    IRISApplication        *driver = gui->GetDriver();
+    GlobalState            *gs = driver->GetGlobalState();
+    IRISWarningList         wl;
+
+    // MRIcrop (78 x 110 x 64) with a blank segmentation
+    driver->OpenImage((datadir + "/MRIcrop-orig.gipl.gz").c_str(), MAIN_ROLE, wl);
+    LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
+    const itk::ImageBase<3> *ref = seg->GetImage();
+
+    FakeBackend backend(ref);
+    backend.driver = driver;
+    ScriptedChoices choices;
+    SmartPtr<Model> model = Model::New();
+    model->SetParentModel(gui);
+    model->SetBackend(&backend);
+    model->SetChoiceDelegate(&choices);
+
+    auto label_at = [&](const Vector3i &p) { return seg->GetImage()->GetPixel(to_itkIndex(p)); };
+    auto id_at = [&](const Vector3i &p) {
+      auto *ids = seg->GetObjectIdImage();
+      return ids ? ids->GetPixel(to_itkIndex(p)) : 0;
+    };
+    auto selected_id = [&]() { return model->GetSelectedObject() ? (int) model->GetSelectedObject()->id : 0; };
+    auto label_count = [&](LabelType l) {
+      size_t n = 0;
+      for(itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> it(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+          !it.IsAtEnd(); ++it)
+        n += it.Get() == l ? 1 : 0;
+      return n;
+    };
+
+    std::cout << "Masks" << std::endl;
+    {
+    // Voxels with gaps along x, an empty row and an empty slice in the box
+    SmartPtr<MaskImage> m = MaskImage::New();
+    m->CopyInformation(ref);
+    m->SetRegions(ref->GetLargestPossibleRegion());
+    m->Allocate();
+    m->FillBuffer(0);
+    std::vector<itk::Index<3>> on = { {{ 10, 5, 3 }}, {{ 11, 5, 3 }}, {{ 15, 5, 3 }}, {{ 12, 7, 3 }}, {{ 30, 6, 5 }} };
+    for(auto &v : on)
+      m->SetPixel(v, 1);
+    DLSMask mask = DLSMask::FromImage(m);
+    auto bb = mask.GetBoundingBox();
+    check(mask.GetCount() == on.size() && bb.GetIndex() == itk::Index<3>({{ 10, 5, 3 }}) &&
+            bb.GetSize() == itk::Size<3>({{ 21, 3, 3 }}),
+          "a mask has the voxels and their bounding box");
+    auto region = ref->GetLargestPossibleRegion();
+    bool contains = true;
+    for(auto &v : on)
+      contains &= mask.Contains(DLSMask::Offset(region, v));
+    check(contains && !mask.Contains(DLSMask::Offset(region, {{ 12, 5, 3 }})) &&
+            !mask.Contains(DLSMask::Offset(region, {{ 0, 0, 0 }})),
+          "and knows which voxels it contains");
+    SmartPtr<MaskImage> back = mask.ToImage(ref);
+    check(std::equal(m->GetBufferPointer(), m->GetBufferPointer() + m->GetPixelContainer()->Size(), back->GetBufferPointer()),
+          "a mask made into an image and back is the same");
+    DLSMask same = DLSMask::FromImage(back);
+    m->SetPixel({{ 11, 5, 3 }}, 0);
+    m->SetPixel({{ 13, 5, 3 }}, 1);
+    DLSMask moved = DLSMask::FromImage(m);
+    check(same == mask && moved != mask && DLSMask() == DLSMask(), "masks compare by their voxels");
+
+    // The same voxels added in other ways: runs, offsets spanning rows, and
+    // a run-length label image whose neighbouring voxels have different labels
+    DLSMask runs(region);
+    runs.AppendRun({{ 10, 5, 3 }}, 2);
+    runs.Append(0, {{ 15, 5, 3 }});
+    runs.AppendRun({{ 12, 7, 3 }}, 1);
+    runs.AppendRun({{ 30, 6, 5 }}, 1);
+    check(runs == mask, "a mask made from runs is the same as one made from voxels");
+
+    size_t nx = region.GetSize(0);
+    DLSMask across(region), by_voxel(region);
+    across.AppendOffsets(DLSMask::Offset(region, {{ 70, 2, 4 }}), 2 * nx + 3);
+    for(size_t o = DLSMask::Offset(region, {{ 70, 2, 4 }}), i = 0; i < 2 * nx + 3; i++, o++)
+      by_voxel.Append(o, {{ (itk::IndexValueType) (o % nx), (itk::IndexValueType) ((o / nx) % region.GetSize(1)),
+                            (itk::IndexValueType) (o / (nx * region.GetSize(1))) }});
+    check(across == by_voxel && across.GetCount() == 2 * nx + 3 &&
+            across.GetBoundingBox() == DLSMask::RegionType({{ 0, 2, 4 }}, {{ nx, 3, 1 }}),
+          "offsets that span rows are split into runs along the rows");
+
+    SmartPtr<LabelImageWrapper::ImageType> labels = LabelImageWrapper::ImageType::New();
+    labels->CopyInformation(ref);
+    labels->SetRegions(region);
+    labels->Allocate();
+    labels->FillBuffer(0);
+    LabelType l = 3;
+    for(auto &v : on)
+      labels->SetPixel(v, l++);
+    check(DLSMask::FromRLE(labels.GetPointer()) == mask, "a mask made from a label image's runs is the same");
+
+    unsigned char row[8];
+    mask.FillRow(5, 3, 9, 8, row);
+    unsigned char expected[8] = { 0, 1, 1, 0, 0, 0, 1, 0 };
+    unsigned char empty_row[4];
+    mask.FillRow(4, 3, 9, 4, empty_row);
+    check(std::equal(row, row + 8, expected) && std::count(empty_row, empty_row + 4, 0) == 4,
+          "a row of a mask is filled in, also outside its bounding box");
+    check(mask.GetFirstVoxel() == itk::Index<3>({{ 10, 5, 3 }}), "the first voxel is found");
+    }
+
+    Vector3i A(20, 30, 30), B(55, 80, 30), C(40, 55, 30);
+    gs->SetDrawingColorLabel(1);
+    gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+    const size_t ball = 123;  // voxels in a ball of radius 3
+
+    std::cout << "Starting objects" << std::endl;
+    check(model->Interact(Click(A)) == Model::APPLIED && label_at(A) == 1 && label_count(1) == ball,
+          "a click on background starts an object (" + model->GetLastReason() + ")");
+    int idA = id_at(A);
+    check(idA != 0 && selected_id() == idA, "the voxels get the object's id, and it is selected");
+    check(seg->GetUndoManager()->PeekCommit(seg->GetUndoManager()->GetNumberOfCommits() - 1).GetPayload() != nullptr,
+          "its undo point has a payload");
+
+    choices.answers = { DLSObjectChoiceDelegate::NEW };
+    check(model->Interact(Click(B)) == Model::APPLIED && choices.asked == 1,
+          "a click on background with an object selected asks (" + model->GetLastReason() + ")");
+    int idB = id_at(B);
+    check(idB != 0 && idB != idA && selected_id() == idB && label_count(1) == 2 * ball,
+          "answering new starts another object, and the first is kept");
+
+    std::cout << "Selecting" << std::endl;
+    size_t n_calls = backend.calls.size();
+    check(model->Interact(Click(A)) == Model::SELECTED && selected_id() == idA && backend.calls.size() == n_calls,
+          "a click on an object selects it, without running the model");
+
+    std::cout << "Objects never merge" << std::endl;
+    // A selected; a stroke from background next to B running into B
+    Vector3i nearB(B[0] - 8, B[1], B[2]);
+    check(model->Interact(Stroke(ref, nearB, 9)) == Model::APPLIED,
+          "a stroke that runs into another object (" + model->GetLastReason() + ")");
+    check(id_at(B) == idB && label_at(B) == 1, "leaves that object's voxels alone");
+    check(selected_id() == idA, "and works on the selected object");
+
+    check(model->Interact(Stroke(ref, B, 6)) == Model::APPLIED && selected_id() == idB,
+          "a stroke that starts on another object selects it (" + model->GetLastReason() + ")");
+    check(id_at(Vector3i(B[0] + 5, B[1], B[2])) == idB, "and extends it");
+
+    // The whole stroke is the prompt, including the voxels in the selected
+    // object that it doesn't paint (the brush and the lasso used to send only
+    // what they painted, so that this asked)
+    int n_asked = choices.asked;
+    check(model->Interact(Stroke(ref, B, 12)) == Model::APPLIED && choices.asked == n_asked &&
+            selected_id() == idB && id_at(Vector3i(B[0] + 11, B[1], B[2])) == idB,
+          "a stroke that starts in the selected object adds to it without asking (" +
+            model->GetLastReason() + ")");
+
+    std::cout << "Other labels" << std::endl;
+    gs->SetDrawingColorLabel(2);
+    check(selected_id() == 0, "changing the active label deselects");
+    check(model->Interact(Click(C)) == Model::APPLIED && label_at(C) == 2, "an object on label 2");
+    int idC = id_at(C);
+    gs->SetDrawingColorLabel(1);
+    Model::Interaction pick = Click(C);
+    pick.pick = true;
+    check(model->Interact(pick) == Model::SELECTED && selected_id() == idC && gs->GetDrawingColorLabel() == 2,
+          "the pick modifier selects it and makes label 2 active (" + model->GetLastReason() + ")");
+
+    gs->SetDrawingColorLabel(1);
+    check(model->Interact(Click(C)) == Model::APPLIED && label_at(C) == 1,
+          "a plain click inside an object of another label places a point (" + model->GetLastReason() + ")");
+    int idC1 = id_at(C);
+    check(idC1 != idC && selected_id() == idC1, "and starts an object of the active label");
+
+    std::cout << "Undo and redo" << std::endl;
+    driver->Undo();
+    check(label_at(C) == 2 && id_at(C) == idC, "undo gives the voxels back to the label 2 object");
+    check(selected_id() == 0, "and selects what was selected then: nothing, since changing the label deselected");
+    driver->Redo();
+    check(label_at(C) == 1 && id_at(C) == idC1 && selected_id() == idC1 && gs->GetDrawingColorLabel() == 1,
+          "redo brings back the label 1 object, selected");
+    driver->Undo();
+
+    // A step of the label 2 object, then back to label 1, then undo that step
+    model->Interact(pick);
+    Vector3i C2(C[0] + 4, C[1], C[2]);
+    choices.answers = { DLSObjectChoiceDelegate::ADD };
+    check(model->Interact(Click(C2)) == Model::APPLIED && id_at(C2) == idC && model->GetSelectedObject()->k == 2,
+          "a second step on the label 2 object");
+    gs->SetDrawingColorLabel(1);
+    driver->Undo();
+    check(selected_id() == idC && model->GetSelectedObject()->k == 1 && gs->GetDrawingColorLabel() == 2 && label_at(C2) == 0,
+          "undoing it selects the object again at its first step, and makes label 2 active");
+
+    std::cout << "Undo, then the same click" << std::endl;
+    gs->SetDrawingColorLabel(1);
+    model->Interact(Click(A));  // select A again
+    Vector3i A2(A[0] + 4, A[1], A[2]);
+    model->Interact(Click(A2));  // a click in A adds to it
+    size_t with_step = label_count(1);
+    unsigned int k = model->GetSelectedObject()->k;
+    driver->Undo();
+    check(model->GetSelectedObject()->k == k - 1 && label_count(1) < with_step, "undo goes back a step");
+    backend.calls.clear();
+    model->Interact(Click(A2));
+    check(!backend.calls.empty() && backend.calls.front().rfind("restore", 0) == 0,
+          "the same click first puts the server back (" + (backend.calls.empty() ? "" : backend.calls.front()) + ")");
+    check(backend.last_restore_prompts == k - 1, "with the prompts so far");
+    check(label_count(1) == with_step, "and gives the same result");
+
+    std::cout << "Manual edits" << std::endl;
+    // Erase part of A by hand
+    {
+    auto *labels = seg->GetModifiableImage();
+    auto *delta = new LabelImageWrapper::UndoManagerDelta();
+    itk::ImageRegion<3> r({{ A[0] - 3, A[1] - 3, A[2] }}, {{ 7, 7, 1 }});
+    delta->SetRegion(r);
+    for(itk::ImageRegionIterator<LabelImageWrapper::ImageType> it(labels, r); !it.IsAtEnd(); ++it)
+      {
+      LabelType old = it.Get(), nl = old == 1 ? 0 : old;
+      delta->Encode(nl - old);
+      it.Set(nl);
+      }
+    delta->FinishEncoding();
+    seg->StoreUndoPoint("Erase by hand", delta);
+    seg->PixelsModified();
+    }
+    k = model->GetSelectedObject()->k;
+    backend.calls.clear();
+    model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));
+    check(model->GetSelectedObject()->k == k + 2, "the next interaction adds the edit as a step, then its own");
+    check(!backend.calls.empty() && backend.calls.front().rfind("restore", 0) == 0,
+          "and the server gets the edited mask (" + (backend.calls.empty() ? "" : backend.calls.front()) + ")");
+
+    std::cout << "Lost sessions" << std::endl;
+    backend.lose_session = true;
+    backend.calls.clear();
+    check(model->Interact(Click(Vector3i(A[0], A[1] + 4, A[2]))) == Model::APPLIED,
+          "an interaction after the server ended the session still works");
+    std::string calls;
+    for(auto &c : backend.calls)
+      calls += c + "; ";
+    check(calls.find("session lost") != std::string::npos && calls.find("prepare (new session)") != std::string::npos &&
+            calls.find("restore") != std::string::npos,
+          "a new session was started and the state restored (" + calls + ")");
+
+    std::cout << "Nothing to do" << std::endl;
+    model->Deselect();
+    size_t before = label_count(1);
+    check(model->Interact(Click(Vector3i(10, 90, 10), false)) == Model::NOTHING && label_count(1) == before,
+          "an exclude click with nothing selected does nothing");
+    model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));  // select A (its middle was erased)
+    choices.answers = { DLSObjectChoiceDelegate::CANCEL };
+    check(model->Interact(Click(Vector3i(10, 90, 10))) == Model::CANCELLED && label_count(1) == before,
+          "cancelling the question does nothing");
+
+    std::cout << "Loading a segmentation" << std::endl;
+    driver->OpenImage((datadir + "/MRIcrop-seg.gipl.gz").c_str(), LABEL_ROLE, wl);
+    seg = driver->GetSelectedSegmentationLayer();
+    Vector3i labeled(-1, -1, -1);
+    itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itl(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+    for(; !itl.IsAtEnd() && labeled[0] < 0; ++itl)
+      if(itl.Get())
+        labeled = Vector3i(itl.GetIndex()[0], itl.GetIndex()[1], itl.GetIndex()[2]);
+    const Model::Region *r = model->GetSelectableAt(labeled, true);
+    check(selected_id() == 0 && r && r->object_id == 0 && r->mask.GetCount() > 0,
+          "after loading, the objects are forgotten, and its labels select as regions (" +
+            std::to_string(r ? r->mask.GetCount() : 0) + " voxels)");
+
+    std::cout << "Without objects" << std::endl;
+    {
+    check(gui->GetDLSInteractionModel("nnInteractive") != gui->GetDLSObjectInteractionModel(),
+          "a model the server doesn't list as able to restore its state gets the simple model");
+
+    gs->SetDrawingColorLabel(5);
+    backend.SetReference(seg->GetImage());
+    SmartPtr<DLSSimpleInteractionModel> simple = DLSSimpleInteractionModel::New();
+    simple->SetParentModel(gui);
+    simple->SetBackend(&backend);
+    check(!simple->UsesObjects(), "the simple model doesn't use objects");
+
+    Vector3i D(60, 15, 50);
+    size_t before = label_count(5);
+    backend.calls.clear();
+    DLSInteractionModel::Interaction it = Click(D);
+    it.model_id = "SAM2";
+    check(simple->Interact(it) == DLSInteractionModel::APPLIED && label_at(D) == 5 &&
+            label_count(5) > before && backend.context == "SAM2" &&
+            backend.calls == std::vector<std::string>({ "simple point +" }),
+          "a click goes to the backend with its model, and the result is applied");
+    driver->Undo();
+    check(label_count(5) == before, "undo takes it back");
+
+    // Paint a stroke as the paintbrush does, one dab (delta) per voxel, and
+    // take it back as a prompt
+    for(int i = 0; i < 7; i++)
+      {
+      itk::ImageRegion<3> dab({{ D[0] + i, D[1], D[2] }}, {{ 1, 1, 1 }});
+      SegmentationUpdateIterator itVol(seg, dab, 5, gs->GetDrawOverFilter());
+      itVol.PaintAsForeground();
+      ++itVol;
+      itVol.Finalize();
+      seg->StoreIntermediateUndoDelta(itVol.RelinquishDelta());
+      }
+    check(label_count(5) == before + 7, "a stroke of 7 voxels is drawn");
+    DLSInteractionModel::Interaction stroke;
+    size_t n = DLSInteractionModel::CaptureLastDrawing(seg, 5, stroke);
+    check(n == 7 && label_count(5) == before && stroke.mask.GetCount() == 7 &&
+            stroke.foreground,
+          "the drawing is taken back and becomes a mask of its 7 voxels, which paint the label");
+    stroke.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+    stroke.point = D;
+    check(simple->Interact(stroke) == DLSInteractionModel::APPLIED && label_count(5) == before + 7 &&
+            backend.calls.back() == "simple stroke +",
+          "and the scribble is applied");
+    check(DLSInteractionModel::CaptureLastDrawing(seg, 5, stroke) == 0 && label_count(5) == before + 7,
+          "nothing is taken back when nothing was drawn");
+
+    // The brush and the lasso make their prompt from the voxels they went
+    // over, in any order and some more than once
+    auto region = seg->GetImage()->GetBufferedRegion();
+    auto offset = [&](int dx, int dy) {
+      return DLSMask::Offset(region, to_itkIndex(Vector3i(D[0] + dx, D[1] + dy, D[2])));
+    };
+    DLSMask went_over = DLSMask::FromOffsets(region, { offset(2, 1), offset(0, 0), offset(1, 0),
+                                                       offset(2, 1), offset(0, 0), offset(3, 0) });
+    check(went_over.GetCount() == 4 && went_over.Contains(offset(2, 1)) &&
+            went_over.Contains(offset(3, 0)) && !went_over.Contains(offset(2, 0)),
+          "a mask from the voxels a stroke went over has each of them once");
+
+    // The polygon tool commits its drawing itself, with its own undo point
+    // (this is how the AI lasso stopped working in 4.6.0)
+    driver->Undo();
+    itk::ImageRegion<3> lasso({{ D[0], D[1] + 3, D[2] }}, {{ 4, 3, 1 }});
+    SegmentationUpdateIterator itLasso(seg, lasso, 5, gs->GetDrawOverFilter());
+    for(; !itLasso.IsAtEnd(); ++itLasso)
+      itLasso.PaintAsForeground();
+    itLasso.Finalize("Polygon Drawing");
+    check(label_count(5) == before + 12, "a polygon of 12 voxels is drawn and committed");
+    DLSInteractionModel::Interaction polygon;
+    check(DLSInteractionModel::CaptureLastDrawing(seg, 5, polygon, true) == 1 &&
+            label_count(5) == before && polygon.mask.GetCount() == 12 && polygon.foreground,
+          "a committed drawing is taken back too, and becomes a mask of its 12 voxels");
+    }
+    }
+  catch(std::exception &exc)
+    {
+    std::cerr << "Exception: " << exc.what() << std::endl;
+    return EXIT_FAILURE;
+    }
+
+  std::cout << (n_failures ? "FAILED: " + std::to_string(n_failures) + " check(s)" : "PASSED") << std::endl;
+  return n_failures ? EXIT_FAILURE : EXIT_SUCCESS;
+}

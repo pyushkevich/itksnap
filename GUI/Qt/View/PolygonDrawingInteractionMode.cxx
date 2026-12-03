@@ -4,7 +4,10 @@
 #include "QtWidgetActivator.h"
 #include "GenericSliceModel.h"
 #include "IRISApplication.h"
+#include "DLSInteractionModel.h"
 #include <QMenu>
+#include <QKeyEvent>
+#include <QGuiApplication>
 
 QAction *setupAction(PolygonDrawingInteractionMode *w, QMenu *menu,
                      QString icon, QString sshort, QString slong,
@@ -58,11 +61,26 @@ void PolygonDrawingInteractionMode::onModelUpdate(const EventBucket &bucket)
 
 void PolygonDrawingInteractionMode::mousePressEvent(QMouseEvent *ev)
 {
-  // Ctrl+click picks a label instead of adding a point (#208)
+  // Ctrl+click picks a label instead of adding a point (#208). When the AI
+  // lasso works with objects and no polygon is being drawn, it picks the
+  // object under the mouse, and with it its label
   LabelPickKind pick = this->GetLabelPickKind(ev);
   if(pick != NO_LABEL_PICK)
     {
-    this->PickLabelAt(pick, m_XSlice);
+    bool picked_object = false;
+    try
+    {
+      picked_object = pick == PICK_ACTIVE_LABEL &&
+                      m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE &&
+                      m_Model->PickDLSObject(m_XSlice);
+    }
+    catch (std::exception &exc)
+    {
+      QtWarningDialog::show({ IRISWarning(exc.what()) });
+      picked_object = true;
+    }
+    if(!picked_object)
+      this->PickLabelAt(pick, m_XSlice);
     m_LabelPickInProgress = true;
     ev->accept();
     return;
@@ -151,7 +169,9 @@ void PolygonDrawingInteractionMode::onAcceptPolygon()
   // Create a warning list
   std::vector<IRISWarning> warnings;
 
-  // Call accept polygon code
+  // Call accept polygon code. Shift adds the AI lasso to the selected object
+  // without asking
+  m_Model->SetAddModifier(QGuiApplication::keyboardModifiers().testFlag(Qt::ShiftModifier));
   m_Model->AcceptPolygon(warnings);
 
   // Display the warnings
@@ -202,6 +222,21 @@ void PolygonDrawingInteractionMode::onUndoLastPoint()
 void PolygonDrawingInteractionMode::onCancelDrawing()
 {
   m_Model->Reset();
+}
+
+void PolygonDrawingInteractionMode::keyPressEvent(QKeyEvent *ev)
+{
+  // Esc deselects the AI lasso's object, when no polygon is being drawn (Esc
+  // cancels the polygon otherwise)
+  DLSInteractionModel *dls = m_Model->GetActiveDLSInteractionModel();
+  if (ev->key() == Qt::Key_Escape && dls && dls->UsesObjects() &&
+      m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE)
+  {
+    dls->Deselect();
+    ev->accept();
+    return;
+  }
+  SliceWindowInteractionDelegateWidget::keyPressEvent(ev);
 }
 
 void

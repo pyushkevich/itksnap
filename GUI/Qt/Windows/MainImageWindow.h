@@ -44,6 +44,7 @@ class QStackedWidget;
 
 class LabelEditorDialog;
 class LayerInspectorDialog;
+class QtDLSObjectChoiceDelegate;
 class QtProgressReporterDelegate;
 class ReorientImageDialog;
 class RegistrationDialog;
@@ -484,6 +485,9 @@ private:
   WindowTitleElider *m_TitleElider;
 
   QtProgressReporterDelegate *m_ProgressReporterDelegate;
+
+  // Asks the AI brush's add-or-new question (#217)
+  QtDLSObjectChoiceDelegate *m_DLSObjectChoiceDelegate = nullptr;
 
   SplashPanel *m_SplashPanel;
 

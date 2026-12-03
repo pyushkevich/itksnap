@@ -1,0 +1,166 @@
+#ifndef DLSMASK_H
+#define DLSMASK_H
+
+#include "SNAPCommon.h"
+#include "RLEImage.h"
+#include <itkImage.h>
+#include <functional>
+#include <vector>
+
+/**
+  A binary image representing a partial segmentation. This data structure is used
+  to represent various a set of voxels of the same label restricted to a region of
+  the segmentation image. Examples are:
+  - drawn interactions: the voxels covered by a scribble or a lasso, which
+    are sent to the server, and kept in the object's history so that they can
+    be sent again when the server's state is restored;
+  - the server's results;
+  - the voxels an object owns after each step, and the region an object was
+    selected from.
+
+  The mask is described by two regions, both in the index space of the segmentation
+  image (the same indices as the label image's voxels):
+  - The image region is the region of the whole segmentation image the set
+    belongs to (its buffered region). Offsets (see Offset()) count voxels in
+    this region, x fastest, and a mask made into an image with ToImage() has
+    this region.
+  - The bounding box is the smallest region inside the image region that has
+    all the voxels of the set; it is empty for an empty set. Only this region
+    is stored.
+
+  The voxels are stored as a run-length encoded image (RLEImage, like the
+  labels) whose region is the bounding box: each row of the box is a list of
+  runs. Lesions and strokes are small compared to the image, so a mask takes
+  little space, and even a large mask takes much less than the image. Masks
+  are never made into full images except for the tests: they are read a row
+  (FillRow) or a run (ForEachRun) at a time, also when they are sent to the
+  server.
+
+  Voxels are added in the order of the image region (x fastest), a run at a
+  time (or a voxel at a time); the run-length image is made when the set is
+  first used, and the set does not change after that.
+  */
+class DLSMask
+{
+public:
+  typedef itk::ImageRegion<3> RegionType;
+  typedef itk::Image<unsigned char, 3> MaskImage;
+  typedef RLEImage<unsigned char> RLEMaskImage;
+
+  /** Called with each run of voxels: its first voxel, and the number of
+      voxels along x */
+  typedef std::function<void(const itk::Index<3> &start, size_t length)> RunCallback;
+
+  DLSMask() {}
+  explicit DLSMask(const RegionType &image_region) : m_ImageRegion(image_region) {}
+
+  /** Add a voxel; voxels must be added in increasing order */
+  void Append(size_t offset, const itk::Index<3> &index);
+
+  /** Add a run of voxels along x, which must stay in one row of the image
+      region; runs must be added in increasing order */
+  void AppendRun(const itk::Index<3> &start, size_t length);
+
+  /** Add the voxels at offsets offset ... offset + length - 1, which may
+      span rows; runs must be added in increasing order */
+  void AppendOffsets(size_t offset, size_t length);
+
+  /** The voxels of a mask image that are not 0 */
+  static DLSMask FromImage(const MaskImage *image);
+
+  /** The voxels at some offsets in the image region, in any order and maybe
+      more than once (e.g., the voxels a brush stroke went over) */
+  static DLSMask FromOffsets(const RegionType &image_region, std::vector<size_t> offsets);
+
+  /** The voxels of a run-length image (e.g., labels) that are not 0 */
+  template <class TPixel>
+  static DLSMask FromRLE(const RLEImage<TPixel> *image);
+
+  bool IsEmpty() const { return m_Count == 0; }
+  size_t GetCount() const { return m_Count; }
+  bool Contains(size_t offset) const;
+  bool Contains(const itk::Index<3> &index) const;
+
+  /**
+    The bounding box: the smallest region with all the voxels, in the index
+    space of the segmentation image (empty for an empty mask)
+    */
+  const RegionType &GetBoundingBox() const { return m_BoundingBox; }
+
+  /** The image region: the region of the whole segmentation image the
+      voxels belong to, which offsets count in */
+  const RegionType &GetImageRegion() const { return m_ImageRegion; }
+
+  /** The stored run-length image, whose region is the bounding box
+      (nullptr if empty) */
+  const RLEMaskImage *GetRLEImage() const;
+
+  /**
+    Fill out[0 .. width-1] with 1 for the voxels (x0 + i, y, z) in the set and
+    0 for the others
+    */
+  void FillRow(itk::IndexValueType y, itk::IndexValueType z,
+               itk::IndexValueType x0, size_t width, unsigned char *out) const;
+
+  /** Call f(start, length) for each run of voxels, in order */
+  void ForEachRun(const RunCallback &f) const;
+
+  /** The first voxel, in the order of the image region (the mask must not
+      be empty) */
+  itk::Index<3> GetFirstVoxel() const;
+
+  /** A full-size mask image of the voxels, with the geometry of a reference
+      image; for the tests */
+  SmartPtr<MaskImage> ToImage(const itk::ImageBase<3> *reference) const;
+
+  bool operator==(const DLSMask &other) const;
+  bool operator!=(const DLSMask &other) const { return !(*this == other); }
+
+  /** The offset of a voxel in an image region: the number of voxels before
+      it in the region, x fastest */
+  static size_t Offset(const RegionType &region, const itk::Index<3> &index);
+
+  /** The smallest region with both regions (an empty region adds nothing) */
+  static RegionType Union(const RegionType &a, const RegionType &b);
+
+private:
+  // Make the run-length image from the runs added so far
+  void Finish() const;
+
+  RegionType m_ImageRegion, m_BoundingBox;
+  size_t m_Count = 0;
+
+  // The runs added and not yet made into the run-length image, and that
+  // image. Masks are copied around, and share the run-length image, which
+  // doesn't change once it is made
+  struct Run
+  {
+    itk::Index<3> start;
+    size_t length;
+  };
+  mutable std::vector<Run> m_Pending;
+  mutable SmartPtr<RLEMaskImage> m_RLE;
+};
+
+template <class TPixel>
+DLSMask DLSMask::FromRLE(const RLEImage<TPixel> *image)
+{
+  // Each row of the image is a run-length line as long as the image is wide
+  RegionType region = image->GetBufferedRegion();
+  DLSMask mask(region);
+  auto *lines = image->GetBuffer().GetPointer();
+  for(itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+      {
+      itk::IndexValueType x = region.GetIndex(0);
+      for(const auto &seg : lines->GetPixel({{ y, z }}))
+        {
+        if(seg.second)
+          mask.AppendRun({{ x, y, z }}, seg.first);
+        x += seg.first;
+        }
+      }
+  return mask;
+}
+
+#endif // DLSMASK_H
