@@ -1,0 +1,221 @@
+// Test: the AI brush's objects with a real deep learning server (#217), through
+// DeepLearningSegmentationModel. It needs a server, so it only runs when
+// ITKSNAP_DLS_TEST_URL is set to host:port (e.g., localhost:8911), and is
+// skipped otherwise. The server must be itksnap-dls 0.1.7 or newer.
+//
+//   1. The server is compatible and its 3D model can restore its state.
+//   2. Clicks and a scribble make objects, through the real requests.
+//   3. After an undo, the same click and the same scribble put the server
+//      back (restore_state) and give exactly the same segmentation.
+//   4. With ITKSNAP_DLS_TEST_EVICT=1: when the server ends our session (here,
+//      by starting three more sessions, which ends the oldest ones on servers
+//      that keep three), the next click starts a new one and still works.
+//      This also ends other clients' sessions on that server.
+
+#include "GlobalUIModel.h"
+#include "IRISApplication.h"
+#include "GenericImageData.h"
+#include "LabelImageWrapper.h"
+#include "DeepLearningSegmentationModel.h"
+#include "DLSObjectInteractionModel.h"
+#include "GlobalState.h"
+#include "UIReporterDelegates.h"
+#include "ImageIODelegates.h"
+#include "IRISException.h"
+#include "SystemInterface.h"
+#include "ColorMap.h"
+#include "itksys/SystemTools.hxx"
+#include <cstdlib>
+#include <iostream>
+
+class DummySystemInfoDelegate : public SystemInfoDelegate
+{
+public:
+  DummySystemInfoDelegate(const char *argv0, std::string dataDir)
+    : m_ExecutableName(argv0), m_DataDir(dataDir) {}
+
+  std::string GetApplicationDirectory() override
+  { return itksys::SystemTools::GetFilenamePath(m_ExecutableName); }
+
+  std::string GetApplicationFile() override { return m_ExecutableName; }
+  std::string GetApplicationPermanentDataLocation() override { return m_DataDir; }
+  std::string GetUserDocumentsLocation() override { return m_DataDir; }
+  std::string GetTempDirectory() override { return m_DataDir; }
+  std::string EncodeServerURL(const std::string &url) override { return url; }
+
+  void LoadResourceAsImage2D(std::string, GrayscaleImage *) override {}
+  void LoadResourceAsRegistry(std::string, Registry &) override {}
+  void WriteRGBAImage2D(std::string, RGBAImageType *) override {}
+
+protected:
+  std::string m_ExecutableName, m_DataDir;
+};
+
+class DummyColorMapPresetNameSource : public AbstractColorMapPresetNameSource
+{
+public:
+  std::string GetPresetName(ColorMap::SystemPreset preset, bool) override
+  { return "Color Map " + std::to_string(static_cast<int>(preset)); }
+};
+
+// Always adds to the selected object
+class AlwaysAdd : public DLSObjectChoiceDelegate
+{
+public:
+  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override { return ADD; }
+};
+
+typedef DLSObjectInteractionModel Model;
+
+// The image the interactions segment, with nnInteractive
+static ImageWrapperBase *main_layer = nullptr;
+
+static int n_failures = 0;
+
+static void check(bool condition, const std::string &what)
+{
+  std::cout << (condition ? "  ok    " : "  FAIL  ") << what << std::endl;
+  if(!condition)
+    n_failures++;
+}
+
+static Model::Interaction Click(const Vector3i &p)
+{
+  Model::Interaction it;
+  it.model_id = "nnInteractive";
+  it.layer = main_layer;
+  it.point = p;
+  return it;
+}
+
+static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &from, int length)
+{
+  Model::Interaction it;
+  it.model_id = "nnInteractive";
+  it.layer = main_layer;
+  it.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+  it.point = from;
+  it.mask = DLSMask(ref->GetLargestPossibleRegion());
+  it.mask.AppendRun(to_itkIndex(from), length);
+  return it;
+}
+
+// The labels, to compare segmentations
+static std::vector<LabelType> Labels(LabelImageWrapper *seg)
+{
+  std::vector<LabelType> v;
+  for(itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> it(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+      !it.IsAtEnd(); ++it)
+    v.push_back(it.Get());
+  return v;
+}
+
+static size_t Count(const std::vector<LabelType> &v)
+{
+  size_t n = 0;
+  for(auto l : v)
+    n += l ? 1 : 0;
+  return n;
+}
+
+int main(int argc, char *argv[])
+{
+  if(argc < 3)
+    {
+    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    return EXIT_FAILURE;
+    }
+
+  const char *server = getenv("ITKSNAP_DLS_TEST_URL");
+  if(!server || !*server)
+    {
+    std::cout << "Skipped: set ITKSNAP_DLS_TEST_URL=host:port to run this test against a server" << std::endl;
+    return 77;
+    }
+  std::string hostport = server;
+  std::string host = hostport.substr(0, hostport.find(':'));
+  int port = std::atoi(hostport.substr(hostport.find(':') + 1).c_str());
+
+  std::string datadir = argv[1];
+  std::string tmpdir = std::string(argv[2]) + "/DLSServerBackendTest";
+  itksys::SystemTools::MakeDirectory(tmpdir);
+  DummySystemInfoDelegate sidel(argv[0], tmpdir);
+  SystemInterface::SetSystemInfoDelegate(&sidel);
+  DummyColorMapPresetNameSource color_map_source;
+  ColorMap::SetColorMapPresetNameSource(&color_map_source);
+
+  try
+    {
+    SmartPtr<GlobalUIModel> gui = GlobalUIModel::New();
+    IRISApplication *driver = gui->GetDriver();
+    IRISWarningList wl;
+    driver->OpenImage((datadir + "/MRIcrop-orig.gipl.gz").c_str(), MAIN_ROLE, wl);
+    LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
+    driver->GetGlobalState()->SetDrawingColorLabel(1);
+
+    std::cout << "Server " << host << ":" << port << std::endl;
+    DeepLearningSegmentationModel *dls = gui->GetDeepLearningSegmentationModel();
+    SmartPtr<DeepLearningServerPropertiesModel> sp = DeepLearningServerPropertiesModel::New();
+    sp->SetRemoteConnection(true);
+    sp->SetHostname(host);
+    sp->SetPort(port);
+    dls->UpdateServerProperties(sp, true);
+    auto status = dls->AsyncCheckStatus(dls->GetStatusCheckRequest());
+    dls->ApplyStatusCheckResponse(status);
+    check(status.status.status == dls_model::NETWORK_CONNECTED_COMPATIBLE,
+          "the server is compatible (" + status.status.message + ")");
+    auto pipelines = dls->GetRemotePipelines();
+    check(pipelines.count("nnInteractive") && pipelines["nnInteractive"].dimensions == 3 &&
+            pipelines["nnInteractive"].supports_restore,
+          "nnInteractive is a 3D model that can restore its state");
+
+    SmartPtr<Model> model = Model::New();
+    AlwaysAdd add;
+    model->SetParentModel(gui);
+    model->SetBackend(dls);
+    model->SetChoiceDelegate(&add);
+    main_layer = driver->GetCurrentImageData()->GetMain();
+
+    std::cout << "Interactions" << std::endl;
+    Vector3i P(39, 55, 32), Q(45, 55, 32), S(30, 60, 32);
+    check(model->Interact(Click(P)) == Model::APPLIED && Count(Labels(seg)) > 0,
+          "a click makes an object (" + model->GetLastReason() + ")");
+    auto after_click = Labels(seg);
+    check(model->Interact(Click(Q)) == Model::APPLIED, "a second click (" + model->GetLastReason() + ")");
+    auto after_two = Labels(seg);
+    check(model->Interact(Stroke(seg->GetImage(), S, 8)) == Model::APPLIED,
+          "a scribble (" + model->GetLastReason() + ")");
+    auto after_scribble = Labels(seg);
+
+    std::cout << "Undo, then the same again" << std::endl;
+    driver->Undo();
+    check(Labels(seg) == after_two, "undo goes back to after the second click");
+    model->Interact(Stroke(seg->GetImage(), S, 8));
+    check(Labels(seg) == after_scribble, "the same scribble gives exactly the same segmentation");
+    driver->Undo();
+    driver->Undo();
+    check(Labels(seg) == after_click, "two undos go back to after the first click");
+    model->Interact(Click(Q));
+    check(Labels(seg) == after_two, "the same click gives exactly the same segmentation");
+
+    if(getenv("ITKSNAP_DLS_TEST_EVICT"))
+      {
+      std::cout << "Lost sessions" << std::endl;
+      for(int i = 0; i < 3; i++)
+        {
+        std::string cmd = "curl -s -o /dev/null http://" + hostport + "/v2/start_session/nnInteractive";
+        check(std::system(cmd.c_str()) == 0, "started another session on the server");
+        }
+      check(model->Interact(Click(Vector3i(35, 50, 30))) == Model::APPLIED,
+            "a click after the server ended our session still works (" + model->GetLastReason() + ")");
+      }
+    }
+  catch(std::exception &exc)
+    {
+    std::cerr << "Exception: " << exc.what() << std::endl;
+    return EXIT_FAILURE;
+    }
+
+  std::cout << (n_failures ? "FAILED: " + std::to_string(n_failures) + " check(s)" : "PASSED") << std::endl;
+  return n_failures ? EXIT_FAILURE : EXIT_SUCCESS;
+}

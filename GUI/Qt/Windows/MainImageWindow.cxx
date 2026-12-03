@@ -27,6 +27,7 @@
 #include "ProgressReportWidget.h"
 #include "ProgressReportDialog.h"
 #include "QtProgressDelegate.h"
+#include "DLSObjectChoicePopup.h"
 #include "QtSSHAuthDelegate.h"
 #include "ui_MainImageWindow.h"
 
@@ -479,6 +480,11 @@ MainImageWindow::MainImageWindow(QWidget *parent) :
 
 MainImageWindow::~MainImageWindow()
 {
+  if (m_DLSObjectChoiceDelegate)
+  {
+    m_Model->GetDLSObjectInteractionModel()->SetChoiceDelegate(nullptr);
+    delete m_DLSObjectChoiceDelegate;
+  }
   delete m_ProgressReporterDelegate;
   delete ui;
 }
@@ -527,6 +533,11 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
 
   // Attach the progress reporter delegate to the model
   m_Model->SetProgressReporterDelegate(m_ProgressReporterDelegate);
+
+  // The AI brush and lasso ask whether to add to the selected object or start
+  // a new one with a popup
+  m_DLSObjectChoiceDelegate = new QtDLSObjectChoiceDelegate(this);
+  m_Model->GetDLSObjectInteractionModel()->SetChoiceDelegate(m_DLSObjectChoiceDelegate);
 
   // Attach a progress delegate to IRISApplication so remote image downloads
   // (scp://, sftp:// URLs) show in the same overlay widget as DLS tasks.

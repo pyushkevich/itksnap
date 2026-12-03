@@ -79,6 +79,8 @@
 #include "InteractiveRegistrationModel.h"
 #include "DistributedSegmentationModel.h"
 #include "DeepLearningSegmentationModel.h"
+#include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
 #include "ImageMeshLayers.h"
 
 #include <itksys/SystemTools.hxx>
@@ -109,6 +111,14 @@ GlobalUIModel::GlobalUIModel()
   // Distributed segmentation model
   m_DeepLearningSegmentationModel = DeepLearningSegmentationModel::New();
   m_DeepLearningSegmentationModel->SetParentModel(this);
+
+  // The AI brush's interactions talk to the deep learning server through it
+  m_DLSObjectInteractionModel = DLSObjectInteractionModel::New();
+  m_DLSObjectInteractionModel->SetParentModel(this);
+  m_DLSObjectInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
+  m_DLSSimpleInteractionModel = DLSSimpleInteractionModel::New();
+  m_DLSSimpleInteractionModel->SetParentModel(this);
+  m_DLSSimpleInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
 
   // Display layout model
   m_DisplayLayoutModel = DisplayLayoutModel::New();
@@ -1182,4 +1192,15 @@ GlobalUIModel ::GetDefault4DReplayInterval() const
   }
 
   return ret;
+}
+
+DLSInteractionModel *
+GlobalUIModel::GetDLSInteractionModel(const std::string &model_id)
+{
+  // Objects need a 3D model whose state the server can put back
+  auto pipelines = m_DeepLearningSegmentationModel->GetRemotePipelines();
+  auto it = pipelines.find(model_id);
+  if (it != pipelines.end() && it->second.dimensions == 3 && it->second.supports_restore)
+    return m_DLSObjectInteractionModel;
+  return m_DLSSimpleInteractionModel;
 }

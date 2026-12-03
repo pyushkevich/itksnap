@@ -82,6 +82,9 @@ class DistributedSegmentationModel;
 class SmoothLabelsModel;
 class VoxelChangeReportModel;
 class DeepLearningSegmentationModel;
+class DLSInteractionModel;
+class DLSObjectInteractionModel;
+class DLSSimpleInteractionModel;
 
 namespace itk
 {
@@ -270,6 +273,19 @@ public:
 
   /** Model for external deep learning segmentation */
   irisGetMacro(DeepLearningSegmentationModel, DeepLearningSegmentationModel *)
+
+  /** The AI brush's objects (#217), for 3D deep learning models */
+  irisGetMacro(DLSObjectInteractionModel, DLSObjectInteractionModel *)
+
+  /** The AI brush without objects, for other deep learning models */
+  irisGetMacro(DLSSimpleInteractionModel, DLSSimpleInteractionModel *)
+
+  /**
+    The interaction model for the AI brush and lasso with a deep learning
+    model: the objects for 3D models that can restore their state, and the
+    simple model (no objects) otherwise
+    */
+  DLSInteractionModel *GetDLSInteractionModel(const std::string &model_id);
 
   // issue #24
   /** Model for label smoothing dialog */
@@ -494,6 +510,8 @@ protected:
 
          // Model for DSS
   SmartPtr<DeepLearningSegmentationModel> m_DeepLearningSegmentationModel;
+  SmartPtr<DLSObjectInteractionModel> m_DLSObjectInteractionModel;
+  SmartPtr<DLSSimpleInteractionModel> m_DLSSimpleInteractionModel;
 
   // Issue #24: Model for Label Smoothing
   SmartPtr<SmoothLabelsModel> m_SmoothLabelsModel;

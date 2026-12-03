@@ -70,6 +70,10 @@ void LabelImageWrapper::UpdateWrappedImages(
   for(auto &p : m_TimePointUndoManagers)
     p = new UndoManagerType(4, 200000);
 
+  // The object ids belonged to the old image
+  m_TimePointObjectIds.clear();
+  m_TimePointObjectIds.resize(this->GetNumberOfTimePoints());
+
   // Modified event on the image is rebroadcast as the WrapperImageChangeEvent
   Rebroadcaster::Rebroadcast(image_4d, itk::ModifiedEvent(), this, WrapperImageChangeEvent());
 
@@ -84,7 +88,8 @@ void LabelImageWrapper::StoreIntermediateUndoDelta(UndoManagerDelta *delta)
   um->AddDeltaToStaging(delta);
 }
 
-bool LabelImageWrapper::StoreUndoPoint(const char *text, UndoManagerDelta *delta)
+bool LabelImageWrapper::StoreUndoPoint(const char *text, UndoManagerDelta *delta,
+                                       std::shared_ptr<UndoCommitPayload> payload)
 {
   UndoManagerType *um = m_TimePointUndoManagers[m_TimePointIndex];
 
@@ -92,8 +97,9 @@ bool LabelImageWrapper::StoreUndoPoint(const char *text, UndoManagerDelta *delta
   if(delta)
     um->AddDeltaToStaging(delta);
 
-  // Commit the deltas
-  return um->CommitStaging(text) > 0;
+  // Commit the deltas. With a payload, the commit is made even if no voxels
+  // changed
+  return um->CommitStaging(text, payload) > 0 || payload;
 }
 
 void LabelImageWrapper::ClearUndoPoints()
@@ -114,6 +120,26 @@ bool LabelImageWrapper::IsUndoPossible()
   return um->IsUndoPossible();
 }
 
+template <class TImage>
+void LabelImageWrapper::ApplyDelta(TImage *image, UndoDelta<typename TImage::PixelType> *delta, bool forward)
+{
+  // Iterator for the relevant region of the image
+  itk::ImageRegionIterator<TImage> it(image, delta->GetRegion());
+
+  // Iterate over the rles in the delta
+  for(size_t i = 0; i < delta->GetNumberOfRLEs(); i++)
+    {
+    size_t n = delta->GetRLELength(i);
+    typename TImage::PixelType d = delta->GetRLEValue(i);
+    for(size_t j = 0; j < n; j++)
+      {
+      if(d != 0)
+        it.Set(forward ? it.Get() + d : it.Get() - d);
+      ++it;
+      }
+    }
+}
+
 void LabelImageWrapper::Undo()
 {
   UndoManagerType *um = m_TimePointUndoManagers[m_TimePointIndex];
@@ -121,35 +147,17 @@ void LabelImageWrapper::Undo()
   // Get the commit for the undo
   const UndoManagerType::Commit &commit = um->GetCommitForUndo();
 
-  // The label image that will undergo undo
-  typedef itk::ImageRegionIterator<ImageType> IteratorType;
-
-  // Iterate over all the deltas in reverse order
+  // Undo the deltas in reverse order
   UndoManagerType::DList::const_reverse_iterator dit = commit.GetDeltas().rbegin();
   for(; dit != commit.GetDeltas().rend(); ++dit)
-    {
-    // Apply the changes in the current delta
-    UndoManagerType::Delta *delta = *dit;
-
-    // Iterator for the relevant region in the label image
-    IteratorType lit(m_Image, delta->GetRegion());
-
-    // Iterate over the rles in the delta
-    for(size_t i = 0; i < delta->GetNumberOfRLEs(); i++)
-      {
-      size_t n = delta->GetRLELength(i);
-      LabelType d = delta->GetRLEValue(i);
-      for(size_t j = 0; j < n; j++)
-        {
-        if(d != 0)
-          lit.Set(lit.Get() - d);
-        ++lit;
-        }
-      }
-    }
+    ApplyDelta(m_Image, *dit, false);
 
   // Set modified flags
   this->PixelsModified();
+
+  // Let the payload put back its own state
+  if(commit.GetPayload())
+    commit.GetPayload()->OnUndo();
 }
 
 bool LabelImageWrapper::IsRedoPossible()
@@ -165,35 +173,65 @@ void LabelImageWrapper::Redo()
   // Get the commit for the redo
   const UndoManagerType::Commit &commit = um->GetCommitForRedo();
 
-  // The label image that will undergo redo
-  typedef itk::ImageRegionIterator<ImageType> IteratorType;
-
-  // Iterate over all the deltas in reverse order
+  // Redo the deltas in order
   UndoManagerType::DList::const_iterator dit = commit.GetDeltas().begin();
   for(; dit != commit.GetDeltas().end(); ++dit)
-    {
-    // Apply the changes in the current delta
-    UndoManagerType::Delta *delta = *dit;
-
-    // Iterator for the relevant region in the label image
-    IteratorType lit(m_Image, delta->GetRegion());
-
-    // Iterate over the rles in the delta
-    for(size_t i = 0; i < delta->GetNumberOfRLEs(); i++)
-      {
-      size_t n = delta->GetRLELength(i);
-      LabelType d = delta->GetRLEValue(i);
-      for(size_t j = 0; j < n; j++)
-        {
-        if(d != 0)
-          lit.Set(lit.Get() + d);
-        ++lit;
-        }
-      }
-    }
+    ApplyDelta(m_Image, *dit, true);
 
   // Set modified flags
   this->PixelsModified();
+
+  // Let the payload put back its own state
+  if(commit.GetPayload())
+    commit.GetPayload()->OnRedo();
+}
+
+LabelImageWrapper::ObjectIdImageType *LabelImageWrapper::GetObjectIdImage()
+{
+  if(m_TimePointIndex >= m_TimePointObjectIds.size())
+    return nullptr;
+  return m_TimePointObjectIds[m_TimePointIndex];
+}
+
+LabelImageWrapper::ObjectIdImageType *LabelImageWrapper::GetOrCreateObjectIdImage()
+{
+  if(m_TimePointObjectIds.size() < this->GetNumberOfTimePoints())
+    m_TimePointObjectIds.resize(this->GetNumberOfTimePoints());
+
+  SmartPtr<ObjectIdImageType> &ids = m_TimePointObjectIds[m_TimePointIndex];
+  if(!ids)
+    {
+    // Same geometry as the label image, all zero
+    ids = ObjectIdImageType::New();
+    ids->CopyInformation(m_Image);
+    ids->SetRegions(m_Image->GetBufferedRegion());
+    ids->Allocate();
+    ids->FillBuffer(0);
+    }
+  return ids;
+}
+
+bool LabelImageWrapper::HasObjectIds() const
+{
+  for(const auto &ids : m_TimePointObjectIds)
+    if(ids)
+      return true;
+  return false;
+}
+
+void LabelImageWrapper::DropObjectIds()
+{
+  for(auto &ids : m_TimePointObjectIds)
+    ids = nullptr;
+}
+
+void LabelImageWrapper::ApplyObjectIdDelta(unsigned int time_point, ObjectIdDelta *delta, bool forward)
+{
+  // There must be object ids at that time point, or the delta has nothing to
+  // apply to
+  assert(time_point < m_TimePointObjectIds.size() && m_TimePointObjectIds[time_point]);
+  ApplyDelta(m_TimePointObjectIds[time_point].GetPointer(), delta, forward);
+  m_TimePointObjectIds[time_point]->Modified();
 }
 
 const

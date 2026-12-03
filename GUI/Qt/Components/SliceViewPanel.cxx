@@ -9,6 +9,9 @@
 #include "PolygonDrawingRenderer.h"
 #include "DeformationGridRenderer.h"
 #include "PaintbrushRenderer.h"
+#include "DLSObjectRenderer.h"
+#include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
 #include "SnakeROIRenderer.h"
 #include "SnakeROIModel.h"
 #include "SliceWindowCoordinator.h"
@@ -83,6 +86,7 @@ public:
     m_DecorationRenderer = SliceWindowDecorationRenderer::New();
     m_PolygonDrawingRenderer = PolygonDrawingRenderer::New();
     m_PaintbrushRenderer = PaintbrushRenderer::New();
+    m_DLSObjectRenderer = DLSObjectRenderer::New();
     m_AnnotationRenderer = AnnotationRenderer::New();
     m_DeformationGridRenderer = DeformationGridRenderer::New();
     m_SnakeModeRenderer = SnakeModeRenderer::New();
@@ -144,6 +148,10 @@ public:
     renderer_delegates.push_back(m_PolygonDrawingRenderer);
     renderer_delegates.push_back(m_AnnotationRenderer);
 
+    // The AI brush's objects, with the brush and the lasso (it draws nothing
+    // otherwise)
+    renderer_delegates.push_back(m_DLSObjectRenderer);
+
     // This is the mode-specific renderer
     if(active_ir.second)
       renderer_delegates.push_back(active_ir.second);
@@ -172,6 +180,7 @@ public:
     m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
     m_DecorationRenderer->SetModel(model->GetSliceModel(index));
     m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
+    m_DLSObjectRenderer->SetModel(model->GetPaintbrushModel(index));
     m_PolygonDrawingRenderer->SetModel(model->GetPolygonDrawingModel(index));
     m_AnnotationRenderer->SetModel(model->GetAnnotationModel(index));
     m_DeformationGridRenderer->SetModel(model->GetSliceModel(index)->GetDeformationGridModel());
@@ -200,6 +209,7 @@ private:
   SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
   SmartPtr<PolygonDrawingRenderer>        m_PolygonDrawingRenderer;
   SmartPtr<PaintbrushRenderer>            m_PaintbrushRenderer;
+  SmartPtr<DLSObjectRenderer>             m_DLSObjectRenderer;
   SmartPtr<AnnotationRenderer>            m_AnnotationRenderer;
   SmartPtr<DeformationGridRenderer>       m_DeformationGridRenderer;
   SmartPtr<SnakeModeRenderer>             m_SnakeModeRenderer;
@@ -405,6 +415,17 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   // Listen to paintbrush motion
   connectITK(m_GlobalUI->GetPaintbrushModel(index),
              PaintbrushModel::PaintbrushMovedEvent());
+
+  // Listen to the AI brush's selected object
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSObjectInteractionModel::SelectionChangeEvent());
+
+  // Listen to the AI brush and lasso starting and finishing an interaction
+  // (what was drawn is shown while the server works on it)
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSInteractionModel::InteractionStateChangeEvent());
+  connectITK(m_GlobalUI->GetDLSSimpleInteractionModel(),
+             DLSInteractionModel::InteractionStateChangeEvent());
 
   // Listen to annotation changes
   connectITK(m_GlobalUI->GetAnnotationModel(index), ModelUpdateEvent());

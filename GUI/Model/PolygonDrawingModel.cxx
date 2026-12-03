@@ -1,8 +1,11 @@
 #include "PolygonDrawingModel.h"
+#include "DLSInteractionModel.h"
 #include "DeepLearningSegmentationModel.h"
 #include "GenericImageData.h"
 #include "GlobalUIModel.h"
 #include "PolygonScanConvert.h"
+#include "DLSMask.h"
+#include "itkImageRegionConstIteratorWithIndex.h"
 #include <iostream>
 #include <cstdlib>
 #include <algorithm>
@@ -611,6 +614,35 @@ bool PolygonVertexTest(const PolygonVertex &v1, const PolygonVertex &v2)
   return v1.x == v2.x && v1.y == v2.y;
 }
 
+DLSMask
+PolygonDrawingModel::ComputeLassoMask(LabelImageWrapper *seg)
+{
+  // The center of each pixel of the polygon, in the segmentation. This goes
+  // the other way from the merge (which maps voxels to the slice), but for
+  // the slice axes it finds the same voxels
+  auto   region = seg->GetImage()->GetBufferedRegion();
+  bool   invert = m_Parent->GetDriver()->GetGlobalState()->GetPolygonInvert();
+  double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
+  std::vector<size_t> offsets;
+  for (itk::ImageRegionConstIteratorWithIndex<PolygonSliceType> it(m_PolygonSlice,
+                                                                   m_PolygonSlice->GetBufferedRegion());
+       !it.IsAtEnd();
+       ++it)
+  {
+    if ((it.Get() != 0) ^ invert)
+    {
+      itk::Index<2> p = it.GetIndex();
+      Vector3d      x = m_Parent->MapSliceToImage(Vector3d(p[0] + 0.5, p[1] + 0.5, z));
+      itk::Index<3> v = {{ (itk::IndexValueType) std::floor(x[0]),
+                           (itk::IndexValueType) std::floor(x[1]),
+                           (itk::IndexValueType) std::floor(x[2]) }};
+      if (region.IsInside(v))
+        offsets.push_back(DLSMask::Offset(region, v));
+    }
+  }
+  return DLSMask::FromOffsets(region, offsets);
+}
+
 /**
  * AcceptPolygon()
  *
@@ -691,9 +723,12 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
     ScanConvertType::RasterizeFilled(m_Vertices.begin(), m_Vertices.size(), m_PolygonSlice);
 
-    // Apply the segmentation to the main segmentation
+    // Apply the segmentation to the main segmentation. In deep learning mode
+    // a polygon may change nothing (it's inside the selected object) and still
+    // be a lasso
+    auto *ps = this->m_Parent->GetParentUI()->GetPolygonSettingsModel();
     int nUpdates = m_Parent->MergeSliceSegmentation(m_PolygonSlice);
-    if (nUpdates == 0)
+    if (nUpdates == 0 && !ps->GetDeepLearningMode())
     {
       warnings.push_back(IRISWarning("Warning: No voxels updated."
                                      "No voxels in the segmentation image were changed as the "
@@ -701,33 +736,25 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
                                      "and background labels are set correctly."));
     }
 
-    auto *ps = this->m_Parent->GetParentUI()->GetPolygonSettingsModel();
-    // The lasso sent to the server is the set of voxels the polygon changed, so
-    // there is nothing to send if it changed none. In that case no undo point
-    // is created either, and calling Undo() would revert the previous edit
     IRISApplication   *driver = m_Parent->GetDriver();
     LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
-    if (ps->GetDeepLearningMode() && nUpdates > 0 &&
-        seg->StoreUndoPoint("Temporary undo point"))
+
+    // In deep learning mode, we take back the polygon we just drew. The merge
+    // above already made the polygon's undo point (only if it changed
+    // something), which is what we take back. The lasso is the whole polygon,
+    // though, and not just the voxels it changed, which leave out the ones
+    // that already had the label (e.g., in the selected object)
+    DLSInteractionModel::Interaction it;
+    if (ps->GetDeepLearningMode())
     {
-      GlobalState *gs = driver->GetGlobalState();
-
-      // Undo the drawing we just did
-      seg->Undo();
-      auto &commit =
-        seg->GetUndoManager()->PeekCommit(seg->GetUndoManager()->GetNumberOfCommits() - 1);
-
-      // Compute the delta from the last commit
-      SmartPtr<LabelImageWrapper> w_delta = LabelImageWrapper::New();
-      w_delta->InitializeToWrapper(seg, (LabelType)0);
-      auto *img_delta = const_cast<LabelImageWrapper::ImageType *>(w_delta->GetImage());
-      auto  counts = seg->GenerateImageForRedo(commit, img_delta, gs->GetDrawingColorLabel());
-      w_delta->PixelsModified();
-
-      // Perform the lasso interaction
-      auto *dlm = this->GetParent()->GetParentUI()->GetDeepLearningSegmentationModel();
-      auto *img = driver->GetCurrentImageData()->GetMain()->GetDefaultScalarRepresentation();
-
+      if (nUpdates > 0)
+        DLSInteractionModel::CaptureLastDrawing(seg, driver->GetGlobalState()->GetDrawingColorLabel(), it, true);
+      it.mask = this->ComputeLassoMask(seg);
+      it.drawing = it.mask;
+      it.foreground = true;
+    }
+    if (ps->GetDeepLearningMode() && !it.mask.IsEmpty())
+    {
       // The pipeline selected in the polygon tool panel
       std::string model_id = ps->GetEffectiveDeepLearningPipeline();
 
@@ -739,12 +766,25 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
                               "None of the models on the deep learning server supports "
                               "lasso interactions.");
 
-        dlm->PerformLassoInteraction(model_id, img, m_Parent->GetId(), w_delta, counts.n_background > counts.n_foreground);
+        it.model_id = model_id;
+        it.layer = driver->GetCurrentImageData()->GetMain();
+        it.axis = m_Parent->GetId();
+        it.type = AbstractDLSBackend::Prompt::LASSO;
+        it.add = m_AddModifier;
 
-        // Store the correct undo point
-        driver->GetSelectedSegmentationLayer()->StoreUndoPoint("Deep learning lasso operation");
-        driver->RecordCurrentLabelUse();
-        driver->InvokeEvent(SegmentationChangeEvent());
+        // Where the lasso starts is its first vertex, like where a scribble
+        // starts, or if that's off the image, the first voxel of the lasso
+        double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
+        const Vertex &v0 = m_Vertices.front();
+        it.point = to_int(m_Parent->MapSliceToImage(Vector3d(v0.x, v0.y, z)));
+        if (!it.mask.GetImageRegion().IsInside(to_itkIndex(it.point)))
+        {
+          itk::Index<3> first = it.mask.GetFirstVoxel();
+          it.point = Vector3i(first[0], first[1], first[2]);
+        }
+
+        // The interaction model applies the result and stores the undo point
+        m_Parent->GetParentUI()->GetDLSInteractionModel(model_id)->Interact(it);
       }
       catch(IRISUserCancelException &)
       {
@@ -940,3 +980,33 @@ bool PolygonDrawingModel::CheckState(PolygonDrawingUIState state)
 
 
 
+
+DLSInteractionModel *PolygonDrawingModel::GetActiveDLSInteractionModel()
+{
+  auto *ps = m_Parent->GetParentUI()->GetPolygonSettingsModel();
+  if (!ps->GetDeepLearningMode())
+    return nullptr;
+  return m_Parent->GetParentUI()->GetDLSInteractionModel(ps->GetEffectiveDeepLearningPipeline());
+}
+
+bool PolygonDrawingModel::PickDLSObject(const Vector3d &xSlice)
+{
+  DLSInteractionModel *dls = this->GetActiveDLSInteractionModel();
+  if (!dls || !dls->UsesObjects())
+    return false;
+
+  // Nothing to pick outside of the segmentation
+  IRISApplication *driver = m_Parent->GetDriver();
+  Vector3i voxel = to_int(m_Parent->MapSliceToImage(xSlice));
+  if (!driver->GetSelectedSegmentationLayer()->GetImage()->GetBufferedRegion().IsInside(to_itkIndex(voxel)))
+    return true;
+
+  DLSInteractionModel::Interaction it;
+  it.model_id = m_Parent->GetParentUI()->GetPolygonSettingsModel()->GetEffectiveDeepLearningPipeline();
+  it.layer = driver->GetCurrentImageData()->GetMain();
+  it.axis = m_Parent->GetId();
+  it.point = voxel;
+  it.pick = true;
+  dls->Interact(it);
+  return true;
+}

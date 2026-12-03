@@ -35,6 +35,10 @@ enum PolygonDrawingUIState {
   UIF_HAVE_EDGE_SELECTION
 };
 
+class DLSInteractionModel;
+class DLSMask;
+class LabelImageWrapper;
+
 class PolygonDrawingModel : public AbstractModel
 {
 public:
@@ -92,6 +96,21 @@ public:
 
   /** Get the current state of the polygon editor */
   irisGetMacro(State, PolygonState)
+
+  /** The interaction model of the AI lasso, if the polygon tool is in deep
+      learning mode, else nullptr */
+  DLSInteractionModel *GetActiveDLSInteractionModel();
+
+  /**
+    Pick the AI lasso's object at a point (the pick modifier click), when the
+    lasso works with objects. Returns false if it doesn't, so that the click
+    picks a label instead
+    */
+  bool PickDLSObject(const Vector3d &xSlice);
+
+  /** Whether the next AI lasso adds to the selected object without asking
+      (Shift held when the polygon is accepted) */
+  void SetAddModifier(bool value) { m_AddModifier = value; }
 
   /** How many vertices are selected */
   irisGetMacro(SelectedVertices,bool)
@@ -167,6 +186,12 @@ protected:
   // Whether we are hovering over the starting vertex
   bool m_HoverOverFirstVertex;
 
+  // Whether the AI lasso adds to the selected object without asking
+  bool m_AddModifier = false;
+
+  // The voxels of the segmentation inside the rasterized polygon, painted or
+  // not, which make the AI lasso
+  DLSMask ComputeLassoMask(LabelImageWrapper *seg);
 
   void ComputeEditBox();
   void Add(double x, double y, int selected);
