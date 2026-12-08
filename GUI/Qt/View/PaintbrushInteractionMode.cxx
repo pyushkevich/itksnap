@@ -8,6 +8,9 @@ PaintbrushInteractionMode::PaintbrushInteractionMode(QWidget *parent, QWidget *c
   : SliceWindowInteractionDelegateWidget(parent, canvasWidget)
 {
   m_Model = NULL;
+
+  // Option+click moves the cursor rather than painting
+  m_PassCursorClicks = true;
 }
 
 PaintbrushInteractionMode::~PaintbrushInteractionMode()

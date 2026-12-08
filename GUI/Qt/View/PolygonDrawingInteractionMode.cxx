@@ -34,6 +34,9 @@ PolygonDrawingInteractionMode ::PolygonDrawingInteractionMode(QWidget *parent, Q
   : SliceWindowInteractionDelegateWidget(parent, canvasWidget)
 {
   m_Model = NULL;
+
+  // Option+click moves the cursor rather than adding a point
+  m_PassCursorClicks = true;
 }
 
 PolygonDrawingInteractionMode

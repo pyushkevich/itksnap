@@ -135,6 +135,13 @@ public:
     if (active_ir.first != this->m_CrosshairsMode)
       m_CanvasWidget->installEventFilter(active_ir.first);
 
+    // Modes that draw or edit let Option+click through, and then the
+    // crosshairs mode moves the cursor with it (in crosshairs mode itself,
+    // Option+click pans)
+    auto *active = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
+    m_CrosshairsMode->SetAltClickMovesCursor(active && active != m_CrosshairsMode &&
+                                             active->GetPassCursorClicks());
+
     // The last guy in the chain is the thumbnail interactor
     m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
 

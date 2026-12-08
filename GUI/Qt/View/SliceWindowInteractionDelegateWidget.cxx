@@ -8,6 +8,7 @@
 #include "DLSInteractionModel.h"
 #include "IRISApplication.h"
 #include <QKeyEvent>
+#include <QMouseEvent>
 #include "GenericImageData.h"
 
 SliceWindowInteractionDelegateWidget ::SliceWindowInteractionDelegateWidget(QWidget *parent,
@@ -93,6 +94,48 @@ SliceWindowInteractionDelegateWidget::GetLabelPickKind(Qt::KeyboardModifiers mod
   if(mods == (Qt::ControlModifier | Qt::ShiftModifier))
     return PICK_PAINT_OVER;
   return NO_LABEL_PICK;
+}
+
+bool SliceWindowInteractionDelegateWidget::IsCursorClick(QMouseEvent *ev)
+{
+  Qt::KeyboardModifiers mods = ev->modifiers() &
+      (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+  return ev->button() == Qt::LeftButton && mods == Qt::AltModifier;
+}
+
+bool SliceWindowInteractionDelegateWidget::eventFilter(QObject *obj, QEvent *ev)
+{
+  if(m_PassCursorClicks)
+    {
+    // A press decides whether this is a cursor click, and the moves and the
+    // release that follow it go the same way, even if Option is let go of
+    // in the meantime
+    bool pass = false;
+    switch(ev->type())
+      {
+      case QEvent::MouseButtonPress:
+      case QEvent::MouseButtonDblClick:
+        m_CursorClickInProgress = IsCursorClick(static_cast<QMouseEvent *>(ev));
+        pass = m_CursorClickInProgress;
+        break;
+      case QEvent::MouseMove:
+        pass = m_CursorClickInProgress;
+        break;
+      case QEvent::MouseButtonRelease:
+        pass = m_CursorClickInProgress;
+        if(static_cast<QMouseEvent *>(ev)->button() == Qt::LeftButton)
+          m_CursorClickInProgress = false;
+        break;
+      default:
+        break;
+      }
+
+    // Returning false lets the next mode in the chain have the event
+    if(pass)
+      return false;
+    }
+
+  return QtInteractionDelegateWidget::eventFilter(obj, ev);
 }
 
 bool SliceWindowInteractionDelegateWidget::DeselectDLSObjectOnEscape(QKeyEvent *ev)

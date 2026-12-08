@@ -1437,6 +1437,7 @@ SET(GUI_TESTS
   ZoomInOut
   FreeRotationSegmentation
   LabelPickingClicks
+  OptionClickCursor
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush

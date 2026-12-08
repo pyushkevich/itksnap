@@ -14,11 +14,31 @@ public:
 
   irisSetMacro(ParentModel, GenericSliceModel *)
 
+  // Whether this mode lets Option+click (Alt+click elsewhere) through to the
+  // crosshairs mode behind it, so that the click moves the cursor
+  bool GetPassCursorClicks() const { return m_PassCursorClicks; }
+
+  // In the modes that pass cursor clicks, the events of an Option+click, and
+  // of the drag that follows it, go on to the next mode in the chain (the
+  // crosshairs mode) instead of to this one
+  virtual bool eventFilter(QObject *obj, QEvent *ev) override;
+
 protected:
+
+  // The modes that draw or edit with the left button set this, so that the
+  // cursor can be moved with Option+click without leaving them
+  bool m_PassCursorClicks = false;
+
+  // Whether a mouse press is an Option+click (Alt+click), i.e., the left
+  // button with the Alt modifier and no other modifiers
+  static bool IsCursorClick(QMouseEvent *ev);
+
+  // Set from an Option+click until its button is released
+  bool m_CursorClickInProgress = false;
 
   // We override this method from parent class in order to handle the fact
   // that a slice view may have multiple cells and thus multiple viewports
-  virtual Vector3d GetEventWorldCoordinates(QMouseEvent *ev, bool flipY);
+  virtual Vector3d GetEventWorldCoordinates(QMouseEvent *ev, bool flipY) override;
 
   // Get the upstream widget that is being assisted by this delegate
   QWidget *GetClientWidget() const;
@@ -56,8 +76,8 @@ protected:
   // Parent widget
   QWidget *m_ParentWidget;
 
-  void preprocessEvent(QEvent *ev);
-  void postprocessEvent(QEvent *ev);
+  void preprocessEvent(QEvent *ev) override;
+  void postprocessEvent(QEvent *ev) override;
 
   bool IsMouseOverLayerThumbnail();
   bool IsMouseOverFullLayer();
