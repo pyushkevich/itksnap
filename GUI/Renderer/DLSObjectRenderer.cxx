@@ -151,15 +151,23 @@ DLSObjectRenderer::UpdateCut(const DLSMask &mask, SliceCut &cut)
 void
 DLSObjectRenderer::DrawDrawingCut(AbstractRenderContext *context, bool foreground)
 {
-  // In the color of the active label, as it was drawn: filled with the opacity
-  // of the segmentation if it painted, outlined if it erased
+  // In the color of the active label, as it was drawn: filled if it painted,
+  // outlined if it erased. A drawing that painted only has the voxels painting
+  // would change (see DLSInteractionModel::GetDrawingInProgress), so filling
+  // them the way the segmentation is shown (the label's opacity times the
+  // overall opacity) makes them look as they would painted
   IRISApplication *app = m_Model->GetDriver();
   GlobalState *gs = app->GetGlobalState();
-  Vector3d rgb = app->GetColorLabelTable()->GetColorLabel(gs->GetDrawingColorLabel()).GetRGBAsDoubleVector();
+  ColorLabel cl = app->GetColorLabelTable()->GetColorLabel(gs->GetDrawingColorLabel());
+  Vector3d rgb = cl.GetRGBAsDoubleVector();
   double alpha = gs->GetSegmentationAlpha();
 
   if (foreground)
   {
+    // A label hidden in all windows wouldn't show painted either
+    if (!cl.IsVisible())
+      return;
+    alpha *= cl.GetAlpha() / 255.0;
     context->SetPenLineType(vtkPen::NO_PEN);
     context->SetBrush(rgb, alpha);
     for (const auto &r : m_DrawingCut.rects)

@@ -1,5 +1,8 @@
 #include "DLSInteractionModel.h"
 #include "UndoDataManager.h"
+#include "GlobalUIModel.h"
+#include "IRISApplication.h"
+#include "GlobalState.h"
 
 DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it)
 {
@@ -11,14 +14,15 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
   if(m_InteractionInProgress)
     return NOTHING;
   // While the server works, the drawing (which the drawing tool has taken
-  // back) is shown in its place
+  // back) is shown in its place. A drawing that paints is shown as it would
+  // have been painted, so only the voxels it would change are kept
   struct InProgress
   {
     DLSInteractionModel *model;
     InProgress(DLSInteractionModel *m, const Interaction &it) : model(m)
     {
       model->m_InteractionInProgress = true;
-      model->m_Drawing = it.drawing;
+      model->m_Drawing = it.prompt.foreground ? model->PaintableVoxels(it.drawing) : it.drawing;
       model->m_DrawingForeground = it.prompt.foreground;
       model->InvokeEvent(InteractionStateChangeEvent());
     }
@@ -36,6 +40,32 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
 const DLSMask *DLSInteractionModel::GetDrawingInProgress() const
 {
   return m_InteractionInProgress && !m_Drawing.IsEmpty() ? &m_Drawing : nullptr;
+}
+
+DLSMask DLSInteractionModel::PaintableVoxels(const DLSMask &drawing) const
+{
+  LabelImageWrapper *seg = m_Parent ? m_Parent->GetDriver()->GetSelectedSegmentationLayer() : nullptr;
+  if(!seg || drawing.IsEmpty())
+    return drawing;
+
+  // The voxels that painting with the active label would change: they don't
+  // have the label already, and the paint over rule lets it paint over them.
+  // Drawings are small, so we look the voxels up one at a time
+  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
+  LabelType active = gs->GetDrawingColorLabel();
+  DrawOverFilter draw_over = gs->GetDrawOverFilter();
+  auto *labels = seg->GetImage();
+  DLSMask paintable(drawing.GetImageRegion());
+  drawing.ForEachRun([&](const itk::Index<3> &start, size_t length) {
+    itk::Index<3> v = start;
+    for(size_t i = 0; i < length; i++, v[0]++)
+      {
+      LabelType l = labels->GetPixel(v);
+      if(l != active && draw_over.CanPaintOver(l))
+        paintable.Append(v);
+      }
+  });
+  return paintable;
 }
 
 size_t DLSInteractionModel::CaptureLastDrawing(LabelImageWrapper *seg, LabelType label, Interaction &it,

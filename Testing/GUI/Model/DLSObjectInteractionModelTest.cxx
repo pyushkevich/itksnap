@@ -124,6 +124,10 @@ public:
 
   DLSMask Interact(const Prompt &p) override
   {
+    // Called while the model waits for us, like it would wait for a server
+    if(on_interact)
+      on_interact();
+
     if(lose_session)
       {
       // The server ended the session: the next Prepare starts a new one
@@ -167,6 +171,7 @@ public:
   std::string context;
   IRISApplication *driver = nullptr;
   bool lose_session = false;
+  std::function<void()> on_interact;
   size_t last_restore_voxels = 0, last_restore_prompts = 0;
 
 private:
@@ -634,6 +639,24 @@ int main(int argc, char *argv[])
     model->Interact(Click(H));
     check(label_at(H4) == 7 && label_at(H6) == 6 && label_at(H) == 0 && label_count(7) == 1,
           "the AI brush only takes the voxels the rule allows (" + model->GetLastReason() + ")");
+
+    // While the server works, what was drawn is shown the way it would look
+    // painted: a stroke over a voxel of label 4, a clear one and one of label
+    // 6 only shows the voxel of label 4
+    Vector3i J6(29, 85, 50), J4(31, 85, 50);
+    paint_by_hand(J4, 4);
+    paint_by_hand(J6, 6);
+    Model::Interaction over = Stroke(ref, J6, 3);
+    over.drawing = over.prompt.mask;
+    DLSMask shown;
+    backend.on_interact = [&]() {
+      const DLSMask *d = model->GetDrawingInProgress();
+      shown = d ? *d : DLSMask();
+    };
+    model->Interact(over);
+    backend.on_interact = nullptr;
+    check(shown.GetCount() == 1 && shown.Contains(to_itkIndex(J4)) && !model->GetDrawingInProgress(),
+          "while the server works, only the voxels the stroke would paint are shown");
     gs->SetDrawOverFilter(all);
     }
 

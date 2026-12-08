@@ -72,7 +72,9 @@ public:
     What was drawn for the interaction that is running (the drawing tool has
     already taken it back, see CaptureLastDrawing), so that it can be shown
     until the result comes in; nullptr if no interaction is running or it
-    has no drawing
+    has no drawing. For a drawing that paints, these are only the voxels that
+    painting would change, so that it can be shown the way it would look
+    painted (see PaintableVoxels)
     */
   const DLSMask *GetDrawingInProgress() const;
 
@@ -110,6 +112,13 @@ protected:
   virtual ~DLSInteractionModel() {}
 
   virtual Outcome DoInteract(const Interaction &it) = 0;
+
+  /**
+    The voxels of a drawing that painting with the active label would change:
+    those that don't have the active label already, and that the paint over
+    rule lets it paint over
+    */
+  DLSMask PaintableVoxels(const DLSMask &drawing) const;
 
   GlobalUIModel *m_Parent = nullptr;
   AbstractDLSBackend *m_Backend = nullptr;
