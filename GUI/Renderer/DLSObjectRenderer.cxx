@@ -1,7 +1,6 @@
 #include "DLSObjectRenderer.h"
 #include "DLSObjectInteractionModel.h"
 #include "DLSSimpleInteractionModel.h"
-#include "PaintbrushModel.h"
 #include "GenericSliceModel.h"
 #include "GlobalUIModel.h"
 #include "SNAPAppearanceSettings.h"
@@ -18,7 +17,7 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
 
   // Everything here goes with the segmentation, and is hidden along with it
   // (e.g., with the S key)
-  IRISApplication *app = m_Model->GetParent()->GetDriver();
+  IRISApplication *app = m_Model->GetDriver();
   double seg_alpha = app->GetGlobalState()->GetSegmentationAlpha();
   if (seg_alpha <= 0)
     return;
@@ -26,7 +25,7 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
   // While the server works on a scribble, lasso or click, the drawing tool
   // has already taken back what was drawn; we show it until the result comes
   // in, so the drawing doesn't vanish in the meantime
-  GlobalUIModel *ui = m_Model->GetParent()->GetParentUI();
+  GlobalUIModel *ui = m_Model->GetParentUI();
   DLSObjectInteractionModel *objects = ui->GetDLSObjectInteractionModel();
   for (DLSInteractionModel *dls : { (DLSInteractionModel *)objects,
                                     (DLSInteractionModel *)ui->GetDLSSimpleInteractionModel() })
@@ -45,10 +44,10 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
 
   auto *as = ui->GetAppearanceSettings();
 
-  // The object a click would select, filled and outlined. It is never the
-  // selected object, so the two don't overlap
+  // The object a click would select, filled and outlined, in the view the
+  // mouse is in. It is never the selected object, so the two don't overlap
   const auto *elt_hover = as->GetUIElement(SNAPAppearanceSettings::DLS_OBJECT_HOVER);
-  const DLSMask *hover = m_Model->GetDLSHoverMask();
+  const DLSMask *hover = objects->GetHoverMask(m_Model->GetId());
   if (hover && elt_hover->GetVisibilityFlag())
   {
     this->UpdateCut(*hover, m_HoverCut);
@@ -70,7 +69,7 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
 void
 DLSObjectRenderer::UpdateCut(const DLSMask &mask, SliceCut &cut)
 {
-  GenericSliceModel *sm = m_Model->GetParent();
+  GenericSliceModel *sm = m_Model;
   const ImageCoordinateTransform *i2d = sm->GetImageToDisplayTransform();
   const ImageCoordinateTransform *d2i = sm->GetDisplayToImageTransform();
 
@@ -154,7 +153,7 @@ DLSObjectRenderer::DrawDrawingCut(AbstractRenderContext *context, bool foregroun
 {
   // In the color of the active label, as it was drawn: filled with the opacity
   // of the segmentation if it painted, outlined if it erased
-  IRISApplication *app = m_Model->GetParent()->GetDriver();
+  IRISApplication *app = m_Model->GetDriver();
   GlobalState *gs = app->GetGlobalState();
   Vector3d rgb = app->GetColorLabelTable()->GetColorLabel(gs->GetDrawingColorLabel()).GetRGBAsDoubleVector();
   double alpha = gs->GetSegmentationAlpha();

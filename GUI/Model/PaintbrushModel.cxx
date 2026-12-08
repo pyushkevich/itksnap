@@ -324,34 +324,6 @@ PaintbrushModel::CommitDrawing()
   driver->InvokeEvent(SegmentationChangeEvent());
 }
 
-void
-PaintbrushModel::SetPickModifier(bool value)
-{
-  if (value != m_PickModifier)
-  {
-    m_PickModifier = value;
-    InvokeEvent(PaintbrushMovedEvent());
-  }
-}
-
-const DLSMask *
-PaintbrushModel::GetDLSHoverMask()
-{
-  // Nothing is highlighted while a stroke is being drawn (its voxels would
-  // show up as a new object under the mouse) or the server works on a click.
-  // The active AI tool is only the brush in paintbrush mode
-  if (!m_MouseInside || m_IsEngaged)
-    return nullptr;
-  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
-  if (!dls || !dls->UsesObjects() || dls->IsInteractionInProgress() ||
-      m_Parent->GetDriver()->GetGlobalState()->GetToolbarMode() != PAINTBRUSH_MODE)
-    return nullptr;
-
-  auto *objects = m_Parent->GetParentUI()->GetDLSObjectInteractionModel();
-  const auto *region = objects->GetSelectableAt(m_MousePosition, m_PickModifier);
-  return region ? &region->mask : nullptr;
-}
-
 bool
 PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
 {

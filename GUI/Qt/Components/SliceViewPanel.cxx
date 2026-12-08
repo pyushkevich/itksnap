@@ -187,7 +187,7 @@ public:
     m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
     m_DecorationRenderer->SetModel(model->GetSliceModel(index));
     m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
-    m_DLSObjectRenderer->SetModel(model->GetPaintbrushModel(index));
+    m_DLSObjectRenderer->SetModel(model->GetSliceModel(index));
     m_PolygonDrawingRenderer->SetModel(model->GetPolygonDrawingModel(index));
     m_AnnotationRenderer->SetModel(model->GetAnnotationModel(index));
     m_DeformationGridRenderer->SetModel(model->GetSliceModel(index)->GetDeformationGridModel());
@@ -423,9 +423,12 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_GlobalUI->GetPaintbrushModel(index),
              PaintbrushModel::PaintbrushMovedEvent());
 
-  // Listen to the AI brush's selected object
+  // Listen to the AI brush's selected object, and to the object highlighted
+  // under the mouse (which may move from this view to another)
   connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
              DLSObjectInteractionModel::SelectionChangeEvent());
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSObjectInteractionModel::HoverChangeEvent());
 
   // Listen to the AI brush and lasso starting and finishing an interaction
   // (what was drawn is shown while the server works on it)

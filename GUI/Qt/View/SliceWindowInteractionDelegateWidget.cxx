@@ -5,7 +5,7 @@
 #include "SliceViewPanel.h"
 #include "SNAPQtCommon.h"
 #include "LabelPickingModel.h"
-#include "DLSInteractionModel.h"
+#include "DLSObjectInteractionModel.h"
 #include "IRISApplication.h"
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -150,6 +150,36 @@ bool SliceWindowInteractionDelegateWidget::DeselectDLSObjectOnEscape(QKeyEvent *
   dls->Deselect();
   ev->accept();
   return true;
+}
+
+void SliceWindowInteractionDelegateWidget::UpdateDLSHover(bool active, const Vector3i &voxel,
+                                                          Qt::KeyboardModifiers mods)
+{
+  m_DLSHoverActive = active;
+  m_DLSHoverVoxel = voxel;
+
+  // Only the object model highlights anything, and only while its tool is in
+  // use with a deep learning model that works with objects
+  GlobalUIModel *ui = m_ParentModel->GetParentUI();
+  DLSObjectInteractionModel *objects = ui->GetDLSObjectInteractionModel();
+  unsigned int view = m_ParentModel->GetId();
+  if(active && ui->GetActiveDLSInteractionModel() == objects)
+    objects->SetHover(view, voxel, GetLabelPickKind(mods) == PICK_ACTIVE_LABEL);
+  else
+    objects->ClearHover(view);
+
+  // A pointing hand over a region that a click would select
+  bool over = objects->GetHoverMask(view) != nullptr;
+  if(over != m_DLSHoverCursorShown)
+    {
+    m_DLSHoverCursorShown = over;
+    this->setCursor(over ? QCursor(Qt::PointingHandCursor) : QCursor());
+    }
+}
+
+void SliceWindowInteractionDelegateWidget::UpdateDLSHoverModifiers(Qt::KeyboardModifiers mods)
+{
+  this->UpdateDLSHover(m_DLSHoverActive, m_DLSHoverVoxel, mods);
 }
 
 void SliceWindowInteractionDelegateWidget::PickLabelAt(LabelPickKind kind, const Vector3d &xSlice)

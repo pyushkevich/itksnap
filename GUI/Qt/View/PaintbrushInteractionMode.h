@@ -35,14 +35,7 @@ public slots:
 
 protected:
 
-  // Whether the modifiers are the pick modifier (Ctrl/Cmd) alone
-  static bool IsPickModifier(Qt::KeyboardModifiers mods);
-
-  // Show a pointing hand over an object a click of the AI brush would select
-  void UpdateHoverCursor();
-
   PaintbrushModel *m_Model;
-  bool m_HoverCursorShown = false;
 };
 
 #endif // PAINTBRUSHINTERACTIONMODE_H

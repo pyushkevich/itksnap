@@ -8,7 +8,6 @@
 
 class GenericSliceModel;
 class BrushWatershedPipeline;
-class DLSMask;
 
 class PaintbrushModel : public AbstractModel
 {
@@ -20,6 +19,9 @@ public:
   irisGetSetMacro(Parent, GenericSliceModel *)
 
   irisIsMacro(MouseInside)
+
+  /** The voxel under the center of the brush, while the mouse is inside */
+  irisGetMacro(MousePosition, Vector3i)
 
   FIRES(PaintbrushMovedEvent)
 
@@ -44,18 +46,6 @@ public:
   /** Set at each press: the add modifier (Shift) adds to the selected object
       without asking */
   irisSetMacro(AddModifier, bool)
-
-  /** Whether the pick modifier (Ctrl/Cmd) is held, set as the mouse moves
-      and the key goes up or down: objects of all labels can be picked then,
-      so they are all highlighted */
-  void SetPickModifier(bool value);
-
-  /**
-    The object of the AI brush that a click under the mouse would select (or
-    pick, with the pick modifier), for the highlight; nullptr if there is none,
-    or the brush doesn't work with objects
-    */
-  const DLSMask *GetDLSHoverMask();
 
   /** Ctrl/Cmd+click with the AI brush: select the object under the mouse
       and make its label active. Returns false if the AI brush doesn't work
@@ -84,7 +74,6 @@ protected:
   // Where the last press was (where a stroke started), and the add modifier
   Vector3i  m_PressPosition;
   bool m_AddModifier = false;
-  bool m_PickModifier = false;
   bool      m_MouseInside;
 
   // The voxels the AI brush went over (offsets in the segmentation), which make

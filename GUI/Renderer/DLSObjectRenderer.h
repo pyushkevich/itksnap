@@ -4,15 +4,20 @@
 #include "GenericSliceRenderer.h"
 #include "DLSMask.h"
 
-class PaintbrushModel;
+class GenericSliceModel;
 class OpenGLAppearanceElement;
 
 /**
-  Draws the AI brush's objects (#217) on the slice: the selected object's
+  Draws the AI brush's objects (#217) on a slice view: the selected object's
   outline, and the object a click would select (under the mouse), filled and
   outlined. The colors are in SNAPAppearanceSettings (DLS_OBJECT_SELECTED,
-  DLS_OBJECT_HOVER). All of it has the opacity of the segmentation, so it hides with it. Also, for the AI brush and lasso with any model, what
-  was drawn while the server works on it.
+  DLS_OBJECT_HOVER). All of it has the opacity of the segmentation, so it is
+  hidden along with the segmentation. Also, for the AI brush and lasso with
+  any model, what was drawn while the server works on it.
+
+  It works for both the AI brush and the AI lasso, and gets what to draw from
+  DLSObjectInteractionModel and DLSSimpleInteractionModel, so all it needs is
+  the slice view it draws in.
 
   The masks are 3D; for each one we work out the voxels in the slice shown,
   as rectangles to fill (runs along the rows of the slice) and the edges
@@ -28,7 +33,7 @@ public:
                             ImageWrapperBase         *base_layer,
                             const SubViewport        &vp) override;
 
-  irisGetSetMacro(Model, PaintbrushModel *)
+  irisGetSetMacro(Model, GenericSliceModel *)
 
 protected:
   DLSObjectRenderer() {}
@@ -64,7 +69,7 @@ protected:
   // Draw the drawing the server is working on, in the active label's color
   void DrawDrawingCut(AbstractRenderContext *context, bool foreground);
 
-  PaintbrushModel *m_Model = nullptr;
+  GenericSliceModel *m_Model = nullptr;
   SliceCut m_SelectedCut, m_HoverCut, m_DrawingCut;
 };
 

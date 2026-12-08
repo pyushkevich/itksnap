@@ -398,6 +398,28 @@ int main(int argc, char *argv[])
     check(model->Interact(Click(A)) == Model::SELECTED && selected_id() == idA && backend.calls.size() == n_calls,
           "a click on an object selects it, without running the model");
 
+    std::cout << "Hover" << std::endl;
+    {
+    // A is selected. The views are only told when the highlighted region
+    // changes, not every time the mouse moves
+    int n_hover = 0;
+    unsigned long tag = model->AddObserver(Model::HoverChangeEvent(), [&](const itk::EventObject &) { n_hover++; });
+    model->SetHover(0, B, false);
+    const DLSMask *h = model->GetHoverMask(0);
+    check(h && h->Contains(to_itkIndex(B)) && !model->GetHoverMask(1) && n_hover == 1,
+          "the mouse over an object highlights it, in that view only");
+    model->SetHover(0, Vector3i(B[0] + 1, B[1], B[2]), false);
+    check(n_hover == 1, "moving within the object doesn't tell the views again");
+    model->SetHover(0, A, false);
+    check(!model->GetHoverMask(0) && n_hover == 2, "the selected object isn't highlighted");
+    model->SetHover(0, B, false);
+    model->ClearHover(1);
+    check(model->GetHoverMask(0) != nullptr, "another view can't clear the highlight");
+    model->ClearHover(0);
+    check(!model->GetHoverMask(0) && n_hover == 4, "the view the mouse leaves clears it");
+    model->RemoveObserver(tag);
+    }
+
     std::cout << "Objects never merge" << std::endl;
     // A selected; a stroke from background next to B running into B
     Vector3i nearB(B[0] - 8, B[1], B[2]);

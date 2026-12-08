@@ -197,6 +197,10 @@ public:
   itkEventMacro(SelectionChangeEvent, IRISEvent)
   FIRES(SelectionChangeEvent)
 
+  /** Fired when the region highlighted under the mouse changes (see SetHover) */
+  itkEventMacro(HoverChangeEvent, IRISEvent)
+  FIRES(HoverChangeEvent)
+
   void SetParentModel(GlobalUIModel *parent) override;
 
   /** The delegate that asks the user whether to add or start a new object */
@@ -266,6 +270,27 @@ public:
     region found is cached, and calls for voxels in the same region are cheap.
     */
   const Region *GetSelectableAt(const Vector3i &voxel, bool any_label);
+
+  /**
+    Where the mouse is, so that the region a click would select can be
+    highlighted (the hover). The AI brush and lasso call this as the mouse
+    moves over a slice view (given by its index), with the voxel under the
+    mouse and whether the pick modifier (Ctrl/Cmd) is held, in which case
+    objects of any label can be highlighted. HoverChangeEvent is fired when
+    what is highlighted changes, rather than every time the mouse moves
+    */
+  void SetHover(unsigned int view, const Vector3i &voxel, bool pick_modifier);
+
+  /** Nothing is highlighted in a slice view, e.g., the mouse left it or the
+      user started drawing there */
+  void ClearHover(unsigned int view);
+
+  /**
+    The region highlighted in a slice view, i.e., what a click under the mouse
+    would select, or nullptr. Nothing is highlighted while an interaction is
+    waiting for the server
+    */
+  const DLSMask *GetHoverMask(unsigned int view);
 
   /**
     The selection as the undo payloads remember it: the selected object (0 for
@@ -399,6 +424,31 @@ protected:
 
   // Set when the user cancelled the add-or-new question
   bool m_Cancelled = false;
+
+  // Where the mouse is (see SetHover)
+  bool m_HoverOn = false;
+  unsigned int m_HoverView = 0;
+  Vector3i m_HoverVoxel;
+  bool m_HoverPick = false;
+
+  // What was highlighted the last time we looked, so that we can tell when it
+  // changes: the slice view, and the region's label, object, size and box
+  // (nothing highlighted is all zeros)
+  struct HoverSummary
+  {
+    unsigned int view = 0;
+    LabelType label = 0;
+    ObjectIdType object_id = 0;
+    size_t count = 0;
+    itk::ImageRegion<3> box;
+    bool operator!=(const HoverSummary &o) const
+    {
+      return view != o.view || label != o.label || object_id != o.object_id || count != o.count || box != o.box;
+    }
+  } m_LastHover;
+
+  // Fire HoverChangeEvent if what is highlighted changed
+  void CheckHoverChange();
 };
 
 #endif // DLSOBJECTINTERACTIONMODEL_H

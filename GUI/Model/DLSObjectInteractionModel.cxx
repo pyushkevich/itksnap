@@ -537,6 +537,58 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   return &m_HoverCache;
 }
 
+void DLSObjectInteractionModel::SetHover(unsigned int view, const Vector3i &voxel, bool pick_modifier)
+{
+  m_HoverOn = true;
+  m_HoverView = view;
+  m_HoverVoxel = voxel;
+  m_HoverPick = pick_modifier;
+  this->CheckHoverChange();
+}
+
+void DLSObjectInteractionModel::ClearHover(unsigned int view)
+{
+  // Only the view the mouse was in can let go of the hover
+  if(m_HoverOn && m_HoverView == view)
+    {
+    m_HoverOn = false;
+    this->CheckHoverChange();
+    }
+}
+
+const DLSMask *DLSObjectInteractionModel::GetHoverMask(unsigned int view)
+{
+  if(!m_HoverOn || view != m_HoverView || m_InteractionInProgress)
+    return nullptr;
+
+  // The region is looked up each time, since the segmentation may have
+  // changed under the mouse. This is cheap while the mouse stays within the
+  // region (see GetSelectableAt)
+  const Region *r = this->GetSelectableAt(m_HoverVoxel, m_HoverPick);
+  return r ? &r->mask : nullptr;
+}
+
+void DLSObjectInteractionModel::CheckHoverChange()
+{
+  // The views only need to be drawn again when the mouse goes from one region
+  // to another, or in or out of one, rather than every time it moves
+  HoverSummary now;
+  if(const DLSMask *mask = this->GetHoverMask(m_HoverView))
+    {
+    const Region *r = this->GetSelectableAt(m_HoverVoxel, m_HoverPick);
+    now.view = m_HoverView;
+    now.label = r->label;
+    now.object_id = r->object_id;
+    now.count = mask->GetCount();
+    now.box = mask->GetBoundingBox();
+    }
+  if(now != m_LastHover)
+    {
+    m_LastHover = now;
+    this->InvokeEvent(HoverChangeEvent());
+    }
+}
+
 const DLSObject *DLSObjectInteractionModel::GetObject(ObjectIdType id) const
 {
   auto it = m_Objects.find(id);

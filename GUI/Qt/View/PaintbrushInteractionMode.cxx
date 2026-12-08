@@ -60,7 +60,10 @@ PaintbrushInteractionMode::mousePressEvent(QMouseEvent *ev)
       m_Model->SetAddModifier(ev->modifiers() & Qt::ShiftModifier);
       if (m_Model->ProcessPushEvent(m_XSlice, this->m_LastPressLayoutCell, isright))
         ev->accept();
-      this->UpdateHoverCursor();
+
+      // Nothing is highlighted while a stroke is drawn, since its voxels would
+      // show up as a region under the mouse
+      this->UpdateDLSHover(false, m_Model->GetMousePosition(), ev->modifiers());
     }
   }
   catch (IRISUserCancelException &)
@@ -85,9 +88,6 @@ PaintbrushInteractionMode::mouseMoveEvent(QMouseEvent *ev)
   ev->ignore();
   try
   {
-    // Objects of all labels are highlighted while the pick modifier is held
-    m_Model->SetPickModifier(this->IsPickModifier(ev->modifiers()));
-
     if (this->isDragging())
     {
       if (m_Model->ProcessDragEvent(m_XSlice, m_LastPressXSlice, GetNumberOfPixelsMoved(ev), false))
@@ -99,7 +99,7 @@ PaintbrushInteractionMode::mouseMoveEvent(QMouseEvent *ev)
     {
       if (m_Model->ProcessMouseMoveEvent(m_XSlice))
         ev->accept();
-      this->UpdateHoverCursor();
+      this->UpdateDLSHover(m_Model->IsMouseInside(), m_Model->GetMousePosition(), ev->modifiers());
     }
   }
   catch (IRISUserCancelException &)
@@ -128,7 +128,7 @@ PaintbrushInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
     {
       ev->accept();
     }
-    this->UpdateHoverCursor();
+    this->UpdateDLSHover(m_Model->IsMouseInside(), m_Model->GetMousePosition(), ev->modifiers());
   }
   catch (IRISUserCancelException &)
   {
@@ -148,52 +148,25 @@ void PaintbrushInteractionMode::enterEvent(QEnterEvent *)
 void PaintbrushInteractionMode::leaveEvent(QEvent *)
 {
   this->setMouseMotionTracking(false);
-  if (m_HoverCursorShown)
-  {
-    m_HoverCursorShown = false;
-    this->setCursor(QCursor());
-  }
+  this->UpdateDLSHover(false, m_Model->GetMousePosition(), Qt::NoModifier);
 
   // This fixes a crash when you press quit in paintbrush mode
   if(isClientVisible())
     m_Model->ProcessMouseLeaveEvent();
 }
 
-bool
-PaintbrushInteractionMode::IsPickModifier(Qt::KeyboardModifiers mods)
-{
-  // The same modifiers as a Ctrl/Cmd+click pick of the active label
-  return GetLabelPickKind(mods) == PICK_ACTIVE_LABEL;
-}
-
-void
-PaintbrushInteractionMode::UpdateHoverCursor()
-{
-  // A pointing hand over an object of the AI brush that a click would select
-  bool over_object = m_Model->GetDLSHoverMask() != nullptr;
-  if (over_object != m_HoverCursorShown)
-  {
-    m_HoverCursorShown = over_object;
-    if (over_object)
-      this->setCursor(Qt::PointingHandCursor);
-    else
-      this->setCursor(QCursor());
-  }
-}
-
 void
 PaintbrushInteractionMode::keyReleaseEvent(QKeyEvent *ev)
 {
-  m_Model->SetPickModifier(this->IsPickModifier(ev->modifiers()));
-  this->UpdateHoverCursor();
+  // Objects of all labels are highlighted while the pick modifier is held
+  this->UpdateDLSHoverModifiers(ev->modifiers());
   ev->ignore();
 }
 
 void
 PaintbrushInteractionMode::keyPressEvent(QKeyEvent *ev)
 {
-  m_Model->SetPickModifier(this->IsPickModifier(ev->modifiers()));
-  this->UpdateHoverCursor();
+  this->UpdateDLSHoverModifiers(ev->modifiers());
 
   // Esc deselects the AI brush's object
   if (this->DeselectDLSObjectOnEscape(ev))

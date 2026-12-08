@@ -98,6 +98,23 @@ protected:
   // accepted
   bool DeselectDLSObjectOnEscape(QKeyEvent *ev);
 
+  // When the AI brush or lasso works with objects, the region a click would
+  // select is highlighted (see DLSObjectInteractionModel::SetHover), and the
+  // mouse cursor becomes a pointing hand over it. The brush and the lasso call
+  // this as the mouse moves, with the voxel a click would select, and with
+  // active set to false when nothing should be highlighted (e.g., the mouse
+  // left the view, or the user is drawing). The pick modifier (Ctrl/Cmd), which
+  // highlights objects of any label, is read from the modifiers
+  void UpdateDLSHover(bool active, const Vector3i &voxel, Qt::KeyboardModifiers mods);
+
+  // The same, when only the modifiers changed (a key went up or down)
+  void UpdateDLSHoverModifiers(Qt::KeyboardModifiers mods);
+
+  // The last hover, and whether the pointing hand is shown
+  bool m_DLSHoverActive = false;
+  Vector3i m_DLSHoverVoxel;
+  bool m_DLSHoverCursorShown = false;
+
   // Pick a label at the voxel at the given slice coordinates (where the mouse
   // is or was pressed). Clicks outside of the image don't pick anything
   void PickLabelAt(LabelPickKind kind, const Vector3d &xSlice);
