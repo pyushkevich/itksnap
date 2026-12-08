@@ -8,7 +8,6 @@
 
 class GenericSliceModel;
 class BrushWatershedPipeline;
-class DLSInteractionModel;
 class DLSMask;
 
 class PaintbrushModel : public AbstractModel
@@ -41,10 +40,6 @@ public:
 
   // Get whether main image has been transformed
   bool HasMainImageTransformed();
-
-  /** The interaction model for the AI brush's deep learning model, or
-      nullptr if the brush isn't in AI mode */
-  DLSInteractionModel *GetActiveDLSInteractionModel();
 
   /** Set at each press: the add modifier (Shift) adds to the selected object
       without asking */

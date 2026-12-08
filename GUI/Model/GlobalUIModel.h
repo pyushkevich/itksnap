@@ -287,6 +287,15 @@ public:
     */
   DLSInteractionModel *GetDLSInteractionModel(const std::string &model_id);
 
+  /**
+    The interaction model of the AI tool in use, i.e., the paintbrush in AI
+    mode or the polygon tool in deep learning mode, for the deep learning model
+    chosen for that tool. Returns nullptr if neither tool is in use with AI.
+    The AI brush works along the slice axes, so it isn't used when the main
+    image is shown with free rotation (the paintbrush then paints as usual).
+    */
+  DLSInteractionModel *GetActiveDLSInteractionModel();
+
   // issue #24
   /** Model for label smoothing dialog */
   irisGetMacro(SmoothLabelsModel, SmoothLabelsModel *)

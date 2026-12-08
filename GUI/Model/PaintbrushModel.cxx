@@ -266,8 +266,9 @@ PaintbrushModel::CommitDrawing()
 
   // Handle the deep learning case. Deep learning interactions are along the
   // slice axes, so in free rotation mode the stroke is kept as drawn (the
-  // deep learning mode button is disabled in this case)
-  if (DLSInteractionModel *dls = this->GetActiveDLSInteractionModel())
+  // deep learning mode button is disabled in this case, and there is no
+  // active AI tool)
+  if (DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel())
   {
     std::string pipeline_id =
       m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
@@ -323,17 +324,6 @@ PaintbrushModel::CommitDrawing()
   driver->InvokeEvent(SegmentationChangeEvent());
 }
 
-DLSInteractionModel *
-PaintbrushModel::GetActiveDLSInteractionModel()
-{
-  PaintbrushSettings pbs = m_Parent->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
-  if (pbs.smart_mode != PAINTBRUSH_DLS || HasMainImageTransformed())
-    return nullptr;
-
-  auto *ui = m_Parent->GetParentUI();
-  return ui->GetDLSInteractionModel(ui->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline());
-}
-
 void
 PaintbrushModel::SetPickModifier(bool value)
 {
@@ -347,16 +337,14 @@ PaintbrushModel::SetPickModifier(bool value)
 const DLSMask *
 PaintbrushModel::GetDLSHoverMask()
 {
-  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
-  if (!m_MouseInside || gs->GetToolbarMode() != PAINTBRUSH_MODE)
-    return nullptr;
-
   // Nothing is highlighted while a stroke is being drawn (its voxels would
-  // show up as a new object under the mouse) or the server works on a click
-  if (m_IsEngaged)
+  // show up as a new object under the mouse) or the server works on a click.
+  // The active AI tool is only the brush in paintbrush mode
+  if (!m_MouseInside || m_IsEngaged)
     return nullptr;
-  DLSInteractionModel *dls = this->GetActiveDLSInteractionModel();
-  if (!dls || !dls->UsesObjects() || dls->IsInteractionInProgress())
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+  if (!dls || !dls->UsesObjects() || dls->IsInteractionInProgress() ||
+      m_Parent->GetDriver()->GetGlobalState()->GetToolbarMode() != PAINTBRUSH_MODE)
     return nullptr;
 
   auto *objects = m_Parent->GetParentUI()->GetDLSObjectInteractionModel();
@@ -367,7 +355,7 @@ PaintbrushModel::GetDLSHoverMask()
 bool
 PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
 {
-  DLSInteractionModel *dls = this->GetActiveDLSInteractionModel();
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
   if (!dls || !dls->UsesObjects())
     return false;
 

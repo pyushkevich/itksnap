@@ -1,7 +1,6 @@
 #include "PaintbrushInteractionMode.h"
 #include "PaintbrushRenderer.h"
 #include "PaintbrushModel.h"
-#include "DLSInteractionModel.h"
 #include "QtWarningDialog.h"
 #include "SliceViewPanel.h"
 
@@ -160,9 +159,8 @@ void PaintbrushInteractionMode::leaveEvent(QEvent *)
 bool
 PaintbrushInteractionMode::IsPickModifier(Qt::KeyboardModifiers mods)
 {
-  // The same modifiers as a Ctrl/Cmd+click pick (see GetLabelPickKind)
-  mods &= (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
-  return mods == Qt::ControlModifier;
+  // The same modifiers as a Ctrl/Cmd+click pick of the active label
+  return GetLabelPickKind(mods) == PICK_ACTIVE_LABEL;
 }
 
 void
@@ -195,13 +193,8 @@ PaintbrushInteractionMode::keyPressEvent(QKeyEvent *ev)
   this->UpdateHoverCursor();
 
   // Esc deselects the AI brush's object
-  DLSInteractionModel *dls = m_Model->GetActiveDLSInteractionModel();
-  if (ev->key() == Qt::Key_Escape && dls && dls->UsesObjects())
-  {
-    dls->Deselect();
-    ev->accept();
+  if (this->DeselectDLSObjectOnEscape(ev))
     return;
-  }
 
   if (ev->key() == Qt::Key_Space)
   {

@@ -4,8 +4,6 @@
 #include "GlobalState.h"
 #include "UndoDataManager.h"
 #include "SNAPEventListenerCallbacks.h"
-#include "PaintbrushSettingsModel.h"
-#include "PolygonSettingsModel.h"
 #include <itkImageRegionConstIteratorWithIndex.h>
 #include <algorithm>
 #include <tuple>
@@ -280,21 +278,6 @@ void DLSObjectInteractionModel::SetParentModel(GlobalUIModel *parent)
   // another label, the object is deselected
   AddListener(parent->GetDriver()->GetGlobalState()->GetDrawingColorLabelModel(),
               ValueChangedEvent(), this, &Self::OnLabelChange);
-}
-
-bool DLSObjectInteractionModel::IsActive()
-{
-  // Find the deep learning model of the tool in use, if it's in AI mode, and
-  // check that it's one that we handle
-  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
-  std::string model_id;
-  if(gs->GetToolbarMode() == PAINTBRUSH_MODE && gs->GetPaintbrushSettings().smart_mode == PAINTBRUSH_DLS)
-    model_id = m_Parent->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
-  else if(gs->GetToolbarMode() == POLYGON_DRAWING_MODE && m_Parent->GetPolygonSettingsModel()->GetDeepLearningMode())
-    model_id = m_Parent->GetPolygonSettingsModel()->GetEffectiveDeepLearningPipeline();
-  else
-    return false;
-  return m_Parent->GetDLSInteractionModel(model_id) == this;
 }
 
 void DLSObjectInteractionModel::OnLabelChange()

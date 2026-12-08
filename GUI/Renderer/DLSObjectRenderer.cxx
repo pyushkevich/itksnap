@@ -38,8 +38,9 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
     }
   }
 
-  // The rest only while the AI brush or lasso works with objects
-  if (!objects->IsActive())
+  // The rest only while the AI brush or lasso is in use with a deep learning
+  // model that works with objects
+  if (ui->GetActiveDLSInteractionModel() != objects)
     return;
 
   auto *as = ui->GetAppearanceSettings();

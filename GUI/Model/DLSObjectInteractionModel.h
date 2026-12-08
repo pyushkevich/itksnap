@@ -205,13 +205,6 @@ public:
   bool UsesObjects() const override { return true; }
 
   /**
-    Whether the user is working with objects right now, i.e., the AI brush or
-    the AI lasso is in use with a deep learning model that supports objects.
-    The selected object is only shown when this is true.
-    */
-  bool IsActive();
-
-  /**
     A short explanation of why the last interaction did what it did, e.g.,
     "stroke touches the selection". This is printed in logs and checked by the
     tests.

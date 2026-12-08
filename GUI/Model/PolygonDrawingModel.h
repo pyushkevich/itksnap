@@ -35,7 +35,6 @@ enum PolygonDrawingUIState {
   UIF_HAVE_EDGE_SELECTION
 };
 
-class DLSInteractionModel;
 class DLSMask;
 class LabelImageWrapper;
 
@@ -96,10 +95,6 @@ public:
 
   /** Get the current state of the polygon editor */
   irisGetMacro(State, PolygonState)
-
-  /** The interaction model of the AI lasso, if the polygon tool is in deep
-      learning mode, else nullptr */
-  DLSInteractionModel *GetActiveDLSInteractionModel();
 
   /**
     Pick the AI lasso's object at a point (the pick modifier click), when the

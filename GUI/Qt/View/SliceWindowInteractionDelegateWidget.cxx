@@ -5,7 +5,9 @@
 #include "SliceViewPanel.h"
 #include "SNAPQtCommon.h"
 #include "LabelPickingModel.h"
+#include "DLSInteractionModel.h"
 #include "IRISApplication.h"
+#include <QKeyEvent>
 #include "GenericImageData.h"
 
 SliceWindowInteractionDelegateWidget ::SliceWindowInteractionDelegateWidget(QWidget *parent,
@@ -78,15 +80,33 @@ SliceWindowInteractionDelegateWidget::GetLabelPickKind(QMouseEvent *ev)
 {
   if(ev->button() != Qt::LeftButton || !IsMouseOverFullLayer())
     return NO_LABEL_PICK;
+  return GetLabelPickKind(ev->modifiers());
+}
 
+SliceWindowInteractionDelegateWidget::LabelPickKind
+SliceWindowInteractionDelegateWidget::GetLabelPickKind(Qt::KeyboardModifiers mods)
+{
   // Only Ctrl and Shift may be held, so that other combinations keep working
-  Qt::KeyboardModifiers mods = ev->modifiers() &
-      (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+  mods &= (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
   if(mods == Qt::ControlModifier)
     return PICK_ACTIVE_LABEL;
   if(mods == (Qt::ControlModifier | Qt::ShiftModifier))
     return PICK_PAINT_OVER;
   return NO_LABEL_PICK;
+}
+
+bool SliceWindowInteractionDelegateWidget::DeselectDLSObjectOnEscape(QKeyEvent *ev)
+{
+  if(ev->key() != Qt::Key_Escape)
+    return false;
+
+  DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel();
+  if(!dls || !dls->UsesObjects())
+    return false;
+
+  dls->Deselect();
+  ev->accept();
+  return true;
 }
 
 void SliceWindowInteractionDelegateWidget::PickLabelAt(LabelPickKind kind, const Vector3d &xSlice)

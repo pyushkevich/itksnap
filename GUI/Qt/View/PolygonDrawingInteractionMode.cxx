@@ -4,7 +4,6 @@
 #include "QtWidgetActivator.h"
 #include "GenericSliceModel.h"
 #include "IRISApplication.h"
-#include "DLSInteractionModel.h"
 #include <QMenu>
 #include <QKeyEvent>
 #include <QGuiApplication>
@@ -228,14 +227,8 @@ void PolygonDrawingInteractionMode::keyPressEvent(QKeyEvent *ev)
 {
   // Esc deselects the AI lasso's object, when no polygon is being drawn (Esc
   // cancels the polygon otherwise)
-  DLSInteractionModel *dls = m_Model->GetActiveDLSInteractionModel();
-  if (ev->key() == Qt::Key_Escape && dls && dls->UsesObjects() &&
-      m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE)
-  {
-    dls->Deselect();
-    ev->accept();
+  if (m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE && this->DeselectDLSObjectOnEscape(ev))
     return;
-  }
   SliceWindowInteractionDelegateWidget::keyPressEvent(ev);
 }
 

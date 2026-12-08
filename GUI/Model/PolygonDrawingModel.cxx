@@ -981,17 +981,9 @@ bool PolygonDrawingModel::CheckState(PolygonDrawingUIState state)
 
 
 
-DLSInteractionModel *PolygonDrawingModel::GetActiveDLSInteractionModel()
-{
-  auto *ps = m_Parent->GetParentUI()->GetPolygonSettingsModel();
-  if (!ps->GetDeepLearningMode())
-    return nullptr;
-  return m_Parent->GetParentUI()->GetDLSInteractionModel(ps->GetEffectiveDeepLearningPipeline());
-}
-
 bool PolygonDrawingModel::PickDLSObject(const Vector3d &xSlice)
 {
-  DLSInteractionModel *dls = this->GetActiveDLSInteractionModel();
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
   if (!dls || !dls->UsesObjects())
     return false;
 

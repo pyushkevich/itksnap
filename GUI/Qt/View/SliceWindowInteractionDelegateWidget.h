@@ -69,6 +69,15 @@ protected:
   // Which label, if any, a mouse press should pick
   LabelPickKind GetLabelPickKind(QMouseEvent *ev);
 
+  // Which label, if any, a click with these modifiers would pick. This is also
+  // used to tell whether the pick modifier is held as the mouse moves
+  static LabelPickKind GetLabelPickKind(Qt::KeyboardModifiers mods);
+
+  // When the AI brush or lasso works with objects, Esc deselects the selected
+  // object. Returns true if the key was used that way, and then the event is
+  // accepted
+  bool DeselectDLSObjectOnEscape(QKeyEvent *ev);
+
   // Pick a label at the voxel at the given slice coordinates (where the mouse
   // is or was pressed). Clicks outside of the image don't pick anything
   void PickLabelAt(LabelPickKind kind, const Vector3d &xSlice);

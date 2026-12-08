@@ -1204,3 +1204,17 @@ GlobalUIModel::GetDLSInteractionModel(const std::string &model_id)
     return m_DLSObjectInteractionModel;
   return m_DLSSimpleInteractionModel;
 }
+
+DLSInteractionModel *
+GlobalUIModel::GetActiveDLSInteractionModel()
+{
+  GlobalState *gs = m_Driver->GetGlobalState();
+  if (gs->GetToolbarMode() == PAINTBRUSH_MODE && gs->GetPaintbrushSettings().smart_mode == PAINTBRUSH_DLS &&
+      !m_Driver->GetCurrentImageData()->IsFreeRotation())
+    return this->GetDLSInteractionModel(m_PaintbrushSettingsModel->GetEffectiveDeepLearningPipeline());
+
+  if (gs->GetToolbarMode() == POLYGON_DRAWING_MODE && m_PolygonSettingsModel->GetDeepLearningMode())
+    return this->GetDLSInteractionModel(m_PolygonSettingsModel->GetEffectiveDeepLearningPipeline());
+
+  return nullptr;
+}
