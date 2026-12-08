@@ -685,10 +685,14 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     }
 
   // The interaction doesn't touch any object of the active label. With nothing
-  // selected, it starts a new object. Otherwise we can't tell whether the
-  // user means to extend the selected object or start another one, so we ask
+  // selected, it starts a new object. With the add modifier (Shift), it adds
+  // to the selected object. Clicks were handled above, so this is for
+  // scribbles and lassos. Otherwise we can't tell whether the user means to
+  // extend the selected object or start another one, so we ask
   if(!m_Selected)
     return m_LastReason = "touches no object of the active label, nothing selected", NEW;
+  if(it.add)
+    return m_LastReason = "touches no object of the active label: add modifier", ADD;
 
   DLSObjectChoiceDelegate::Choice choice =
     m_ChoiceDelegate ? m_ChoiceDelegate->AskAddOrNew(this, it) : DLSObjectChoiceDelegate::ADD;

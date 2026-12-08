@@ -518,6 +518,22 @@ int main(int argc, char *argv[])
     check(model->Interact(Click(Vector3i(10, 90, 10))) == Model::CANCELLED && label_count(1) == before,
           "cancelling the question does nothing");
 
+    std::cout << "The add modifier" << std::endl;
+    // A scribble or lasso that touches no object, drawn with Shift held, adds
+    // to the selected object without asking, just like a Shift-click
+    int n_asked_before = choices.asked;
+    Model::Interaction far_scribble = Stroke(ref, Vector3i(10, 90, 10), 3);
+    far_scribble.add = true;
+    Model::Interaction far_lasso = Stroke(ref, Vector3i(10, 95, 10), 3);
+    far_lasso.type = AbstractDLSBackend::Prompt::LASSO;
+    far_lasso.add = true;
+    check(model->Interact(far_scribble) == Model::APPLIED && model->Interact(far_lasso) == Model::APPLIED &&
+            choices.asked == n_asked_before,
+          "a scribble and a lasso away from all objects, with the add modifier, don't ask (" +
+            model->GetLastReason() + ")");
+    check(selected_id() == idA && id_at(Vector3i(10, 90, 10)) == idA && id_at(Vector3i(10, 95, 10)) == idA,
+          "and add to the selected object");
+
     std::cout << "Giving voxels back" << std::endl;
     {
     // Paint one voxel by hand, with its own undo point
