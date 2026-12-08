@@ -279,10 +279,10 @@ PaintbrushModel::CommitDrawing()
     // touches it, even though it painted nothing there
     DLSInteractionModel::Interaction it;
     DLSInteractionModel::CaptureLastDrawing(seg, gs->GetDrawingColorLabel(), it);
-    it.mask = DLSMask::FromOffsets(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
-    it.drawing = it.mask;
-    it.foreground = !m_ReverseMode;
-    size_t n_voxels = it.mask.GetCount();
+    it.prompt.mask = DLSMask::FromOffsets(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
+    it.prompt.foreground = !m_ReverseMode;
+    it.drawing = it.prompt.mask;
+    size_t n_voxels = it.prompt.mask.GetCount();
     m_DLSStroke.clear();
     if (n_voxels == 0)
       return;
@@ -299,15 +299,14 @@ PaintbrushModel::CommitDrawing()
     it.add = m_AddModifier;
     if (is_point)
     {
-      it.type = AbstractDLSBackend::Prompt::POINT;
-      it.point = m_MousePosition;
-      it.foreground = !m_ReverseMode;
-      it.mask = DLSMask();
+      it.prompt.type = AbstractDLSBackend::Prompt::POINT;
+      it.prompt.point = m_MousePosition;
+      it.prompt.mask = DLSMask();
     }
     else
     {
-      it.type = AbstractDLSBackend::Prompt::SCRIBBLE;
-      it.point = m_PressPosition;
+      it.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+      it.prompt.point = m_PressPosition;
     }
 
     // The interaction model applies the result and stores the undo point
@@ -380,7 +379,7 @@ PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
   it.model_id = m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
   it.layer = m_Parent->GetDriver()->GetCurrentImageData()->GetMain();
   it.axis = m_Parent->GetId();
-  it.point = m_MousePosition;
+  it.prompt.point = m_MousePosition;
   it.pick = true;
   dls->Interact(it);
   return true;

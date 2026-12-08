@@ -33,7 +33,11 @@ public:
 
   irisGetSetMacro(Backend, AbstractDLSBackend *)
 
-  /** A click, scribble or lasso, on the grid of the active segmentation */
+  /**
+    A click, scribble or lasso made with the AI brush or lasso, on the grid of
+    the active segmentation. This is the prompt for the deep learning model,
+    along with what the interaction models need to know about how it was made
+    */
   struct Interaction
   {
     // The deep learning model, the image it segments, and the slice view the
@@ -42,13 +46,16 @@ public:
     ImageWrapperBase *layer = nullptr;
     int axis = 0;
 
-    AbstractDLSBackend::Prompt::Type type = AbstractDLSBackend::Prompt::POINT;
-    Vector3i point;               // the click, or where the stroke started
-    DLSMask mask;                 // the scribble or lasso
-    DLSMask drawing;              // what was drawn, shown while the server works
-    bool foreground = true;
-    bool add = false;             // add to the selected object without asking
-    bool pick = false;            // select an object of any label
+    // The prompt, as it is sent to the server
+    AbstractDLSBackend::Prompt prompt;
+
+    // What was drawn, which is shown while the server works
+    DLSMask drawing;
+
+    // The modifiers: add to the selected object without asking (Shift), or
+    // select an object of any label (Ctrl/Cmd)
+    bool add = false;
+    bool pick = false;
   };
 
   enum Outcome { NOTHING, SELECTED, APPLIED, CANCELLED };

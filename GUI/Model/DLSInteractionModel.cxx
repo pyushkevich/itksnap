@@ -19,7 +19,7 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
     {
       model->m_InteractionInProgress = true;
       model->m_Drawing = it.drawing;
-      model->m_DrawingForeground = it.foreground;
+      model->m_DrawingForeground = it.prompt.foreground;
       model->InvokeEvent(InteractionStateChangeEvent());
     }
     ~InProgress()
@@ -58,8 +58,8 @@ size_t DLSInteractionModel::CaptureLastDrawing(LabelImageWrapper *seg, LabelType
   auto *img_delta = const_cast<LabelImageWrapper::ImageType *>(w_delta->GetImage());
   auto counts = seg->GenerateImageForRedo(commit, img_delta, label);
 
-  it.mask = DLSMask::FromRLE(img_delta);
-  it.drawing = it.mask;
-  it.foreground = counts.n_background <= counts.n_foreground;
+  it.prompt.mask = DLSMask::FromRLE(img_delta);
+  it.drawing = it.prompt.mask;
+  it.prompt.foreground = counts.n_background <= counts.n_foreground;
   return commit.GetDeltas().size();
 }

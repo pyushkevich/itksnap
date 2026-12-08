@@ -749,11 +749,11 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
     {
       if (nUpdates > 0)
         DLSInteractionModel::CaptureLastDrawing(seg, driver->GetGlobalState()->GetDrawingColorLabel(), it, true);
-      it.mask = this->ComputeLassoMask(seg);
-      it.drawing = it.mask;
-      it.foreground = true;
+      it.prompt.mask = this->ComputeLassoMask(seg);
+      it.prompt.foreground = true;
+      it.drawing = it.prompt.mask;
     }
-    if (ps->GetDeepLearningMode() && !it.mask.IsEmpty())
+    if (ps->GetDeepLearningMode() && !it.prompt.mask.IsEmpty())
     {
       // The pipeline selected in the polygon tool panel
       std::string model_id = ps->GetEffectiveDeepLearningPipeline();
@@ -769,18 +769,18 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
         it.model_id = model_id;
         it.layer = driver->GetCurrentImageData()->GetMain();
         it.axis = m_Parent->GetId();
-        it.type = AbstractDLSBackend::Prompt::LASSO;
+        it.prompt.type = AbstractDLSBackend::Prompt::LASSO;
         it.add = m_AddModifier;
 
         // Where the lasso starts is its first vertex, like where a scribble
         // starts, or if that's off the image, the first voxel of the lasso
         double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
         const Vertex &v0 = m_Vertices.front();
-        it.point = to_int(m_Parent->MapSliceToImage(Vector3d(v0.x, v0.y, z)));
-        if (!it.mask.GetImageRegion().IsInside(to_itkIndex(it.point)))
+        it.prompt.point = to_int(m_Parent->MapSliceToImage(Vector3d(v0.x, v0.y, z)));
+        if (!it.prompt.mask.GetImageRegion().IsInside(to_itkIndex(it.prompt.point)))
         {
-          itk::Index<3> first = it.mask.GetFirstVoxel();
-          it.point = Vector3i(first[0], first[1], first[2]);
+          itk::Index<3> first = it.prompt.mask.GetFirstVoxel();
+          it.prompt.point = Vector3i(first[0], first[1], first[2]);
         }
 
         // The interaction model applies the result and stores the undo point
@@ -1005,7 +1005,7 @@ bool PolygonDrawingModel::PickDLSObject(const Vector3d &xSlice)
   it.model_id = m_Parent->GetParentUI()->GetPolygonSettingsModel()->GetEffectiveDeepLearningPipeline();
   it.layer = driver->GetCurrentImageData()->GetMain();
   it.axis = m_Parent->GetId();
-  it.point = voxel;
+  it.prompt.point = voxel;
   it.pick = true;
   dls->Interact(it);
   return true;

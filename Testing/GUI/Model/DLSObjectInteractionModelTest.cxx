@@ -234,8 +234,8 @@ static void check(bool condition, const std::string &what)
 static Model::Interaction Click(const Vector3i &p, bool fg = true)
 {
   Model::Interaction it;
-  it.point = p;
-  it.foreground = fg;
+  it.prompt.point = p;
+  it.prompt.foreground = fg;
   return it;
 }
 
@@ -243,10 +243,10 @@ static Model::Interaction Click(const Vector3i &p, bool fg = true)
 static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &from, int length)
 {
   Model::Interaction it;
-  it.type = AbstractDLSBackend::Prompt::SCRIBBLE;
-  it.point = from;
-  it.mask = DLSMask(ref->GetLargestPossibleRegion());
-  it.mask.AppendRun(to_itkIndex(from), length);
+  it.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+  it.prompt.point = from;
+  it.prompt.mask = DLSMask(ref->GetLargestPossibleRegion());
+  it.prompt.mask.AppendRun(to_itkIndex(from), length);
   return it;
 }
 
@@ -525,7 +525,7 @@ int main(int argc, char *argv[])
     Model::Interaction far_scribble = Stroke(ref, Vector3i(10, 90, 10), 3);
     far_scribble.add = true;
     Model::Interaction far_lasso = Stroke(ref, Vector3i(10, 95, 10), 3);
-    far_lasso.type = AbstractDLSBackend::Prompt::LASSO;
+    far_lasso.prompt.type = AbstractDLSBackend::Prompt::LASSO;
     far_lasso.add = true;
     check(model->Interact(far_scribble) == Model::APPLIED && model->Interact(far_lasso) == Model::APPLIED &&
             choices.asked == n_asked_before,
@@ -550,7 +550,7 @@ int main(int argc, char *argv[])
     };
     auto stroke_at = [&](const Vector3i &p, bool fg) {
       Model::Interaction it = Stroke(ref, p, 1);
-      it.foreground = fg;
+      it.prompt.foreground = fg;
       return it;
     };
 
@@ -687,11 +687,11 @@ int main(int argc, char *argv[])
     check(label_count(5) == before + 7, "a stroke of 7 voxels is drawn");
     DLSInteractionModel::Interaction stroke;
     size_t n = DLSInteractionModel::CaptureLastDrawing(seg, 5, stroke);
-    check(n == 7 && label_count(5) == before && stroke.mask.GetCount() == 7 &&
-            stroke.foreground,
+    check(n == 7 && label_count(5) == before && stroke.prompt.mask.GetCount() == 7 &&
+            stroke.prompt.foreground,
           "the drawing is taken back and becomes a mask of its 7 voxels, which paint the label");
-    stroke.type = AbstractDLSBackend::Prompt::SCRIBBLE;
-    stroke.point = D;
+    stroke.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+    stroke.prompt.point = D;
     check(simple->Interact(stroke) == DLSInteractionModel::APPLIED && label_count(5) == before + 7 &&
             backend.calls.back() == "simple stroke +",
           "and the scribble is applied");
@@ -721,7 +721,7 @@ int main(int argc, char *argv[])
     check(label_count(5) == before + 12, "a polygon of 12 voxels is drawn and committed");
     DLSInteractionModel::Interaction polygon;
     check(DLSInteractionModel::CaptureLastDrawing(seg, 5, polygon, true) == 1 &&
-            label_count(5) == before && polygon.mask.GetCount() == 12 && polygon.foreground,
+            label_count(5) == before && polygon.prompt.mask.GetCount() == 12 && polygon.prompt.foreground,
           "a committed drawing is taken back too, and becomes a mask of its 12 voxels");
     }
 

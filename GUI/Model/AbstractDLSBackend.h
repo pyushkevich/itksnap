@@ -30,7 +30,14 @@ class ImageWrapperBase;
 class AbstractDLSBackend
 {
 public:
-  /** A prompt: a point, or a scribble or lasso drawn as a mask */
+  /**
+    A prompt for the deep learning model: a click, or a scribble or lasso
+    drawn as a mask. For a click, the point is where the user clicked. For a
+    scribble or lasso, the point is where the drawing started, which the AI
+    brush uses to decide which object the prompt is about, but which isn't
+    sent to the server. Foreground prompts add to the object, and background
+    prompts (e.g., a right click) take away from it.
+    */
   struct Prompt
   {
     enum Type { POINT, SCRIBBLE, LASSO };

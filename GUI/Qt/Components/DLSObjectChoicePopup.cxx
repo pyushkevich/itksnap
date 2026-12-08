@@ -234,14 +234,14 @@ QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel                
   // Where the interaction was made (the center of its voxel), and what the
   // popup should not cover: the selected object, which it talks about, and
   // what was drawn
-  QPoint             where = toGlobal(to_double(it.point) + Vector3d(0.5));
+  QPoint             where = toGlobal(to_double(it.prompt.point) + Vector3d(0.5));
   std::vector<QRect> avoid;
   if (const DLSMask *sel = model->GetSelectedMask())
     avoid.push_back(box(*sel));
   if (!it.drawing.IsEmpty())
     avoid.push_back(box(it.drawing));
 
-  DLSObjectChoicePopup popup(m_Window, it.type == AbstractDLSBackend::Prompt::LASSO);
+  DLSObjectChoicePopup popup(m_Window, it.prompt.type == AbstractDLSBackend::Prompt::LASSO);
   popup.PlaceNear(where, avoid, m_Window->frameGeometry());
   popup.exec();
   return popup.result() == QDialog::Accepted ? popup.GetChoice() : CANCEL;

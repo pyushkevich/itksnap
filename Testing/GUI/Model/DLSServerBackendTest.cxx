@@ -84,7 +84,7 @@ static Model::Interaction Click(const Vector3i &p)
   Model::Interaction it;
   it.model_id = "nnInteractive";
   it.layer = main_layer;
-  it.point = p;
+  it.prompt.point = p;
   return it;
 }
 
@@ -93,10 +93,10 @@ static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &f
   Model::Interaction it;
   it.model_id = "nnInteractive";
   it.layer = main_layer;
-  it.type = AbstractDLSBackend::Prompt::SCRIBBLE;
-  it.point = from;
-  it.mask = DLSMask(ref->GetLargestPossibleRegion());
-  it.mask.AppendRun(to_itkIndex(from), length);
+  it.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+  it.prompt.point = from;
+  it.prompt.mask = DLSMask(ref->GetLargestPossibleRegion());
+  it.prompt.mask.AppendRun(to_itkIndex(from), length);
   return it;
 }
 

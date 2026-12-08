@@ -31,15 +31,7 @@ class DLSObjectInteractionModel;
 struct DLSObject
 {
   typedef LabelImageWrapper::ObjectIdType ObjectIdType;
-
-  /** A prompt (click, scribble or lasso) as it is kept in the history */
-  struct Prompt
-  {
-    AbstractDLSBackend::Prompt::Type type = AbstractDLSBackend::Prompt::POINT;
-    Vector3i point;
-    DLSMask mask;
-    bool foreground = true;
-  };
+  typedef AbstractDLSBackend::Prompt Prompt;
 
   /**
     A voxel that a step took over from another label or another object,

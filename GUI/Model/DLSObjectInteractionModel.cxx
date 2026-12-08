@@ -580,7 +580,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
 
   const DLSMask *sel = this->GetSelectedMask();
   auto in_sel = [sel](size_t offset) { return sel && sel->Contains(offset); };
-  itk::Index<3> seed_idx = to_itkIndex(it.point);
+  itk::Index<3> seed_idx = to_itkIndex(it.prompt.point);
   size_t seed = DLSMask::Offset(full, seed_idx);
 
   // The rules here are the ones in the class description. Each one records
@@ -588,21 +588,21 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   //
   // Exclude interactions always act on the selected object, and do nothing
   // if nothing is selected
-  if(!it.foreground)
+  if(!it.prompt.foreground)
     {
     if(m_Selected)
       return m_LastReason = "exclude: acts on the selection", ADD;
     return m_LastReason = "exclude with nothing selected", DONE;
     }
 
-  if(it.type == AbstractDLSBackend::Prompt::POINT)
+  if(it.prompt.type == AbstractDLSBackend::Prompt::POINT)
     {
     // With the pick modifier, a click selects an object of any label, and its
     // label becomes active, just like Ctrl/Cmd+click picks a label with the
     // other tools
     if(it.pick)
       {
-      const Region *r = this->GetSelectableAt(it.point, true);
+      const Region *r = this->GetSelectableAt(it.prompt.point, true);
       if(!r)
         return m_LastReason = "pick on background", DONE;
       Region region = *r;
@@ -623,7 +623,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     // running the model. A click inside an object of another label doesn't
     // select it, though. It is a prompt like any other, so that the user can
     // segment a structure inside another one (e.g., a tumour in the liver)
-    if(const Region *r = this->GetSelectableAt(it.point, false))
+    if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
       {
       Region region = *r;
       this->Select(region);
@@ -636,7 +636,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     // selects that object, and the prompt goes to it
     if(full.IsInside(seed_idx) && labels->GetPixel(seed_idx) == active && !in_sel(seed))
       {
-      if(const Region *r = this->GetSelectableAt(it.point, false))
+      if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
         {
         Region region = *r;
         this->Select(region);
@@ -649,7 +649,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     bool touches_sel = false;
     itk::Index<3> other;
     bool touches_other = false;
-    it.mask.ForEachRun([&](const itk::Index<3> &start, size_t length) {
+    it.prompt.mask.ForEachRun([&](const itk::Index<3> &start, size_t length) {
       itk::Index<3> v = start;
       for(size_t i = 0; i < length; i++, v[0]++)
         {
@@ -729,17 +729,8 @@ void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
   const DLSMask &mask = obj->k > 0 ? obj->steps[obj->k - 1].server : obj->start;
   std::vector<AbstractDLSBackend::Prompt> prompts;
   for(unsigned int i = 0; i < obj->k; i++)
-    {
-    const DLSObject::Step &step = obj->steps[i];
-    if(!step.has_prompt)
-      continue;
-    AbstractDLSBackend::Prompt p;
-    p.type = step.prompt.type;
-    p.point = step.prompt.point;
-    p.foreground = step.prompt.foreground;
-    p.mask = step.prompt.mask;
-    prompts.push_back(p);
-    }
+    if(obj->steps[i].has_prompt)
+      prompts.push_back(obj->steps[i].prompt);
 
   // A brand new object only needs a reset. If restoring fails, we don't know
   // what the server has, so the state is marked invalid until it succeeds
@@ -821,12 +812,6 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
 
 size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &it, const SelectionState &before)
 {
-  AbstractDLSBackend::Prompt prompt;
-  prompt.type = it.type;
-  prompt.point = it.point;
-  prompt.mask = it.mask;
-  prompt.foreground = it.foreground;
-
   // The server only keeps a few sessions, and may have ended ours if it hasn't
   // been used for a while. If that happens, the backend starts a new session,
   // and we restore the object's state in it and try once more. While the
@@ -840,7 +825,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
       m_Backend->Prepare(it.model_id, it.layer);
       this->SyncServer(obj);
       m_ServerAt.valid = false;
-      result = m_Backend->Interact(prompt);
+      result = m_Backend->Interact(it.prompt);
       break;
       }
     catch(AbstractDLSBackend::SessionLostException &)
@@ -855,15 +840,14 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
   // when the server's state is restored. A click doesn't need its mask
   DLSObject::Step step;
   step.has_prompt = true;
-  step.prompt.type = it.type;
-  step.prompt.point = it.point;
-  step.prompt.foreground = it.foreground;
-  if(it.type != AbstractDLSBackend::Prompt::POINT)
-    step.prompt.mask = it.mask;
+  step.prompt = it.prompt;
+  if(step.prompt.type == AbstractDLSBackend::Prompt::POINT)
+    step.prompt.mask = DLSMask();
 
-  const char *name = it.type == AbstractDLSBackend::Prompt::POINT    ? "Deep learning point interaction"
-                     : it.type == AbstractDLSBackend::Prompt::SCRIBBLE ? "Deep learning scribble interaction"
-                                                                       : "Deep learning lasso interaction";
+  auto type = it.prompt.type;
+  const char *name = type == AbstractDLSBackend::Prompt::POINT    ? "Deep learning point interaction"
+                     : type == AbstractDLSBackend::Prompt::SCRIBBLE ? "Deep learning scribble interaction"
+                                                                    : "Deep learning lasso interaction";
   size_t changed = this->ApplyResult(obj, result, step, name, before);
 
   // The server is now at the object's new step
