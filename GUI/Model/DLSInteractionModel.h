@@ -52,10 +52,8 @@ public:
     // What was drawn, which is shown while the server works
     DLSMask drawing;
 
-    // The modifiers: add to the selected object without asking (Shift), or
-    // select an object of any label (Ctrl/Cmd)
+    // The add modifier (Shift): add to the selected object without asking
     bool add = false;
-    bool pick = false;
   };
 
   enum Outcome { NOTHING, SELECTED, APPLIED, CANCELLED };

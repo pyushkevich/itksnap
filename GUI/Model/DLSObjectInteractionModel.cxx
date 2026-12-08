@@ -421,6 +421,33 @@ void DLSObjectInteractionModel::Deselect()
     }
 }
 
+bool DLSObjectInteractionModel::Pick(const Vector3i &voxel)
+{
+  // While the server works on an interaction, the progress display processes
+  // events, and a pick could change the selection under that interaction
+  if(m_InteractionInProgress)
+    return false;
+
+  const Region *r = this->GetSelectableAt(voxel, true);
+  if(!r)
+    {
+    m_LastReason = "pick on background";
+    return false;
+    }
+
+  // The region is copied, since it lives in the hover cache, which may be
+  // filled again by anyone listening to the events fired below. The selected
+  // object always has the active label, so the label is changed first, which
+  // deselects the old object
+  Region region = *r;
+  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
+  if(region.label != gs->GetDrawingColorLabel())
+    gs->SetDrawingColorLabel(region.label);
+  this->Select(region);
+  m_LastReason = "picked an object of label " + std::to_string(region.label);
+  return true;
+}
+
 DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
 {
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
@@ -597,21 +624,6 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
 
   if(it.prompt.type == AbstractDLSBackend::Prompt::POINT)
     {
-    // With the pick modifier, a click selects an object of any label, and its
-    // label becomes active, just like Ctrl/Cmd+click picks a label with the
-    // other tools
-    if(it.pick)
-      {
-      const Region *r = this->GetSelectableAt(it.prompt.point, true);
-      if(!r)
-        return m_LastReason = "pick on background", DONE;
-      Region region = *r;
-      if(region.label != active)
-        gs->SetDrawingColorLabel(region.label);
-      this->Select(region);
-      return m_LastReason = "picked an object of label " + std::to_string(region.label), DONE;
-      }
-
     // A click in the selected object adds to it, and so does any click with
     // the add modifier (Shift)
     if(in_sel(seed))

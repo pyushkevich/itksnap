@@ -1,5 +1,5 @@
 #include "PolygonDrawingModel.h"
-#include "DLSInteractionModel.h"
+#include "DLSObjectInteractionModel.h"
 #include "DeepLearningSegmentationModel.h"
 #include "GenericImageData.h"
 #include "GlobalUIModel.h"
@@ -995,18 +995,8 @@ bool PolygonDrawingModel::PickDLSObject(const Vector3d &xSlice)
   if (!dls || !dls->UsesObjects())
     return false;
 
-  // Nothing to pick outside of the segmentation
-  IRISApplication *driver = m_Parent->GetDriver();
+  // Outside of the segmentation there is nothing to pick, and Pick() says so
   Vector3i voxel = to_int(m_Parent->MapSliceToImage(xSlice));
-  if (!driver->GetSelectedSegmentationLayer()->GetImage()->GetBufferedRegion().IsInside(to_itkIndex(voxel)))
-    return true;
-
-  DLSInteractionModel::Interaction it;
-  it.model_id = m_Parent->GetParentUI()->GetPolygonSettingsModel()->GetEffectiveDeepLearningPipeline();
-  it.layer = driver->GetCurrentImageData()->GetMain();
-  it.axis = m_Parent->GetId();
-  it.prompt.point = voxel;
-  it.pick = true;
-  dls->Interact(it);
+  m_Parent->GetParentUI()->GetDLSObjectInteractionModel()->Pick(voxel);
   return true;
 }

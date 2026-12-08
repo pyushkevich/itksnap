@@ -7,8 +7,8 @@
 //   2. A click on an object selects it without running the model.
 //   3. Objects never merge: a stroke that runs into another object leaves its
 //      voxels alone, and a stroke that starts on another object works on it.
-//   4. The pick modifier selects an object of another label and makes its
-//      label active; a plain click inside it places a point instead.
+//   4. Picking (Ctrl/Cmd+click) selects an object of another label and makes
+//      its label active; a plain click inside it places a point instead.
 //   5. Undo and redo bring back the segmentation, the object ids and the
 //      selected object at its step, and its label.
 //   6. After an undo, the same click puts the server back to the earlier
@@ -425,10 +425,11 @@ int main(int argc, char *argv[])
     check(model->Interact(Click(C)) == Model::APPLIED && label_at(C) == 2, "an object on label 2");
     int idC = id_at(C);
     gs->SetDrawingColorLabel(1);
-    Model::Interaction pick = Click(C);
-    pick.pick = true;
-    check(model->Interact(pick) == Model::SELECTED && selected_id() == idC && gs->GetDrawingColorLabel() == 2,
-          "the pick modifier selects it and makes label 2 active (" + model->GetLastReason() + ")");
+    n_calls = backend.calls.size();
+    check(model->Pick(C) && selected_id() == idC && gs->GetDrawingColorLabel() == 2 &&
+            backend.calls.size() == n_calls,
+          "picking selects it and makes label 2 active, without the server (" + model->GetLastReason() + ")");
+    check(!model->Pick(Vector3i(5, 5, 5)) && selected_id() == idC, "picking the clear label selects nothing");
 
     gs->SetDrawingColorLabel(1);
     check(model->Interact(Click(C)) == Model::APPLIED && label_at(C) == 1,
@@ -446,7 +447,7 @@ int main(int argc, char *argv[])
     driver->Undo();
 
     // A step of the label 2 object, then back to label 1, then undo that step
-    model->Interact(pick);
+    model->Pick(C);
     Vector3i C2(C[0] + 4, C[1], C[2]);
     choices.answers = { DLSObjectChoiceDelegate::ADD };
     check(model->Interact(Click(C2)) == Model::APPLIED && id_at(C2) == idC && model->GetSelectedObject()->k == 2,
@@ -771,9 +772,7 @@ int main(int argc, char *argv[])
         seeds.push_back(Vector3i(its.GetIndex()[0], its.GetIndex()[1], its.GetIndex()[2]));
         }
     auto pick_at = [&](const Vector3i &p) {
-      Model::Interaction it = Click(p);
-      it.pick = true;
-      model->Interact(it);
+      model->Pick(p);
       return selected_id();
     };
 

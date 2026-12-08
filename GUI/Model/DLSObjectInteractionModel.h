@@ -160,7 +160,8 @@ public:
 
   - A click on an object of the active label selects that object, without
     running the model. With the pick modifier (Ctrl/Cmd), a click selects an
-    object of any label, and its label becomes the active label.
+    object of any label, and its label becomes the active label. The drawing
+    tools handle that click by calling Pick() rather than Interact().
   - A click, scribble or lasso that touches the selected object adds to it.
   - A scribble or lasso that starts on another object of the active label
     selects that object, and the prompt goes to it.
@@ -225,6 +226,17 @@ public:
 
   /** Deselect the selected object (Esc) */
   void Deselect() override;
+
+  /**
+    Select the object at a voxel, whatever its label, and make its label the
+    active label. This is what Ctrl/Cmd+click does with the AI brush and lasso.
+    Like a plain click on an object, it doesn't run the model. If the voxel
+    isn't part of an object made with the AI brush, its connected region is
+    selected, to start a new object from. Returns false if there is nothing to
+    select there, e.g., the voxel is clear or already in the selected object,
+    or if an interaction is running.
+    */
+  bool Pick(const Vector3i &voxel);
 
   /**
     The voxels of the selected object, or nullptr if nothing is selected. The

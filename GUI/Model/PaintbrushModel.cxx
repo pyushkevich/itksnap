@@ -372,16 +372,8 @@ PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
     return false;
 
   ComputeMousePosition(xSlice);
-  if (!m_MouseInside)
-    return true;
-
-  DLSInteractionModel::Interaction it;
-  it.model_id = m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
-  it.layer = m_Parent->GetDriver()->GetCurrentImageData()->GetMain();
-  it.axis = m_Parent->GetId();
-  it.prompt.point = m_MousePosition;
-  it.pick = true;
-  dls->Interact(it);
+  if (m_MouseInside)
+    m_Parent->GetParentUI()->GetDLSObjectInteractionModel()->Pick(m_MousePosition);
   return true;
 }
 
