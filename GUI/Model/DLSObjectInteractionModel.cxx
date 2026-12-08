@@ -699,15 +699,6 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   return m_LastReason = "touches no object of the active label: asked, cancelled", DONE;
 }
 
-bool DLSObjectInteractionModel::CanPaintOver(LabelType old_label) const
-{
-  // This is the same rule that SegmentationUpdateIterator uses when painting
-  DrawOverFilter dof = m_Parent->GetDriver()->GetGlobalState()->GetDrawOverFilter();
-  return dof.CoverageMode == PAINT_OVER_ALL ||
-         (dof.CoverageMode == PAINT_OVER_ONE && old_label == dof.DrawOverLabel) ||
-         (dof.CoverageMode == PAINT_OVER_VISIBLE && old_label != 0);
-}
-
 void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
 {
   // Nothing to do if the server is still where we left it. The state
@@ -882,6 +873,9 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   label_delta->SetRegion(region);
   id_delta->SetRegion(region);
   DLSMask owned(full);
+
+  // The paint over rule, the same as when painting with the other tools
+  DrawOverFilter draw_over = driver->GetGlobalState()->GetDrawOverFilter();
   size_t changed = 0;
 
   // The result is unpacked one row of the region at a time
@@ -913,7 +907,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
         // voxel already has the object's label or the paint over rule protects
         // it. A voxel with the object's label that isn't the object's own
         // belongs to another object, and we never want objects to merge
-        if(!mine && l != obj->label && this->CanPaintOver(l))
+        if(!mine && l != obj->label && draw_over.CanPaintOver(l))
           {
           // The step remembers what the voxel had, so that it can be given
           // back later if the object lets go of it

@@ -117,9 +117,7 @@ public:
   {
     LabelType lOld = m_Iterator.Get();
 
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_DrawOver.CanPaintOver(lOld))
       {
       if(lOld != new_label)
         {
@@ -148,9 +146,7 @@ public:
     if(lOld == 0)
       return;
 
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_DrawOver.CanPaintOver(lOld))
       {
       if(lOld != m_ActiveLabel)
         {
@@ -208,9 +204,7 @@ public:
       return;
 
     // Apply the draw over test
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_DrawOver.CanPaintOver(lOld))
       {
       m_VoxelDelta += new_label - lOld;
       m_Iterator.Set(new_label);

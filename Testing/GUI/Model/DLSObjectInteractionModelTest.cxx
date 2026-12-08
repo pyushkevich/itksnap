@@ -535,8 +535,6 @@ int main(int argc, char *argv[])
     check(selected_id() == idA && id_at(Vector3i(10, 90, 10)) == idA && id_at(Vector3i(10, 95, 10)) == idA,
           "and add to the selected object");
 
-    std::cout << "Giving voxels back" << std::endl;
-    {
     // Paint one voxel by hand, with its own undo point
     auto paint_by_hand = [&](const Vector3i &p, LabelType l) {
       auto *labels = seg->GetModifiableImage();
@@ -549,6 +547,9 @@ int main(int argc, char *argv[])
       seg->StoreUndoPoint("Paint by hand", delta);
       seg->PixelsModified();
     };
+
+    std::cout << "Giving voxels back" << std::endl;
+    {
     auto stroke_at = [&](const Vector3i &p, bool fg) {
       Model::Interaction it = Stroke(ref, p, 1);
       it.prompt.foreground = fg;
@@ -590,6 +591,29 @@ int main(int argc, char *argv[])
     model->Interact(stroke_at(W, true));
     model->Interact(stroke_at(W, false));
     check(label_at(W) == 0, "erased by hand and taken again, it is given back clear");
+    }
+
+    std::cout << "The paint over rule" << std::endl;
+    {
+    // The rule itself, in each of its modes
+    DrawOverFilter all(PAINT_OVER_ALL, 0), one(PAINT_OVER_ONE, 4), visible(PAINT_OVER_VISIBLE, 0);
+    check(all.CanPaintOver(0) && all.CanPaintOver(4) &&
+            one.CanPaintOver(4) && !one.CanPaintOver(0) && !one.CanPaintOver(6) &&
+            visible.CanPaintOver(4) && !visible.CanPaintOver(0),
+          "painting over all, one label and visible labels allows the right labels");
+
+    // The AI brush follows it: painting over label 4 only, a click takes the
+    // voxel of label 4 next to it, and not the one of label 6 or clear ones
+    Vector3i H(30, 80, 50), H4(31, 80, 50), H6(29, 80, 50);
+    paint_by_hand(H4, 4);
+    paint_by_hand(H6, 6);
+    gs->SetDrawingColorLabel(7);
+    gs->SetDrawOverFilter(one);
+    model->Deselect();
+    model->Interact(Click(H));
+    check(label_at(H4) == 7 && label_at(H6) == 6 && label_at(H) == 0 && label_count(7) == 1,
+          "the AI brush only takes the voxels the rule allows (" + model->GetLastReason() + ")");
+    gs->SetDrawOverFilter(all);
     }
 
     std::cout << "Loading a segmentation" << std::endl;

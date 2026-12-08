@@ -352,9 +352,6 @@ protected:
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);
 
-  /** Whether the active label may paint over a voxel of a label (the paint over rule) */
-  bool CanPaintOver(LabelType old_label) const;
-
   /** Called when the active label changes: the selected object is deselected */
   void OnLabelChange();
 
