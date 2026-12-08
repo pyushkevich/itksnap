@@ -16,8 +16,10 @@
 //   7. A manual edit of the selected object becomes a step of its own.
 //   8. A session ended by the server is started again and the state restored.
 //   9. Exclude clicks with nothing selected, and cancelling, change nothing.
-//  10. Loading a segmentation forgets the objects.
-//  11. Without objects (DLSSimpleInteractionModel), the backend applies the
+//  10. A voxel the object gives back gets what it had when the object last
+//      took it, also after manual edits and undo.
+//  11. Loading a segmentation forgets the objects.
+//  12. Without objects (DLSSimpleInteractionModel), the backend applies the
 //      result itself; a drawing is taken back and becomes a prompt
 //      (CaptureLastDrawing); models without restore get the simple model.
 
@@ -510,6 +512,63 @@ int main(int argc, char *argv[])
     choices.answers = { DLSObjectChoiceDelegate::CANCEL };
     check(model->Interact(Click(Vector3i(10, 90, 10))) == Model::CANCELLED && label_count(1) == before,
           "cancelling the question does nothing");
+
+    std::cout << "Giving voxels back" << std::endl;
+    {
+    // Paint one voxel by hand, with its own undo point
+    auto paint_by_hand = [&](const Vector3i &p, LabelType l) {
+      auto *labels = seg->GetModifiableImage();
+      itk::Index<3> idx = to_itkIndex(p);
+      auto *delta = new LabelImageWrapper::UndoManagerDelta();
+      delta->SetRegion(itk::ImageRegion<3>(idx, {{ 1, 1, 1 }}));
+      delta->Encode(l - labels->GetPixel(idx));
+      delta->FinishEncoding();
+      labels->SetPixel(idx, l);
+      seg->StoreUndoPoint("Paint by hand", delta);
+      seg->PixelsModified();
+    };
+    auto stroke_at = [&](const Vector3i &p, bool fg) {
+      Model::Interaction it = Stroke(ref, p, 1);
+      it.foreground = fg;
+      return it;
+    };
+
+    // An object of label 3, next to a voxel W of label 4 that it takes and
+    // gives back
+    Vector3i G(60, 20, 10), W(66, 20, 10);
+    paint_by_hand(W, 4);
+    gs->SetDrawingColorLabel(3);
+    model->Deselect();
+    model->Interact(Click(G));
+    choices.answers.clear();
+    model->Interact(stroke_at(W, true));
+    check(label_at(W) == 3, "an object takes a voxel of label 4");
+    model->Interact(stroke_at(W, false));
+    check(label_at(W) == 4 && id_at(W) == 0, "and gives it back to label 4");
+
+    paint_by_hand(W, 0);
+    model->Interact(stroke_at(W, true));
+    model->Interact(stroke_at(W, false));
+    check(label_at(W) == 0, "erased by hand and taken again, it is given back clear");
+
+    // Undo back to where the object had the voxel from label 4: giving it back
+    // now goes by that step, not by the later ones that were undone
+    for(int i = 0; i < 4; i++)
+      driver->Undo();
+    check(label_at(W) == 3 && model->GetSelectedObject()->k == 2, "after undoing back to the step that took it");
+    model->Interact(stroke_at(W, false));
+    check(label_at(W) == 4, "it is given back to label 4");
+
+    // Undo the step that took it, erase it, and take it again: it is given back
+    // clear
+    driver->Undo();
+    driver->Undo();
+    check(label_at(W) == 4 && model->GetSelectedObject()->k == 1, "after undoing the step that took it");
+    paint_by_hand(W, 0);
+    model->Interact(stroke_at(W, true));
+    model->Interact(stroke_at(W, false));
+    check(label_at(W) == 0, "erased by hand and taken again, it is given back clear");
+    }
 
     std::cout << "Loading a segmentation" << std::endl;
     driver->OpenImage((datadir + "/MRIcrop-seg.gipl.gz").c_str(), LABEL_ROLE, wl);

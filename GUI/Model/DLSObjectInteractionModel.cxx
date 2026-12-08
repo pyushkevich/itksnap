@@ -8,6 +8,7 @@
 #include "PolygonSettingsModel.h"
 #include <itkImageRegionConstIteratorWithIndex.h>
 #include <algorithm>
+#include <tuple>
 
 // ---------------------------------------------------------------- regions
 
@@ -18,8 +19,10 @@ static RegionType Union(const RegionType &a, const RegionType &b)
   return DLSMask::Union(a, b);
 }
 
-// Call f(index, offset) for each voxel of a region, in the order of the
-// iterators (x fastest), with offsets in the image region
+// Call f(index, offset) for each voxel of a region. The voxels are visited in
+// the same order as ITK's region iterators (x fastest), so this can be used
+// alongside iterators over the same region. The offset is the voxel's offset
+// in the full image region, which is how DLSMask numbers voxels
 template <class F>
 static void ForEachVoxel(const RegionType &region, const RegionType &image_region, F f)
 {
@@ -37,7 +40,8 @@ static void ForEachVoxel(const RegionType &region, const RegionType &image_regio
       }
 }
 
-// A piece of a row, [x0, x1), and whether the fill has reached it yet
+// A piece of an image row, from x0 up to (but not including) x1. The flood fill
+// below uses the seen flag to mark the pieces it has already reached
 namespace
 {
 struct RowSegment
@@ -48,8 +52,10 @@ struct RowSegment
 typedef std::vector<RowSegment> RowSegments;
 }
 
-// The pieces of a run-length row whose values pass a test, with touching
-// pieces joined (a row may have two runs of the same value next to each other)
+// Find the pieces of a run-length encoded row whose values pass a test. The
+// row starts at x. Runs that pass the test and touch each other are joined into
+// one piece, since a row can have two runs with the same value next to each
+// other
 template <class TImage, class F>
 static RowSegments RowPieces(const TImage *image, itk::IndexValueType y, itk::IndexValueType z,
                              itk::IndexValueType x, F test)
@@ -69,7 +75,8 @@ static RowSegments RowPieces(const TImage *image, itk::IndexValueType y, itk::In
   return out;
 }
 
-// The pieces that are in both lists (both sorted)
+// The parts of a row that are covered by both lists of pieces. Both lists must
+// be sorted along x
 static RowSegments Intersect(const RowSegments &a, const RowSegments &b)
 {
   RowSegments out;
@@ -86,12 +93,15 @@ static RowSegments Intersect(const RowSegments &a, const RowSegments &b)
   return out;
 }
 
-// The connected region (6-neighborhood) of a label around a seed, among the
-// voxels of no object. A large region (a liver) has millions of voxels but
-// only thousands of runs, so we fill a row piece at a time, reading the runs
-// of the labels and object ids directly rather than voxel by voxel. The seed
-// itself is always in the region, like a flood fill would have it, even if it
-// has an object id (of an object that was forgotten)
+// Find the connected region (6-neighborhood) of a label around a seed voxel,
+// using only voxels that don't belong to any object. This is what a click on a
+// segmentation that wasn't made with the AI brush selects.
+//
+// A large region, like a liver, can have millions of voxels but only thousands
+// of runs, so rather than going voxel by voxel, we fill a piece of a row at a
+// time, reading the runs of the labels and object ids directly. The seed is
+// always included in the region, as it would be in a regular flood fill, even
+// if it has an object id (left over from an object that was forgotten)
 static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
                                const LabelImageWrapper::ObjectIdImageType *ids,
                                const itk::Index<3> &seed, LabelType label)
@@ -100,8 +110,8 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
   itk::IndexValueType x_start = full.GetIndex(0), y0 = full.GetIndex(1), z0 = full.GetIndex(2);
   itk::IndexValueType ny = full.GetSize(1), nz = full.GetSize(2);
 
-  // The pieces of each row the region may take, found when the fill first
-  // gets to the row
+  // The pieces of each row that could be part of the region. A row is only
+  // read when the fill first gets to it
   std::vector<RowSegments> rows(ny * nz);
   std::vector<bool> row_done(ny * nz, false);
   std::vector<size_t> rows_used;
@@ -120,9 +130,9 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
     return rows[r];
   };
 
-  // Start with the piece that has the seed. If the seed has an object id it
-  // is in no piece, so it becomes a piece of its own, joined with the ones it
-  // touches
+  // We start with the piece that contains the seed. If the seed has an object
+  // id, it won't be in any piece, so we make a piece just for it, joined with
+  // any pieces next to it
   size_t r_seed = (seed[1] - y0) + ny * (seed[2] - z0);
   RowSegments &seed_row = get_row(r_seed);
   auto it = std::find_if(seed_row.begin(), seed_row.end(),
@@ -144,8 +154,8 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
     }
   it->seen = true;
 
-  // Then the pieces of the rows above, below, in front and behind that
-  // overlap a piece along x
+  // From each piece reached, the fill spreads to the pieces in the rows above,
+  // below, in front and behind that overlap it along x
   std::vector<std::pair<size_t, size_t>> stack = { { r_seed, (size_t) (it - seed_row.begin()) } };
   while(!stack.empty())
     {
@@ -168,7 +178,8 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
       }
     }
 
-  // The pieces reached, in the order of the image region
+  // The region is made of all the pieces reached. DLSMask needs them added in
+  // order, so the rows are sorted first
   std::sort(rows_used.begin(), rows_used.end());
   DLSMask mask(full);
   for(size_t r : rows_used)
@@ -183,17 +194,47 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
 
 void DLSObject::AddStep(const Step &step)
 {
+  // Steps after k were undone, and can't be redone after a new step
   steps.resize(k);
   steps.push_back(step);
   k++;
   extent = Union(extent, step.owned.GetBoundingBox());
 }
 
+std::pair<LabelType, DLSObject::ObjectIdType> DLSObject::Under(const itk::Index<3> &index, size_t offset) const
+{
+  // We go back through the steps to find the one that took the voxel, i.e.,
+  // the last step that owned the voxel when the step before it didn't. Only
+  // the first k steps are searched, since the others were undone. This is why
+  // we can't just keep one value per voxel for the whole object: after an
+  // undo, that value might come from a step that is no longer in effect
+  for(unsigned int i = k; i > 0; i--)
+    {
+    const DLSMask &before = i > 1 ? steps[i - 2].owned : start;
+    if(!before.Contains(index))
+      {
+      const auto &taken = steps[i - 1].taken;
+      auto it = std::lower_bound(taken.begin(), taken.end(), offset,
+                                 [](const Taken &t, size_t o) { return t.offset < o; });
+      if(it != taken.end() && it->offset == offset)
+        return std::make_pair(it->label, it->id);
+
+      // Not listed, so the step took it from the clear label
+      break;
+      }
+    }
+
+  // Either the step took it from the clear label, or it's a starting voxel
+  return std::make_pair((LabelType) 0, (ObjectIdType) 0);
+}
+
 // ---------------------------------------------------------------- undo
 
 /**
-  The undo payload of a step: the change to the object ids, and the selection
-  before and after the step
+  Each step of an object is stored as an undo point. The label changes go in
+  the undo point's deltas as usual, and this payload carries everything else
+  that has to be put back on undo and redo: the changes to the object ids, and
+  which object was selected (and at which step) before and after the step.
   */
 class DLSObjectPayload : public UndoCommitPayload
 {
@@ -235,14 +276,16 @@ void DLSObjectInteractionModel::SetParentModel(GlobalUIModel *parent)
 {
   Superclass::SetParentModel(parent);
 
-  // The selected object is of the active label; picking another label
-  // deselects it
+  // The selected object always has the active label, so when the user picks
+  // another label, the object is deselected
   AddListener(parent->GetDriver()->GetGlobalState()->GetDrawingColorLabelModel(),
               ValueChangedEvent(), this, &Self::OnLabelChange);
 }
 
 bool DLSObjectInteractionModel::IsActive()
 {
+  // Find the deep learning model of the tool in use, if it's in AI mode, and
+  // check that it's one that we handle
   GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
   std::string model_id;
   if(gs->GetToolbarMode() == PAINTBRUSH_MODE && gs->GetPaintbrushSettings().smart_mode == PAINTBRUSH_DLS)
@@ -256,6 +299,8 @@ bool DLSObjectInteractionModel::IsActive()
 
 void DLSObjectInteractionModel::OnLabelChange()
 {
+  // When undo or redo changes the label, it also selects the right object, so
+  // there is nothing to do here
   if(m_RestoringSelection)
     return;
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
@@ -278,10 +323,11 @@ void DLSObjectInteractionModel::ForgetObjects()
 
 void DLSObjectInteractionModel::CheckObjectsAreCurrent()
 {
-  // The objects belong to a segmentation layer and a time point. If that
-  // changed, or the layer's object ids are gone (the image was replaced), the
-  // objects no longer mean anything. Ids keep counting up, so that new objects
-  // never take the id of voxels left from old ones
+  // The objects belong to one segmentation layer at one time point. If the
+  // user switched to another layer or time point, or the layer's object ids
+  // are gone because its image was replaced, the objects no longer mean
+  // anything and are forgotten. We don't reset m_NextId though, so that a new
+  // object never gets the id of voxels left over from an old one
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   if(!seg)
     {
@@ -290,6 +336,8 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
     return;
     }
 
+  // If no object has taken any voxels yet, there may be no object ids yet
+  // either, and that's fine
   bool stale = seg->GetUniqueId() != m_LayerId || seg->GetTimePointIndex() != m_TimePoint;
   if(!stale && !seg->GetObjectIdImage())
     for(const auto &p : m_Objects)
@@ -304,6 +352,8 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
 
 void DLSObjectInteractionModel::CheckCaches()
 {
+  // The caches are cleared if the labels or the object ids have been modified
+  // since they were filled
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   itk::ModifiedTimeType t = 0;
   if(seg)
@@ -338,7 +388,8 @@ void DLSObjectInteractionModel::RestoreSelection(const SelectionState &state)
     {
     obj->k = std::min(state.k, (unsigned int) obj->steps.size());
 
-    // An object that hadn't started yet is not selected any more
+    // If we went back to before the object's first step, and it didn't start
+    // from a selected region, there is nothing left of it to select
     if(obj->k == 0 && obj->start.IsEmpty())
       obj = nullptr;
     }
@@ -346,8 +397,8 @@ void DLSObjectInteractionModel::RestoreSelection(const SelectionState &state)
   m_Selected = obj;
   m_HoverCacheValid = m_SelectedMaskCacheValid = false;
 
-  // Undoing back to an object of another label makes its label active, since
-  // the selected object is always of the active label
+  // The selected object always has the active label, so if undo goes back to
+  // an object of another label, that label becomes active
   GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
   if(obj && obj->label != gs->GetDrawingColorLabel())
     {
@@ -377,6 +428,8 @@ DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
   RegionType full = labels->GetBufferedRegion();
   DLSMask mask(full);
 
+  // The object's voxels are the ones with its id and its label, and they can
+  // only be found within its extent
   RegionType region = obj->extent;
   if(!ids || !region.Crop(full))
     return mask;
@@ -399,7 +452,8 @@ const DLSMask *DLSObjectInteractionModel::GetSelectedMask()
     return nullptr;
   if(!m_SelectedMaskCacheValid)
     {
-    // An object that has no steps yet is the region it was selected from
+    // Before its first step, an object doesn't own any voxels yet, and what
+    // we show is the region it was selected from
     m_SelectedMaskCache = m_Selected->IsClaimed() ? this->OwnedVoxels(m_Selected) : m_Selected->start;
     m_SelectedMaskCacheValid = true;
     }
@@ -421,20 +475,26 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   if(!full.IsInside(idx))
     return nullptr;
 
+  // Nothing to select on the clear label, or on another label unless any
+  // label will do
   LabelType label = labels->GetPixel(idx);
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
   size_t offset = DLSMask::Offset(full, idx);
   if(label == 0 || (!any_label && label != active))
     return nullptr;
 
+  // The selected object is already selected
   const DLSMask *sel = this->GetSelectedMask();
   if(sel && sel->Contains(offset))
     return nullptr;
 
+  // As the mouse moves within one region, the region found last time is
+  // still the right one
   if(m_HoverCacheValid && m_HoverCache.label == label && m_HoverCache.mask.Contains(offset))
     return &m_HoverCache;
 
-  // An object made by the AI brush is selected whole, even if it is in pieces
+  // An object made with the AI brush is selected as a whole, even if it is in
+  // several pieces
   auto *ids = seg->GetObjectIdImage();
   ObjectIdType id = ids ? ids->GetPixel(idx) : 0;
   auto it_obj = m_Objects.find(id);
@@ -445,8 +505,8 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
     }
   else
     {
-    // Otherwise the connected region of the label (6-neighborhood) among
-    // voxels of no object
+    // Any other voxel selects the connected region of its label, made up of
+    // voxels that don't belong to any object
     m_HoverCache.mask = ConnectedRegion(labels, ids, idx, label);
     m_HoverCache.object_id = 0;
     }
@@ -473,6 +533,8 @@ DLSObject *DLSObjectInteractionModel::NewObject(const DLSMask &start)
 
 void DLSObjectInteractionModel::Select(const Region &region)
 {
+  // A region that is an object selects the object. Any other region becomes
+  // the starting point of a new object
   auto it = m_Objects.find(region.object_id);
   if(region.object_id && it != m_Objects.end() && it->second->label == region.label)
     m_Selected = it->second.get();
@@ -496,7 +558,11 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   itk::Index<3> seed_idx = to_itkIndex(it.point);
   size_t seed = DLSMask::Offset(full, seed_idx);
 
-  // Exclude interactions act on the selected object
+  // The rules here are the ones in the class description. Each one records
+  // its reason in m_LastReason, which helps a lot when debugging.
+  //
+  // Exclude interactions always act on the selected object, and do nothing
+  // if nothing is selected
   if(!it.foreground)
     {
     if(m_Selected)
@@ -506,8 +572,9 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
 
   if(it.type == AbstractDLSBackend::Prompt::POINT)
     {
-    // The pick modifier selects an object of any label, and makes its label
-    // active (like picking a label with Ctrl/Cmd+click)
+    // With the pick modifier, a click selects an object of any label, and its
+    // label becomes active, just like Ctrl/Cmd+click picks a label with the
+    // other tools
     if(it.pick)
       {
       const Region *r = this->GetSelectableAt(it.point, true);
@@ -520,13 +587,17 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
       return m_LastReason = "picked an object of label " + std::to_string(region.label), DONE;
       }
 
+    // A click in the selected object adds to it, and so does any click with
+    // the add modifier (Shift)
     if(in_sel(seed))
       return m_LastReason = "click in the selection", ADD;
     if(it.add && m_Selected)
       return m_LastReason = "add modifier", ADD;
 
-    // A plain click on an object of the active label selects it; inside an
-    // object of another label, it places a point (a tumour in the liver)
+    // A plain click on another object of the active label selects it, without
+    // running the model. A click inside an object of another label doesn't
+    // select it, though. It is a prompt like any other, so that the user can
+    // segment a structure inside another one (e.g., a tumour in the liver)
     if(const Region *r = this->GetSelectableAt(it.point, false))
       {
       Region region = *r;
@@ -537,7 +608,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   else
     {
     // A scribble or lasso that starts on another object of the active label
-    // works on that object
+    // selects that object, and the prompt goes to it
     if(full.IsInside(seed_idx) && labels->GetPixel(seed_idx) == active && !in_sel(seed))
       {
       if(const Region *r = this->GetSelectableAt(it.point, false))
@@ -548,7 +619,8 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
         }
       }
 
-    // Otherwise, see what the stroke touches
+    // Otherwise we check whether the stroke touches the selected object, or
+    // any other voxel of the active label along the way
     bool touches_sel = false;
     itk::Index<3> other;
     bool touches_other = false;
@@ -566,6 +638,10 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
         }
     });
 
+    // A stroke that touches the selected object adds to it. One that runs
+    // into another object of the active label also adds to the selected
+    // object (the result won't take the other object's voxels anyway), or if
+    // nothing is selected, selects the object it ran into and adds to that
     if(touches_sel)
       return m_LastReason = "stroke touches the selection", ADD;
     if(touches_other)
@@ -583,7 +659,9 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
       }
     }
 
-  // It touches no object of the active label
+  // The interaction doesn't touch any object of the active label. With nothing
+  // selected, it starts a new object. Otherwise we can't tell whether the
+  // user means to extend the selected object or start another one, so we ask
   if(!m_Selected)
     return m_LastReason = "touches no object of the active label, nothing selected", NEW;
 
@@ -599,7 +677,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
 
 bool DLSObjectInteractionModel::CanPaintOver(LabelType old_label) const
 {
-  // The same rule as SegmentationUpdateIterator::PaintLabel
+  // This is the same rule that SegmentationUpdateIterator uses when painting
   DrawOverFilter dof = m_Parent->GetDriver()->GetGlobalState()->GetDrawOverFilter();
   return dof.CoverageMode == PAINT_OVER_ALL ||
          (dof.CoverageMode == PAINT_OVER_ONE && old_label == dof.DrawOverLabel) ||
@@ -608,12 +686,17 @@ bool DLSObjectInteractionModel::CanPaintOver(LabelType old_label) const
 
 void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
 {
+  // Nothing to do if the server is still where we left it. The state
+  // generation changes if the server may have lost its state in the meantime
   unsigned long generation = m_Backend->GetStateGeneration();
   if(m_ServerAt.valid && m_ServerAt.id == obj->id && m_ServerAt.k == obj->k &&
      m_ServerAt.generation == generation)
     return;
 
-  // The server's mask at step k, and the prompts that led to it
+  // The server is given the mask it had after step k, along with the prompts
+  // that led to it, so that it can carry on from there exactly as if it had
+  // never left. Manual edits are not prompts, so they are left out, but the
+  // mask includes them
   const DLSMask &mask = obj->k > 0 ? obj->steps[obj->k - 1].server : obj->start;
   std::vector<AbstractDLSBackend::Prompt> prompts;
   for(unsigned int i = 0; i < obj->k; i++)
@@ -629,6 +712,8 @@ void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
     prompts.push_back(p);
     }
 
+  // A brand new object only needs a reset. If restoring fails, we don't know
+  // what the server has, so the state is marked invalid until it succeeds
   m_ServerAt.valid = false;
   if(mask.IsEmpty() && prompts.empty())
     m_Backend->Reset();
@@ -651,11 +736,13 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   m_LastReason.clear();
   m_Cancelled = false;
 
-  // The selected object is of the active label
+  // The selected object should always have the active label, but just in case
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
   if(m_Selected && m_Selected->label != active)
     m_Selected = nullptr;
 
+  // Work out which object the interaction is about. If it was only a
+  // selection, or the user cancelled, we are done
   DLSObject *selected_before = m_Selected;
   Decision d = this->Decide(it);
   if(d == DONE)
@@ -670,15 +757,17 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   SelectionState before;
   if(d == NEW || !m_Selected)
     {
-    // The undo state is the one before the new object, so that undo
-    // selects again what was selected then
+    // We remember the selection from before the new object, so that undoing
+    // the new object's first step selects whatever was selected then
     before = this->CurrentSelection();
     obj = m_Selected = this->NewObject(DLSMask());
     }
   else
     {
-    // A manual edit (or another object) may have changed the object since
-    // its last step: that becomes a step of its own, so the model sees it
+    // The object may have changed since its last step, e.g., the user erased
+    // some of it with the regular paintbrush, or another object took some of
+    // its voxels. If so, the change is recorded as a step of its own, so that
+    // the server is told about it before the prompt
     obj = m_Selected;
     if(obj->IsClaimed() && obj->k > 0)
       {
@@ -709,8 +798,11 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
   prompt.mask = it.mask;
   prompt.foreground = it.foreground;
 
-  // The server may have ended our session (it keeps only a few): then the
-  // backend starts a new one, and we put the object's state back and try again
+  // The server only keeps a few sessions, and may have ended ours if it hasn't
+  // been used for a while. If that happens, the backend starts a new session,
+  // and we restore the object's state in it and try once more. While the
+  // prompt runs, we can't be sure what state the server is in, so the server
+  // state is marked invalid until the result is in
   DLSMask result;
   for(int attempt = 0; ; attempt++)
     {
@@ -730,6 +822,8 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
       }
     }
 
+  // The prompt goes into the object's history, so that it can be sent again
+  // when the server's state is restored. A click doesn't need its mask
   DLSObject::Step step;
   step.has_prompt = true;
   step.prompt.type = it.type;
@@ -743,6 +837,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
                                                                        : "Deep learning lasso interaction";
   size_t changed = this->ApplyResult(obj, result, step, name, before);
 
+  // The server is now at the object's new step
   m_ServerAt.valid = true;
   m_ServerAt.id = obj->id;
   m_ServerAt.k = obj->k;
@@ -765,12 +860,15 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   step.server = result;
   bool claimed = obj->IsClaimed();
 
-  // Only the region of the result and of the object can change
+  // Voxels can only change where the result has voxels, or where the object
+  // has or may have had voxels, so we only need to look at that region
   RegionType region = Union(step.server.GetBoundingBox(), obj->extent);
   region = Union(region, obj->start.GetBoundingBox());
   if(!region.Crop(full))
     region = RegionType(full.GetIndex(), {{ 0, 0, 0 }});
 
+  // The changes to the labels and the object ids are encoded for undo as we
+  // go, and we also collect the voxels the object owns after this step
   auto *label_delta = new LabelImageWrapper::UndoManagerDelta();
   auto *id_delta = new LabelImageWrapper::ObjectIdDelta();
   label_delta->SetRegion(region);
@@ -778,7 +876,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   DLSMask owned(full);
   size_t changed = 0;
 
-  // The result is read a row of the region at a time
+  // The result is unpacked one row of the region at a time
   std::vector<unsigned char> res(region.GetSize(0));
 
   if(region.GetNumberOfPixels() > 0)
@@ -793,8 +891,9 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
       LabelType nl = l;
       ObjectIdType no = o;
 
-      // The object's voxels, including the region it was selected from, which
-      // it takes with its first step
+      // Is this one of the object's voxels? Before the first step, the
+      // region the object was selected from counts too, and those voxels are
+      // given the object's id now
       bool mine = (o == obj->id && l == obj->label) ||
                   (!claimed && o == 0 && l == obj->label && obj->start.Contains(offset));
       if(mine)
@@ -802,22 +901,25 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
 
       if(res[idx[0] - region.GetIndex(0)])
         {
-        // Add the voxel, unless it has the label already (it belongs to
-        // another object, and objects never merge) or may not be painted over
+        // The result includes this voxel, so the object takes it, unless the
+        // voxel already has the object's label or the paint over rule protects
+        // it. A voxel with the object's label that isn't the object's own
+        // belongs to another object, and we never want objects to merge
         if(!mine && l != obj->label && this->CanPaintOver(l))
           {
+          // The step remembers what the voxel had, so that it can be given
+          // back later if the object lets go of it
           if(l || o)
-            obj->under[offset] = std::make_pair(l, o);
+            step.taken.push_back({ offset, l, o });
           nl = obj->label;
           no = obj->id;
           }
         }
       else if(mine)
         {
-        // Give the voxel back to what it was before the object took it
-        auto u = obj->under.find(offset);
-        nl = u == obj->under.end() ? 0 : u->second.first;
-        no = u == obj->under.end() ? 0 : u->second.second;
+        // The result no longer includes this voxel of the object, so it is
+        // given back to whatever it had when the object took it
+        std::tie(nl, no) = obj->Under(idx, offset);
         }
 
       label_delta->Encode(nl - l);
@@ -841,12 +943,15 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   step.owned = owned;
   obj->AddStep(step);
 
+  // The undo point holds the label changes, and its payload holds the object
+  // id changes and the selection before and after the step
   SelectionState after;
   after.id = obj->id;
   after.k = obj->k;
   auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before, after);
   seg->StoreUndoPoint(undo_name, label_delta, payload);
 
+  // Let everyone know the segmentation changed
   seg->PixelsModified();
   ids->Modified();
   m_HoverCacheValid = m_SelectedMaskCacheValid = false;

@@ -6,21 +6,33 @@
 #include "RLEImage.h"
 #include <map>
 #include <memory>
-#include <unordered_map>
+#include <vector>
 
 class DLSObjectInteractionModel;
 
 /**
-  An object made with the AI brush: what the deep learning model builds
-  between two resets. It owns the voxels whose object id is its id (while
-  they have its label), and keeps its history, so that the server can be put
-  back to any of its states.
+  An object made with the AI brush or lasso. The deep learning model works on
+  one object at a time, and an object is whatever the model builds up from the
+  user's prompts until it is reset to work on something else (e.g., a single
+  lesion).
+
+  Each voxel of the segmentation has an object id (see
+  LabelImageWrapper::GetObjectIdImage), and the object owns the voxels that
+  have its id, as long as they also still have its label. So if some other
+  tool paints over the object's voxels with another label, they simply stop
+  belonging to the object, and the other tools don't need to know about
+  objects at all.
+
+  The object also keeps its whole history, i.e., the prompts the user made and
+  the server's mask after each one. This is what lets us put the server back
+  to any earlier state of the object after undo and redo, without asking the
+  server to keep track of that itself.
   */
 struct DLSObject
 {
   typedef LabelImageWrapper::ObjectIdType ObjectIdType;
 
-  /** A prompt as it is kept in the history */
+  /** A prompt (click, scribble or lasso) as it is kept in the history */
   struct Prompt
   {
     AbstractDLSBackend::Prompt::Type type = AbstractDLSBackend::Prompt::POINT;
@@ -29,52 +41,101 @@ struct DLSObject
     bool foreground = true;
   };
 
-  /** A step: a prompt (or a manual edit), the server's mask after it, and
-      the voxels the object owned after it */
-  struct Step
+  /**
+    A voxel that a step took over from another label or another object,
+    along with the label and object id it had before. We need this so that if
+    the object later lets go of the voxel, it can be given back to whoever had
+    it before.
+    */
+  struct Taken
   {
-    bool has_prompt = false;
-    Prompt prompt;
-    DLSMask server, owned;
+    size_t offset;
+    LabelType label;
+    ObjectIdType id;
   };
 
+  /**
+    A step in the object's history. Most steps are prompts sent to the server,
+    but a step can also be a manual edit: if the user changes the object with
+    some other tool between two prompts, the change is recorded as a step of
+    its own, so that the server is told about it (see DoInteract).
+    */
+  struct Step
+  {
+    // Whether the step was a prompt (false for a manual edit), and the prompt
+    bool has_prompt = false;
+    Prompt prompt;
+
+    // The server's mask after this step, which is what we send back to the
+    // server to restore its state, and the voxels the object owned after this
+    // step. The two are usually almost the same, but not always, because the
+    // object can't take voxels that belong to other objects, or that the
+    // paint over rule protects
+    DLSMask server, owned;
+
+    // The voxels this step took that weren't clear, sorted by their offset.
+    // Voxels taken from the clear label are not listed, since there is
+    // nothing to remember about them
+    std::vector<Taken> taken;
+  };
+
+  // The object's id, its label, and the segmentation layer and time point it
+  // belongs to
   ObjectIdType id = 0;
   LabelType label = 0;
   unsigned long layer_id = 0;
   unsigned int time_point = 0;
 
-  // The voxels the object started from (a selected region), maybe none.
-  // They are given the object's id with the first step, so that undoing that
-  // step takes it away again
+  // The voxels the object started from, which may be empty. When the user
+  // selects a region of a segmentation that was not made with the AI brush
+  // (e.g., one that was loaded from disk), the region becomes the starting
+  // point of a new object. The voxels are only given the object's id with the
+  // first step, so that undoing that step returns them to the way they were
   DLSMask start;
 
-  // The steps; those after k are there for redo
+  // The steps in the object's history. Only the first k steps are in effect.
+  // After an undo, k goes down and the remaining steps are kept so that they
+  // can be redone
   std::vector<Step> steps;
   unsigned int k = 0;
 
-  // What each voxel the object took was before, by offset (not there: the
-  // clear label and no object). Entries are kept, so they stay right through
-  // undo and redo
-  std::unordered_map<size_t, std::pair<LabelType, ObjectIdType>> under;
-
-  // The region where the object's voxels can be
+  // A region that includes every voxel the object has ever owned, so that we
+  // don't have to search the whole image to find its voxels
   itk::ImageRegion<3> extent;
 
-  /** The voxels the object should own now, by its history */
+  /** The voxels the object should own now, according to its history */
   const DLSMask &Expected() const { return k > 0 ? steps[k - 1].owned : start; }
 
-  /** Add a step after step k, dropping the steps that could have been redone */
+  /**
+    Add a step after the first k steps. Any steps after k that could have been
+    redone are dropped, like the redo history in an editor
+    */
   void AddStep(const Step &step);
 
-  /** Whether the starting voxels have the object's id (or there are none) */
+  /**
+    Whether the object's starting voxels have been given its id. This happens
+    with the first step, and is also true when there are no starting voxels.
+    */
   bool IsClaimed() const { return k > 0 || start.IsEmpty(); }
+
+  /**
+    The label and object id that a voxel owned by this object had before the
+    object took it. This is used to give the voxel back when the object lets go
+    of it. The value comes from the last of the first k steps that took the
+    voxel, so steps that were undone don't matter. If that step took the voxel
+    from the clear label, or the voxel is one of the starting voxels, the
+    answer is the clear label and no object.
+    */
+  std::pair<LabelType, ObjectIdType> Under(const itk::Index<3> &index, size_t offset) const;
 };
 
 /**
-  Asks the user whether an include interaction that touches no object adds
-  to the selected object or starts a new one. Implemented in Qt as a popup
-  next to where the interaction was made (its point, in the slice view given
-  by its axis)
+  When the user makes a prompt that doesn't touch any object of the active
+  label while an object is selected, we can't tell whether the prompt is meant
+  to extend the selected object or start a new one, so we ask. This delegate
+  does the asking, so that the model doesn't need to know about the GUI. In Qt
+  it is a small popup next to where the prompt was made, i.e., next to the
+  interaction's point in the slice view given by its axis.
   */
 class DLSObjectChoiceDelegate
 {
@@ -86,30 +147,46 @@ public:
 };
 
 /**
-  The AI brush's interactions with objects (#217). The deep learning model
-  segments one object at a time; this model decides which object each click,
-  scribble or lasso is about, keeps the objects and their history, applies
-  the model's results so that they only change their own object, and keeps
-  the server in step with the client, through undo and redo too.
+  This model lets the AI brush and AI lasso work on one object at a time
+  (#217). Before this, every result from the deep learning model replaced the
+  whole active label, so segmenting a second lesion with the same label could
+  change or erase the first one.
 
-  - A click on an object of the active label selects it; a click with the
-    pick modifier (Ctrl/Cmd) selects an object of any label and makes its
-    label active. Selecting doesn't run the model.
-  - An include interaction that touches the selected object adds to it. A
-    scribble or lasso that starts on another object of the active label
-    selects that object and extends it. One that touches no object of the
-    active label starts a new object, or if an object is selected, asks
-    whether to add to it or start a new one (the add modifier, Shift, adds
-    without asking). Exclude interactions act on the selected object.
-  - A result only changes its own object's voxels: it adds the voxels it may
-    paint (by the paint over rule) except those that already have its label
-    (so objects never merge), and gives back the ones it drops.
-  - Before each interaction, a manual edit of the selected object becomes a
-    step of its own, and the server is put back to the object's state if it
-    doesn't have it (AbstractDLSBackend::RestoreState).
-  - Each step's undo point has a payload with the object id changes and the
-    selection before and after, so undo and redo bring back the selected
-    object at its step (and its label).
+  The drawing tools turn each click, scribble or lasso into an Interaction and
+  pass it to Interact(). The model then decides which object the interaction
+  is about, sends the prompt to the server, and applies the result to that
+  object only. It is used for 3D models that can restore their state (see
+  GlobalUIModel::GetDLSInteractionModel), and DLSSimpleInteractionModel is
+  used for the rest.
+
+  How an interaction is matched to an object:
+
+  - A click on an object of the active label selects that object, without
+    running the model. With the pick modifier (Ctrl/Cmd), a click selects an
+    object of any label, and its label becomes the active label.
+  - A click, scribble or lasso that touches the selected object adds to it.
+  - A scribble or lasso that starts on another object of the active label
+    selects that object, and the prompt goes to it.
+  - A prompt that doesn't touch any object of the active label starts a new
+    object if nothing is selected. If an object is selected, the user is asked
+    whether to add to it or start a new one (see DLSObjectChoiceDelegate),
+    unless the add modifier (Shift) is held, in which case we just add.
+  - Exclude prompts (right click) always act on the selected object.
+
+  When a result comes back from the server, it only changes the object's own
+  voxels. The object takes the voxels in the result that it is allowed to
+  paint (by the paint over rule), except those that already have its label,
+  since they belong to another object and we don't want objects to merge. The
+  voxels it no longer has in the result are given back to whatever had them
+  before.
+
+  The server only knows about the object it is working on now. When the user
+  goes back to another object, or undoes a step, the server is put back in
+  the right state before the next prompt (AbstractDLSBackend::RestoreState).
+  Each step is stored as an undo point whose payload holds the changes to the
+  object ids and the selection before and after the step, so undo and redo
+  bring back the objects and the selected object (and its label) along with
+  the segmentation.
   */
 class DLSObjectInteractionModel : public DLSInteractionModel
 {
@@ -124,56 +201,80 @@ public:
 
   void SetParentModel(GlobalUIModel *parent) override;
 
+  /** The delegate that asks the user whether to add or start a new object */
   irisGetSetMacro(ChoiceDelegate, DLSObjectChoiceDelegate *)
 
   bool UsesObjects() const override { return true; }
 
   /**
-    Whether a drawing tool works with the objects now: the AI brush, or the
-    AI lasso, with a model that uses objects. The selected object is only
-    shown then
+    Whether the user is working with objects right now, i.e., the AI brush or
+    the AI lasso is in use with a deep learning model that supports objects.
+    The selected object is only shown when this is true.
     */
   bool IsActive();
 
-  /** Why the last interaction did what it did (for logs and tests) */
+  /**
+    A short explanation of why the last interaction did what it did, e.g.,
+    "stroke touches the selection". This is printed in logs and checked by the
+    tests.
+    */
   irisGetMacro(LastReason, std::string)
 
-  /** The selected object, or nullptr */
+  /** The selected object, or nullptr if nothing is selected */
   DLSObject *GetSelectedObject() const { return m_Selected; }
 
-  /** Deselect (Esc) */
+  /** Deselect the selected object (Esc) */
   void Deselect() override;
 
-  /** The voxels of the selected object, or nullptr */
+  /**
+    The voxels of the selected object, or nullptr if nothing is selected. The
+    result is cached until the segmentation changes, since it is used every
+    time the slice views are drawn.
+    */
   const DLSMask *GetSelectedMask();
 
-  /** A region that a click would select */
+  /** A part of the segmentation that a click would select */
   struct Region
   {
     DLSMask mask;
     LabelType label = 0;
-    ObjectIdType object_id = 0;  // 0: a connected region not made by the AI brush
+
+    // The object, or 0 for a connected region that wasn't made with the AI
+    // brush (e.g., part of a segmentation loaded from disk)
+    ObjectIdType object_id = 0;
   };
 
   /**
-    What a click at a voxel would select: the object made by the AI brush
-    there (all of it), or the connected region of its label among voxels of no
-    object; nullptr on the clear label, the selected object, or (unless
-    any_label) another label than the active one
+    What a click at a voxel would select. If the voxel belongs to an object
+    made with the AI brush, that's the whole object, even if it's in several
+    pieces. Otherwise it's the connected region of the voxel's label, made up
+    of voxels that don't belong to any object. Returns nullptr if the voxel is
+    clear, belongs to the selected object, or (unless any_label is set) has a
+    label other than the active one.
+
+    This is called for hover highlighting as the mouse moves, so the last
+    region found is cached, and calls for voxels in the same region are cheap.
     */
   const Region *GetSelectableAt(const Vector3i &voxel, bool any_label);
 
-  /** Forget all objects (e.g., when the segmentation is replaced) */
+  /** Forget all objects, e.g., when the segmentation is replaced */
   void ForgetObjects();
 
-  /** The selection, as the undo payloads keep it */
+  /**
+    The selection as the undo payloads remember it: the selected object (0 for
+    none) and how many of its steps were in effect
+    */
   struct SelectionState
   {
     ObjectIdType id = 0;
     unsigned int k = 0;
   };
 
-  /** Called by the undo payloads */
+  /**
+    Called by the undo payloads to put back the selection after an undo or a
+    redo. If the object has a different label than the active one, its label
+    becomes active.
+    */
   void RestoreSelection(const SelectionState &state);
 
 protected:
@@ -182,38 +283,73 @@ protected:
 
   Outcome DoInteract(const Interaction &it) override;
 
+  /**
+    What to do with an interaction: add to the selected object, start a new
+    object, or nothing more (e.g., the click only selected an object, or the
+    user cancelled). Decide() works this out using the rules in the class
+    description, and may change the selection or ask the user along the way.
+    */
   enum Decision { ADD, NEW, DONE };
   Decision Decide(const Interaction &it);
+
+  /** Select a region: its object, or a new object that starts from it */
   void Select(const Region &region);
+
+  /** Create an object of the active label, starting from some voxels */
   DLSObject *NewObject(const DLSMask &start);
+
+  /** The selection now, as the undo payloads keep it */
   SelectionState CurrentSelection() const;
+
+  /**
+    Forget the objects if they no longer match the segmentation, i.e., the
+    selected segmentation layer or time point changed, or its image was
+    replaced
+    */
   void CheckObjectsAreCurrent();
 
-  // The voxels an object owns now, found within its extent
+  /** The voxels an object owns now, found by searching within its extent */
   DLSMask OwnedVoxels(const DLSObject *obj);
 
-  // Put the server in the object's state, if it isn't
+  /**
+    Make sure the server is working on the object at its current step. If it
+    isn't (another object was worked on since, a step was undone, or the
+    server lost its session), the server's state is restored from the
+    object's history.
+    */
   void SyncServer(DLSObject *obj);
 
-  // Run the prompt and apply the result; returns the voxels changed
+  /**
+    Send the interaction's prompt to the server for an object and apply the
+    result. Returns the number of voxels whose label changed.
+    */
   size_t RunPrompt(DLSObject *obj, const Interaction &it, const SelectionState &before);
 
-  // Apply the server's mask to the object, and store the undo point
+  /**
+    Apply the server's mask to an object, add a step to its history, and store
+    the undo point. Returns the number of voxels whose label changed.
+    */
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);
 
-  // Whether the active label may paint over a label (the paint over rule)
+  /** Whether the active label may paint over a voxel of a label (the paint over rule) */
   bool CanPaintOver(LabelType old_label) const;
 
+  /** Called when the active label changes: the selected object is deselected */
   void OnLabelChange();
 
   DLSObjectChoiceDelegate *m_ChoiceDelegate = nullptr;
 
+  // All the objects, by id, and the one that is selected. Ids are never
+  // reused, so that a new object never gets the id of voxels left over from
+  // an old one
   std::map<ObjectIdType, std::unique_ptr<DLSObject>> m_Objects;
   DLSObject *m_Selected = nullptr;
   ObjectIdType m_NextId = 1;
 
-  // What the server holds: an object at a step, as of a state generation
+  // What we think the server is working on: an object at a step. The server's
+  // state generation is stored too, since it changes when the server may have
+  // lost the state (e.g., a new session), and then we need to restore it
   struct ServerState
   {
     bool valid = false;
@@ -222,11 +358,13 @@ protected:
     unsigned long generation = 0;
   } m_ServerAt;
 
-  // The layer and time point the objects belong to
+  // The segmentation layer and time point the objects belong to
   unsigned long m_LayerId = 0;
   unsigned int m_TimePoint = 0;
 
-  // Caches for the display, valid while the segmentation hasn't changed
+  // Cached results of GetSelectableAt and GetSelectedMask, which the display
+  // asks for all the time. They are cleared whenever the segmentation or the
+  // object ids change (see CheckCaches)
   Region m_HoverCache;
   bool m_HoverCacheValid = false;
   DLSMask m_SelectedMaskCache;
@@ -236,10 +374,12 @@ protected:
 
   std::string m_LastReason;
 
-  // The user cancelled the add-or-new question
+  // Set when the user cancelled the add-or-new question
   bool m_Cancelled = false;
 
-  // Undo is putting back the selection, and with it the active label
+  // Set while undo or redo is putting back the selection. Putting back the
+  // selection may change the active label, and we don't want that to
+  // deselect the object (see OnLabelChange)
   bool m_RestoringSelection = false;
 };
 
