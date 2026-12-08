@@ -617,14 +617,24 @@ int main(int argc, char *argv[])
     }
 
     std::cout << "Loading a segmentation" << std::endl;
+    // The views hear about the new segmentation when it is loaded. Forgetting
+    // the objects happens later, when the views ask what to draw, and must not
+    // fire events then
+    int n_selection_events = 0;
+    model->AddObserver(Model::SelectionChangeEvent(), [&](const itk::EventObject &) { n_selection_events++; });
+    check(model->GetSelectedObject() != nullptr, "before loading, an object is selected");
     driver->OpenImage((datadir + "/MRIcrop-seg.gipl.gz").c_str(), LABEL_ROLE, wl);
+    check(n_selection_events > 0, "loading a segmentation tells the views the selection may have changed");
     seg = driver->GetSelectedSegmentationLayer();
     Vector3i labeled(-1, -1, -1);
     itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itl(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
     for(; !itl.IsAtEnd() && labeled[0] < 0; ++itl)
       if(itl.Get())
         labeled = Vector3i(itl.GetIndex()[0], itl.GetIndex()[1], itl.GetIndex()[2]);
+    n_selection_events = 0;
+    model->GetSelectedMask();
     const Model::Region *r = model->GetSelectableAt(labeled, true);
+    check(n_selection_events == 0, "asking what to draw fires no events, though it forgets the objects");
     check(selected_id() == 0 && r && r->object_id == 0 && r->mask.GetCount() > 0,
           "after loading, the objects are forgotten, and its labels select as regions (" +
             std::to_string(r ? r->mask.GetCount() : 0) + " voxels)");

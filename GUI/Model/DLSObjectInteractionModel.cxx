@@ -274,24 +274,35 @@ void DLSObjectInteractionModel::SetParentModel(GlobalUIModel *parent)
 {
   Superclass::SetParentModel(parent);
 
-  // The selected object always has the active label, so when the user picks
-  // another label, the object is deselected
-  AddListener(parent->GetDriver()->GetGlobalState()->GetDrawingColorLabelModel(),
-              ValueChangedEvent(), this, &Self::OnLabelChange);
+  // The objects belong to the selected segmentation layer and time point, and
+  // the selected object always has the active label. When the layers, the
+  // segmentation (including which layer is selected), the time point or the
+  // active label change, the views are told that the selection may have
+  // changed, and the event goes in the event bucket. The next time the model
+  // is updated, OnUpdate() checks what still holds
+  IRISApplication *driver = parent->GetDriver();
+  Rebroadcast(driver, LayerChangeEvent(), SelectionChangeEvent());
+  Rebroadcast(driver, SegmentationChangeEvent(), SelectionChangeEvent());
+  Rebroadcast(driver, CursorTimePointUpdateEvent(), SelectionChangeEvent());
+  Rebroadcast(driver->GetGlobalState()->GetDrawingColorLabelModel(), ValueChangedEvent(),
+              SelectionChangeEvent());
 }
 
-void DLSObjectInteractionModel::OnLabelChange()
+void DLSObjectInteractionModel::OnUpdate()
 {
-  // When undo or redo changes the label, it also selects the right object, so
-  // there is nothing to do here
-  if(m_RestoringSelection)
-    return;
+  // The events that brought us here were already passed on to the views as
+  // SelectionChangeEvent, so nothing here fires events. This matters, since
+  // the model is updated when the views draw the selection
+  this->CheckObjectsAreCurrent();
+
+  // The selected object always has the active label, so if the user picked
+  // another label, the object is deselected. Undo and redo change the label
+  // to that of the object they select, so the two still match then
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
   if(m_Selected && m_Selected->label != active)
     {
     m_Selected = nullptr;
     m_SelectedMaskCacheValid = false;
-    this->InvokeEvent(SelectionChangeEvent());
     }
 }
 
@@ -301,36 +312,32 @@ void DLSObjectInteractionModel::ForgetObjects()
   m_Selected = nullptr;
   m_ServerAt.valid = false;
   m_HoverCacheValid = m_SelectedMaskCacheValid = false;
-  this->InvokeEvent(SelectionChangeEvent());
 }
 
 void DLSObjectInteractionModel::CheckObjectsAreCurrent()
 {
-  // The objects belong to one segmentation layer at one time point. If the
-  // user switched to another layer or time point, or the layer's object ids
-  // are gone because its image was replaced, the objects no longer mean
-  // anything and are forgotten. We don't reset m_NextId though, so that a new
-  // object never gets the id of voxels left over from an old one
-  LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
-  if(!seg)
-    {
-    if(!m_Objects.empty())
-      this->ForgetObjects();
+  // The objects belong to one segmentation layer at one time point (all of
+  // them to the same one, since the others are forgotten). If the user
+  // switched to another layer or time point, or the layer's object ids are
+  // gone because its image was replaced, the objects no longer mean anything
+  // and are forgotten. We don't reset m_NextId though, so that a new object
+  // never gets the id of voxels left over from an old one
+  if(m_Objects.empty())
     return;
-    }
+
+  LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
+  const DLSObject *any = m_Objects.begin()->second.get();
+  bool stale = !seg || seg->GetUniqueId() != any->layer_id || seg->GetTimePointIndex() != any->time_point;
 
   // If no object has taken any voxels yet, there may be no object ids yet
   // either, and that's fine
-  bool stale = seg->GetUniqueId() != m_LayerId || seg->GetTimePointIndex() != m_TimePoint;
   if(!stale && !seg->GetObjectIdImage())
     for(const auto &p : m_Objects)
       if(p.second->IsClaimed() && p.second->k > 0)
         stale = true;
 
-  if(stale && !m_Objects.empty())
+  if(stale)
     this->ForgetObjects();
-  m_LayerId = seg->GetUniqueId();
-  m_TimePoint = seg->GetTimePointIndex();
 }
 
 void DLSObjectInteractionModel::CheckCaches()
@@ -385,11 +392,7 @@ void DLSObjectInteractionModel::RestoreSelection(const SelectionState &state)
   // an object of another label, that label becomes active
   GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
   if(obj && obj->label != gs->GetDrawingColorLabel())
-    {
-    m_RestoringSelection = true;
     gs->SetDrawingColorLabel(obj->label);
-    m_RestoringSelection = false;
-    }
 
   this->InvokeEvent(SelectionChangeEvent());
 }
@@ -456,8 +459,15 @@ DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
   return mask;
 }
 
+DLSObject *DLSObjectInteractionModel::GetSelectedObject()
+{
+  this->Update();
+  return m_Selected;
+}
+
 const DLSMask *DLSObjectInteractionModel::GetSelectedMask()
 {
+  this->Update();
   this->CheckCaches();
   if(!m_Selected)
     return nullptr;
@@ -474,7 +484,7 @@ const DLSMask *DLSObjectInteractionModel::GetSelectedMask()
 const DLSObjectInteractionModel::Region *
 DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label)
 {
-  this->CheckObjectsAreCurrent();
+  this->Update();
   this->CheckCaches();
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   if(!seg)
@@ -569,12 +579,16 @@ DLSObject *DLSObjectInteractionModel::NewObject(const DLSMask &start)
 void DLSObjectInteractionModel::Select(const Region &region)
 {
   // A region that is an object selects the object. Any other region becomes
-  // the starting point of a new object
+  // the starting point of a new object. The old selection is let go of
+  // first, so that if it was never worked on, NewObject drops it
   auto it = m_Objects.find(region.object_id);
   if(region.object_id && it != m_Objects.end() && it->second->label == region.label)
     m_Selected = it->second.get();
   else
+    {
+    m_Selected = nullptr;
     m_Selected = this->NewObject(region.mask);
+    }
 
   m_SelectedMaskCacheValid = false;
   this->InvokeEvent(SelectionChangeEvent());
@@ -738,14 +752,10 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   if(!seg)
     throw IRISException("There is no segmentation for the AI brush to work on");
 
-  this->CheckObjectsAreCurrent();
+  // Catch up with any changes upstream (see OnUpdate)
+  this->Update();
   m_LastReason.clear();
   m_Cancelled = false;
-
-  // The selected object should always have the active label, but just in case
-  LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
-  if(m_Selected && m_Selected->label != active)
-    m_Selected = nullptr;
 
   // Work out which object the interaction is about. If it was only a
   // selection, or the user cancelled, we are done

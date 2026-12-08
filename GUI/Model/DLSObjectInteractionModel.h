@@ -211,8 +211,13 @@ public:
     */
   irisGetMacro(LastReason, std::string)
 
-  /** The selected object, or nullptr if nothing is selected */
-  DLSObject *GetSelectedObject() const { return m_Selected; }
+  /**
+    The selected object, or nullptr if nothing is selected. Like the other
+    getters below, this first updates the model, so that the selection is
+    current (e.g., an object of another label than the active one is no longer
+    selected)
+    */
+  DLSObject *GetSelectedObject();
 
   /** The object with an id, or nullptr if there is no such object (any more) */
   const DLSObject *GetObject(ObjectIdType id) const;
@@ -261,9 +266,6 @@ public:
     region found is cached, and calls for voxels in the same region are cheap.
     */
   const Region *GetSelectableAt(const Vector3i &voxel, bool any_label);
-
-  /** Forget all objects, e.g., when the segmentation is replaced */
-  void ForgetObjects();
 
   /**
     The selection as the undo payloads remember it: the selected object (0 for
@@ -322,11 +324,22 @@ protected:
   SelectionState CurrentSelection() const;
 
   /**
+    Catch up with changes upstream, which were recorded in the event bucket:
+    forget the objects if they no longer match the segmentation, and deselect
+    the selected object if it no longer has the active label. This is called
+    by Update(), which the public methods call first, and fires no events
+    */
+  void OnUpdate() override;
+
+  /**
     Forget the objects if they no longer match the segmentation, i.e., the
     selected segmentation layer or time point changed, or its image was
     replaced
     */
   void CheckObjectsAreCurrent();
+
+  /** Forget all the objects, without firing events */
+  void ForgetObjects();
 
   /** The voxels an object owns now, found by searching within its extent */
   DLSMask OwnedVoxels(const DLSObject *obj);
@@ -352,9 +365,6 @@ protected:
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);
 
-  /** Called when the active label changes: the selected object is deselected */
-  void OnLabelChange();
-
   DLSObjectChoiceDelegate *m_ChoiceDelegate = nullptr;
 
   // All the objects, by id, and the one that is selected. Ids are never
@@ -375,10 +385,6 @@ protected:
     unsigned long generation = 0;
   } m_ServerAt;
 
-  // The segmentation layer and time point the objects belong to
-  unsigned long m_LayerId = 0;
-  unsigned int m_TimePoint = 0;
-
   // Cached results of GetSelectableAt and GetSelectedMask, which the display
   // asks for all the time. They are cleared whenever the segmentation or the
   // object ids change (see CheckCaches)
@@ -393,11 +399,6 @@ protected:
 
   // Set when the user cancelled the add-or-new question
   bool m_Cancelled = false;
-
-  // Set while undo or redo is putting back the selection. Putting back the
-  // selection may change the active label, and we don't want that to
-  // deselect the object (see OnLabelChange)
-  bool m_RestoringSelection = false;
 };
 
 #endif // DLSOBJECTINTERACTIONMODEL_H
