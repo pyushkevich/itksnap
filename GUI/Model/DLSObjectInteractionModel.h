@@ -103,6 +103,11 @@ struct DLSObject
   // don't have to search the whole image to find its voxels
   itk::ImageRegion<3> extent;
 
+  // Copies of this handle are kept by the undo history wherever it refers to
+  // the object (see SelectionState). As long as there are copies, undo or redo
+  // may select the object again, so it is kept even if it owns no voxels
+  std::shared_ptr<int> undo_handle = std::make_shared<int>(0);
+
   /** The voxels the object should own now, according to its history */
   const DLSMask &Expected() const { return k > 0 ? steps[k - 1].owned : start; }
 
@@ -223,6 +228,9 @@ public:
   /** The selected object, or nullptr if nothing is selected */
   DLSObject *GetSelectedObject() const { return m_Selected; }
 
+  /** The object with an id, or nullptr if there is no such object (any more) */
+  const DLSObject *GetObject(ObjectIdType id) const;
+
   /** Deselect the selected object (Esc) */
   void Deselect() override;
 
@@ -262,12 +270,15 @@ public:
 
   /**
     The selection as the undo payloads remember it: the selected object (0 for
-    none) and how many of its steps were in effect
+    none) and how many of its steps were in effect. It also holds a copy of
+    the object's undo handle, so that the object isn't dropped while the undo
+    history can still select it
     */
   struct SelectionState
   {
     ObjectIdType id = 0;
     unsigned int k = 0;
+    std::shared_ptr<int> handle;
   };
 
   /**
@@ -295,8 +306,20 @@ protected:
   /** Select a region: its object, or a new object that starts from it */
   void Select(const Region &region);
 
-  /** Create an object of the active label, starting from some voxels */
+  /**
+    Create an object of the active label, starting from some voxels. Objects
+    that are of no more use are dropped first (see DropUnusedObjects)
+    */
   DLSObject *NewObject(const DLSMask &start);
+
+  /**
+    Drop the objects that are of no more use: objects that own no voxels
+    (none of their steps are in effect), aren't selected, and that the undo
+    history doesn't refer to. Most of these come from clicking on regions
+    that were never worked on. Objects that own voxels are never dropped,
+    since their ids are in the object id image
+    */
+  void DropUnusedObjects();
 
   /** The selection now, as the undo payloads keep it */
   SelectionState CurrentSelection() const;

@@ -376,6 +376,7 @@ DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::CurrentSele
     {
     state.id = m_Selected->id;
     state.k = m_Selected->k;
+    state.handle = m_Selected->undo_handle;
     }
   return state;
 }
@@ -516,8 +517,32 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   return &m_HoverCache;
 }
 
+const DLSObject *DLSObjectInteractionModel::GetObject(ObjectIdType id) const
+{
+  auto it = m_Objects.find(id);
+  return it == m_Objects.end() ? nullptr : it->second.get();
+}
+
+void DLSObjectInteractionModel::DropUnusedObjects()
+{
+  // The undo history holds copies of an object's handle, so an object whose
+  // handle has no other copies can't be selected by undo or redo
+  for(auto it = m_Objects.begin(); it != m_Objects.end(); )
+    {
+    const DLSObject *obj = it->second.get();
+    if(obj != m_Selected && obj->k == 0 && obj->undo_handle.use_count() == 1)
+      it = m_Objects.erase(it);
+    else
+      ++it;
+    }
+}
+
 DLSObject *DLSObjectInteractionModel::NewObject(const DLSMask &start)
 {
+  // This is the only place objects are made, so dropping the unused ones here
+  // keeps them from piling up
+  this->DropUnusedObjects();
+
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   auto obj = std::make_unique<DLSObject>();
   obj->id = m_NextId++;
@@ -948,6 +973,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   SelectionState after;
   after.id = obj->id;
   after.k = obj->k;
+  after.handle = obj->undo_handle;
   auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before, after);
   seg->StoreUndoPoint(undo_name, label_delta, payload);
 

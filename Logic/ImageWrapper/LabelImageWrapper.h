@@ -91,9 +91,11 @@ public:
    * that segmentations that don't use it pay nothing for them, and they are
    * dropped when the segmentation image is replaced. An object id only counts
    * while the voxel still has the object's label, so other tools don't need
-   * to keep them up to date. Object ids are stored as labels (unsigned short)
+   * to keep them up to date. Object ids are 32 bit, since they are never
+   * reused and a long session could make more than 65535 objects. The images
+   * are run-length encoded, so this costs little memory.
    */
-  typedef LabelType                        ObjectIdType;
+  typedef unsigned int                     ObjectIdType;
   typedef RLEImage<ObjectIdType>           ObjectIdImageType;
   typedef UndoDelta<ObjectIdType>          ObjectIdDelta;
 

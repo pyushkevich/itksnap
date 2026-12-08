@@ -38,3 +38,6 @@
 
 template class UndoDelta<LabelType>;
 template class UndoDataManager<LabelType>;
+
+// The deltas of the AI brush's object ids (LabelImageWrapper::ObjectIdType)
+template class UndoDelta<unsigned int>;

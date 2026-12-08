@@ -24,6 +24,8 @@
 //      (CaptureLastDrawing); models without restore get the simple model.
 //  13. The real backend (DeepLearningSegmentationModel) doesn't hold on to
 //      the image it segments.
+//  14. Objects picked from regions and never worked on are dropped, unless
+//      undo or redo can still select them.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -42,6 +44,7 @@
 #include <itkImageRegionIteratorWithIndex.h>
 #include <deque>
 #include <iostream>
+#include <set>
 #include <sstream>
 
 class DummySystemInfoDelegate : public SystemInfoDelegate
@@ -737,6 +740,50 @@ int main(int argc, char *argv[])
     check(failed && main->GetReferenceCount() == refs,
           "an interaction keeps no reference to the image it segments (" +
             std::to_string(main->GetReferenceCount() - refs) + " more)");
+    }
+
+    std::cout << "Regions that are never worked on" << std::endl;
+    {
+    // A voxel in each of three labels of the loaded segmentation
+    std::vector<Vector3i> seeds;
+    std::set<LabelType> labels_seen;
+    itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> its(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+    for(; !its.IsAtEnd() && seeds.size() < 3; ++its)
+      if(its.Get() && !labels_seen.count(its.Get()))
+        {
+        labels_seen.insert(its.Get());
+        seeds.push_back(Vector3i(its.GetIndex()[0], its.GetIndex()[1], its.GetIndex()[2]));
+        }
+    auto pick_at = [&](const Vector3i &p) {
+      Model::Interaction it = Click(p);
+      it.pick = true;
+      model->Interact(it);
+      return selected_id();
+    };
+
+    // Each pick makes an object, and the ones before it were never worked on.
+    // They are dropped as other objects are made, so they don't pile up
+    int a = pick_at(seeds[0]);
+    int b = pick_at(seeds[1]);
+    int c = pick_at(seeds[2]);
+    check(a && b && c && a != b && b != c, "picking three regions selects three objects");
+    check(!model->GetObject(a) && !model->GetObject(b) && model->GetObject(c),
+          "the first two, never worked on, are dropped");
+
+    // Work on the first region, then undo that. The object owns no voxels
+    // again, but redo can still bring it back, so it is kept
+    a = pick_at(seeds[0]);
+    LabelType label_a = gs->GetDrawingColorLabel();
+    model->Interact(Click(seeds[0]));
+    check(selected_id() == a && model->GetObject(a)->k == 1, "a click in the first region works on its object");
+    driver->Undo();
+    check(selected_id() == a && model->GetObject(a)->k == 0, "undo takes that back, and the object stays selected");
+    pick_at(seeds[1]);
+    pick_at(seeds[2]);
+    check(model->GetObject(a) != nullptr, "the object is kept while redo refers to it");
+    driver->Redo();
+    check(selected_id() == a && model->GetObject(a)->k == 1 && gs->GetDrawingColorLabel() == label_a,
+          "and redo selects it again, with its label");
     }
     }
   catch(std::exception &exc)
