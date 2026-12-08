@@ -524,6 +524,51 @@ int main(int argc, char *argv[])
           "after loading, the objects are forgotten, and its labels select as regions (" +
             std::to_string(r ? r->mask.GetCount() : 0) + " voxels)");
 
+    // The region is filled a row piece at a time; it should be the same as a
+    // plain flood fill, voxel by voxel, for every label
+    {
+    auto *li = seg->GetImage();
+    DLSMask::RegionType full = li->GetBufferedRegion();
+    std::map<LabelType, itk::Index<3>> first;
+    for(itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itf(li, full); !itf.IsAtEnd(); ++itf)
+      if(itf.Get() && !first.count(itf.Get()))
+        first[itf.Get()] = itf.GetIndex();
+    bool same = !first.empty();
+    for(auto [l, seed] : first)
+      {
+      std::vector<bool> seen(full.GetNumberOfPixels(), false);
+      std::vector<itk::Index<3>> stack = { seed }, voxels;
+      seen[DLSMask::Offset(full, seed)] = true;
+      while(!stack.empty())
+        {
+        itk::Index<3> v = stack.back();
+        stack.pop_back();
+        voxels.push_back(v);
+        for(unsigned int d = 0; d < 3; d++)
+          for(int step : { -1, 1 })
+            {
+            itk::Index<3> n = v;
+            n[d] += step;
+            if(full.IsInside(n) && !seen[DLSMask::Offset(full, n)] && li->GetPixel(n) == l)
+              {
+              seen[DLSMask::Offset(full, n)] = true;
+              stack.push_back(n);
+              }
+            }
+        }
+      std::sort(voxels.begin(), voxels.end(), [&](const auto &a, const auto &b) {
+        return DLSMask::Offset(full, a) < DLSMask::Offset(full, b);
+      });
+      DLSMask expected(full);
+      for(const auto &v : voxels)
+        expected.Append(DLSMask::Offset(full, v), v);
+      const Model::Region *rl = model->GetSelectableAt(Vector3i(seed[0], seed[1], seed[2]), true);
+      same = same && rl && rl->mask == expected;
+      }
+    check(same, "the region of each label (" + std::to_string(first.size()) +
+                  ") is the same as a flood fill voxel by voxel");
+    }
+
     std::cout << "Without objects" << std::endl;
     {
     check(gui->GetDLSInteractionModel("nnInteractive") != gui->GetDLSObjectInteractionModel(),

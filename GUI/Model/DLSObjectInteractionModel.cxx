@@ -37,6 +37,148 @@ static void ForEachVoxel(const RegionType &region, const RegionType &image_regio
       }
 }
 
+// A piece of a row, [x0, x1), and whether the fill has reached it yet
+namespace
+{
+struct RowSegment
+{
+  itk::IndexValueType x0, x1;
+  bool seen;
+};
+typedef std::vector<RowSegment> RowSegments;
+}
+
+// The pieces of a run-length row whose values pass a test, with touching
+// pieces joined (a row may have two runs of the same value next to each other)
+template <class TImage, class F>
+static RowSegments RowPieces(const TImage *image, itk::IndexValueType y, itk::IndexValueType z,
+                             itk::IndexValueType x, F test)
+{
+  RowSegments out;
+  for(const auto &run : image->GetBuffer()->GetPixel({{ y, z }}))
+    {
+    if(test(run.second))
+      {
+      if(!out.empty() && out.back().x1 == x)
+        out.back().x1 += run.first;
+      else
+        out.push_back({ x, x + (itk::IndexValueType) run.first, false });
+      }
+    x += run.first;
+    }
+  return out;
+}
+
+// The pieces that are in both lists (both sorted)
+static RowSegments Intersect(const RowSegments &a, const RowSegments &b)
+{
+  RowSegments out;
+  for(size_t i = 0, j = 0; i < a.size() && j < b.size(); )
+    {
+    itk::IndexValueType x0 = std::max(a[i].x0, b[j].x0), x1 = std::min(a[i].x1, b[j].x1);
+    if(x0 < x1)
+      out.push_back({ x0, x1, false });
+    if(a[i].x1 < b[j].x1)
+      i++;
+    else
+      j++;
+    }
+  return out;
+}
+
+// The connected region (6-neighborhood) of a label around a seed, among the
+// voxels of no object. A large region (a liver) has millions of voxels but
+// only thousands of runs, so we fill a row piece at a time, reading the runs
+// of the labels and object ids directly rather than voxel by voxel. The seed
+// itself is always in the region, like a flood fill would have it, even if it
+// has an object id (of an object that was forgotten)
+static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
+                               const LabelImageWrapper::ObjectIdImageType *ids,
+                               const itk::Index<3> &seed, LabelType label)
+{
+  RegionType full = labels->GetBufferedRegion();
+  itk::IndexValueType x_start = full.GetIndex(0), y0 = full.GetIndex(1), z0 = full.GetIndex(2);
+  itk::IndexValueType ny = full.GetSize(1), nz = full.GetSize(2);
+
+  // The pieces of each row the region may take, found when the fill first
+  // gets to the row
+  std::vector<RowSegments> rows(ny * nz);
+  std::vector<bool> row_done(ny * nz, false);
+  std::vector<size_t> rows_used;
+  auto get_row = [&](size_t r) -> RowSegments & {
+    if(!row_done[r])
+      {
+      itk::IndexValueType y = y0 + r % ny, z = z0 + r / ny;
+      rows[r] = RowPieces(labels, y, z, x_start, [label](LabelType l) { return l == label; });
+      if(ids)
+        rows[r] = Intersect(rows[r], RowPieces(ids, y, z, x_start, [](LabelImageWrapper::ObjectIdType id) {
+                                                 return id == 0;
+                                               }));
+      row_done[r] = true;
+      rows_used.push_back(r);
+      }
+    return rows[r];
+  };
+
+  // Start with the piece that has the seed. If the seed has an object id it
+  // is in no piece, so it becomes a piece of its own, joined with the ones it
+  // touches
+  size_t r_seed = (seed[1] - y0) + ny * (seed[2] - z0);
+  RowSegments &seed_row = get_row(r_seed);
+  auto it = std::find_if(seed_row.begin(), seed_row.end(),
+                         [&](const RowSegment &s) { return s.x1 > seed[0]; });
+  if(it == seed_row.end() || it->x0 > seed[0])
+    {
+    RowSegment s = { seed[0], seed[0] + 1, false };
+    if(it != seed_row.end() && it->x0 == s.x1)
+      {
+      s.x1 = it->x1;
+      it = seed_row.erase(it);
+      }
+    if(it != seed_row.begin() && std::prev(it)->x1 == s.x0)
+      {
+      s.x0 = std::prev(it)->x0;
+      it = seed_row.erase(std::prev(it));
+      }
+    it = seed_row.insert(it, s);
+    }
+  it->seen = true;
+
+  // Then the pieces of the rows above, below, in front and behind that
+  // overlap a piece along x
+  std::vector<std::pair<size_t, size_t>> stack = { { r_seed, (size_t) (it - seed_row.begin()) } };
+  while(!stack.empty())
+    {
+    auto [r, i] = stack.back();
+    stack.pop_back();
+    itk::IndexValueType a = rows[r][i].x0, b = rows[r][i].x1;
+    itk::IndexValueType y = r % ny, z = r / ny;
+    for(auto [dy, dz] : { std::pair(-1, 0), std::pair(1, 0), std::pair(0, -1), std::pair(0, 1) })
+      {
+      if(y + dy < 0 || y + dy >= ny || z + dz < 0 || z + dz >= nz)
+        continue;
+      size_t rn = (y + dy) + ny * (z + dz);
+      RowSegments &row = get_row(rn);
+      for(size_t j = 0; j < row.size() && row[j].x0 < b; j++)
+        if(row[j].x1 > a && !row[j].seen)
+          {
+          row[j].seen = true;
+          stack.push_back({ rn, j });
+          }
+      }
+    }
+
+  // The pieces reached, in the order of the image region
+  std::sort(rows_used.begin(), rows_used.end());
+  DLSMask mask(full);
+  for(size_t r : rows_used)
+    for(const RowSegment &s : rows[r])
+      if(s.seen)
+        mask.AppendRun({{ s.x0, y0 + (itk::IndexValueType) (r % ny), z0 + (itk::IndexValueType) (r / ny) }},
+                       s.x1 - s.x0);
+  return mask;
+}
+
 // ---------------------------------------------------------------- DLSObject
 
 void DLSObject::AddStep(const Step &step)
@@ -305,43 +447,7 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
     {
     // Otherwise the connected region of the label (6-neighborhood) among
     // voxels of no object
-    std::vector<bool> seen(full.GetNumberOfPixels(), false);
-    std::vector<itk::Index<3>> stack = { idx };
-    std::vector<size_t> offsets;
-    seen[offset] = true;
-    while(!stack.empty())
-      {
-      itk::Index<3> v = stack.back();
-      stack.pop_back();
-      offsets.push_back(DLSMask::Offset(full, v));
-      for(unsigned int d = 0; d < 3; d++)
-        for(int step : { -1, 1 })
-          {
-          itk::Index<3> n = v;
-          n[d] += step;
-          if(!full.IsInside(n))
-            continue;
-          size_t o = DLSMask::Offset(full, n);
-          if(seen[o] || labels->GetPixel(n) != label || (ids && ids->GetPixel(n) != 0))
-            continue;
-          seen[o] = true;
-          stack.push_back(n);
-          }
-      }
-
-    std::sort(offsets.begin(), offsets.end());
-    m_HoverCache.mask = DLSMask(full);
-    for(size_t o : offsets)
-      {
-      itk::Index<3> v;
-      size_t r = o;
-      for(unsigned int d = 0; d < 3; d++)
-        {
-        v[d] = full.GetIndex(d) + r % full.GetSize(d);
-        r /= full.GetSize(d);
-        }
-      m_HoverCache.mask.Append(o, v);
-      }
+    m_HoverCache.mask = ConnectedRegion(labels, ids, idx, label);
     m_HoverCache.object_id = 0;
     }
 
