@@ -280,7 +280,7 @@ PaintbrushModel::CommitDrawing()
     // touches it, even though it painted nothing there
     DLSInteractionModel::Interaction it;
     DLSInteractionModel::CaptureLastDrawing(seg, gs->GetDrawingColorLabel(), it);
-    it.prompt.mask = DLSMask::FromOffsets(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
+    it.prompt.mask = DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
     it.prompt.foreground = !m_ReverseMode;
     it.drawing = it.prompt.mask;
     size_t n_voxels = it.prompt.mask.GetCount();
@@ -485,7 +485,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
 
     // The AI brush remembers every voxel of the stroke, painted or not
     if (pbs.smart_mode == PAINTBRUSH_DLS)
-      m_DLSStroke.push_back(DLSMask::Offset(imgLabel->GetImage()->GetBufferedRegion(), idx));
+      m_DLSStroke.push_back(idx);
 
     // Paint the pixel
     if (reverse_mode)

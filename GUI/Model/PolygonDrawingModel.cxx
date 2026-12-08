@@ -623,7 +623,7 @@ PolygonDrawingModel::ComputeLassoMask(LabelImageWrapper *seg)
   auto   region = seg->GetImage()->GetBufferedRegion();
   bool   invert = m_Parent->GetDriver()->GetGlobalState()->GetPolygonInvert();
   double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
-  std::vector<size_t> offsets;
+  std::vector<itk::Index<3>> voxels;
   for (itk::ImageRegionConstIteratorWithIndex<PolygonSliceType> it(m_PolygonSlice,
                                                                    m_PolygonSlice->GetBufferedRegion());
        !it.IsAtEnd();
@@ -637,10 +637,10 @@ PolygonDrawingModel::ComputeLassoMask(LabelImageWrapper *seg)
                            (itk::IndexValueType) std::floor(x[1]),
                            (itk::IndexValueType) std::floor(x[2]) }};
       if (region.IsInside(v))
-        offsets.push_back(DLSMask::Offset(region, v));
+        voxels.push_back(v);
     }
   }
-  return DLSMask::FromOffsets(region, offsets);
+  return DLSMask::FromVoxels(region, voxels);
 }
 
 /**

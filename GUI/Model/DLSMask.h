@@ -8,9 +8,8 @@
 #include <vector>
 
 /**
-  A binary image representing a partial segmentation. This data structure is used
-  to represent various a set of voxels of the same label restricted to a region of
-  the segmentation image. Examples are:
+  A set of voxels of the segmentation image, stored compactly. The AI brush
+  uses it for all the sets of voxels it works with, for example:
   - drawn interactions: the voxels covered by a scribble or a lasso, which
     are sent to the server, and kept in the object's history so that they can
     be sent again when the server's state is restored;
@@ -38,7 +37,13 @@
 
   Voxels are added in the order of the image region (x fastest), a run at a
   time (or a voxel at a time); the run-length image is made when the set is
-  first used, and the set does not change after that.
+  first used, and the set does not change after that. Voxels that come in any
+  order, e.g., the voxels a brush stroke went over, can be made into a mask
+  with FromVoxels().
+
+  Voxels are given by their index in the segmentation image. Offsets (see
+  Offset()) are only used for data that comes as a flat array of voxels, like
+  the masks the server sends back (AppendOffsets).
   */
 class DLSMask
 {
@@ -55,22 +60,23 @@ public:
   explicit DLSMask(const RegionType &image_region) : m_ImageRegion(image_region) {}
 
   /** Add a voxel; voxels must be added in increasing order */
-  void Append(size_t offset, const itk::Index<3> &index);
+  void Append(const itk::Index<3> &index) { this->AppendRun(index, 1); }
 
   /** Add a run of voxels along x, which must stay in one row of the image
       region; runs must be added in increasing order */
   void AppendRun(const itk::Index<3> &start, size_t length);
 
   /** Add the voxels at offsets offset ... offset + length - 1, which may
-      span rows; runs must be added in increasing order */
+      span rows; runs must be added in increasing order. This is for data that
+      comes as a flat array of voxels */
   void AppendOffsets(size_t offset, size_t length);
 
   /** The voxels of a mask image that are not 0 */
   static DLSMask FromImage(const MaskImage *image);
 
-  /** The voxels at some offsets in the image region, in any order and maybe
-      more than once (e.g., the voxels a brush stroke went over) */
-  static DLSMask FromOffsets(const RegionType &image_region, std::vector<size_t> offsets);
+  /** Some voxels of the image region, in any order and maybe more than once
+      (e.g., the voxels a brush stroke went over) */
+  static DLSMask FromVoxels(const RegionType &image_region, std::vector<itk::Index<3>> voxels);
 
   /** The voxels of a run-length image (e.g., labels) that are not 0 */
   template <class TPixel>
@@ -78,7 +84,6 @@ public:
 
   bool IsEmpty() const { return m_Count == 0; }
   size_t GetCount() const { return m_Count; }
-  bool Contains(size_t offset) const;
   bool Contains(const itk::Index<3> &index) const;
 
   /**

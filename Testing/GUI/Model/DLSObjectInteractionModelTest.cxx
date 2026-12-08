@@ -321,9 +321,8 @@ int main(int argc, char *argv[])
     auto region = ref->GetLargestPossibleRegion();
     bool contains = true;
     for(auto &v : on)
-      contains &= mask.Contains(DLSMask::Offset(region, v));
-    check(contains && !mask.Contains(DLSMask::Offset(region, {{ 12, 5, 3 }})) &&
-            !mask.Contains(DLSMask::Offset(region, {{ 0, 0, 0 }})),
+      contains &= mask.Contains(v);
+    check(contains && !mask.Contains({{ 12, 5, 3 }}) && !mask.Contains({{ 0, 0, 0 }}),
           "and knows which voxels it contains");
     SmartPtr<MaskImage> back = mask.ToImage(ref);
     check(std::equal(m->GetBufferPointer(), m->GetBufferPointer() + m->GetPixelContainer()->Size(), back->GetBufferPointer()),
@@ -338,7 +337,7 @@ int main(int argc, char *argv[])
     // a run-length label image whose neighbouring voxels have different labels
     DLSMask runs(region);
     runs.AppendRun({{ 10, 5, 3 }}, 2);
-    runs.Append(0, {{ 15, 5, 3 }});
+    runs.Append({{ 15, 5, 3 }});
     runs.AppendRun({{ 12, 7, 3 }}, 1);
     runs.AppendRun({{ 30, 6, 5 }}, 1);
     check(runs == mask, "a mask made from runs is the same as one made from voxels");
@@ -347,8 +346,8 @@ int main(int argc, char *argv[])
     DLSMask across(region), by_voxel(region);
     across.AppendOffsets(DLSMask::Offset(region, {{ 70, 2, 4 }}), 2 * nx + 3);
     for(size_t o = DLSMask::Offset(region, {{ 70, 2, 4 }}), i = 0; i < 2 * nx + 3; i++, o++)
-      by_voxel.Append(o, {{ (itk::IndexValueType) (o % nx), (itk::IndexValueType) ((o / nx) % region.GetSize(1)),
-                            (itk::IndexValueType) (o / (nx * region.GetSize(1))) }});
+      by_voxel.Append({{ (itk::IndexValueType) (o % nx), (itk::IndexValueType) ((o / nx) % region.GetSize(1)),
+                         (itk::IndexValueType) (o / (nx * region.GetSize(1))) }});
     check(across == by_voxel && across.GetCount() == 2 * nx + 3 &&
             across.GetBoundingBox() == DLSMask::RegionType({{ 0, 2, 4 }}, {{ nx, 3, 1 }}),
           "offsets that span rows are split into runs along the rows");
@@ -698,7 +697,7 @@ int main(int argc, char *argv[])
       });
       DLSMask expected(full);
       for(const auto &v : voxels)
-        expected.Append(DLSMask::Offset(full, v), v);
+        expected.Append(v);
       const Model::Region *rl = model->GetSelectableAt(Vector3i(seed[0], seed[1], seed[2]), true);
       same = same && rl && rl->mask == expected;
       }
@@ -758,14 +757,15 @@ int main(int argc, char *argv[])
     // The brush and the lasso make their prompt from the voxels they went
     // over, in any order and some more than once
     auto region = seg->GetImage()->GetBufferedRegion();
-    auto offset = [&](int dx, int dy) {
-      return DLSMask::Offset(region, to_itkIndex(Vector3i(D[0] + dx, D[1] + dy, D[2])));
-    };
-    DLSMask went_over = DLSMask::FromOffsets(region, { offset(2, 1), offset(0, 0), offset(1, 0),
-                                                       offset(2, 1), offset(0, 0), offset(3, 0) });
-    check(went_over.GetCount() == 4 && went_over.Contains(offset(2, 1)) &&
-            went_over.Contains(offset(3, 0)) && !went_over.Contains(offset(2, 0)),
-          "a mask from the voxels a stroke went over has each of them once");
+    auto voxel = [&](int dx, int dy) { return to_itkIndex(Vector3i(D[0] + dx, D[1] + dy, D[2])); };
+    DLSMask went_over = DLSMask::FromVoxels(region, { voxel(2, 1), voxel(0, 0), voxel(1, 0),
+                                                      voxel(2, 1), voxel(0, 0), voxel(3, 0) });
+    DLSMask in_order(region);
+    in_order.AppendRun(voxel(0, 0), 2);
+    in_order.Append(voxel(3, 0));
+    in_order.Append(voxel(2, 1));
+    check(went_over.GetCount() == 4 && went_over == in_order && !went_over.Contains(voxel(2, 0)),
+          "a mask from the voxels a stroke went over has each of them once, in runs");
 
     // The polygon tool commits its drawing itself, with its own undo point
     // (this is how the AI lasso stopped working in 4.6.0)

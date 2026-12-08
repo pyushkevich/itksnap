@@ -12,15 +12,10 @@
 
 typedef itk::ImageRegion<3> RegionType;
 
-static RegionType Union(const RegionType &a, const RegionType &b)
-{
-  return DLSMask::Union(a, b);
-}
-
 // Call f(index, offset) for each voxel of a region. The voxels are visited in
 // the same order as ITK's region iterators (x fastest), so this can be used
 // alongside iterators over the same region. The offset is the voxel's offset
-// in the full image region, which is how DLSMask numbers voxels
+// in the full image region, which the steps use to list the voxels they took
 template <class F>
 static void ForEachVoxel(const RegionType &region, const RegionType &image_region, F f)
 {
@@ -196,7 +191,7 @@ void DLSObject::AddStep(const Step &step)
   steps.resize(k);
   steps.push_back(step);
   k++;
-  extent = Union(extent, step.owned.GetBoundingBox());
+  extent = DLSMask::Union(extent, step.owned.GetBoundingBox());
 }
 
 std::pair<LabelType, DLSObject::ObjectIdType> DLSObject::Under(const itk::Index<3> &index, size_t offset) const
@@ -450,9 +445,9 @@ DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
 
   itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> itL(labels, region);
   itk::ImageRegionConstIterator<LabelImageWrapper::ObjectIdImageType> itO(ids, region);
-  ForEachVoxel(region, full, [&](const itk::Index<3> &idx, size_t offset) {
+  ForEachVoxel(region, full, [&](const itk::Index<3> &idx, size_t) {
     if(itO.Get() == obj->id && itL.Get() == obj->label)
-      mask.Append(offset, idx);
+      mask.Append(idx);
     ++itL;
     ++itO;
   });
@@ -500,18 +495,17 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   // label will do
   LabelType label = labels->GetPixel(idx);
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
-  size_t offset = DLSMask::Offset(full, idx);
   if(label == 0 || (!any_label && label != active))
     return nullptr;
 
   // The selected object is already selected
   const DLSMask *sel = this->GetSelectedMask();
-  if(sel && sel->Contains(offset))
+  if(sel && sel->Contains(idx))
     return nullptr;
 
   // As the mouse moves within one region, the region found last time is
   // still the right one
-  if(m_HoverCacheValid && m_HoverCache.label == label && m_HoverCache.mask.Contains(offset))
+  if(m_HoverCacheValid && m_HoverCache.label == label && m_HoverCache.mask.Contains(idx))
     return &m_HoverCache;
 
   // An object made with the AI brush is selected as a whole, even if it is in
@@ -655,9 +649,8 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   LabelType active = gs->GetDrawingColorLabel();
 
   const DLSMask *sel = this->GetSelectedMask();
-  auto in_sel = [sel](size_t offset) { return sel && sel->Contains(offset); };
-  itk::Index<3> seed_idx = to_itkIndex(it.prompt.point);
-  size_t seed = DLSMask::Offset(full, seed_idx);
+  auto in_sel = [sel](const itk::Index<3> &v) { return sel && sel->Contains(v); };
+  itk::Index<3> seed = to_itkIndex(it.prompt.point);
 
   // The rules here are the ones in the class description. Each one records
   // its reason in m_LastReason, which helps a lot when debugging.
@@ -695,7 +688,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     {
     // A scribble or lasso that starts on another object of the active label
     // selects that object, and the prompt goes to it
-    if(full.IsInside(seed_idx) && labels->GetPixel(seed_idx) == active && !in_sel(seed))
+    if(full.IsInside(seed) && labels->GetPixel(seed) == active && !in_sel(seed))
       {
       if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
         {
@@ -714,7 +707,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
       itk::Index<3> v = start;
       for(size_t i = 0; i < length; i++, v[0]++)
         {
-        if(in_sel(DLSMask::Offset(full, v)))
+        if(in_sel(v))
           touches_sel = true;
         else if(!touches_other && labels->GetPixel(v) == active)
           {
@@ -923,8 +916,8 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
 
   // Voxels can only change where the result has voxels, or where the object
   // has or may have had voxels, so we only need to look at that region
-  RegionType region = Union(step.server.GetBoundingBox(), obj->extent);
-  region = Union(region, obj->start.GetBoundingBox());
+  RegionType region = DLSMask::Union(step.server.GetBoundingBox(), obj->extent);
+  region = DLSMask::Union(region, obj->start.GetBoundingBox());
   if(!region.Crop(full))
     region = RegionType(full.GetIndex(), {{ 0, 0, 0 }});
 
@@ -959,7 +952,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
       // region the object was selected from counts too, and those voxels are
       // given the object's id now
       bool mine = (o == obj->id && l == obj->label) ||
-                  (!claimed && o == 0 && l == obj->label && obj->start.Contains(offset));
+                  (!claimed && o == 0 && l == obj->label && obj->start.Contains(idx));
       if(mine)
         no = obj->id;
 
@@ -996,7 +989,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
       if(no != o)
         itO.Set(no);
       if(no == obj->id && nl == obj->label)
-        owned.Append(offset, idx);
+        owned.Append(idx);
       ++itL;
       ++itO;
     });

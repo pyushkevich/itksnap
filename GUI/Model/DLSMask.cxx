@@ -1,6 +1,7 @@
 #include "DLSMask.h"
 #include <algorithm>
 #include <cassert>
+#include <tuple>
 
 DLSMask::RegionType DLSMask::Union(const RegionType &a, const RegionType &b)
 {
@@ -24,11 +25,6 @@ size_t DLSMask::Offset(const RegionType &region, const itk::Index<3> &index)
   auto o = region.GetIndex();
   auto s = region.GetSize();
   return (index[0] - o[0]) + s[0] * ((index[1] - o[1]) + s[1] * (index[2] - o[2]));
-}
-
-void DLSMask::Append(size_t, const itk::Index<3> &index)
-{
-  this->AppendRun(index, 1);
 }
 
 void DLSMask::AppendRun(const itk::Index<3> &start, size_t length)
@@ -133,13 +129,19 @@ DLSMask DLSMask::FromImage(const MaskImage *image)
   return mask;
 }
 
-DLSMask DLSMask::FromOffsets(const RegionType &image_region, std::vector<size_t> offsets)
+DLSMask DLSMask::FromVoxels(const RegionType &image_region, std::vector<itk::Index<3>> voxels)
 {
-  std::sort(offsets.begin(), offsets.end());
-  offsets.erase(std::unique(offsets.begin(), offsets.end()), offsets.end());
+  // Sort the voxels in the order of the image region (x fastest) and drop the
+  // ones that come more than once. Voxels next to each other along x make one
+  // run (see AppendRun)
+  auto before = [](const itk::Index<3> &a, const itk::Index<3> &b) {
+    return std::make_tuple(a[2], a[1], a[0]) < std::make_tuple(b[2], b[1], b[0]);
+  };
+  std::sort(voxels.begin(), voxels.end(), before);
+  voxels.erase(std::unique(voxels.begin(), voxels.end()), voxels.end());
   DLSMask mask(image_region);
-  for(size_t offset : offsets)
-    mask.AppendOffsets(offset, 1);
+  for(const auto &v : voxels)
+    mask.Append(v);
   return mask;
 }
 
@@ -147,21 +149,6 @@ const DLSMask::RLEMaskImage *DLSMask::GetRLEImage() const
 {
   this->Finish();
   return m_RLE;
-}
-
-bool DLSMask::Contains(size_t offset) const
-{
-  if(m_Count == 0)
-    return false;
-
-  itk::Index<3> idx;
-  size_t r = offset;
-  for(unsigned int d = 0; d < 3; d++)
-    {
-    idx[d] = m_ImageRegion.GetIndex(d) + r % m_ImageRegion.GetSize(d);
-    r /= m_ImageRegion.GetSize(d);
-    }
-  return this->Contains(idx);
 }
 
 bool DLSMask::Contains(const itk::Index<3> &index) const

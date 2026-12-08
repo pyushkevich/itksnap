@@ -79,7 +79,7 @@ protected:
   // The voxels the AI brush went over (offsets in the segmentation), which make
   // the scribble. Not what was painted, which leaves out voxels that already
   // had the label, e.g., where the stroke goes over the selected object
-  std::vector<size_t> m_DLSStroke;
+  std::vector<itk::Index<3>> m_DLSStroke;
 
   // Mouse position in slice coordinates from which we need to draw the
   // next segment
