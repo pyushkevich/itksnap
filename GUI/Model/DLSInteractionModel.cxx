@@ -30,7 +30,6 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
     }
   } in_progress(this, it);
 
-  m_Backend->SetContext(it.model_id, it.layer);
   return this->DoInteract(it);
 }
 

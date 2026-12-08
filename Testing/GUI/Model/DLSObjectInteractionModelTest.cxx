@@ -22,6 +22,8 @@
 //  12. Without objects (DLSSimpleInteractionModel), the backend applies the
 //      result itself; a drawing is taken back and becomes a prompt
 //      (CaptureLastDrawing); models without restore get the simple model.
+//  13. The real backend (DeepLearningSegmentationModel) doesn't hold on to
+//      the image it segments.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -84,12 +86,11 @@ public:
   // The segmentation was replaced: work on the new one
   void SetReference(const itk::ImageBase<3> *reference) { m_Reference = reference; m_Mask = nullptr; }
 
-  void SetContext(const std::string &model_id, ImageWrapperBase *) override { context = model_id; }
-
   // Without objects, the result (the ball or the stroke) is painted with the
   // active label straight into the segmentation, like UpdateSegmentation does
-  bool PerformSimpleInteraction(const Prompt &p, int) override
+  bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *, const Prompt &p, int) override
   {
+    context = model_id;
     calls.push_back(std::string("simple ") + (p.type == Prompt::POINT ? "point " : "stroke ") +
                     (p.foreground ? "+" : "-"));
     SmartPtr<MaskImage> result = this->Empty();
@@ -105,8 +106,9 @@ public:
     return itVol.Finalize("Fake simple interaction");
   }
 
-  void Prepare() override
+  void Prepare(const std::string &model_id, ImageWrapperBase *) override
   {
+    context = model_id;
     if(!m_Mask)
       {
       m_Mask = this->Empty();
@@ -702,6 +704,39 @@ int main(int argc, char *argv[])
     check(DLSInteractionModel::CaptureLastDrawing(seg, 5, polygon, true) == 1 &&
             label_count(5) == before && polygon.mask.GetCount() == 12 && polygon.foreground,
           "a committed drawing is taken back too, and becomes a mask of its 12 voxels");
+    }
+
+    std::cout << "The real backend" << std::endl;
+    {
+    // DeepLearningSegmentationModel used to hold on to the image it was last
+    // asked to segment, which kept the image in memory after it was unloaded.
+    // There is no server here, so the interaction fails when it asks for the
+    // deep learning model, and after that nothing should hold on to the image.
+    // The click is on a clear voxel, so that it goes to the server rather than
+    // selecting something
+    ImageWrapperBase *main = driver->GetCurrentImageData()->GetMain();
+    Vector3i clear(-1, -1, -1);
+    itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itc(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+    for(; !itc.IsAtEnd() && clear[0] < 0; ++itc)
+      if(itc.Get() == 0)
+        clear = Vector3i(itc.GetIndex()[0], itc.GetIndex()[1], itc.GetIndex()[2]);
+
+    int refs = main->GetReferenceCount();
+    DLSInteractionModel::Interaction it = Click(clear);
+    it.model_id = "no such model";
+    it.layer = main;
+    bool failed = false;
+    try
+      {
+      gui->GetDLSObjectInteractionModel()->Interact(it);
+      }
+    catch(IRISException &)
+      {
+      failed = true;
+      }
+    check(failed && main->GetReferenceCount() == refs,
+          "an interaction keeps no reference to the image it segments (" +
+            std::to_string(main->GetReferenceCount() - refs) + " more)");
     }
     }
   catch(std::exception &exc)

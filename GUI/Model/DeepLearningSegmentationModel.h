@@ -353,16 +353,15 @@ public:
   /** Reset all statuses and proxy URL to inital state */
   void ResetConnection();
 
-  /** AbstractDLSBackend: the model to use and the image to segment */
-  void SetContext(const std::string &model_id, ImageWrapperBase *layer) override;
+  /** AbstractDLSBackend: the AI brush without objects, which is used for 2D
+      models and models that can't restore their state. The server keeps
+      track of its own state, and the result replaces the voxels of the active
+      label */
+  bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *layer,
+                                const Prompt &prompt, int axis) override;
 
-  /** AbstractDLSBackend: the AI brush without objects (2D models, servers
-      that can't restore state): the server keeps its own state, and the
-      result replaces the voxels of the active label */
-  bool PerformSimpleInteraction(const Prompt &prompt, int axis) override;
-
-  /** AbstractDLSBackend: a session with the image to segment */
-  void Prepare() override;
+  /** AbstractDLSBackend: a session with the model and the image to segment */
+  void Prepare(const std::string &model_id, ImageWrapperBase *layer) override;
 
   /** AbstractDLSBackend: changes with a new session or image, or when the
       server's state is changed by the interactions above */
@@ -464,10 +463,6 @@ protected:
   bool GetServerDisplayURLValue(std::string &value);
 
   bool ResetInteractionsIfNeeded();
-
-  // The model and image the AI brush works on (SetContext)
-  std::string m_ContextModelId;
-  SmartPtr<ImageWrapperBase> m_ContextLayer;
 
   // Changes whenever the server may have lost the state of the AI brush's
   // current object: a new session, a new image, or one of the older

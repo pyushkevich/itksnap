@@ -808,7 +808,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
     {
     try
       {
-      m_Backend->Prepare();
+      m_Backend->Prepare(it.model_id, it.layer);
       this->SyncServer(obj);
       m_ServerAt.valid = false;
       result = m_Backend->Interact(prompt);

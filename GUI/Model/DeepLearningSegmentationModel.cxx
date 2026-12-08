@@ -1506,42 +1506,37 @@ DeepLearningSegmentationModel::DecodeMaskRuns(const char *json, const itk::Image
   return mask;
 }
 
-void
-DeepLearningSegmentationModel::SetContext(const std::string &model_id, ImageWrapperBase *layer)
-{
-  m_ContextModelId = model_id;
-  m_ContextLayer = layer;
-}
-
 bool
-DeepLearningSegmentationModel::PerformSimpleInteraction(const Prompt &prompt, int axis)
+DeepLearningSegmentationModel::PerformSimpleInteraction(const std::string &model_id,
+                                                        ImageWrapperBase  *layer,
+                                                        const Prompt      &prompt,
+                                                        int                axis)
 {
-  if (!m_ContextLayer || m_ContextModelId.empty())
+  if (!layer || model_id.empty())
     throw IRISException("The AI brush has no image or deep learning model to work with");
 
   switch (prompt.type)
   {
     case Prompt::POINT:
-      return this->PerformPointInteraction(
-        m_ContextModelId, m_ContextLayer, axis, prompt.point, !prompt.foreground);
+      return this->PerformPointInteraction(model_id, layer, axis, prompt.point, !prompt.foreground);
     case Prompt::SCRIBBLE:
       return this->PerformScribbleOrLassoInteraction("process_scribble_interaction",
-        m_ContextModelId, m_ContextLayer, axis, prompt.mask, !prompt.foreground);
+        model_id, layer, axis, prompt.mask, !prompt.foreground);
     case Prompt::LASSO:
       return this->PerformScribbleOrLassoInteraction("process_lasso_interaction",
-        m_ContextModelId, m_ContextLayer, axis, prompt.mask, !prompt.foreground);
+        model_id, layer, axis, prompt.mask, !prompt.foreground);
   }
   return false;
 }
 
 void
-DeepLearningSegmentationModel::Prepare()
+DeepLearningSegmentationModel::Prepare(const std::string &model_id, ImageWrapperBase *layer)
 {
-  if (!m_ContextLayer || m_ContextModelId.empty())
+  if (!layer || model_id.empty())
     throw IRISException("The AI brush has no image or deep learning model to work with");
-  if (this->GetRemoteModelMetadata(m_ContextModelId).dimensions != 3)
-    throw IRISException("The deep learning model %s is not a 3D model", m_ContextModelId.c_str());
-  this->SetSourceImage(m_ContextModelId, m_ContextLayer, 0);
+  if (this->GetRemoteModelMetadata(model_id).dimensions != 3)
+    throw IRISException("The deep learning model %s is not a 3D model", model_id.c_str());
+  this->SetSourceImage(model_id, layer, 0);
 }
 
 DLSMask
@@ -1597,10 +1592,11 @@ DeepLearningSegmentationModel::Reset()
 void
 DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts)
 {
-  if (!this->GetRemoteModelMetadata(m_ContextModelId).supports_restore)
+  // The session was set up by Prepare, so its model is the one to check
+  if (!this->GetRemoteModelMetadata(m_ActiveSessionModel).supports_restore)
     throw IRISException("The deep learning server can't restore the state of model %s. "
                         "Please update the server (itksnap-dls %s or newer).",
-                        m_ContextModelId.c_str(), MINIMUM_SERVER_VERSION);
+                        m_ActiveSessionModel.c_str(), MINIMUM_SERVER_VERSION);
 
   std::lock_guard<std::mutex> guard(m_Mutex);
   BusyGuard waiting(m_ProgressDelegate);

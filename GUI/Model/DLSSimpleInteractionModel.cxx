@@ -9,5 +9,5 @@ DLSSimpleInteractionModel::Outcome DLSSimpleInteractionModel::DoInteract(const I
   prompt.foreground = it.foreground;
 
   // The backend applies the result and stores the undo point
-  return m_Backend->PerformSimpleInteraction(prompt, it.axis) ? APPLIED : NOTHING;
+  return m_Backend->PerformSimpleInteraction(it.model_id, it.layer, prompt, it.axis) ? APPLIED : NOTHING;
 }
