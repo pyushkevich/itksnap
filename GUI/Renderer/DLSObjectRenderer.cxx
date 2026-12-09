@@ -72,7 +72,6 @@ DLSObjectRenderer::UpdateCut(const DLSMask &mask, SliceCut &cut)
 {
   GenericSliceModel *sm = m_Model;
   const ImageCoordinateTransform *i2d = sm->GetImageToDisplayTransform();
-  const ImageCoordinateTransform *d2i = sm->GetDisplayToImageTransform();
 
   // The slice shown, in display voxels (the cursor is at a voxel's center)
   int slice = (int) std::floor(sm->GetCursorPositionInSliceCoordinates()[2]);
@@ -87,6 +86,15 @@ DLSObjectRenderer::UpdateCut(const DLSMask &mask, SliceCut &cut)
   cut.slice = slice;
   cut.transform = i2d;
   cut.transform_time = i2d->GetMTime();
+  ComputeCut(mask, sm, cut);
+}
+
+void
+DLSObjectRenderer::ComputeCut(const DLSMask &mask, GenericSliceModel *sm, SliceCut &cut)
+{
+  const ImageCoordinateTransform *i2d = sm->GetImageToDisplayTransform();
+  const ImageCoordinateTransform *d2i = sm->GetDisplayToImageTransform();
+  int slice = (int) std::floor(sm->GetCursorPositionInSliceCoordinates()[2]);
   cut.rects.clear();
   cut.edges.clear();
   if (mask.IsEmpty())
@@ -110,15 +118,27 @@ DLSObjectRenderer::UpdateCut(const DLSMask &mask, SliceCut &cut)
   int nu = hi[0] - lo[0], nv = hi[1] - lo[1];
   std::vector<unsigned char> grid((nu + 2) * (nv + 2), 0);
   auto at = [&](int u, int v) -> unsigned char & { return grid[(v + 1) * (nu + 2) + (u + 1)]; };
-  for (int v = 0; v < nv; v++)
-    for (int u = 0; u < nu; u++)
+
+  // The slice is one voxel thick along the image axis the view slices along.
+  // We find that slice in image space, and read the mask's runs in it. A run
+  // goes along the image's x axis, which is one of the slice's axes (the AI
+  // tools are only used when the slices are along the image axes), so each
+  // voxel of a run is one step further along the slice
+  unsigned int axis = (unsigned int) sm->GetSliceDirectionInImageSpace();
+  Vector3d corner = d2i->TransformPoint(Vector3d(lo[0] + 0.5, lo[1] + 0.5, slice + 0.5));
+  DLSMask::RegionType in_slice = mask.GetBoundingBox();
+  in_slice.SetIndex(axis, (itk::IndexValueType) std::floor(corner[axis]));
+  in_slice.SetSize(axis, 1);
+  Vector3d step = i2d->TransformVector(Vector3d(1.0, 0.0, 0.0));
+  mask.ForEachRun(in_slice, [&](const itk::Index<3> &start, size_t length) {
+    Vector3d p = i2d->TransformPoint(to_double(start) + Vector3d(0.5));
+    for (size_t i = 0; i < length; i++, p += step)
     {
-      Vector3d p = d2i->TransformPoint(Vector3d(lo[0] + u + 0.5, lo[1] + v + 0.5, slice + 0.5));
-      itk::Index<3> idx = {{ (itk::IndexValueType) std::floor(p[0]),
-                             (itk::IndexValueType) std::floor(p[1]),
-                             (itk::IndexValueType) std::floor(p[2]) }};
-      at(u, v) = mask.Contains(idx) ? 1 : 0;
+      int u = (int) std::floor(p[0]) - lo[0], v = (int) std::floor(p[1]) - lo[1];
+      if (u >= 0 && u < nu && v >= 0 && v < nv)
+        at(u, v) = 1;
     }
+  });
 
   // Runs along the rows, and the sides of voxels in the mask that face voxels
   // out of it. Voxel (u, v) spans [u, u+1) x [v, v+1) in slice coordinates

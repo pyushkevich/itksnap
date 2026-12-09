@@ -22,7 +22,9 @@ class OpenGLAppearanceElement;
   The masks are 3D; for each one we work out the voxels in the slice shown,
   as rectangles to fill (runs along the rows of the slice) and the edges
   between voxels in and out of the mask, and keep them until the mask or the
-  slice changes.
+  slice changes. The voxels are read from the mask's runs in that slice, so
+  this takes time in proportion to what is shown rather than to the size of
+  the mask's box.
   */
 class DLSObjectRenderer : public SliceRendererDelegate
 {
@@ -34,10 +36,6 @@ public:
                             const SubViewport        &vp) override;
 
   irisGetSetMacro(Model, GenericSliceModel *)
-
-protected:
-  DLSObjectRenderer() {}
-  virtual ~DLSObjectRenderer() {}
 
   // A mask cut by the slice shown, in slice coordinates
   struct SliceCut
@@ -56,6 +54,16 @@ protected:
     std::vector<Vector3d> rects;
     AbstractRenderContext::VertexVector edges;
   };
+
+  /**
+    Work out the cut of a mask by the slice a slice view shows: its rectangles
+    and edges (the rest of the cut is left alone). Public for the tests
+    */
+  static void ComputeCut(const DLSMask &mask, GenericSliceModel *sm, SliceCut &cut);
+
+protected:
+  DLSObjectRenderer() {}
+  virtual ~DLSObjectRenderer() {}
 
   // Update the cut of a mask by the slice shown, if it is out of date
   void UpdateCut(const DLSMask &mask, SliceCut &cut);

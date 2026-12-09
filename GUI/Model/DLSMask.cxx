@@ -185,20 +185,33 @@ void DLSMask::FillRow(itk::IndexValueType y, itk::IndexValueType z,
 
 void DLSMask::ForEachRun(const RunCallback &f) const
 {
-  if(m_Count == 0)
+  this->ForEachRun(m_BoundingBox, f);
+}
+
+void DLSMask::ForEachRun(const RegionType &region, const RunCallback &f) const
+{
+  // Only the rows of the region that the bounding box has can have voxels
+  RegionType r = region;
+  if(m_Count == 0 || !r.Crop(m_BoundingBox))
     return;
   this->Finish();
-  const auto &bb = m_BoundingBox;
+
+  // Each row of the run-length image starts at the left of the bounding box,
+  // and the runs are cut to the region along x
   auto *lines = m_RLE->GetBuffer().GetPointer();
-  for(itk::IndexValueType z = bb.GetIndex(2); z <= bb.GetUpperIndex()[2]; z++)
-    for(itk::IndexValueType y = bb.GetIndex(1); y <= bb.GetUpperIndex()[1]; y++)
+  itk::IndexValueType x_lo = r.GetIndex(0), x_hi = r.GetUpperIndex()[0] + 1;
+  for(itk::IndexValueType z = r.GetIndex(2); z <= r.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = r.GetIndex(1); y <= r.GetUpperIndex()[1]; y++)
       {
-      itk::IndexValueType x = bb.GetIndex(0);
+      itk::IndexValueType x = m_BoundingBox.GetIndex(0);
       for(const auto &seg : lines->GetPixel({{ y, z }}))
         {
-        if(seg.second)
-          f(itk::Index<3>({{ x, y, z }}), (size_t) seg.first);
+        itk::IndexValueType a = std::max(x, x_lo), b = std::min(x + (itk::IndexValueType) seg.first, x_hi);
+        if(seg.second && a < b)
+          f(itk::Index<3>({{ a, y, z }}), (size_t) (b - a));
         x += seg.first;
+        if(x >= x_hi)
+          break;
         }
       }
 }

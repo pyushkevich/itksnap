@@ -110,6 +110,10 @@ public:
   /** Call f(start, length) for each run of voxels, in order */
   void ForEachRun(const RunCallback &f) const;
 
+  /** The same for the voxels in a region only (e.g., one slice), with the
+      runs cut to the region */
+  void ForEachRun(const RegionType &region, const RunCallback &f) const;
+
   /** The first voxel, in the order of the image region (the mask must not
       be empty) */
   itk::Index<3> GetFirstVoxel() const;

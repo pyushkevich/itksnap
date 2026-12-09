@@ -42,6 +42,9 @@
 #include "PolygonDrawingModel.h"
 #include "PolygonSettingsModel.h"
 #include "UndoDataManager.h"
+#include "DLSObjectRenderer.h"
+#include "ImageCoordinateTransform.h"
+#include <chrono>
 #include "UIReporterDelegates.h"
 #include "ImageIODelegates.h"
 #include "IRISException.h"
@@ -862,6 +865,95 @@ int main(int argc, char *argv[])
             std::string(warnings.empty() ? "no warning" : warnings[0].what()) + ")");
 
     gui->GetPolygonSettingsModel()->SetDeepLearningMode(false);
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
+
+    // The renderer reads the voxels of a mask in the slice shown from its
+    // runs. It should find the same voxels as mapping each pixel of the slice
+    // to the image and looking it up in the mask, which it used to do. The
+    // mask is all the labels of the loaded segmentation, and the cursor is in
+    // the middle of it
+    DLSMask all_labels = DLSMask::FromRLE(seg->GetImage());
+    all_labels.GetRLEImage();  // made once here, rather than in the first timing
+    auto bb = all_labels.GetBoundingBox();
+    Vector3i middle;
+    for(unsigned int d = 0; d < 3; d++)
+      middle[d] = (int) (bb.GetIndex(d) + bb.GetSize(d) / 2);
+    driver->SetCursorPosition(middle);
+    bool same_cuts = true;
+    std::string sizes;
+    for(unsigned int i = 0; i < 3; i++)
+      {
+      GenericSliceModel *view = gui->GetSliceModel(i);
+      DLSObjectRenderer::SliceCut cut;
+      auto t0 = std::chrono::steady_clock::now();
+      DLSObjectRenderer::ComputeCut(all_labels, view, cut);
+      auto t1 = std::chrono::steady_clock::now();
+      std::set<std::pair<int, int>> from_runs, by_pixel;
+      for(const auto &r : cut.rects)
+        for(int k = 0; k < (int) r[2]; k++)
+          from_runs.insert({ (int) r[0] + k, (int) r[1] });
+
+      // The old way, pixel by pixel over the mask's box in the slice
+      const ImageCoordinateTransform *i2d = view->GetImageToDisplayTransform();
+      const ImageCoordinateTransform *d2i = view->GetDisplayToImageTransform();
+      int slice = (int) std::floor(view->GetCursorPositionInSliceCoordinates()[2]);
+      Vector3d c0 = i2d->TransformPoint(to_double(bb.GetIndex()));
+      Vector3d c1 = i2d->TransformPoint(to_double(bb.GetIndex()) + to_double(bb.GetSize()));
+      int lo[2], hi[2];
+      for(unsigned int d = 0; d < 2; d++)
+        {
+        lo[d] = (int) std::floor(std::min(c0[d], c1[d]) + 0.5);
+        hi[d] = (int) std::floor(std::max(c0[d], c1[d]) + 0.5);
+        }
+      for(int v = lo[1]; v < hi[1]; v++)
+        for(int u = lo[0]; u < hi[0]; u++)
+          {
+          Vector3d p = d2i->TransformPoint(Vector3d(u + 0.5, v + 0.5, slice + 0.5));
+          itk::Index<3> idx = {{ (itk::IndexValueType) std::floor(p[0]), (itk::IndexValueType) std::floor(p[1]),
+                                 (itk::IndexValueType) std::floor(p[2]) }};
+          if(all_labels.Contains(idx))
+            by_pixel.insert({ u, v });
+          }
+      auto t2 = std::chrono::steady_clock::now();
+      same_cuts = same_cuts && !by_pixel.empty() && from_runs == by_pixel;
+      auto us = [](auto a, auto b) { return std::to_string(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count()); };
+      sizes += " view " + std::to_string(i) + ": " + std::to_string(by_pixel.size()) + " voxels, " +
+               us(t0, t1) + " us from runs, " + us(t1, t2) + " us pixel by pixel;";
+      }
+    check(same_cuts, "the voxels of a mask in the slice shown are the same as found pixel by pixel in each view (" +
+                       sizes + ")");
+
+    // How long each mouse event of a long AI brush stroke takes, with the cut
+    // of the stroke worked out as the view it is drawn in would draw it. The
+    // other views don't show it
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    Vector3d q = sm->MapImageToSlice(to_double(driver->GetCursorPosition()) + Vector3d(0.5)), q_last = q;
+    brush->ProcessPushEvent(q, Vector2ui(0, 0), false);
+    double ms_model = 0, ms_cuts = 0;
+    int n_events = 400;
+    for(int e = 1; e <= n_events; e++)
+      {
+      q_last = q;
+      q = sm->MapImageToSlice(to_double(driver->GetCursorPosition()) + Vector3d(0.5)) +
+          Vector3d(20 * std::cos(e * 0.05), 15 * std::sin(e * 0.08), 0);
+      auto t0 = std::chrono::steady_clock::now();
+      brush->ProcessDragEvent(q, q_last, (q - q_last).magnitude(), false);
+      auto t1 = std::chrono::steady_clock::now();
+      if(const DLSMask *d = simple->GetDrawingInProgress())
+        {
+        DLSObjectRenderer::SliceCut cut;
+        DLSObjectRenderer::ComputeCut(*d, gui->GetSliceModel(simple->GetDrawingView()), cut);
+        }
+      auto t2 = std::chrono::steady_clock::now();
+      ms_model += std::chrono::duration<double, std::milli>(t1 - t0).count();
+      ms_cuts += std::chrono::duration<double, std::milli>(t2 - t1).count();
+      }
+    const DLSMask *long_stroke = simple->GetDrawingInProgress();
+    std::cout << "  A stroke of " << (long_stroke ? long_stroke->GetCount() : 0) << " voxels over " << n_events
+              << " mouse events: " << ms_model / n_events << " ms per event in the brush, "
+              << ms_cuts / n_events << " ms per event for the cut in its view" << std::endl;
+    brush->ProcessDragEvent(q, q, 0, true);
+    driver->Undo();
     gs->SetToolbarMode(CROSSHAIRS_MODE);
     }
 
