@@ -4,6 +4,7 @@
 #include "GlobalState.h"
 #include "UndoDataManager.h"
 #include "SNAPEventListenerCallbacks.h"
+#include "RLERowPieces.h"
 #include <itkImageRegionConstIteratorWithIndex.h>
 #include <algorithm>
 #include <tuple>
@@ -33,8 +34,9 @@ static void ForEachVoxel(const RegionType &region, const RegionType &image_regio
       }
 }
 
-// A piece of an image row, from x0 up to (but not including) x1. The flood fill
-// below uses the seen flag to mark the pieces it has already reached
+// A piece of an image row, from x0 up to (but not including) x1 (see
+// RLERowPieces). The flood fill below uses the seen flag to mark the pieces it
+// has already reached
 namespace
 {
 struct RowSegment
@@ -43,47 +45,6 @@ struct RowSegment
   bool seen;
 };
 typedef std::vector<RowSegment> RowSegments;
-}
-
-// Find the pieces of a run-length encoded row whose values pass a test. The
-// row starts at x. Runs that pass the test and touch each other are joined into
-// one piece, since a row can have two runs with the same value next to each
-// other
-template <class TImage, class F>
-static RowSegments RowPieces(const TImage *image, itk::IndexValueType y, itk::IndexValueType z,
-                             itk::IndexValueType x, F test)
-{
-  RowSegments out;
-  for(const auto &run : image->GetBuffer()->GetPixel({{ y, z }}))
-    {
-    if(test(run.second))
-      {
-      if(!out.empty() && out.back().x1 == x)
-        out.back().x1 += run.first;
-      else
-        out.push_back({ x, x + (itk::IndexValueType) run.first, false });
-      }
-    x += run.first;
-    }
-  return out;
-}
-
-// The parts of a row that are covered by both lists of pieces. Both lists must
-// be sorted along x
-static RowSegments Intersect(const RowSegments &a, const RowSegments &b)
-{
-  RowSegments out;
-  for(size_t i = 0, j = 0; i < a.size() && j < b.size(); )
-    {
-    itk::IndexValueType x0 = std::max(a[i].x0, b[j].x0), x1 = std::min(a[i].x1, b[j].x1);
-    if(x0 < x1)
-      out.push_back({ x0, x1, false });
-    if(a[i].x1 < b[j].x1)
-      i++;
-    else
-      j++;
-    }
-  return out;
 }
 
 // Find the connected region (6-neighborhood) of a label around a seed voxel,
@@ -100,7 +61,7 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
                                const itk::Index<3> &seed, LabelType label)
 {
   RegionType full = labels->GetBufferedRegion();
-  itk::IndexValueType x_start = full.GetIndex(0), y0 = full.GetIndex(1), z0 = full.GetIndex(2);
+  itk::IndexValueType y0 = full.GetIndex(1), z0 = full.GetIndex(2);
   itk::IndexValueType ny = full.GetSize(1), nz = full.GetSize(2);
 
   // The pieces of each row that could be part of the region. A row is only
@@ -112,11 +73,12 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
     if(!row_done[r])
       {
       itk::IndexValueType y = y0 + r % ny, z = z0 + r / ny;
-      rows[r] = RowPieces(labels, y, z, x_start, [label](LabelType l) { return l == label; });
-      if(ids)
-        rows[r] = Intersect(rows[r], RowPieces(ids, y, z, x_start, [](LabelImageWrapper::ObjectIdType id) {
-                                                 return id == 0;
-                                               }));
+      auto pieces = RLERowPieces::Find(labels, y, z, [label](LabelType l) { return l == label; });
+      if(ids && !pieces.empty())
+        pieces = RLERowPieces::Intersect(
+          pieces, RLERowPieces::Find(ids, y, z, [](LabelImageWrapper::ObjectIdType id) { return id == 0; }));
+      for(const auto &p : pieces)
+        rows[r].push_back({ p.x0, p.x1, false });
       row_done[r] = true;
       rows_used.push_back(r);
       }
@@ -443,14 +405,22 @@ DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
   if(!ids || !region.Crop(full))
     return mask;
 
-  itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> itL(labels, region);
-  itk::ImageRegionConstIterator<LabelImageWrapper::ObjectIdImageType> itO(ids, region);
-  ForEachVoxel(region, full, [&](const itk::Index<3> &idx, size_t) {
-    if(itO.Get() == obj->id && itL.Get() == obj->label)
-      mask.Append(idx);
-    ++itL;
-    ++itO;
-  });
+  // A large object has millions of voxels but only thousands of runs, so we
+  // read each row of the extent from the runs of the labels and the object ids,
+  // going through the two rows together without making lists of their pieces
+  itk::IndexValueType x_lo = region.GetIndex(0), x_hi = region.GetUpperIndex()[0] + 1;
+  auto has_label = [obj](LabelType l) { return l == obj->label; };
+  auto has_id = [obj](ObjectIdType o) { return o == obj->id; };
+  for(itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+      RLERowPieces::ForEachIntersection(RLERowPieces::Iterate(labels, y, z, has_label),
+                                        RLERowPieces::Iterate(ids, y, z, has_id),
+                                        [&](itk::IndexValueType x0, itk::IndexValueType x1) {
+                                          x0 = std::max(x0, x_lo);
+                                          x1 = std::min(x1, x_hi);
+                                          if(x0 < x1)
+                                            mask.AppendRun({{ x0, y, z }}, x1 - x0);
+                                        });
   return mask;
 }
 

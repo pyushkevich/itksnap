@@ -437,6 +437,7 @@ SET(LOGIC_HEADERS
   Logic/RLEImage/RLEImageScanlineIterator.h
   Logic/RLEImage/RLERegionOfInterestImageFilter.h
   Logic/RLEImage/RLERegionOfInterestImageFilter.txx
+  Logic/RLEImage/RLERowPieces.h
   Logic/ImageWrapper/InputSelectionImageFilter.h
   Logic/ImageWrapper/LabelImageWrapper.h
   Logic/ImageWrapper/LabelToRGBAFilter.h

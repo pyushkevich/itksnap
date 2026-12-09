@@ -1030,6 +1030,25 @@ int main(int argc, char *argv[])
     driver->Redo();
     check(selected_id() == a && model->GetObject(a)->k == 1 && gs->GetDrawingColorLabel() == label_a,
           "and redo selects it again, with its label");
+
+    // The object's voxels are read from the runs of the labels and the object
+    // ids. They should be the voxels with its id and its label, found voxel by
+    // voxel
+    seg->GetModifiableImage()->Modified();  // so that they are found again
+    auto t0 = std::chrono::steady_clock::now();
+    DLSMask owned = *model->GetSelectedMask();
+    auto t1 = std::chrono::steady_clock::now();
+    DLSMask expected(seg->GetImage()->GetBufferedRegion());
+    itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itl(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+    itk::ImageRegionConstIterator<LabelImageWrapper::ObjectIdImageType> ito(seg->GetObjectIdImage(), seg->GetImage()->GetBufferedRegion());
+    for(; !itl.IsAtEnd(); ++itl, ++ito)
+      if(itl.Get() == label_a && ito.Get() == (LabelImageWrapper::ObjectIdType) a)
+        expected.Append(itl.GetIndex());
+    auto t2 = std::chrono::steady_clock::now();
+    auto us = [](auto x, auto y) { return std::to_string(std::chrono::duration_cast<std::chrono::microseconds>(y - x).count()); };
+    check(owned.GetCount() > 0 && owned == expected,
+          "the object's voxels are the same as found voxel by voxel (" + std::to_string(owned.GetCount()) +
+            " voxels, " + us(t0, t1) + " us from runs, " + us(t1, t2) + " us voxel by voxel over the image)");
     }
     }
   catch(std::exception &exc)

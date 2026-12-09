@@ -3,6 +3,7 @@
 
 #include "SNAPCommon.h"
 #include "RLEImage.h"
+#include "RLERowPieces.h"
 #include <itkImage.h>
 #include <functional>
 #include <vector>
@@ -154,21 +155,14 @@ private:
 template <class TPixel>
 DLSMask DLSMask::FromRLE(const RLEImage<TPixel> *image)
 {
-  // Each row of the image is a run-length line as long as the image is wide
+  // The voxels are read from the runs of each row of the image
   RegionType region = image->GetBufferedRegion();
   DLSMask mask(region);
-  auto *lines = image->GetBuffer().GetPointer();
+  auto nonzero = [](TPixel v) { return v != 0; };
   for(itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
     for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
-      {
-      itk::IndexValueType x = region.GetIndex(0);
-      for(const auto &seg : lines->GetPixel({{ y, z }}))
-        {
-        if(seg.second)
-          mask.AppendRun({{ x, y, z }}, seg.first);
-        x += seg.first;
-        }
-      }
+      for(auto it = RLERowPieces::Iterate(image, y, z, nonzero); !it.IsAtEnd(); ++it)
+        mask.AppendRun({{ it.Get().x0, y, z }}, it.Get().x1 - it.Get().x0);
   return mask;
 }
 
