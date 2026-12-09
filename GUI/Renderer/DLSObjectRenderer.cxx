@@ -22,15 +22,16 @@ DLSObjectRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
   if (seg_alpha <= 0)
     return;
 
-  // While the server works on a scribble, lasso or click, the drawing tool
-  // has already taken back what was drawn; we show it until the result comes
-  // in, so the drawing doesn't vanish in the meantime
+  // The AI brush and lasso don't paint what is drawn, so we show it while it
+  // is drawn and while the server works on it, until the result comes in. It
+  // is only shown in the view it is drawn in
   GlobalUIModel *ui = m_Model->GetParentUI();
   DLSObjectInteractionModel *objects = ui->GetDLSObjectInteractionModel();
   for (DLSInteractionModel *dls : { (DLSInteractionModel *)objects,
                                     (DLSInteractionModel *)ui->GetDLSSimpleInteractionModel() })
   {
-    if (const DLSMask *drawing = dls->GetDrawingInProgress())
+    const DLSMask *drawing = dls->GetDrawingInProgress();
+    if (drawing && dls->GetDrawingView() == m_Model->GetId())
     {
       this->UpdateCut(*drawing, m_DrawingCut);
       this->DrawDrawingCut(context, dls->IsDrawingInProgressForeground());

@@ -69,19 +69,31 @@ public:
   bool IsInteractionInProgress() const { return m_InteractionInProgress; }
 
   /**
-    What was drawn for the interaction that is running (the drawing tool has
-    already taken it back, see CaptureLastDrawing), so that it can be shown
-    until the result comes in; nullptr if no interaction is running or it
-    has no drawing. For a drawing that paints, these are only the voxels that
-    painting would change, so that it can be shown the way it would look
-    painted (see PaintableVoxels)
+    The AI brush and lasso don't paint the segmentation as the user draws,
+    since the deep learning model's result is what gets painted. Instead,
+    what is being drawn is shown with this: the brush sets it as the stroke
+    grows, and Interact() sets it while the server works, until the result
+    comes in. For a drawing that paints, only the voxels painting would change
+    are kept (see PaintableVoxels), so that it can be shown the way it would
+    look painted. An empty drawing shows nothing.
+
+    The drawing is only shown in the slice view it is drawn in (given by its
+    index): in the other views, it would only be a thin cross-section
     */
+  void SetDrawingInProgress(const DLSMask &drawing, bool foreground, unsigned int view);
+
+  /** What is being drawn (see SetDrawingInProgress), or nullptr */
   const DLSMask *GetDrawingInProgress() const;
+
+  /** The slice view the drawing in progress is drawn in (also after it is
+      cleared, so that view knows to take it away) */
+  unsigned int GetDrawingView() const { return m_DrawingView; }
 
   /** Whether the drawing in progress paints (true) or erases */
   bool IsDrawingInProgressForeground() const { return m_DrawingForeground; }
 
-  /** Fired when an interaction starts and when it ends */
+  /** Fired when an interaction starts and when it ends, and when the drawing
+      in progress changes */
   itkEventMacro(InteractionStateChangeEvent, IRISEvent)
   FIRES(InteractionStateChangeEvent)
 
@@ -91,21 +103,6 @@ public:
 
   /** Deselect the selected object (Esc) */
   virtual void Deselect() {}
-
-  /**
-    Take back the drawing just made with a drawing tool, and put it in an
-    interaction as a mask (the voxels it changed), with foreground set by
-    whether it mostly painted the active label or mostly erased. The mask is
-    also kept as the interaction's drawing. Returns the
-    number of parts in the drawing's undo commit: 0 if it changed nothing,
-    1 for a click.
-
-    The paintbrush leaves its drawing in the undo staging area, and we commit
-    it here. The polygon tool commits its drawing itself (committed = true),
-    and must only call this if the drawing changed something
-    */
-  static size_t CaptureLastDrawing(LabelImageWrapper *seg, LabelType label, Interaction &it,
-                                   bool committed = false);
 
 protected:
   DLSInteractionModel() {}
@@ -123,10 +120,11 @@ protected:
   GlobalUIModel *m_Parent = nullptr;
   AbstractDLSBackend *m_Backend = nullptr;
 
-  // An interaction is running (see Interact), and what was drawn for it
+  // An interaction is running (see Interact), and what is being drawn
   bool m_InteractionInProgress = false;
   DLSMask m_Drawing;
   bool m_DrawingForeground = true;
+  unsigned int m_DrawingView = 0;
 };
 
 #endif // DLSINTERACTIONMODEL_H

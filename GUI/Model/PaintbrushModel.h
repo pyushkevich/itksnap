@@ -76,10 +76,11 @@ protected:
   bool m_AddModifier = false;
   bool      m_MouseInside;
 
-  // The voxels the AI brush went over (offsets in the segmentation), which make
-  // the scribble. Not what was painted, which leaves out voxels that already
-  // had the label, e.g., where the stroke goes over the selected object
+  // The voxels the AI brush went over, which make the scribble. The AI brush
+  // doesn't paint them (the model's result is what gets painted), but shows
+  // them with ShowDLSStroke as the stroke is drawn
   std::vector<itk::Index<3>> m_DLSStroke;
+  void ShowDLSStroke();
 
   // Mouse position in slice coordinates from which we need to draw the
   // next segment

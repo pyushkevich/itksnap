@@ -519,6 +519,24 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
     UpdateExpandViewButton();
   }
 
+  // The drawing in progress of the AI brush or lasso changes with every mouse
+  // move while a stroke is drawn, and it is only shown in the view it is
+  // drawn in. So if that is all that changed, the other views don't need to
+  // be drawn again (the result is a segmentation change, for all views)
+  size_t n_drawing = 0;
+  bool drawn_here = false;
+  for (DLSInteractionModel *dls : { (DLSInteractionModel *)m_GlobalUI->GetDLSObjectInteractionModel(),
+                                    (DLSInteractionModel *)m_GlobalUI->GetDLSSimpleInteractionModel() })
+  {
+    if (eb.HasEvent(DLSInteractionModel::InteractionStateChangeEvent(), dls))
+    {
+      n_drawing++;
+      drawn_here = drawn_here || dls->GetDrawingView() == m_Index;
+    }
+  }
+  if (n_drawing > 0 && n_drawing == eb.GetSize() && !drawn_here)
+    return;
+
   // this is causing crash on Linux
   m_RendererCanvas->update();
 }

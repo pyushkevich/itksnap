@@ -157,6 +157,7 @@ PaintbrushModel ::ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &grid
 
     // Store the reverse mode
     m_ReverseMode = reverse_mode;
+    ShowDLSStroke();
 
     // Store this as the last apply position
     m_LastApplyX = xSlice;
@@ -220,6 +221,10 @@ PaintbrushModel ::ProcessDragEvent(const Vector3d &xSlice,
 
       // Store this as the last apply position
       m_LastApplyX = xSlice;
+
+      // Once for all the steps above, which can be many for a fast drag
+      if (!release)
+        ShowDLSStroke();
     }
 
     // If the mouse is being released, we need to commit the drawing
@@ -238,6 +243,18 @@ PaintbrushModel ::ProcessDragEvent(const Vector3d &xSlice,
     return 0;
 }
 
+void
+PaintbrushModel::ShowDLSStroke()
+{
+  // The AI brush doesn't paint as the stroke is drawn, but shows the stroke so
+  // far, the way it would look painted
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+  LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
+  if (dls && seg)
+    dls->SetDrawingInProgress(DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke),
+                              !m_ReverseMode, m_Parent->GetId());
+}
+
 bool
 PaintbrushModel::ProcessMouseMoveEvent(const Vector3d &xSlice)
 {
@@ -253,8 +270,6 @@ PaintbrushModel::ProcessMouseLeaveEvent()
   InvokeEvent(PaintbrushMovedEvent());
   return true;
 }
-
-#include "UndoDataManager.h"
 
 void
 PaintbrushModel::CommitDrawing()
@@ -275,18 +290,20 @@ PaintbrushModel::CommitDrawing()
     auto dl_model_props =
       m_Parent->GetParentUI()->GetDeepLearningSegmentationModel()->GetRemotePipelines()[pipeline_id];
 
-    // Take back what we just drew. The prompt is the whole stroke, though, and
-    // not just what was painted: a stroke that starts in the selected object
-    // touches it, even though it painted nothing there
+    // The AI brush didn't paint anything (see ApplyBrush). The prompt is the
+    // whole stroke, including the voxels that already have the label: a stroke
+    // that starts in the selected object touches it
     DLSInteractionModel::Interaction it;
-    DLSInteractionModel::CaptureLastDrawing(seg, gs->GetDrawingColorLabel(), it);
     it.prompt.mask = DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
     it.prompt.foreground = !m_ReverseMode;
     it.drawing = it.prompt.mask;
     size_t n_voxels = it.prompt.mask.GetCount();
     m_DLSStroke.clear();
     if (n_voxels == 0)
+    {
+      dls->SetDrawingInProgress(DLSMask(), true, m_Parent->GetId());
       return;
+    }
 
     // A single voxel is a point interaction; so is any stroke if the model
     // does not support scribble interactions, although in this case, we might
@@ -457,6 +474,9 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
   // Shift vector (different depending on whether the brush has odd/even diameter
   Vector3d offset = ComputeOffset();
 
+  // The AI brush and its deep learning model, if the brush is in AI mode
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+
   // Iterate over the region using
   SegmentationUpdateIterator it_update(imgLabel, xTestRegion, drawing_color, drawover);
 
@@ -483,9 +503,13 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
         continue;
     }
 
-    // The AI brush remembers every voxel of the stroke, painted or not
-    if (pbs.smart_mode == PAINTBRUSH_DLS)
+    // The AI brush doesn't paint: it remembers every voxel of the stroke,
+    // which becomes the prompt, and the result is what gets painted
+    if (dls)
+    {
       m_DLSStroke.push_back(idx);
+      continue;
+    }
 
     // Paint the pixel
     if (reverse_mode)
@@ -493,6 +517,10 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
     else
       it_update.PaintAsForeground();
   }
+
+  // The AI brush painted nothing (see ShowDLSStroke)
+  if (dls)
+    return true;
 
   // Finalize the iteration
   if (!it_update.Finalize())

@@ -723,32 +723,30 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
     ScanConvertType::RasterizeFilled(m_Vertices.begin(), m_Vertices.size(), m_PolygonSlice);
 
-    // Apply the segmentation to the main segmentation. In deep learning mode
-    // a polygon may change nothing (it's inside the selected object) and still
-    // be a lasso
+    // Apply the segmentation to the main segmentation, unless the polygon is
+    // a lasso for the deep learning model (see below)
     auto *ps = this->m_Parent->GetParentUI()->GetPolygonSettingsModel();
-    int nUpdates = m_Parent->MergeSliceSegmentation(m_PolygonSlice);
-    if (nUpdates == 0 && !ps->GetDeepLearningMode())
+    if (!ps->GetDeepLearningMode())
     {
-      warnings.push_back(IRISWarning("Warning: No voxels updated."
-                                     "No voxels in the segmentation image were changed as the "
-                                     "result of accepting this polygon. Check that the foreground "
-                                     "and background labels are set correctly."));
+      int nUpdates = m_Parent->MergeSliceSegmentation(m_PolygonSlice);
+      if (nUpdates == 0)
+      {
+        warnings.push_back(IRISWarning("Warning: No voxels updated."
+                                       "No voxels in the segmentation image were changed as the "
+                                       "result of accepting this polygon. Check that the foreground "
+                                       "and background labels are set correctly."));
+      }
     }
 
-    IRISApplication   *driver = m_Parent->GetDriver();
-    LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
+    IRISApplication *driver = m_Parent->GetDriver();
 
-    // In deep learning mode, we take back the polygon we just drew. The merge
-    // above already made the polygon's undo point (only if it changed
-    // something), which is what we take back. The lasso is the whole polygon,
-    // though, and not just the voxels it changed, which leave out the ones
-    // that already had the label (e.g., in the selected object)
+    // In deep learning mode, the polygon is a lasso for the deep learning
+    // model, and the model's result is what gets painted, so the polygon
+    // itself isn't painted. The lasso is the whole polygon, including the
+    // voxels that already have the label (e.g., in the selected object)
     DLSInteractionModel::Interaction it;
     if (ps->GetDeepLearningMode())
     {
-      if (nUpdates > 0)
-        DLSInteractionModel::CaptureLastDrawing(seg, driver->GetGlobalState()->GetDrawingColorLabel(), it, true);
       it.prompt.mask = this->ComputeLassoMask(seg);
       it.prompt.foreground = true;
       it.drawing = it.prompt.mask;

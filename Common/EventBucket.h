@@ -41,6 +41,10 @@ public:
 
   bool IsEmpty() const;
 
+  /** The number of events in the bucket (each event of a source is only put
+      in once) */
+  size_t GetSize() const;
+
   void Clear();
 
   unsigned long GetMTime() const { return m_MTime; }

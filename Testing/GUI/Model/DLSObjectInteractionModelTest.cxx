@@ -20,8 +20,9 @@
 //      took it, also after manual edits and undo.
 //  11. Loading a segmentation forgets the objects.
 //  12. Without objects (DLSSimpleInteractionModel), the backend applies the
-//      result itself; a drawing is taken back and becomes a prompt
-//      (CaptureLastDrawing); models without restore get the simple model.
+//      result itself; models without restore get the simple model. The AI
+//      brush and lasso don't paint what is drawn, but show it, and the
+//      result is the only undo point.
 //  13. The real backend (DeepLearningSegmentationModel) doesn't hold on to
 //      the image it segments.
 //  14. Objects picked from regions and never worked on are dropped, unless
@@ -35,6 +36,12 @@
 #include "DLSSimpleInteractionModel.h"
 #include "SegmentationUpdateIterator.h"
 #include "GlobalState.h"
+#include "GenericSliceModel.h"
+#include "SliceWindowCoordinator.h"
+#include "PaintbrushModel.h"
+#include "PolygonDrawingModel.h"
+#include "PolygonSettingsModel.h"
+#include "UndoDataManager.h"
 #include "UIReporterDelegates.h"
 #include "ImageIODelegates.h"
 #include "IRISException.h"
@@ -77,6 +84,20 @@ public:
   { return "Color Map " + std::to_string(static_cast<int>(preset)); }
 };
 
+class DummyViewportReporter : public ViewportSizeReporter
+{
+public:
+  irisITKObjectMacro(DummyViewportReporter, ViewportSizeReporter)
+
+  bool CanReportSize() override { return true; }
+  Vector2ui GetViewportSize() override { return Vector2ui(600, 400); }
+  float GetViewportPixelRatio() override { return 2.0f; }
+  Vector2ui GetLogicalViewportSize() override { return Vector2ui(300, 200); }
+
+protected:
+  DummyViewportReporter() {}
+};
+
 typedef DLSMask::MaskImage MaskImage;
 typedef DLSObjectInteractionModel Model;
 
@@ -93,6 +114,8 @@ public:
   // active label straight into the segmentation, like UpdateSegmentation does
   bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *, const Prompt &p, int) override
   {
+    if(on_interact)
+      on_interact();
     context = model_id;
     calls.push_back(std::string("simple ") + (p.type == Prompt::POINT ? "point " : "stroke ") +
                     (p.foreground ? "+" : "-"));
@@ -752,30 +775,11 @@ int main(int argc, char *argv[])
     driver->Undo();
     check(label_count(5) == before, "undo takes it back");
 
-    // Paint a stroke as the paintbrush does, one dab (delta) per voxel, and
-    // take it back as a prompt
-    for(int i = 0; i < 7; i++)
-      {
-      itk::ImageRegion<3> dab({{ D[0] + i, D[1], D[2] }}, {{ 1, 1, 1 }});
-      SegmentationUpdateIterator itVol(seg, dab, 5, gs->GetDrawOverFilter());
-      itVol.PaintAsForeground();
-      ++itVol;
-      itVol.Finalize();
-      seg->StoreIntermediateUndoDelta(itVol.RelinquishDelta());
-      }
-    check(label_count(5) == before + 7, "a stroke of 7 voxels is drawn");
-    DLSInteractionModel::Interaction stroke;
-    size_t n = DLSInteractionModel::CaptureLastDrawing(seg, 5, stroke);
-    check(n == 7 && label_count(5) == before && stroke.prompt.mask.GetCount() == 7 &&
-            stroke.prompt.foreground,
-          "the drawing is taken back and becomes a mask of its 7 voxels, which paint the label");
-    stroke.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
-    stroke.prompt.point = D;
+    // A scribble is applied the same way
+    DLSInteractionModel::Interaction stroke = Stroke(seg->GetImage(), D, 7);
     check(simple->Interact(stroke) == DLSInteractionModel::APPLIED && label_count(5) == before + 7 &&
             backend.calls.back() == "simple stroke +",
-          "and the scribble is applied");
-    check(DLSInteractionModel::CaptureLastDrawing(seg, 5, stroke) == 0 && label_count(5) == before + 7,
-          "nothing is taken back when nothing was drawn");
+          "a scribble goes to the backend, and the result is applied");
 
     // The brush and the lasso make their prompt from the voxels they went
     // over, in any order and some more than once
@@ -789,20 +793,76 @@ int main(int argc, char *argv[])
     in_order.Append(voxel(2, 1));
     check(went_over.GetCount() == 4 && went_over == in_order && !went_over.Contains(voxel(2, 0)),
           "a mask from the voxels a stroke went over has each of them once, in runs");
+    }
 
-    // The polygon tool commits its drawing itself, with its own undo point
-    // (this is how the AI lasso stopped working in 4.6.0)
+    std::cout << "The drawing tools in AI mode" << std::endl;
+    {
+    // The AI brush and lasso don't paint what is drawn, since the deep
+    // learning model's result is what gets painted. There is no server here,
+    // so the brush gets the simple model (see GetDLSInteractionModel), which
+    // we give the fake server. The slice views need to know their size
+    SmartPtr<DummyViewportReporter> reporter = DummyViewportReporter::New();
+    for(unsigned int i = 0; i < 3; i++)
+      {
+      gui->GetSliceModel(i)->SetSizeReporter(reporter);
+      gui->GetSliceModel(i)->Update();
+      }
+    gui->GetSliceCoordinator()->Update();
+    gui->GetSliceCoordinator()->ResetViewToFitInAllWindows();
+    DLSInteractionModel *simple = gui->GetDLSSimpleInteractionModel();
+    simple->SetBackend(&backend);
+    backend.SetReference(seg->GetImage());
+
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    PaintbrushSettings pbs = gs->GetPaintbrushSettings();
+    pbs.smart_mode = PAINTBRUSH_DLS;
+    gs->SetPaintbrushSettings(pbs);
+    gs->SetDrawingColorLabel(9);
+    gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+    check(gui->GetActiveDLSInteractionModel() == simple, "the brush in AI mode works with the simple model");
+
+    // A stroke of a few voxels in the first slice view, from the cursor
+    GenericSliceModel *sm = gui->GetSliceModel(0);
+    PaintbrushModel *brush = gui->GetPaintbrushModel(0);
+    Vector3d p0 = sm->MapImageToSlice(to_double(driver->GetCursorPosition()) + Vector3d(0.5));
+    Vector3d p1 = p0 + Vector3d(5, 0, 0);
+    size_t n_commits = seg->GetUndoManager()->GetNumberOfCommits();
+    brush->ProcessPushEvent(p0, Vector2ui(0, 0), false);
+    brush->ProcessDragEvent(p1, p0, 5, false);
+    const DLSMask *shown = simple->GetDrawingInProgress();
+    check(label_count(9) == 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits &&
+            shown && shown->GetCount() > 1,
+          "while a stroke is drawn, nothing is painted and no undo point is made, but the stroke is shown (" +
+            std::to_string(shown ? shown->GetCount() : 0) + " voxels)");
+
+    // Letting go sends the prompt. The fake server paints its result, which
+    // is the only undo point
+    brush->ProcessDragEvent(p1, p0, 0, true);
+    check(label_count(9) > 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits + 1 &&
+            !simple->GetDrawingInProgress(),
+          "letting go paints the result, with one undo point (" + backend.calls.back() + ")");
     driver->Undo();
-    itk::ImageRegion<3> lasso({{ D[0], D[1] + 3, D[2] }}, {{ 4, 3, 1 }});
-    SegmentationUpdateIterator itLasso(seg, lasso, 5, gs->GetDrawOverFilter());
-    for(; !itLasso.IsAtEnd(); ++itLasso)
-      itLasso.PaintAsForeground();
-    itLasso.Finalize("Polygon Drawing");
-    check(label_count(5) == before + 12, "a polygon of 12 voxels is drawn and committed");
-    DLSInteractionModel::Interaction polygon;
-    check(DLSInteractionModel::CaptureLastDrawing(seg, 5, polygon, true) == 1 &&
-            label_count(5) == before && polygon.prompt.mask.GetCount() == 12 && polygon.prompt.foreground,
-          "a committed drawing is taken back too, and becomes a mask of its 12 voxels");
+    check(label_count(9) == 0, "and undo takes it back");
+
+    // The AI lasso isn't painted either. With no server there is no model for
+    // it, so it is refused with a warning, and nothing is painted
+    gs->SetToolbarMode(POLYGON_DRAWING_MODE);
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(true);
+    PolygonDrawingModel *polygon = gui->GetPolygonDrawingModel(0);
+    n_commits = seg->GetUndoManager()->GetNumberOfCommits();
+    polygon->ProcessPushEvent(p0[0], p0[1], false);
+    polygon->ProcessPushEvent(p0[0] + 8, p0[1], false);
+    polygon->ProcessPushEvent(p0[0] + 8, p0[1] + 8, false);
+    polygon->ProcessPushEvent(p0[0], p0[1] + 8, false);
+    polygon->ClosePolygon();
+    std::vector<IRISWarning> warnings;
+    polygon->AcceptPolygon(warnings);
+    check(label_count(9) == 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits && warnings.size() == 1,
+          "an AI lasso with no model to send it to paints nothing (" +
+            std::string(warnings.empty() ? "no warning" : warnings[0].what()) + ")");
+
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(false);
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
     }
 
     std::cout << "The real backend" << std::endl;
