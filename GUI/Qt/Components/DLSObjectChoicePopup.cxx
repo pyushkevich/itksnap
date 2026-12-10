@@ -3,124 +3,74 @@
 #include "SliceViewPanel.h"
 #include "GlobalUIModel.h"
 #include "GenericSliceModel.h"
-#include <QLabel>
+#include "ui_DLSObjectChoicePopup.h"
 #include <QPushButton>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
 #include <QScreen>
 #include <algorithm>
 #include <limits>
 
 DLSObjectChoicePopup::DLSObjectChoicePopup(QWidget *parent, bool lasso)
-  : QDialog(parent, Qt::Dialog | Qt::FramelessWindowHint)
+  : QDialog(parent, Qt::Dialog | Qt::FramelessWindowHint), ui(new Ui::DLSObjectChoicePopup)
 {
   // A modal dialog without a frame, rather than a Qt::Popup, which closes
   // (cancels) whenever the application loses focus. A click elsewhere in the
-  // application does nothing; Esc cancels
-  this->setModal(true);
-  this->setObjectName("dlgDLSObjectChoice");
-  this->setStyleSheet("#dlgDLSObjectChoice { border: 1px solid palette(mid); }");
+  // application does nothing; Esc cancels. The short version has the question
+  // and the buttons, with "?" for the details. None of the buttons is the
+  // default, so that Enter doesn't answer for the user
+  ui->setupUi(this);
 
-  // The short version: the question and the buttons, with "?" for the details
-  auto *title = new QLabel(tr("Add to the selected object or start a new one?"), this);
-  QFont bold = title->font();
-  bold.setBold(true);
-  title->setFont(bold);
-  title->setWordWrap(true);
-  auto *text = new QLabel(tr("The AI model is currently working on an object (outlined). Should "
-                             "this prompt add to the selected object or start a new object?"),
-                          this);
-  text->setWordWrap(true);
+  // The buttons say which key does what. The key's name is put into the text
+  // from the shortcut itself, so that a translation can't name a different
+  // key than the one that works. Esc is handled by the dialog (it rejects).
+  // The shortcuts are set here rather than in the .ui file, and after the
+  // text, since setText() replaces a button's shortcut with the text's
+  // mnemonic, which is none
+  QKeySequence keyAdd(Qt::Key_A), keyNew(Qt::Key_N), keyCancel(Qt::Key_Escape);
+  auto keyName = [](const QKeySequence &key) { return key.toString(QKeySequence::PortableText); };
+  ui->btnAdd->setText(ui->btnAdd->text().arg(keyName(keyAdd)));
+  ui->btnNew->setText(ui->btnNew->text().arg(keyName(keyNew)));
+  ui->btnCancel->setText(ui->btnCancel->text().arg(keyName(keyCancel)));
+  ui->btnAdd->setShortcut(keyAdd);
+  ui->btnNew->setShortcut(keyNew);
+  ui->btnHelp->setFixedWidth(ui->btnHelp->sizeHint().height());
 
-  // The buttons, with their keys. None of them is the default, so that Enter
-  // doesn't answer for the user
-  auto *btnAdd = new QPushButton(tr("Add to the selected object (A)"), this);
-  auto *btnNew = new QPushButton(tr("New object (N)"), this);
-  auto *btnCancel = new QPushButton(tr("Cancel (Esc)"), this);
-  auto *btnHelp = new QPushButton(tr("?"), this);
-  btnAdd->setObjectName("btnAdd");
-  btnNew->setObjectName("btnNew");
-  btnCancel->setObjectName("btnCancel");
-  btnHelp->setObjectName("btnHelp");
-  btnAdd->setShortcut(Qt::Key_A);
-  btnNew->setShortcut(Qt::Key_N);
-  btnHelp->setToolTip(tr("Explain these choices"));
-  btnHelp->setCheckable(true);
-  btnHelp->setFixedWidth(btnHelp->sizeHint().height());
-  for (auto *b : { btnAdd, btnNew, btnCancel, btnHelp })
-  {
-    b->setAutoDefault(false);
-    b->setDefault(false);
-  }
-
-  connect(btnAdd, &QPushButton::clicked, this, [this]() {
+  connect(ui->btnAdd, &QPushButton::clicked, this, [this]() {
     m_Choice = DLSObjectChoiceDelegate::ADD;
     accept();
   });
-  connect(btnNew, &QPushButton::clicked, this, [this]() {
+  connect(ui->btnNew, &QPushButton::clicked, this, [this]() {
     m_Choice = DLSObjectChoiceDelegate::NEW;
     accept();
   });
-  connect(btnCancel, &QPushButton::clicked, this, &QDialog::reject);
+  connect(ui->btnCancel, &QPushButton::clicked, this, &QDialog::reject);
 
-  // The long version adds the explanation of both choices and the tip. It goes
-  // under the buttons, so that they don't move when it's shown
-  m_Details = new QWidget(this);
-  auto *bullets = new QLabel(
-    tr("<ul style=\"margin-left: -24px\">"
-       "<li><b>Add to the selected object:</b> the AI will modify the selected object, "
-       "extending it to the voxels indicated by your prompt.</li>"
-       "<li><b>New object:</b> the selected object will not be modified, and AI will use "
-       "your prompt to create a new object. This is recommended if you are segmenting "
-       "multiple disjoint lesions or structures with the same label. You can resume "
-       "working on the selected object by clicking on it later.</li></ul>"),
-    m_Details);
-  bullets->setWordWrap(true);
-
-  auto *tip = new QLabel(lasso ? tr("Tip: holding Shift when you accept the polygon always adds "
-                                    "to the selected object without asking. Esc deselects the "
-                                    "selected object.")
-                               : tr("Tip: Shift-click always adds to the selected object without "
-                                    "asking. Esc deselects the selected object."),
-                         m_Details);
-  tip->setWordWrap(true);
-  tip->setEnabled(false);
-
-  auto *details = new QVBoxLayout(m_Details);
-  details->setContentsMargins(0, 0, 0, 0);
-  details->addWidget(bullets);
-  details->addWidget(tip);
-
-  auto *buttons = new QHBoxLayout();
-  buttons->addWidget(btnAdd);
-  buttons->addWidget(btnNew);
-  buttons->addWidget(btnCancel);
-  buttons->addStretch(1);
-  buttons->addWidget(btnHelp);
-
-  auto *layout = new QVBoxLayout(this);
-  layout->addWidget(title);
-  layout->addWidget(text);
-  layout->addLayout(buttons);
-  layout->addWidget(m_Details);
-
-  // The details stay open (or closed) for the rest of the session, since a
-  // user who wanted them once probably still finds them useful
-  connect(btnHelp, &QPushButton::toggled, this, &DLSObjectChoicePopup::ShowDetails);
-  btnHelp->setChecked(m_DetailsShown);
-  m_Details->setVisible(m_DetailsShown);
+  // The long version adds the explanation of both choices and a tip, which is
+  // about Shift+click for the brush and about Shift when accepting the polygon
+  // for the lasso. It goes under the buttons, so that they don't move when
+  // it's shown. It stays open (or closed) for the rest of the session, since
+  // a user who wanted it once probably still finds it useful
+  ui->lblTipBrush->setVisible(!lasso);
+  ui->lblTipLasso->setVisible(lasso);
+  connect(ui->btnHelp, &QPushButton::toggled, this, &DLSObjectChoicePopup::ShowDetails);
+  ui->btnHelp->setChecked(m_DetailsShown);
+  ui->wgtDetails->setVisible(m_DetailsShown);
 
   // The width follows the text, so that translations fit: wide enough for
   // the buttons, with a little room to spare, and the title on one line, but
   // not so wide that the text gets hard to read (the title wraps then). The
   // buttons never wrap, so they always fit
-  int margins = layout->contentsMargins().left() + layout->contentsMargins().right();
-  int w_title = QFontMetrics(bold).horizontalAdvance(title->text());
-  int w_buttons = buttons->sizeHint().width() + this->fontMetrics().averageCharWidth() * 6;
+  QMargins m = ui->layoutMain->contentsMargins();
+  int w_title = QFontMetrics(ui->lblTitle->font()).horizontalAdvance(ui->lblTitle->text());
+  int w_buttons = ui->layoutButtons->sizeHint().width() + this->fontMetrics().averageCharWidth() * 6;
   int w_max = this->fontMetrics().averageCharWidth() * 80;
   int w = std::max(std::min(w_title, w_max), w_buttons);
-  this->setFixedWidth(w + margins);
+  this->setFixedWidth(w + m.left() + m.right());
   this->FitHeight();
+}
+
+DLSObjectChoicePopup::~DLSObjectChoicePopup()
+{
+  delete ui;
 }
 
 bool DLSObjectChoicePopup::m_DetailsShown = false;
@@ -141,7 +91,7 @@ void
 DLSObjectChoicePopup::ShowDetails(bool show)
 {
   m_DetailsShown = show;
-  m_Details->setVisible(show);
+  ui->wgtDetails->setVisible(show);
   this->FitHeight();
 
   // The popup stays where it is, unless it no longer fits in the window or

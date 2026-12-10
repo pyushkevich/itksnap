@@ -977,6 +977,7 @@ SET(UI_FORMS
   GUI/Qt/Components/ColorMapInspector.ui
   GUI/Qt/Components/ContrastInspector.ui
   GUI/Qt/Components/CursorInspector.ui
+  GUI/Qt/Components/DLSObjectChoicePopup.ui
   GUI/Qt/Components/DisplayLayoutInspector.ui
   GUI/Qt/Components/FileChooserPanelWithHistory.ui
   GUI/Qt/Components/ImageInfoInspector.ui

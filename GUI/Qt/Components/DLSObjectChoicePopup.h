@@ -7,6 +7,10 @@
 
 class MainImageWindow;
 
+namespace Ui {
+class DLSObjectChoicePopup;
+}
+
 /**
   The popup that asks whether an AI brush or lasso interaction that touches
   no object adds to the selected object or starts a new one (#217). It has
@@ -22,6 +26,7 @@ public:
   // The tip in the details is about Shift+click for the brush, and about Shift
   // when accepting the polygon for the lasso
   DLSObjectChoicePopup(QWidget *parent, bool lasso);
+  ~DLSObjectChoicePopup();
 
   DLSObjectChoiceDelegate::Choice GetChoice() const { return m_Choice; }
 
@@ -41,8 +46,9 @@ private:
 
   DLSObjectChoiceDelegate::Choice m_Choice = DLSObjectChoiceDelegate::CANCEL;
 
-  // The explanation shown by the "?" button, and whether it was last shown
-  QWidget    *m_Details;
+  Ui::DLSObjectChoicePopup *ui;
+
+  // Whether the explanation was last shown (by the "?" button)
   static bool m_DetailsShown;
 
   // Where the popup was placed, to place it again when it changes size
