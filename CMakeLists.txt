@@ -2302,6 +2302,14 @@ TARGET_INCLUDE_DIRECTORIES(CursorHistoryTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME CursorHistory COMMAND CursorHistoryTest ${TESTDATA_DIR} ${TEMP})
 
+# Test: 4D replay is only allowed in the crosshairs and zoom/pan modes (#217)
+ADD_EXECUTABLE(ReplayModesTest
+    Testing/GUI/Model/ReplayModesTest.cxx)
+TARGET_LINK_LIBRARIES(ReplayModesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(ReplayModesTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME ReplayModes COMMAND ReplayModesTest ${TESTDATA_DIR} ${TEMP})
+
 # SSH tunnel test
 SET(SSH_TUNNEL_TEST_CXX
   Testing/GUI/Qt/SSHTunnelTest/main.cxx

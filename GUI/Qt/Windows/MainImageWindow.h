@@ -509,6 +509,9 @@ private:
   bool m_Is4DReplayOn = false;
   int m_Crnt4DReplayInteval = 50;
 
+  // An image sent by another ITK-SNAP is waiting to be opened (see onIPCDrop)
+  bool m_IPCDropDeferred = false;
+
   // A timer used to animate components
   QTimer *m_AnimateTimer;
 };

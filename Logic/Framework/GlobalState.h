@@ -401,9 +401,19 @@ public:
   /** Set/Get selected mesh layer id */
   irisSimplePropertyAccessMacro(SelectedLayerInspectorLayerId, unsigned long)
 
-  /** Set/Get 4D time point replay model */
+  /**
+    Set/Get 4D time point replay model. Replay is for looking at the images,
+    so it is only allowed in the crosshairs and zoom/pan modes. The other
+    modes edit the segmentation, draw on the image or register it, all at the
+    current time point, which shouldn't change under them. Going into one of
+    them turns replay off, and the model is invalid there, so that it can't
+    be turned back on (see Is4DReplayAllowed)
+    */
   irisSimplePropertyAccessMacro(4DReplay, bool)
   bool Toggle4DReplay();
+
+  /** Whether 4D replay is allowed in the current toolbar mode */
+  bool Is4DReplayAllowed() const;
 
   /** Set/Get 4D time point replay interval */
   irisSimplePropertyAccessMacro(4DReplayInterval, int)
@@ -521,6 +531,9 @@ private:
   bool Get4DReplayValue(bool &value);
   void Set4DReplayValue(bool value);
   bool m_4DReplay = false;
+
+  // Turns 4D replay off in the modes that don't allow it
+  void OnToolbarModeChange();
 
   /** 4D time point replay interval (milliseconds)*/
   SmartPtr<AbstractSimpleIntProperty> m_4DReplayIntervalModel;
