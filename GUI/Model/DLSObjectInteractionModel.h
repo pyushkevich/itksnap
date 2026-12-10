@@ -436,8 +436,12 @@ protected:
   size_t RunPrompt(DLSObject *obj, const Interaction &it, const SelectionState &before);
 
   /**
-    Apply the server's mask to an object, add a step to its history, and store
-    the undo point. Returns the number of voxels whose label changed.
+    Apply the server's mask to an object as a new step (see DLSObject), and
+    store the undo point. The step covers the voxels in the result that the
+    paint over rule lets it paint, except those that already have the
+    object's label (they are the object's own, or another object's, and
+    objects never merge), and uncovers the object's voxels that the result
+    leaves out. Returns the number of voxels whose label changed.
     */
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);

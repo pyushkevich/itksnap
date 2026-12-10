@@ -127,6 +127,28 @@ The Deep Learning Segmentation (DLS) subsystem (`GUI/Model/DeepLearningSegmentat
 - **The panel outlives its check.** The worker lambda captures the model and the request, not the panel. The panel destructor waits for a check still running, because the model is deleted soon after the panel at application exit. That wait is bounded by the 10 s connection timeout.
 - `m_Mutex` only serializes REST I/O. Interactions run on the GUI thread while holding it, and `processEvents()` in the progress dialog can re-enter them; `m_InteractionInProgress` guards against that.
 
+## AI Brush Objects (#217)
+
+The AI brush and AI lasso (the paintbrush and polygon tools in AI mode) turn each click, scribble or lasso into a `DLSInteractionModel::Interaction` and hand it to an interaction model. `GlobalUIModel::GetDLSInteractionModel(model_id)` picks the model, and `GetActiveDLSInteractionModel()` works out the active one from the toolbar mode and the tool settings.
+
+- `DLSInteractionModel` (`GUI/Model/`) is the base: `Interact()` ignores re-entrant calls and shows the drawing in progress while the server works.
+- `DLSObjectInteractionModel` is for 3D models that can restore their state (`restore_state` in `/v3/models`). The brush works on one object at a time: a prompt adds to the selected object or starts a new one, and asks with `DLSObjectChoiceDelegate` (a popup in Qt) when it can't tell. Each result only changes its own object.
+- `DLSSimpleInteractionModel` is for the other models (2D models like SAM2): each result replaces the voxels of the active label, as the AI brush always did.
+
+**Objects.** A `DLSObject` is a history of steps. Its voxels are those with its id in the layer's object id image and its label. `LabelImageWrapper::GetObjectIdImage()` is an `RLEImage<unsigned int>` made on the first step (`GetOrCreateObjectIdImage`), so there is no cost when the AI brush isn't used. Object ids are never saved, and the objects are forgotten when the segmentation layer, its image or the time point changes. Each step covers the voxels it adds and remembers what was under them, and voxels the result leaves out are uncovered; the class comment of `DLSObject` explains the data structures.
+
+**Undo.** Each step stores one undo point. Its label delta is the usual one, and its `UndoCommitPayload` (`DLSObjectPayload`) holds the object id delta and the selection before and after, which `OnUndo()`/`OnRedo()` put back. A step that changes no labels still gets an undo point, since the server's state moved on, named "... (no change)".
+
+**Server state.** The server only knows the object being worked on. `AbstractDLSBackend::GetStateGeneration()` changes whenever the server may have lost its state (a new session or image). Before each prompt, `DLSObjectInteractionModel::SyncServer()` checks the object, its step and the generation against what the server was last given. If they differ, it sends `RestoreState()`: the mask after the step and the prompts that led to it, so the next prediction is exactly what it would have been. If the server ended the session (404 "Invalid session", `SessionLostException`), a new one is started, the state restored, and the prompt sent once more.
+
+**Wire format** (itksnap-dls v3 API; the status check requires `api_versions` to contain 3). Masks in both directions are gzipped little-endian `uint32`: the bounding box `x0, y0, z0, sx, sy, sz`, then for each row of the box (x fastest) the lengths of runs that alternate off and on, starting with off (which may be 0) and summing to `sx`. An empty mask is a zero box with no runs, and a 2D mask has `z0 = 0, sz = 1`. They are written straight from the runs of a `DLSMask` (`EncodeMaskRuns` and `DecodeMaskRuns` in `DeepLearningSegmentationModel.cxx`). Errors come back as HTTP status codes with `{"detail": ...}`.
+
+**Masks.** `DLSMask` is a run-length encoded set of voxels in the segmentation's index space. Masks are never made into full images except in the tests.
+
+**Nothing changes under an interaction.** The add-or-new popup is modal and the server wait processes events, so 4D replay is only allowed in the crosshairs and zoom/pan modes (`GlobalState::Is4DReplayAllowed`), and an image sent by another ITK-SNAP waits while a modal dialog is open or an interaction is running (`MainImageWindow::onIPCDrop`).
+
+**Tests:** `DLSObjectInteractionModelTest` (with a fake server), `TestUndoPayloadAndObjectIds`, `ReplayModesTest`, and `DLSServerBackendTest`, which talks to a real server and is skipped unless `ITKSNAP_DLS_TEST_URL` is set (e.g., `localhost:8911`).
+
 ## Common Patterns
 
 - Use `SmartPtr<T>` (= `itk::SmartPointer<T>`) and `irisNew<T>(...)` for logic objects; raw `new` only for Qt-owned widgets.
