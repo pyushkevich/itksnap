@@ -68,6 +68,26 @@ UndoDelta<TPixel>
 template<typename TPixel>
 void
 UndoDelta<TPixel>
+::Encode(const TPixel &value, size_t count)
+{
+  if(count == 0)
+    return;
+  if(m_CurrentLength > 0 && value == m_LastValue)
+    {
+    m_CurrentLength += count;
+    }
+  else
+    {
+    if(m_CurrentLength > 0)
+      m_Array.push_back(std::make_pair(m_CurrentLength, m_LastValue));
+    m_CurrentLength = count;
+    m_LastValue = value;
+    }
+}
+
+template<typename TPixel>
+void
+UndoDelta<TPixel>
 ::FinishEncoding()
 {
   if(m_CurrentLength > 0)

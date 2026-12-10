@@ -16,8 +16,8 @@
 //   7. A manual edit of the selected object becomes a step of its own.
 //   8. A session ended by the server is started again and the state restored.
 //   9. Exclude clicks with nothing selected, and cancelling, change nothing.
-//  10. A voxel the object gives back gets what it had when the object last
-//      took it, also after manual edits and undo.
+//  10. An uncovered voxel goes back to what was under it when it was last
+//      covered, also after manual edits and undo.
 //  11. Loading a segmentation forgets the objects.
 //  12. Without objects (DLSSimpleInteractionModel), the backend applies the
 //      result itself; models without restore get the simple model. The AI
@@ -54,6 +54,7 @@
 #include <itkImageRegionIteratorWithIndex.h>
 #include <deque>
 #include <iostream>
+#include <random>
 #include <set>
 #include <sstream>
 
@@ -163,6 +164,14 @@ public:
       throw SessionLostException();
       }
 
+    // A result made by the test, if there is one, or else the ball or stroke
+    if(next_result)
+      {
+      m_Mask = next_result;
+      next_result = nullptr;
+      calls.push_back("prepared result");
+      return DLSMask::FromImage(m_Mask);
+      }
     this->Paint(m_Mask, p, p.foreground ? 1 : 0);
     std::ostringstream oss;
     oss << (p.type == Prompt::POINT ? "point " : "stroke ") << (p.foreground ? "+" : "-");
@@ -198,6 +207,7 @@ public:
   IRISApplication *driver = nullptr;
   bool lose_session = false;
   std::function<void()> on_interact;
+  SmartPtr<MaskImage> next_result;
   size_t last_restore_voxels = 0, last_restore_prompts = 0;
 
 private:
@@ -608,8 +618,8 @@ int main(int argc, char *argv[])
       return it;
     };
 
-    // An object of label 3, next to a voxel W of label 4 that it takes and
-    // gives back
+    // An object of label 3, next to a voxel W of label 4 that it covers and
+    // uncovers
     Vector3i G(60, 20, 10), W(66, 20, 10);
     paint_by_hand(W, 4);
     gs->SetDrawingColorLabel(3);
@@ -617,32 +627,32 @@ int main(int argc, char *argv[])
     model->Interact(Click(G));
     choices.answers.clear();
     model->Interact(stroke_at(W, true));
-    check(label_at(W) == 3, "an object takes a voxel of label 4");
+    check(label_at(W) == 3, "an object covers a voxel of label 4");
     model->Interact(stroke_at(W, false));
-    check(label_at(W) == 4 && id_at(W) == 0, "and gives it back to label 4");
+    check(label_at(W) == 4 && id_at(W) == 0, "and uncovers it, back to label 4");
 
     paint_by_hand(W, 0);
     model->Interact(stroke_at(W, true));
     model->Interact(stroke_at(W, false));
-    check(label_at(W) == 0, "erased by hand and taken again, it is given back clear");
+    check(label_at(W) == 0, "erased by hand and covered again, it is uncovered clear");
 
-    // Undo back to where the object had the voxel from label 4: giving it back
-    // now goes by that step, not by the later ones that were undone
+    // Undo back to where the object covered the voxel of label 4: uncovering
+    // it now goes by that step, not by the later ones that were undone
     for(int i = 0; i < 4; i++)
       driver->Undo();
-    check(label_at(W) == 3 && model->GetSelectedObject()->k == 2, "after undoing back to the step that took it");
+    check(label_at(W) == 3 && model->GetSelectedObject()->k == 2, "after undoing back to the step that covered it");
     model->Interact(stroke_at(W, false));
-    check(label_at(W) == 4, "it is given back to label 4");
+    check(label_at(W) == 4, "it is uncovered, back to label 4");
 
-    // Undo the step that took it, erase it, and take it again: it is given back
-    // clear
+    // Undo the step that covered it, erase it, and cover it again: it is
+    // uncovered clear
     driver->Undo();
     driver->Undo();
-    check(label_at(W) == 4 && model->GetSelectedObject()->k == 1, "after undoing the step that took it");
+    check(label_at(W) == 4 && model->GetSelectedObject()->k == 1, "after undoing the step that covered it");
     paint_by_hand(W, 0);
     model->Interact(stroke_at(W, true));
     model->Interact(stroke_at(W, false));
-    check(label_at(W) == 0, "erased by hand and taken again, it is given back clear");
+    check(label_at(W) == 0, "erased by hand and covered again, it is uncovered clear");
     }
 
     std::cout << "The paint over rule" << std::endl;
@@ -957,6 +967,117 @@ int main(int argc, char *argv[])
     gs->SetToolbarMode(CROSSHAIRS_MODE);
     }
 
+    std::cout << "Results over other labels" << std::endl;
+    {
+    // A series of results for one object, made of random balls, which grow
+    // over the other labels of the loaded segmentation and shrink back. The
+    // checksums of the labels and object ids after each step are printed, so
+    // that different ways of applying the results can be compared. Undoing all
+    // the steps should give back the segmentation we started with, and redoing
+    // them the last one
+    auto full = seg->GetImage()->GetBufferedRegion();
+    auto checksum = [&]() {
+      unsigned long long h = 1469598103934665603ULL;
+      auto *ids = seg->GetObjectIdImage();
+      itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> itl(seg->GetImage(), full);
+      for(size_t i = 0; !itl.IsAtEnd(); ++itl, ++i)
+        {
+        unsigned long long o = ids ? ids->GetPixel(itl.GetIndex()) : 0;
+        h = (h ^ (itl.Get() * 1000003ULL + o)) * 1099511628211ULL;
+        }
+      return h;
+    };
+    std::vector<LabelType> start_labels;
+    for(itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> it(seg->GetImage(), full); !it.IsAtEnd(); ++it)
+      start_labels.push_back(it.Get());
+
+    gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+    gs->SetDrawingColorLabel(11);
+    model->Deselect();
+    std::mt19937 rng(42);
+    Vector3i center(full.GetIndex(0) + full.GetSize(0) / 2, full.GetIndex(1) + full.GetSize(1) / 2,
+                    full.GetIndex(2) + full.GetSize(2) / 2);
+    std::string sums;
+    double ms = 0;
+    int n_steps = 12;
+    for(int s = 0; s < n_steps; s++)
+      {
+      SmartPtr<MaskImage> blob = MaskImage::New();
+      blob->CopyInformation(seg->GetImage());
+      blob->SetRegions(full);
+      blob->Allocate();
+      blob->FillBuffer(0);
+      int n_balls = 1 + rng() % 4;
+      for(int b = 0; b < n_balls; b++)
+        {
+        Vector3i c(center[0] + (int) (rng() % 21) - 10, center[1] + (int) (rng() % 21) - 10,
+                   center[2] + (int) (rng() % 11) - 5);
+        int r = 3 + rng() % 10;
+        for(itk::ImageRegionIteratorWithIndex<MaskImage> it(blob, full); !it.IsAtEnd(); ++it)
+          {
+          auto idx = it.GetIndex();
+          int dx = idx[0] - c[0], dy = idx[1] - c[1], dz = idx[2] - c[2];
+          if(dx * dx + dy * dy + dz * dz <= r * r)
+            it.Set(1);
+          }
+        }
+      backend.next_result = blob;
+      Model::Interaction it = Click(center);
+      it.add = true;
+      auto t0 = std::chrono::steady_clock::now();
+      model->Interact(it);
+      ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+      sums += " " + std::to_string(checksum() % 100000);
+      }
+    std::cout << "  checksums after each step:" << sums << " (" << ms / n_steps << " ms per step)" << std::endl;
+
+    // One large result, a ball of radius 30 that covers most labels, and then
+    // a small one, so that the object gives most of its voxels back. The time
+    // of the server (which makes its mask from a full image) is not counted
+    double ms_server = 0;
+    backend.on_interact = [&]() {};
+    for(int r : { 30, 4 })
+      {
+      SmartPtr<MaskImage> blob = MaskImage::New();
+      blob->CopyInformation(seg->GetImage());
+      blob->SetRegions(full);
+      blob->Allocate();
+      blob->FillBuffer(0);
+      for(itk::ImageRegionIteratorWithIndex<MaskImage> it(blob, full); !it.IsAtEnd(); ++it)
+        {
+        auto idx = it.GetIndex();
+        int dx = idx[0] - center[0], dy = idx[1] - center[1], dz = idx[2] - center[2];
+        if(dx * dx + dy * dy + dz * dz <= r * r)
+          it.Set(1);
+        }
+      auto ts = std::chrono::steady_clock::now();
+      DLSMask::FromImage(blob);
+      ms_server = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - ts).count();
+      backend.next_result = blob;
+      Model::Interaction it = Click(center);
+      it.add = true;
+      auto t0 = std::chrono::steady_clock::now();
+      model->Interact(it);
+      double ms_step = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+      std::cout << "  a ball of radius " << r << ": " << ms_step - ms_server << " ms, not counting the server ("
+                << label_count(11) << " voxels of the object's label, checksum " << checksum() % 100000 << ")"
+                << std::endl;
+      n_steps++;
+      }
+    backend.on_interact = nullptr;
+
+    unsigned long long final_sum = checksum();
+    for(int s = 0; s < n_steps; s++)
+      driver->Undo();
+    std::vector<LabelType> undone_labels;
+    for(itk::ImageRegionConstIterator<LabelImageWrapper::ImageType> it(seg->GetImage(), full); !it.IsAtEnd(); ++it)
+      undone_labels.push_back(it.Get());
+    check(undone_labels == start_labels, "undoing all the steps gives back the segmentation");
+    for(int s = 0; s < n_steps; s++)
+      driver->Redo();
+    check(checksum() == final_sum, "and redoing them gives the last one");
+    }
+
     std::cout << "The real backend" << std::endl;
     {
     // DeepLearningSegmentationModel used to hold on to the image it was last
@@ -1016,8 +1137,8 @@ int main(int argc, char *argv[])
     check(!model->GetObject(a) && !model->GetObject(b) && model->GetObject(c),
           "the first two, never worked on, are dropped");
 
-    // Work on the first region, then undo that. The object owns no voxels
-    // again, but redo can still bring it back, so it is kept
+    // Work on the first region, then undo that. The object has no steps in
+    // effect again, but redo can still bring it back, so it is kept
     a = pick_at(seeds[0]);
     LabelType label_a = gs->GetDrawingColorLabel();
     model->Interact(Click(seeds[0]));
@@ -1036,7 +1157,7 @@ int main(int argc, char *argv[])
     // voxel
     seg->GetModifiableImage()->Modified();  // so that they are found again
     auto t0 = std::chrono::steady_clock::now();
-    DLSMask owned = *model->GetSelectedMask();
+    DLSMask voxels = *model->GetSelectedMask();
     auto t1 = std::chrono::steady_clock::now();
     DLSMask expected(seg->GetImage()->GetBufferedRegion());
     itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> itl(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
@@ -1046,8 +1167,8 @@ int main(int argc, char *argv[])
         expected.Append(itl.GetIndex());
     auto t2 = std::chrono::steady_clock::now();
     auto us = [](auto x, auto y) { return std::to_string(std::chrono::duration_cast<std::chrono::microseconds>(y - x).count()); };
-    check(owned.GetCount() > 0 && owned == expected,
-          "the object's voxels are the same as found voxel by voxel (" + std::to_string(owned.GetCount()) +
+    check(voxels.GetCount() > 0 && voxels == expected,
+          "the object's voxels are the same as found voxel by voxel (" + std::to_string(voxels.GetCount()) +
             " voxels, " + us(t0, t1) + " us from runs, " + us(t1, t2) + " us voxel by voxel over the image)");
     }
     }

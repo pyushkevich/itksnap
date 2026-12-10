@@ -11,12 +11,12 @@
 /**
   A set of voxels of the segmentation image, stored compactly. The AI brush
   uses it for all the sets of voxels it works with, for example:
-  - drawn interactions: the voxels covered by a scribble or a lasso, which
+  - drawn interactions: the voxels a scribble or a lasso went over, which
     are sent to the server, and kept in the object's history so that they can
     be sent again when the server's state is restored;
   - the server's results;
-  - the voxels an object owns after each step, and the region an object was
-    selected from.
+  - the object's voxels after each step, and its starting voxels (see
+    DLSObject).
 
   The mask is described by two regions, both in the index space of the segmentation
   image (the same indices as the label image's voxels):
@@ -100,6 +100,10 @@ public:
   /** The stored run-length image, whose region is the bounding box
       (nullptr if empty) */
   const RLEMaskImage *GetRLEImage() const;
+
+  /** The runs of row (y, z), which cover the bounding box along x, or
+      nullptr if the row is outside the bounding box (it has no voxels) */
+  const RLEMaskImage::RLLine *GetRow(itk::IndexValueType y, itk::IndexValueType z) const;
 
   /**
     Fill out[0 .. width-1] with 1 for the voxels (x0 + i, y, z) in the set and

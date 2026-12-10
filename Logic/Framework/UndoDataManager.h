@@ -62,6 +62,9 @@ public:
 
   void Encode(const TPixel &value);
 
+  /** Encode the same value for a run of voxels */
+  void Encode(const TPixel &value, size_t count);
+
   void FinishEncoding();
 
   size_t GetNumberOfRLEs()

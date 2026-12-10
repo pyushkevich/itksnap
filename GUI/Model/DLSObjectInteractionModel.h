@@ -14,19 +14,62 @@ class DLSObjectInteractionModel;
   An object made with the AI brush or lasso. The deep learning model works on
   one object at a time, and an object is whatever the model builds up from the
   user's prompts until it is reset to work on something else (e.g., a single
-  lesion).
+  lesion). The objects are kept by DLSObjectInteractionModel, which decides
+  which object each prompt is for.
 
-  Each voxel of the segmentation has an object id (see
-  LabelImageWrapper::GetObjectIdImage), and the object owns the voxels that
-  have its id, as long as they also still have its label. So if some other
-  tool paints over the object's voxels with another label, they simply stop
-  belonging to the object, and the other tools don't need to know about
-  objects at all.
+  The object itself doesn't store which voxels belong to it. That is stored in
+  the segmentation: next to its label image, the segmentation layer keeps an
+  image of object ids (see LabelImageWrapper::GetObjectIdImage), which is 0
+  for voxels that aren't part of any object. A voxel belongs to the object if
+  it has the object's id and still has the object's label, and these are what
+  we call the object's voxels below. If some other tool paints over the object
+  with another label, those voxels simply stop belonging to the object, so the
+  other tools don't need to know about objects at all.
 
-  The object also keeps its whole history, i.e., the prompts the user made and
-  the server's mask after each one. This is what lets us put the server back
-  to any earlier state of the object after undo and redo, without asking the
-  server to keep track of that itself.
+  What the object does store is its history. Each time the user makes a
+  prompt, the prompt is sent to the server, the mask the server returns is
+  applied to the segmentation, and a step is added to the object's history.
+  Each step holds:
+
+  - the prompt (a step can also record a manual edit, and then it has none),
+  - the mask the server returned,
+  - the object's voxels after the step. These can differ from the server's
+    mask, because the object can't take voxels that belong to other objects,
+    or that the paint over rule protects,
+  - the voxels the step covered, and what was under them (see below).
+
+  Steps are undone and redone along with the rest of the segmentation, so the
+  object also keeps a count k of the steps in effect. Undoing one of the
+  object's steps makes k one smaller, and redoing it makes k one larger. The
+  steps after the first k are kept in case they are redone, and are dropped
+  when a new step is added. The history is what lets us put the server back to
+  any earlier state of the object after undo and redo, by sending it the mask
+  and the prompts of the first k steps, without asking the server to keep
+  track of that itself.
+
+  An object can also start from a region of the segmentation that wasn't made
+  with the AI brush (e.g., one loaded from disk), when the user clicks on that
+  region. These starting voxels are stored in the object as a mask. They have
+  object id 0 in the segmentation, and until the object's first step, they are
+  what is shown as the selected object. The first step treats them as if they
+  were the object's voxels: those in the server's mask are given the object's
+  id, and the rest are cleared. Undoing the first step sets their ids back to
+  0 and puts back the labels of those that were cleared.
+
+  It helps to think of the object as a layer of paint on top of the
+  segmentation. When a step adds a voxel to the object, we say that the step
+  covers the voxel, and the step remembers what was under it, i.e., the label
+  and object id the voxel had before. If a later result from the server leaves
+  the voxel out, the voxel is uncovered, and goes back to what was under it.
+  So if a lesion grows into the liver and then shrinks again, the liver gets
+  its voxels back, rather than being left with a hole. Voxels that were clear
+  when they were covered, and the starting voxels, become clear again when
+  uncovered.
+
+  A voxel can be covered more than once (e.g., covered in step 2, uncovered in
+  step 3 and covered again in step 5), and what was under it may be different
+  each time. When the voxel is uncovered, what counts is the last of the first
+  k steps that covered it.
   */
 struct DLSObject
 {
@@ -34,23 +77,25 @@ struct DLSObject
   typedef AbstractDLSBackend::Prompt Prompt;
 
   /**
-    A voxel that a step took over from another label or another object,
-    along with the label and object id it had before. We need this so that if
-    the object later lets go of the voxel, it can be given back to whoever had
-    it before.
+    A run of voxels along x that a step covered, and what was under them. The
+    voxels of a run all had the same label and object id before the step.
     */
-  struct Taken
+  struct Covered
   {
-    size_t offset;
+    itk::Index<3> start;
+    size_t length;
     LabelType label;
     ObjectIdType id;
   };
 
   /**
     A step in the object's history. Most steps are prompts sent to the server,
-    but a step can also be a manual edit: if the user changes the object with
-    some other tool between two prompts, the change is recorded as a step of
-    its own, so that the server is told about it (see DoInteract).
+    but a step can also record a manual edit: if the user changes the object
+    with some other tool between two prompts (e.g., erases part of it with the
+    paintbrush), the change is added as a step of its own before the next
+    prompt, so that the server is told about it (see DoInteract). For such a
+    step, the server's mask and the object's voxels are both the object's
+    voxels as the user left them.
     */
   struct Step
   {
@@ -58,17 +103,15 @@ struct DLSObject
     bool has_prompt = false;
     Prompt prompt;
 
-    // The server's mask after this step, which is what we send back to the
-    // server to restore its state, and the voxels the object owned after this
-    // step. The two are usually almost the same, but not always, because the
-    // object can't take voxels that belong to other objects, or that the
-    // paint over rule protects
-    DLSMask server, owned;
+    // The mask the server returned for this step, which is what we send back
+    // to the server to restore its state, and the object's voxels after this
+    // step
+    DLSMask server, voxels;
 
-    // The voxels this step took that weren't clear, sorted by their offset.
-    // Voxels taken from the clear label are not listed, since there is
-    // nothing to remember about them
-    std::vector<Taken> taken;
+    // The runs of voxels this step covered, in the order of the image (x
+    // fastest). Voxels that were clear when they were covered are left out,
+    // since there is nothing to remember about them
+    std::vector<Covered> covered;
   };
 
   // The object's id, its label, and the segmentation layer and time point it
@@ -78,30 +121,31 @@ struct DLSObject
   unsigned long layer_id = 0;
   unsigned int time_point = 0;
 
-  // The voxels the object started from, which may be empty. When the user
-  // selects a region of a segmentation that was not made with the AI brush
-  // (e.g., one that was loaded from disk), the region becomes the starting
-  // point of a new object. The voxels are only given the object's id with the
-  // first step, so that undoing that step returns them to the way they were
+  // The starting voxels, if the object was started from a region of the
+  // segmentation. Empty for an object started with a prompt
   DLSMask start;
 
-  // The steps in the object's history. Only the first k steps are in effect.
-  // After an undo, k goes down and the remaining steps are kept so that they
-  // can be redone
+  // The steps in the object's history, and the number k of them in effect
   std::vector<Step> steps;
   unsigned int k = 0;
 
-  // A region that includes every voxel the object has ever owned, so that we
-  // don't have to search the whole image to find its voxels
+  // A region that includes the starting voxels, and the object's voxels after
+  // each of its steps (also those that were undone), so that we don't have to
+  // search the whole image to find the object's voxels
   itk::ImageRegion<3> extent;
 
   // Copies of this handle are kept by the undo history wherever it refers to
   // the object (see SelectionState). As long as there are copies, undo or redo
-  // may select the object again, so it is kept even if it owns no voxels
+  // may select the object again, so it is kept even if it has no voxels
   std::shared_ptr<int> undo_handle = std::make_shared<int>(0);
 
-  /** The voxels the object should own now, according to its history */
-  const DLSMask &Expected() const { return k > 0 ? steps[k - 1].owned : start; }
+  /**
+    The object's voxels after the first k steps, according to its history, or
+    the starting voxels if no steps are in effect. These are also its voxels in
+    the segmentation, unless the user edited the object with other tools since
+    (see DLSObjectInteractionModel::VoxelsInImage)
+    */
+  const DLSMask &VoxelsInHistory() const { return k > 0 ? steps[k - 1].voxels : start; }
 
   /**
     Add a step after the first k steps. Any steps after k that could have been
@@ -109,21 +153,24 @@ struct DLSObject
     */
   void AddStep(const Step &step);
 
-  /**
-    Whether the object's starting voxels have been given its id. This happens
-    with the first step, and is also true when there are no starting voxels.
-    */
-  bool IsClaimed() const { return k > 0 || start.IsEmpty(); }
+  /** A stretch of a row, from x0 up to (but not including) x1, that goes back
+      to a label and an object id when it is uncovered */
+  struct Uncovered
+  {
+    itk::IndexValueType x0, x1;
+    LabelType label;
+    ObjectIdType id;
+  };
 
   /**
-    The label and object id that a voxel owned by this object had before the
-    object took it. This is used to give the voxel back when the object lets go
-    of it. The value comes from the last of the first k steps that took the
-    voxel, so steps that were undone don't matter. If that step took the voxel
-    from the clear label, or the voxel is one of the starting voxels, the
-    answer is the clear label and no object.
+    What the voxels of a stretch of row (y, z), from x0 up to x1, go back to
+    when they are uncovered. The voxels must be the object's voxels after the
+    first k steps. For each voxel, this is what was under it when it was last
+    covered by one of the first k steps, so steps that were undone don't
+    matter. The answer is in stretches, in order along x.
     */
-  std::pair<LabelType, ObjectIdType> Under(const itk::Index<3> &index, size_t offset) const;
+  std::vector<Uncovered> UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
+                                    itk::IndexValueType x0, itk::IndexValueType x1) const;
 };
 
 /**
@@ -171,12 +218,12 @@ public:
     unless the add modifier (Shift) is held, in which case we just add.
   - Exclude prompts (right click) always act on the selected object.
 
-  When a result comes back from the server, it only changes the object's own
-  voxels. The object takes the voxels in the result that it is allowed to
-  paint (by the paint over rule), except those that already have its label,
-  since they belong to another object and we don't want objects to merge. The
-  voxels it no longer has in the result are given back to whatever had them
-  before.
+  When a result comes back from the server, it is applied to the object as a
+  new step (see DLSObject). The step covers the voxels in the result that the
+  object is allowed to paint by the paint over rule, except those that already
+  have the object's label. Those belong to another object, and we don't want
+  objects to merge. The object's voxels that the result leaves out are
+  uncovered, i.e., they go back to whatever was under them.
 
   The server only knows about the object it is working on now. When the user
   goes back to another object, or undoes a step, the server is put back in
@@ -337,11 +384,11 @@ protected:
   DLSObject *NewObject(const DLSMask &start);
 
   /**
-    Drop the objects that are of no more use: objects that own no voxels
-    (none of their steps are in effect), aren't selected, and that the undo
-    history doesn't refer to. Most of these come from clicking on regions
-    that were never worked on. Objects that own voxels are never dropped,
-    since their ids are in the object id image
+    Drop the objects that are of no more use: objects that have none of their
+    steps in effect, aren't selected, and that the undo history doesn't refer
+    to. Most of these come from clicking on regions that were never worked on.
+    Objects with steps in effect are never dropped, since their ids are in the
+    object id image
     */
   void DropUnusedObjects();
 
@@ -366,8 +413,13 @@ protected:
   /** Forget all the objects, without firing events */
   void ForgetObjects();
 
-  /** The voxels an object owns now, found by searching within its extent */
-  DLSMask OwnedVoxels(const DLSObject *obj);
+  /**
+    The object's voxels as they are in the segmentation now, found by
+    searching within its extent. These can differ from the object's
+    VoxelsInHistory() if the user edited the object with other tools since its
+    last step
+    */
+  DLSMask VoxelsInImage(const DLSObject *obj);
 
   /**
     Make sure the server is working on the object at its current step. If it

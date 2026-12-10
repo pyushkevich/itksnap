@@ -240,6 +240,10 @@ int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
                                                   RLERowPieces::Find(rle, y, z, odd));
             if (!same(both, by_voxel(y, z, [](short v) { return v != 0 && v % 2 != 0; }, x_lo, x_lo + nx)))
                 failures++;
+            Pieces first_only = RLERowPieces::Subtract(RLERowPieces::Find(rle, y, z, labeled),
+                                                       RLERowPieces::Find(rle, y, z, odd));
+            if (!same(first_only, by_voxel(y, z, [](short v) { return v != 0 && v % 2 == 0; }, x_lo, x_lo + nx)))
+                failures++;
 
             itk::IndexValueType c0 = x_lo + nx / 4, c1 = x_lo + 3 * nx / 4;
             if (!same(RLERowPieces::Clip(RLERowPieces::Find(rle, y, z, labeled), c0, c1),

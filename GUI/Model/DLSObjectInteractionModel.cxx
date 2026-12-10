@@ -13,27 +13,6 @@
 
 typedef itk::ImageRegion<3> RegionType;
 
-// Call f(index, offset) for each voxel of a region. The voxels are visited in
-// the same order as ITK's region iterators (x fastest), so this can be used
-// alongside iterators over the same region. The offset is the voxel's offset
-// in the full image region, which the steps use to list the voxels they took
-template <class F>
-static void ForEachVoxel(const RegionType &region, const RegionType &image_region, F f)
-{
-  itk::Index<3> idx = region.GetIndex();
-  auto sz = region.GetSize();
-  for(itk::SizeValueType z = 0; z < sz[2]; z++)
-    for(itk::SizeValueType y = 0; y < sz[1]; y++)
-      {
-      idx[2] = region.GetIndex(2) + z;
-      idx[1] = region.GetIndex(1) + y;
-      idx[0] = region.GetIndex(0);
-      size_t offset = DLSMask::Offset(image_region, idx);
-      for(itk::SizeValueType x = 0; x < sz[0]; x++, idx[0]++, offset++)
-        f(idx, offset);
-      }
-}
-
 // A piece of an image row, from x0 up to (but not including) x1 (see
 // RLERowPieces). The flood fill below uses the seen flag to mark the pieces it
 // has already reached
@@ -153,34 +132,66 @@ void DLSObject::AddStep(const Step &step)
   steps.resize(k);
   steps.push_back(step);
   k++;
-  extent = DLSMask::Union(extent, step.owned.GetBoundingBox());
+  extent = DLSMask::Union(extent, step.voxels.GetBoundingBox());
 }
 
-std::pair<LabelType, DLSObject::ObjectIdType> DLSObject::Under(const itk::Index<3> &index, size_t offset) const
+std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
+                                                       itk::IndexValueType x0, itk::IndexValueType x1) const
 {
-  // We go back through the steps to find the one that took the voxel, i.e.,
-  // the last step that owned the voxel when the step before it didn't. Only
-  // the first k steps are searched, since the others were undone. This is why
-  // we can't just keep one value per voxel for the whole object: after an
-  // undo, that value might come from a step that is no longer in effect
-  for(unsigned int i = k; i > 0; i--)
+  // For each voxel, we go back through the steps to find the last one that
+  // covered it, i.e., the last step where the voxel became one of the object's
+  // voxels, not having been one before. Only the first k steps are searched,
+  // since the others were undone. This is why we can't just keep what was
+  // under each voxel for the whole object: after an undo, it might come from a
+  // step that is no longer in effect.
+  //
+  // We do this for the whole stretch at once. At each step, the parts of the
+  // stretch that weren't the object's voxels before the step were covered by
+  // it, and the rest are looked for in the steps before
+  std::vector<Uncovered> out;
+  RLERowPieces::Pieces unresolved = { { x0, x1 } };
+  for(unsigned int i = k; i > 0 && !unresolved.empty(); i--)
     {
-    const DLSMask &before = i > 1 ? steps[i - 2].owned : start;
-    if(!before.Contains(index))
-      {
-      const auto &taken = steps[i - 1].taken;
-      auto it = std::lower_bound(taken.begin(), taken.end(), offset,
-                                 [](const Taken &t, size_t o) { return t.offset < o; });
-      if(it != taken.end() && it->offset == offset)
-        return std::make_pair(it->label, it->id);
+    const DLSMask &before = i > 1 ? steps[i - 2].voxels : start;
+    RLERowPieces::Pieces voxels_before;
+    if(const auto *row = before.GetRow(y, z))
+      voxels_before = RLERowPieces::FindInLine(*row, before.GetBoundingBox().GetIndex(0),
+                                               [](unsigned char v) { return v != 0; });
+    RLERowPieces::Pieces covered_here = RLERowPieces::Subtract(unresolved, voxels_before);
+    unresolved = RLERowPieces::Intersect(unresolved, voxels_before);
 
-      // Not listed, so the step took it from the clear label
-      break;
+    // What was under the voxels is in the runs the step covered, which are in
+    // the order of the image. Voxels not in them were clear
+    const auto &covered = steps[i - 1].covered;
+    for(const auto &p : covered_here)
+      {
+      // The first run of this row that ends after the start of the piece
+      auto it = std::lower_bound(covered.begin(), covered.end(), std::make_tuple(z, y, p.x0),
+                                 [](const Covered &t, const auto &key) {
+                                   auto end = t.start[0] + (itk::IndexValueType) t.length;
+                                   return std::make_tuple(t.start[2], t.start[1], end) <= key;
+                                 });
+      itk::IndexValueType x = p.x0;
+      for(; it != covered.end() && it->start[2] == z && it->start[1] == y && it->start[0] < p.x1; ++it)
+        {
+        itk::IndexValueType a = std::max(x, it->start[0]);
+        itk::IndexValueType b = std::min(p.x1, it->start[0] + (itk::IndexValueType) it->length);
+        if(x < a)
+          out.push_back({ x, a, 0, 0 });
+        out.push_back({ a, b, it->label, it->id });
+        x = b;
+        }
+      if(x < p.x1)
+        out.push_back({ x, p.x1, 0, 0 });
       }
     }
 
-  // Either the step took it from the clear label, or it's a starting voxel
-  return std::make_pair((LabelType) 0, (ObjectIdType) 0);
+  // What is left are starting voxels, which become clear
+  for(const auto &p : unresolved)
+    out.push_back({ p.x0, p.x1, 0, 0 });
+
+  std::sort(out.begin(), out.end(), [](const Uncovered &a, const Uncovered &b) { return a.x0 < b.x0; });
+  return out;
 }
 
 // ---------------------------------------------------------------- undo
@@ -286,11 +297,11 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
   const DLSObject *any = m_Objects.begin()->second.get();
   bool stale = !seg || seg->GetUniqueId() != any->layer_id || seg->GetTimePointIndex() != any->time_point;
 
-  // If no object has taken any voxels yet, there may be no object ids yet
-  // either, and that's fine
+  // If no object has any steps in effect, there may be no object id image
+  // yet, and that's fine
   if(!stale && !seg->GetObjectIdImage())
     for(const auto &p : m_Objects)
-      if(p.second->IsClaimed() && p.second->k > 0)
+      if(p.second->k > 0)
         stale = true;
 
   if(stale)
@@ -391,7 +402,7 @@ bool DLSObjectInteractionModel::Pick(const Vector3i &voxel)
   return true;
 }
 
-DLSMask DLSObjectInteractionModel::OwnedVoxels(const DLSObject *obj)
+DLSMask DLSObjectInteractionModel::VoxelsInImage(const DLSObject *obj)
 {
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   auto *labels = seg->GetImage();
@@ -438,9 +449,9 @@ const DLSMask *DLSObjectInteractionModel::GetSelectedMask()
     return nullptr;
   if(!m_SelectedMaskCacheValid)
     {
-    // Before its first step, an object doesn't own any voxels yet, and what
-    // we show is the region it was selected from
-    m_SelectedMaskCache = m_Selected->IsClaimed() ? this->OwnedVoxels(m_Selected) : m_Selected->start;
+    // Before its first step, an object has no voxels yet, and what we show
+    // is its starting voxels
+    m_SelectedMaskCache = m_Selected->k > 0 ? this->VoxelsInImage(m_Selected) : m_Selected->start;
     m_SelectedMaskCacheValid = true;
     }
   return &m_SelectedMaskCache;
@@ -485,7 +496,7 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   auto it_obj = m_Objects.find(id);
   if(id && it_obj != m_Objects.end() && it_obj->second->label == label)
     {
-    m_HoverCache.mask = this->OwnedVoxels(it_obj->second.get());
+    m_HoverCache.mask = this->VoxelsInImage(it_obj->second.get());
     m_HoverCache.object_id = id;
     }
   else
@@ -689,7 +700,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
 
     // A stroke that touches the selected object adds to it. One that runs
     // into another object of the active label also adds to the selected
-    // object (the result won't take the other object's voxels anyway), or if
+    // object (the result won't cover the other object's voxels anyway), or if
     // nothing is selected, selects the object it ran into and adds to that
     if(touches_sel)
       return m_LastReason = "stroke touches the selection", ADD;
@@ -796,18 +807,18 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   else
     {
     // The object may have changed since its last step, e.g., the user erased
-    // some of it with the regular paintbrush, or another object took some of
-    // its voxels. If so, the change is recorded as a step of its own, so that
-    // the server is told about it before the prompt
+    // some of it with the regular paintbrush, or another object covered some
+    // of its voxels. If so, the change is recorded as a step of its own, so
+    // that the server is told about it before the prompt
     obj = m_Selected;
-    if(obj->IsClaimed() && obj->k > 0)
+    if(obj->k > 0)
       {
-      DLSMask now = this->OwnedVoxels(obj);
-      if(now != obj->Expected())
+      DLSMask now = this->VoxelsInImage(obj);
+      if(now != obj->VoxelsInHistory())
         {
         DLSObject::Step manual;
         manual.server = now;
-        manual.owned = now;
+        manual.voxels = now;
         obj->AddStep(manual);
         }
       }
@@ -882,7 +893,6 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
 
   DLSObject::Step step = step_in;
   step.server = result;
-  bool claimed = obj->IsClaimed();
 
   // Voxels can only change where the result has voxels, or where the object
   // has or may have had voxels, so we only need to look at that region
@@ -892,82 +902,121 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
     region = RegionType(full.GetIndex(), {{ 0, 0, 0 }});
 
   // The changes to the labels and the object ids are encoded for undo as we
-  // go, and we also collect the voxels the object owns after this step
+  // go, and we also collect the object's voxels after this step
   auto *label_delta = new LabelImageWrapper::UndoManagerDelta();
   auto *id_delta = new LabelImageWrapper::ObjectIdDelta();
   label_delta->SetRegion(region);
   id_delta->SetRegion(region);
-  DLSMask owned(full);
+  DLSMask voxels(full);
 
   // The paint over rule, the same as when painting with the other tools
   DrawOverFilter draw_over = driver->GetGlobalState()->GetDrawOverFilter();
   size_t changed = 0;
 
-  // The result is unpacked one row of the region at a time
-  std::vector<unsigned char> res(region.GetSize(0));
+  // We go through each row of the region a stretch at a time, where a stretch
+  // is as long as the labels, the object ids, the result and the starting
+  // voxels all stay the same. Everything we decide below holds for a whole
+  // stretch, except for what uncovered voxels go back to. A large object has
+  // millions of voxels but only thousands of stretches. The new labels and
+  // object ids of a row are written back as whole rows, rather than a voxel
+  // at a time
+  typedef LabelImageWrapper::ImageType::RLLine LabelLine;
+  typedef LabelImageWrapper::ObjectIdImageType::RLLine IdLine;
+  typedef DLSMask::RLEMaskImage::RLLine MaskLine;
+  itk::IndexValueType x_full0 = full.GetIndex(0), x_full1 = full.GetUpperIndex()[0] + 1;
+  itk::IndexValueType rx0 = region.GetIndex(0), rx1 = region.GetUpperIndex()[0] + 1;
+  const auto &rbb = result.GetBoundingBox(), &sbb = obj->start.GetBoundingBox();
+  for(itk::IndexValueType z = region.GetIndex(2); region.GetNumberOfPixels() > 0 && z <= region.GetUpperIndex()[2]; z++)
+    for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+      {
+      const LabelLine &old_labels = labels->GetBuffer()->GetPixel({{ y, z }});
+      const IdLine &old_ids = ids->GetBuffer()->GetPixel({{ y, z }});
+      RLERowPieces::RunCursor<LabelLine> cl(&old_labels, x_full0, x_full1);
+      RLERowPieces::RunCursor<IdLine> co(&old_ids, x_full0, x_full1);
+      RLERowPieces::RunCursor<MaskLine> cr(result.GetRow(y, z), rbb.GetIndex(0), rbb.GetUpperIndex()[0] + 1);
+      RLERowPieces::RunCursor<MaskLine> cs(obj->k > 0 ? nullptr : obj->start.GetRow(y, z), sbb.GetIndex(0),
+                                           sbb.GetUpperIndex()[0] + 1);
 
-  if(region.GetNumberOfPixels() > 0)
-    {
-    itk::ImageRegionIterator<LabelImageWrapper::ImageType> itL(labels, region);
-    itk::ImageRegionIterator<LabelImageWrapper::ObjectIdImageType> itO(ids, region);
-    ForEachVoxel(region, full, [&](const itk::Index<3> &idx, size_t offset) {
-      if(idx[0] == region.GetIndex(0))
-        result.FillRow(idx[1], idx[2], idx[0], res.size(), res.data());
-      LabelType l = itL.Get();
-      ObjectIdType o = itO.Get();
-      LabelType nl = l;
-      ObjectIdType no = o;
+      // The new rows: what is left of the region stays as it is
+      RLERowPieces::LineBuilder<LabelLine> new_labels;
+      RLERowPieces::LineBuilder<IdLine> new_ids;
+      new_labels.AppendFrom(old_labels, x_full0, x_full0, rx0);
+      new_ids.AppendFrom(old_ids, x_full0, x_full0, rx0);
+      bool row_changed = false;
 
-      // Is this one of the object's voxels? Before the first step, the
-      // region the object was selected from counts too, and those voxels are
-      // given the object's id now
-      bool mine = (o == obj->id && l == obj->label) ||
-                  (!claimed && o == 0 && l == obj->label && obj->start.Contains(idx));
-      if(mine)
-        no = obj->id;
+      // A stretch of new labels and object ids, from x, n voxels long
+      auto put = [&](itk::IndexValueType x, itk::IndexValueType n, LabelType l, ObjectIdType o,
+                     LabelType nl, ObjectIdType no) {
+        label_delta->Encode(nl - l, n);
+        id_delta->Encode(no - o, n);
+        new_labels.Append(nl, n);
+        new_ids.Append(no, n);
+        if(nl != l)
+          changed += n;
+        if(nl != l || no != o)
+          row_changed = true;
+        if(no == obj->id && nl == obj->label)
+          voxels.AppendRun({{ x, y, z }}, n);
+      };
 
-      if(res[idx[0] - region.GetIndex(0)])
+      for(itk::IndexValueType x = rx0; x < rx1; )
         {
-        // The result includes this voxel, so the object takes it, unless the
-        // voxel already has the object's label or the paint over rule protects
-        // it. A voxel with the object's label that isn't the object's own
-        // belongs to another object, and we never want objects to merge
-        if(!mine && l != obj->label && draw_over.CanPaintOver(l))
+        cl.Seek(x);
+        co.Seek(x);
+        cr.Seek(x);
+        cs.Seek(x);
+        itk::IndexValueType end = std::min({ cl.RunEnd(), co.RunEnd(), cr.RunEnd(), cs.RunEnd(), rx1 });
+        LabelType l = cl.Value();
+        ObjectIdType o = co.Value();
+        bool in_result = cr.Value() != 0;
+
+        // Are these the object's voxels? Before the first step, the starting
+        // voxels are treated as if they were (see DLSObject)
+        bool mine = (o == obj->id && l == obj->label) || (o == 0 && l == obj->label && cs.Value() != 0);
+
+        if(in_result && !mine && l != obj->label && draw_over.CanPaintOver(l))
           {
-          // The step remembers what the voxel had, so that it can be given
-          // back later if the object lets go of it
+          // The result includes these voxels, so the step covers them, unless
+          // they already have the object's label or the paint over rule
+          // protects them. Voxels with the object's label that aren't the
+          // object's voxels belong to another object, and we never want
+          // objects to merge. The step remembers what was under the voxels,
+          // unless they were clear
           if(l || o)
-            step.taken.push_back({ offset, l, o });
-          nl = obj->label;
-          no = obj->id;
+            step.covered.push_back({ {{ x, y, z }}, (size_t) (end - x), l, o });
+          put(x, end - x, l, o, obj->label, obj->id);
           }
-        }
-      else if(mine)
-        {
-        // The result no longer includes this voxel of the object, so it is
-        // given back to whatever it had when the object took it
-        std::tie(nl, no) = obj->Under(idx, offset);
+        else if(!in_result && mine)
+          {
+          // The result leaves out these voxels of the object, so they are
+          // uncovered, and go back to what was under them. That can be
+          // different along the stretch
+          for(const auto &u : obj->UncoverRow(y, z, x, end))
+            put(u.x0, u.x1 - u.x0, l, o, u.label, u.id);
+          }
+        else
+          {
+          // Nothing changes, except that starting voxels in the result are
+          // given the object's id
+          put(x, end - x, l, o, l, mine ? obj->id : o);
+          }
+        x = end;
         }
 
-      label_delta->Encode(nl - l);
-      id_delta->Encode(no - o);
-      if(nl != l)
+      // What is right of the region stays as it is. Rows that didn't change
+      // are left alone
+      new_labels.AppendFrom(old_labels, x_full0, rx1, x_full1);
+      new_ids.AppendFrom(old_ids, x_full0, rx1, x_full1);
+      if(row_changed)
         {
-        itL.Set(nl);
-        changed++;
+        labels->GetBuffer()->SetPixel({{ y, z }}, new_labels.GetLine());
+        ids->GetBuffer()->SetPixel({{ y, z }}, new_ids.GetLine());
         }
-      if(no != o)
-        itO.Set(no);
-      if(no == obj->id && nl == obj->label)
-        owned.Append(idx);
-      ++itL;
-      ++itO;
-    });
-    }
+      }
   label_delta->FinishEncoding();
   id_delta->FinishEncoding();
 
-  step.owned = owned;
+  step.voxels = voxels;
   obj->AddStep(step);
 
   // The undo point holds the label changes, and its payload holds the object

@@ -151,6 +151,16 @@ const DLSMask::RLEMaskImage *DLSMask::GetRLEImage() const
   return m_RLE;
 }
 
+const DLSMask::RLEMaskImage::RLLine *DLSMask::GetRow(itk::IndexValueType y, itk::IndexValueType z) const
+{
+  const auto &bb = m_BoundingBox;
+  if(m_Count == 0 || y < bb.GetIndex(1) || y > bb.GetUpperIndex()[1] || z < bb.GetIndex(2) ||
+     z > bb.GetUpperIndex()[2])
+    return nullptr;
+  this->Finish();
+  return &m_RLE->GetBuffer()->GetPixel({{ y, z }});
+}
+
 bool DLSMask::Contains(const itk::Index<3> &index) const
 {
   if(m_Count == 0 || !m_BoundingBox.IsInside(index))
