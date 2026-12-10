@@ -325,6 +325,32 @@ RESTClient<ServerTraits>::GetVA(const char *rel_url, std::va_list args)
 
 template <typename ServerTraits>
 bool
+RESTClient<ServerTraits>::Delete(const char *rel_url, ...)
+{
+  std::va_list args;
+  va_start(args, rel_url);
+  std::string url = RESTClient_internal::format_va(rel_url, args);
+  va_end(args);
+
+  // A DELETE is sent like a GET, with the method name changed. The method is
+  // set back afterwards, since the curl handle may be used again
+  curl_easy_setopt(m_Curl, CURLOPT_CUSTOMREQUEST, "DELETE");
+  bool rc;
+  try
+  {
+    rc = this->Post("%s", NULL, url.c_str());
+  }
+  catch (IRISException &exc)
+  {
+    curl_easy_setopt(m_Curl, CURLOPT_CUSTOMREQUEST, nullptr);
+    throw;
+  }
+  curl_easy_setopt(m_Curl, CURLOPT_CUSTOMREQUEST, nullptr);
+  return rc;
+}
+
+template <typename ServerTraits>
+bool
 RESTClient<ServerTraits>::Post(const char *rel_url, const char *post_string, ...)
 {
   bool         rc;

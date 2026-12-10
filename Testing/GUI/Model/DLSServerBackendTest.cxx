@@ -6,7 +6,8 @@
 //   1. The server is compatible and its 3D model can restore its state.
 //   2. Clicks and a scribble make objects, through the real requests.
 //   3. After an undo, the same click and the same scribble put the server
-//      back (restore_state) and give exactly the same segmentation.
+//      back (restore) and give exactly the same segmentation, also after
+//      several scribbles, whose masks are all sent again.
 //   4. With ITKSNAP_DLS_TEST_EVICT=1: when the server ends our session (here,
 //      by starting three more sessions, which ends the oldest ones on servers
 //      that keep three), the next click starts a new one and still works.
@@ -25,6 +26,9 @@
 #include "SystemInterface.h"
 #include "ColorMap.h"
 #include "itksys/SystemTools.hxx"
+#include <itkImageRegionConstIteratorWithIndex.h>
+#include <algorithm>
+#include <chrono>
 #include <cstdlib>
 #include <iostream>
 
@@ -118,6 +122,24 @@ static size_t Count(const std::vector<LabelType> &v)
   return n;
 }
 
+static size_t CountLabel(const std::vector<LabelType> &v, LabelType label)
+{
+  return std::count(v.begin(), v.end(), label);
+}
+
+// Whether all the voxels of a label are in one plane through a voxel, i.e.,
+// they have its x, its y or its z
+static bool InOnePlane(LabelImageWrapper *seg, LabelType label, const Vector3i &p)
+{
+  bool same[3] = { true, true, true };
+  for(itk::ImageRegionConstIteratorWithIndex<LabelImageWrapper::ImageType> it(seg->GetImage(), seg->GetImage()->GetBufferedRegion());
+      !it.IsAtEnd(); ++it)
+    if(it.Get() == label)
+      for(int d = 0; d < 3; d++)
+        same[d] = same[d] && it.GetIndex()[d] == p[d];
+  return same[0] || same[1] || same[2];
+}
+
 int main(int argc, char *argv[])
 {
   if(argc < 3)
@@ -198,12 +220,42 @@ int main(int argc, char *argv[])
     model->Interact(Click(Q));
     check(Labels(seg) == after_two, "the same click gives exactly the same segmentation");
 
+    // Several scribbles, then undo the last one and make it again. This time
+    // the server is put back with the masks of all the earlier scribbles
+    std::cout << "Several scribbles" << std::endl;
+    model->Interact(Stroke(seg->GetImage(), S, 8));
+    for(int i = 1; i <= 3; i++)
+      model->Interact(Stroke(seg->GetImage(), S + Vector3i(0, 3 * i, 0), 8));
+    auto after_four = Labels(seg);
+    driver->Undo();
+    auto t0 = std::chrono::steady_clock::now();
+    model->Interact(Stroke(seg->GetImage(), S + Vector3i(0, 9, 0), 8));
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
+    check(Labels(seg) == after_four, "the same scribble gives exactly the same segmentation (" +
+                                       std::to_string(ms) + " ms, with putting the server back)");
+
+    // The AI brush without objects, which models that can't restore their
+    // state use, and 2D models, whose result is one slice
+    std::cout << "Without objects" << std::endl;
+    AbstractDLSBackend::Prompt click;
+    click.point = Vector3i(39, 55, 20);
+    driver->GetGlobalState()->SetDrawingColorLabel(2);
+    check(dls->PerformSimpleInteraction("nnInteractive", main_layer, click, 0) && CountLabel(Labels(seg), 2) > 0,
+          "a click with nnInteractive paints the result");
+    click.point = Vector3i(39, 55, 45);
+    driver->GetGlobalState()->SetDrawingColorLabel(3);
+    driver->SetCursorPosition(click.point);
+    check(dls->PerformSimpleInteraction("SAM2", main_layer, click, 0) && CountLabel(Labels(seg), 3) > 0 &&
+            InOnePlane(seg, 3, click.point),
+          "a click with SAM2 paints the result in the slice of the click");
+
     if(getenv("ITKSNAP_DLS_TEST_EVICT"))
       {
       std::cout << "Lost sessions" << std::endl;
       for(int i = 0; i < 3; i++)
         {
-        std::string cmd = "curl -s -o /dev/null http://" + hostport + "/v2/start_session/nnInteractive";
+        std::string cmd = "curl -s -o /dev/null -X POST -H 'Content-Type: application/json' "
+                          "-d '{\"model\": \"nnInteractive\"}' http://" + hostport + "/v3/sessions";
         check(std::system(cmd.c_str()) == 0, "started another session on the server");
         }
       check(model->Interact(Click(Vector3i(35, 50, 30))) == Model::APPLIED,

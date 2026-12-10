@@ -19,8 +19,8 @@
 
 // Minimum server version. Servers before 0.1.6 give every session the same ID,
 // so two clients of one server overwrite each other's sessions, and servers
-// before 0.1.7 can't restore a session's state (restore_state), which the AI
-// brush's objects need for undo and redo
+// before 0.1.7 can't restore a session's state, which the AI brush's objects
+// need for undo and redo, and don't have the v3 API, which sends masks as runs
 const char *DeepLearningSegmentationModel::MINIMUM_SERVER_VERSION = "0.1.7";
 
 typedef std::chrono::high_resolution_clock Clock;
@@ -144,91 +144,6 @@ bool gzipDeflate(const char *uncompressedBytes, size_t n_bytes, std::string& com
   return true ;
 }
 
-// Gzip compression a piece at a time, so that a large volume never has to be
-// in memory all at once
-class GzipStreamWriter
-{
-public:
-  explicit GzipStreamWriter(std::string &out) : m_Out(out), m_Buffer(1024 * 1024)
-  {
-    m_Out.clear();
-    m_Strm.zalloc = Z_NULL;
-    m_Strm.zfree = Z_NULL;
-    m_Strm.opaque = Z_NULL;
-    if (deflateInit2(&m_Strm, Z_DEFAULT_COMPRESSION, Z_DEFLATED, 15 | 16, 8, Z_DEFAULT_STRATEGY) != Z_OK)
-      throw IRISException("Error initializing gzip compression");
-    m_Open = true;
-  }
-
-  ~GzipStreamWriter()
-  {
-    if (m_Open)
-      deflateEnd(&m_Strm);
-  }
-
-  void Write(const void *data, size_t n) { this->Deflate(data, n, Z_NO_FLUSH); }
-
-  void Finish()
-  {
-    this->Deflate(nullptr, 0, Z_FINISH);
-    deflateEnd(&m_Strm);
-    m_Open = false;
-  }
-
-private:
-  void Deflate(const void *data, size_t n, int flush)
-  {
-    m_Strm.next_in = (Bytef *) data;
-    m_Strm.avail_in = (uInt) n;
-    int err;
-    do
-    {
-      m_Strm.next_out = m_Buffer.data();
-      m_Strm.avail_out = (uInt) m_Buffer.size();
-      err = deflate(&m_Strm, flush);
-      if (err == Z_STREAM_ERROR)
-        throw IRISException("Error during gzip compression");
-      m_Out.append((char *) m_Buffer.data(), m_Buffer.size() - m_Strm.avail_out);
-    } while (m_Strm.avail_out == 0 || (flush == Z_FINISH && err != Z_STREAM_END));
-  }
-
-  std::string &m_Out;
-  std::vector<unsigned char> m_Buffer;
-  z_stream m_Strm;
-  bool m_Open = false;
-};
-
-// Gzip decompression a piece at a time: sink(data, n) is called with each
-// piece, so the whole output is never in memory at once
-template <class F>
-bool gzipInflateStream(const std::string &compressed, F sink)
-{
-  std::vector<unsigned char> buffer(1024 * 1024);
-  z_stream strm;
-  strm.next_in = (Bytef *) compressed.data();
-  strm.avail_in = (uInt) compressed.size();
-  strm.zalloc = Z_NULL;
-  strm.zfree = Z_NULL;
-  strm.opaque = Z_NULL;
-  if (inflateInit2(&strm, 16 + MAX_WBITS) != Z_OK)
-    return false;
-
-  int err = Z_OK;
-  while (err == Z_OK)
-  {
-    strm.next_out = buffer.data();
-    strm.avail_out = (uInt) buffer.size();
-    err = inflate(&strm, Z_NO_FLUSH);
-    size_t n = buffer.size() - strm.avail_out;
-    if (n)
-      sink((const char *) buffer.data(), n);
-    if (err == Z_BUF_ERROR && strm.avail_in == 0)
-      break;
-  }
-  inflateEnd(&strm);
-  return err == Z_STREAM_END;
-}
-
 template <class T>
 std::string get_numpy_type()
 {
@@ -288,36 +203,167 @@ void EncodeImage(RESTMultipartData &mpd, TImage *image, std::string &buffer_stor
 }
 
 
-// Masks are sent to the server like images: gzipped float32 (which the server
-// reads), on the grid of the segmentation (the reference image). They are
-// unpacked from runs and compressed a row at a time, so that the full volume
-// is never in memory.
-// TODO: send the runs themselves, once the server reads them
+// Masks travel to and from the server as the runs of their voxels within their
+// bounding box (the v3 API), which is much less data than the whole volume. The
+// data is a gzipped array of little-endian 32-bit numbers: the box (x0, y0, z0,
+// sx, sy, sz, the index of its first voxel in the image and its size), and then
+// for each row of the box, x fastest, the lengths of the runs along the row.
+// The runs alternate off and on, starting with an off run, which may be 0, and
+// they add up to sx. An empty mask is a box of size 0 with no runs. A 2D mask
+// is a box one voxel deep. The server does the same in itksnap_dls/masks.py
 static void
-EncodeMask(RESTMultipartData &mpd, const DLSMask &mask, const itk::ImageBase<3> *reference,
-           std::string &storage, const char *field, bool add_metadata)
+AppendWord(std::string &out, uint32_t v)
 {
-  auto region = reference->GetBufferedRegion();
-  if (!mask.IsEmpty() && mask.GetImageRegion() != region)
+  for (int i = 0; i < 4; i++)
+    out.push_back((char) ((v >> (8 * i)) & 0xff));
+}
+
+static uint32_t
+ReadWord(const std::string &in, size_t i)
+{
+  const unsigned char *p = (const unsigned char *) in.data() + 4 * i;
+  return p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t) p[3] << 24);
+}
+
+// Encode a mask on the grid of an image region (the segmentation)
+static std::string
+EncodeMaskRuns(const DLSMask &mask, const itk::ImageRegion<3> &image_region)
+{
+  if (!mask.IsEmpty() && mask.GetImageRegion() != image_region)
     throw IRISException("A mask sent to the deep learning server does not match the segmentation");
 
-  size_t nx = region.GetSize(0);
-  std::vector<unsigned char> row(nx);
-  std::vector<float> frow(nx);
-  GzipStreamWriter gz(storage);
-  for (itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
-    for (itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
-    {
-      mask.FillRow(y, z, region.GetIndex(0), nx, row.data());
-      for (size_t x = 0; x < nx; x++)
-        frow[x] = row[x] ? 1.0f : 0.0f;
-      gz.Write(frow.data(), nx * sizeof(float));
-    }
-  gz.Finish();
+  std::string raw;
+  const auto &box = mask.GetBoundingBox();
+  if (mask.IsEmpty())
+  {
+    for (int i = 0; i < 6; i++)
+      AppendWord(raw, 0);
+  }
+  else
+  {
+    for (unsigned int d = 0; d < 3; d++)
+      AppendWord(raw, box.GetIndex(d) - image_region.GetIndex(d));
+    for (unsigned int d = 0; d < 3; d++)
+      AppendWord(raw, box.GetSize(d));
 
-  mpd.addBytes(field, "application/gzip", "image.gz", storage.c_str(), storage.size());
-  if (add_metadata)
-    AddImageMetadata<3>(mpd, reference, 1, "float32");
+    // The mask's runs of each row cover the box along x, and runs next to
+    // each other with the same value are joined
+    for (itk::IndexValueType z = box.GetIndex(2); z <= box.GetUpperIndex()[2]; z++)
+      for (itk::IndexValueType y = box.GetIndex(1); y <= box.GetUpperIndex()[1]; y++)
+      {
+        bool on = false;
+        uint32_t length = 0;
+        if (const auto *row = mask.GetRow(y, z))
+        {
+          for (const auto &run : *row)
+          {
+            if ((run.second != 0) != on)
+            {
+              AppendWord(raw, length);
+              length = 0;
+              on = !on;
+            }
+            length += run.first;
+          }
+        }
+        else
+          length = box.GetSize(0);
+        AppendWord(raw, length);
+      }
+  }
+
+  std::string gz;
+  if (!gzipDeflate(raw.data(), raw.size(), gz))
+    throw IRISException("Error compressing a mask for the deep learning server");
+  return gz;
+}
+
+// Add an encoded mask to a form, as a field with a given name
+static void
+AddMask(RESTMultipartData &mpd, const char *field, const DLSMask &mask, const itk::ImageRegion<3> &image_region,
+        std::string &storage)
+{
+  storage = EncodeMaskRuns(mask, image_region);
+  mpd.addBytes(field, "application/gzip", "mask.gz", storage.data(), storage.size());
+}
+
+// The mask in a reply from the server (base64 in "mask"), on an image region:
+// the segmentation, or for a 2D model, the slice as a region one voxel deep.
+// Throws if it is not a valid mask for the region
+static DLSMask
+DecodeMaskRuns(const Json::Value &reply, const itk::ImageRegion<3> &region)
+{
+  if (!reply.isObject() || !reply["mask"].isString())
+    throw IRISException("The deep learning server returned an unexpected reply");
+  std::string raw;
+  if (!gzipInflate(base64::from_base64(reply["mask"].asString()), raw) || raw.size() % 4 || raw.size() < 24)
+    throw IRISException("The deep learning server returned a mask that could not be read");
+
+  size_t n = raw.size() / 4, i = 6;
+  uint64_t x0 = ReadWord(raw, 0), y0 = ReadWord(raw, 1), z0 = ReadWord(raw, 2);
+  uint64_t sx = ReadWord(raw, 3), sy = ReadWord(raw, 4), sz = ReadWord(raw, 5);
+  DLSMask mask(region);
+  if (sx == 0 || sy == 0 || sz == 0)
+  {
+    if (sx || sy || sz || n != 6)
+      throw IRISException("The deep learning server returned a mask that could not be read");
+    return mask;
+  }
+  if (x0 + sx > region.GetSize(0) || y0 + sy > region.GetSize(1) || z0 + sz > region.GetSize(2))
+    throw IRISException("The deep learning server returned a mask that does not match the image");
+
+  for (uint64_t z = 0; z < sz; z++)
+    for (uint64_t y = 0; y < sy; y++)
+    {
+      bool on = false;
+      for (uint64_t x = 0; x < sx; on = !on)
+      {
+        if (i >= n)
+          throw IRISException("The deep learning server returned a mask that could not be read");
+        uint64_t length = ReadWord(raw, i++);
+        if (x + length > sx)
+          throw IRISException("The deep learning server returned a mask that could not be read");
+        if (on && length)
+          mask.AppendRun({ { region.GetIndex(0) + (itk::IndexValueType) (x0 + x),
+                             region.GetIndex(1) + (itk::IndexValueType) (y0 + y),
+                             region.GetIndex(2) + (itk::IndexValueType) (z0 + z) } },
+                         length);
+        x += length;
+      }
+    }
+  if (i != n)
+    throw IRISException("The deep learning server returned a mask that could not be read");
+  return mask;
+}
+
+// Send a click: the voxel (x, y, z for a 3D model, x, y for a 2D one), and
+// whether it adds to the object or takes away from it
+template <class TClient>
+static bool
+PostPoint(TClient &cli, const std::string &session, const std::vector<int> &point, bool foreground)
+{
+  Json::Value body(Json::objectValue);
+  body["point"] = Json::Value(Json::arrayValue);
+  for (int v : point)
+    body["point"].append(v);
+  body["foreground"] = foreground;
+  cli.SetRequestHeader("Content-Type", "application/json");
+  bool rc = cli.Post("v3/sessions/%s/point", "%s", session.c_str(), Json::FastWriter().write(body).c_str());
+  cli.ClearRequestHeaders();
+  return rc;
+}
+
+// Send a scribble or a lasso (kind is "scribble" or "lasso") as a mask. The
+// encoded mask is kept in storage until the request is sent
+template <class TClient>
+static bool
+PostMaskInteraction(TClient &cli, const std::string &session, const char *kind, const DLSMask &mask,
+                    const itk::ImageRegion<3> &image_region, bool foreground, std::string &storage)
+{
+  RESTMultipartData mpd;
+  AddMask(mpd, "mask", mask, image_region, storage);
+  mpd.addString("foreground", "text/plain", foreground ? "true" : "false");
+  return cli.PostMultipart("v3/sessions/%s/%s", &mpd, session.c_str(), kind);
 }
 
 DeepLearningSegmentationModel::DeepLearningSegmentationModel()
@@ -787,9 +833,13 @@ DeepLearningSegmentationModel::AsyncCheckStatus(const StatusCheckRequest &reques
         }
         else
         {
-          // Check the version against minimum version
+          // Check the version against minimum version. The server must also
+          // speak the v3 API, which development versions of 0.1.7 don't
           auto version = root["version"].asString();
-          if(version_meets_min(version, MINIMUM_SERVER_VERSION))
+          bool has_v3 = false;
+          for (const auto &v : root["api_versions"])
+            has_v3 |= v.isInt() && v.asInt() == 3;
+          if(version_meets_min(version, MINIMUM_SERVER_VERSION) && has_v3)
           {
             // Get the list of models here, so that the GUI thread never has
             // to wait on the network for it
@@ -861,7 +911,7 @@ std::map<std::string, dls_model::RemoteModelMetadata>
 DeepLearningSegmentationModel::FetchRemotePipelines(RESTClientType &cli)
 {
   std::map<std::string, dls_model::RemoteModelMetadata> pipelines;
-  if(!cli.Get("v2/models"))
+  if(!cli.Get("v3/models"))
     throw IRISException("Error requesting list of models from DLS server: %s", cli.GetErrorString());
 
   Json::Reader json_reader;
@@ -941,7 +991,7 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
   {
     ProgressTaskGuard task_tracker(m_ProgressDelegate,
                                    SNAP_TRANSLATE_NOOP("ProgressTask", "Ending prior session"));
-    cli.Get("v2/end_session/%s", m_ActiveSession.c_str());
+    cli.Delete("v3/sessions/%s", m_ActiveSession.c_str());
     m_ActiveSession.clear();
     m_ActiveSessionModel.clear();
     m_RemoteImageViewHash = 0;
@@ -956,23 +1006,26 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
     cli.SetProgressCallback(&task_tracker, &ProgressTaskGuard::ProgressCallback);
     Clock::time_point t0, t1;
     t0 = Clock::now();
-    if(!cli.Get("v2/start_session/%s", model_id.c_str()))
-      throw IRISException("Error creating session on DLS server: %s", cli.GetErrorString());
+    Json::Value request(Json::objectValue);
+    request["model"] = model_id;
+    cli.SetRequestHeader("Content-Type", "application/json");
+    bool rc = cli.Post("v3/sessions", "%s", Json::FastWriter().write(request).c_str());
+    cli.ClearRequestHeaders();
     cli.RemoveProgressCallback();
+    this->CheckReply(cli, rc, "Error creating session on DLS server");
     t1 = Clock::now();
 
     Json::Reader json_reader;
     Json::Value root;
-    if(json_reader.parse(cli.GetOutput(), root, false))
+    if(json_reader.parse(cli.GetOutput(), root, false) && root.isObject() && root["session_id"].isString())
     {
-      const Json::Value result = root["session_id"];
-      m_ActiveSession = result.asString();
+      m_ActiveSession = root["session_id"].asString();
       m_ActiveSessionModel = model_id;
       m_RemoteImageViewHash = 0;
       m_ServerStateGeneration++;
     }
     else
-      throw IRISException("Error creating session on DSL server: unexpected return value '%s'", cli.GetOutput());
+      throw IRISException("Error creating session on DLS server: unexpected return value '%s'", cli.GetOutput());
 
     std::cout << "Initialize session time: "
               << std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count() << " ms "
@@ -1113,10 +1166,8 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
     cli.SetProgressCallback(&task_tracker, &ProgressTaskGuard::ProgressCallback);
 
     t3 = Clock::now();
-    if(!cli.PostMultipart("upload_raw/%s?filename=upload.nii.gz", &mpd, m_ActiveSession.c_str()))
-    {
-      throw IRISException("Error uploading image to DSL server: %s", cli.GetErrorString());
-    }
+    bool rc = cli.PostMultipart("v3/sessions/%s/image", &mpd, m_ActiveSession.c_str());
+    this->CheckReply(cli, rc, "Error uploading image to DLS server");
     t4 = Clock::now();
 
     // Hide the progress reporter
@@ -1152,12 +1203,9 @@ DeepLearningSegmentationModel::ResetInteractions()
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
 
-  if (!cli.Get("reset_interactions/%s", m_ActiveSession.c_str()))
-  {
-    std::cerr << "RESP:" << cli.GetOutput() << std::endl;
-    throw IRISException("Failed to reset interactions");
-  }
+  bool rc = cli.Post("v3/sessions/%s/reset", "", m_ActiveSession.c_str());
   m_ServerStateGeneration++;
+  this->CheckReply(cli, rc, "Failed to reset interactions");
   std::cout << "RESET INTERACTIONS" << std::endl;
 }
 
@@ -1178,7 +1226,8 @@ DeepLearningSegmentationModel::ResetInteractionsIfNeeded()
 bool
 DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
                                                   int                axis,
-                                                  const char        *json,
+                                                  RESTClientType    &cli,
+                                                  bool               rc,
                                                   const char        *commit_name)
 {
   auto *gs = m_ParentModel->GetGlobalState();
@@ -1187,7 +1236,7 @@ DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
   // next interaction
   try
   {
-    this->CheckServerReply(json);
+    this->CheckReply(cli, rc, "Error in the deep learning interaction");
   }
   catch(SessionLostException &)
   {
@@ -1196,7 +1245,7 @@ DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
 
   Json::Reader json_reader;
   Json::Value  root;
-  if (json_reader.parse(json, root, false))
+  if (json_reader.parse(cli.GetOutput(), root, false))
   {
     // Current segmentation
     auto *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
@@ -1209,7 +1258,7 @@ DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
     {
       // The result, as runs (it checks that the size matches the image)
       auto region = seg->GetImageBase()->GetBufferedRegion();
-      DLSMask result = this->DecodeMaskRuns(json, region);
+      DLSMask result = DecodeMaskRuns(root, region);
 
       // Paint the result with the active label, a row at a time; the rest of
       // the active label is erased
@@ -1245,30 +1294,34 @@ DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
       // TODO: seems wasteful just to get region information
       seg_slice->Update();
 
-      // The result, a slice
-      std::string result_raw = this->DecodeMask(json, seg_slice->GetBufferedRegion().GetNumberOfPixels());
+      // The result, a slice, which comes as a mask one voxel deep
+      auto slice_region = seg_slice->GetBufferedRegion();
+      itk::ImageRegion<3> region({ { slice_region.GetIndex(0), slice_region.GetIndex(1), 0 } },
+                                 { { slice_region.GetSize(0), slice_region.GetSize(1), 1 } });
+      DLSMask result = DecodeMaskRuns(root, region);
+      size_t nx = slice_region.GetSize(0), ny = slice_region.GetSize(1);
+      std::vector<unsigned char> result_raw(nx * ny);
+      for (size_t y = 0; y < ny; y++)
+        result.FillRow(region.GetIndex(1) + y, 0, region.GetIndex(0), nx, result_raw.data() + y * nx);
 
       // Create an ITK image of the segmentation for this label
       using ImageType = itk::Image<unsigned char, 2>;
       ImageType::Pointer result_img = ImageType::New();
       result_img->CopyInformation(seg_slice);
-      result_img->SetRegions(seg_slice->GetBufferedRegion());
-
-      // Check that the size of raw data matches the buffer size
-      if(result_img->GetBufferedRegion().GetNumberOfPixels() != result_raw.size())
-        throw IRISException("DLS server returned segmentation that does not match the size of the image");
-      result_img->GetPixelContainer()->SetImportPointer((unsigned char *) result_raw.data(), result_raw.size(), false);
+      result_img->SetRegions(slice_region);
+      result_img->GetPixelContainer()->SetImportPointer(result_raw.data(), result_raw.size(), false);
 
       // Get the position of the current slice
       auto xSlice = seg->MapImageCIndexToSliceCIndex(
         axis, to_double(m_ParentModel->GetDriver()->GetCursorPosition()));
 
-      // Update the global segmentation
-      m_ParentModel->GetDriver()->UpdateSegmentationWithSliceDrawing(
-        result_img,
-        seg->GetImageGeometry()->GetDisplayToImageTransform(axis),
-        xSlice[2], false,
-        "DLS result");
+      // Update the global segmentation. It returns the number of voxels that
+      // changed, so that, like for 3D models, we can tell whether anything did
+      return m_ParentModel->GetDriver()->UpdateSegmentationWithSliceDrawing(
+               result_img,
+               seg->GetImageGeometry()->GetDisplayToImageTransform(axis),
+               xSlice[2], false,
+               "DLS result") > 0;
     }
   }
   return false;
@@ -1343,41 +1396,26 @@ DeepLearningSegmentationModel::PerformPointInteraction(std::string       model_i
   bool rc;
   if(model_metadata.dimensions == 3)
   {
-    rc = cli.Get("v2/process_point_interaction/%s?point=%d&point=%d&point=%d&foreground=%s",
-                 m_ActiveSession.c_str(),
-                 pos[0],
-                 pos[1],
-                 pos[2],
-                 reverse ? "false" : "true");
+    rc = PostPoint(cli, m_ActiveSession, { pos[0], pos[1], pos[2] }, !reverse);
   }
   else
   {
     // TODO: this is the wrong calculation!
     Vector3i spos = to_int(layer->MapImageCIndexToSliceCIndex(axis, to_double(pos) + Vector3d(0.5)));
-    rc = cli.Get("v2/process_point_interaction/%s?point=%d&point=%d&foreground=%s",
-                 m_ActiveSession.c_str(),
-                 spos[0],
-                 spos[1],
-                 reverse ? "false" : "true");
+    rc = PostPoint(cli, m_ActiveSession, { spos[0], spos[1] }, !reverse);
   }
   cli.RemoveProgressCallback();
-
-  if(!rc)
-  {
-    std::cerr << "RESP:" << cli.GetOutput() << std::endl;
-    throw IRISException("Failed to send current coordinate to the server");
-  }
   t1 = Clock::now();
   std::cout << "Interaction time: "
             << std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count() << " ms "
             << std::endl;
 
   m_ServerStateGeneration++;
-  return this->UpdateSegmentation(model_id, axis, cli.GetOutput(), "Deep learning point interaction");
+  return this->UpdateSegmentation(model_id, axis, cli, rc, "Deep learning point interaction");
 }
 
 bool
-DeepLearningSegmentationModel::PerformScribbleOrLassoInteraction(const char        *target_url,
+DeepLearningSegmentationModel::PerformScribbleOrLassoInteraction(const char        *kind,
                                                                  std::string        model_id,
                                                                  ImageWrapperBase  *layer,
                                                                  int                axis,
@@ -1406,48 +1444,40 @@ DeepLearningSegmentationModel::PerformScribbleOrLassoInteraction(const char     
   // Show that we are waiting for the server (a wait cursor in the GUI)
   BusyGuard waiting(m_ProgressDelegate);
 
-  // Create a multipart dataset with the scribble or lasso
-  RESTMultipartData mpd;
-  std::string       gzip_buffer;
+  // Send the scribble or lasso
   auto t0 = Clock::now();
-  EncodeMask(mpd, mask, m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase(),
-             gzip_buffer, "file", true);
-  auto t1 = Clock::now();
-
-  // Perform the drawing command
-  auto       t2 = Clock::now();
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
-  if (!cli.PostMultipart(
-        "%s/%s?foreground=%s", &mpd, target_url, m_ActiveSession.c_str(), reverse ? "false" : "true"))
-  {
-    std::cerr << "RESP:" << cli.GetOutput() << std::endl;
-    throw IRISException("Failed to send current coordinate to the server");
-  }
-  auto t3 = Clock::now();
-  std::cout << "Encoding time: "
+  std::string storage;
+  bool rc = PostMaskInteraction(cli, m_ActiveSession, kind, mask,
+                                m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion(),
+                                !reverse, storage);
+  auto t1 = Clock::now();
+  std::cout << "Interaction time: "
             << std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count() << " ms "
             << std::endl;
-  std::cout << "Interaction time: "
-            << std::chrono::duration_cast<std::chrono::milliseconds>(t3 - t2).count() << " ms "
-            << std::endl;
 
-  const char *commit_name = strstr(target_url, "lasso") ? "Deep learning lasso interaction"
+  const char *commit_name = strcmp(kind, "lasso") == 0 ? "Deep learning lasso interaction"
                                                        : "Deep learning scribble interaction";
   m_ServerStateGeneration++;
-  return this->UpdateSegmentation(model_id, axis, cli.GetOutput(), commit_name);
+  return this->UpdateSegmentation(model_id, axis, cli, rc, commit_name);
 }
 
 void
-DeepLearningSegmentationModel::CheckServerReply(const char *json)
+DeepLearningSegmentationModel::CheckReply(RESTClientType &cli, bool rc, const char *what)
 {
-  Json::Reader json_reader;
-  Json::Value  root;
-  if (!json_reader.parse(json, root, false) || !root.isObject() || !root.isMember("error"))
+  if (rc)
     return;
 
-  std::string error = root["error"].asString();
-  if (error == "Invalid session")
+  // The server's message is in "detail". It is usually a string, but for a
+  // malformed request it is a list of what was wrong
+  std::string detail;
+  Json::Reader json_reader;
+  Json::Value  root;
+  if (json_reader.parse(cli.GetOutput(), root, false) && root.isObject() && root.isMember("detail"))
+    detail = root["detail"].isString() ? root["detail"].asString() : Json::FastWriter().write(root["detail"]);
+
+  if (cli.GetHTTPCode() == 404 && detail == "Invalid session")
   {
     // The server ends sessions when it has too many; forget ours, so that the
     // next request starts a new one and sends the image again
@@ -1457,63 +1487,7 @@ DeepLearningSegmentationModel::CheckServerReply(const char *json)
     m_ServerStateGeneration++;
     throw SessionLostException();
   }
-  throw IRISException("The deep learning server reported an error: %s", error.c_str());
-}
-
-std::string
-DeepLearningSegmentationModel::DecodeMask(const char *json, size_t expected_size)
-{
-  Json::Reader json_reader;
-  Json::Value  root;
-  if (!json_reader.parse(json, root, false) || !root.isObject() || !root["result"].isString())
-    throw IRISException("The deep learning server returned an unexpected reply");
-
-  // The mask is base64 of gzipped bytes, one per voxel
-  std::string result_gzip = base64::from_base64(root["result"].asString());
-  std::string result_raw;
-  result_raw.reserve(expected_size);
-  if (!gzipInflate(result_gzip, result_raw))
-    throw IRISException("Error decompressing gzipped payload");
-  return result_raw;
-}
-
-DLSMask
-DeepLearningSegmentationModel::DecodeMaskRuns(const char *json, const itk::ImageRegion<3> &region)
-{
-  Json::Reader json_reader;
-  Json::Value  root;
-  if (!json_reader.parse(json, root, false) || !root.isObject() || !root["result"].isString())
-    throw IRISException("The deep learning server returned an unexpected reply");
-
-  // The mask is base64 of gzipped bytes, one per voxel. We inflate it a piece
-  // at a time and keep only the runs of voxels that are not 0; a run may go
-  // on from one piece to the next
-  // TODO: read the runs themselves, once the server sends them
-  std::string result_gzip = base64::from_base64(root["result"].asString());
-  DLSMask mask(region);
-  size_t offset = 0, run_start = 0;
-  bool in_run = false;
-  bool ok = gzipInflateStream(result_gzip, [&](const char *data, size_t n) {
-    for (size_t i = 0; i < n; i++, offset++)
-    {
-      bool on = data[i] != 0;
-      if (on && !in_run)
-        run_start = offset;
-      else if (!on && in_run)
-        mask.AppendOffsets(run_start, offset - run_start);
-      in_run = on;
-    }
-  });
-  if (in_run)
-    mask.AppendOffsets(run_start, offset - run_start);
-
-  if (!ok)
-    throw IRISException("Error decompressing gzipped payload");
-  if (offset != region.GetNumberOfPixels())
-    throw IRISException("DLS server returned segmentation that does not match the size of "
-                        "the image (%zu voxels received, %zu expected)",
-                        offset, (size_t) region.GetNumberOfPixels());
-  return mask;
+  throw IRISException("%s: %s", what, detail.size() ? detail.c_str() : cli.GetErrorString());
 }
 
 bool
@@ -1530,10 +1504,10 @@ DeepLearningSegmentationModel::PerformSimpleInteraction(const std::string &model
     case Prompt::POINT:
       return this->PerformPointInteraction(model_id, layer, axis, prompt.point, !prompt.foreground);
     case Prompt::SCRIBBLE:
-      return this->PerformScribbleOrLassoInteraction("process_scribble_interaction",
+      return this->PerformScribbleOrLassoInteraction("scribble",
         model_id, layer, axis, prompt.mask, !prompt.foreground);
     case Prompt::LASSO:
-      return this->PerformScribbleOrLassoInteraction("process_lasso_interaction",
+      return this->PerformScribbleOrLassoInteraction("lasso",
         model_id, layer, axis, prompt.mask, !prompt.foreground);
   }
   return false;
@@ -1564,28 +1538,26 @@ DeepLearningSegmentationModel::Interact(const Prompt &prompt)
   cli.SetProgressCallback(&task_tracker, &ProgressTaskGuard::ProgressCallback);
 
   bool rc;
-  RESTMultipartData mpd;
-  std::string gzip_buffer;
-  auto *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
-  const char *foreground = prompt.foreground ? "true" : "false";
+  std::string storage;
+  auto region = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion();
   if (prompt.type == Prompt::POINT)
   {
-    rc = cli.Get("v2/process_point_interaction/%s?point=%d&point=%d&point=%d&foreground=%s",
-                 m_ActiveSession.c_str(), prompt.point[0], prompt.point[1], prompt.point[2], foreground);
+    rc = PostPoint(cli, m_ActiveSession, { prompt.point[0], prompt.point[1], prompt.point[2] }, prompt.foreground);
   }
   else
   {
-    EncodeMask(mpd, prompt.mask, seg->GetImageBase(), gzip_buffer, "file", true);
-    const char *route = prompt.type == Prompt::LASSO ? "process_lasso_interaction" : "process_scribble_interaction";
-    rc = cli.PostMultipart("%s/%s?foreground=%s", &mpd, route, m_ActiveSession.c_str(), foreground);
+    const char *kind = prompt.type == Prompt::LASSO ? "lasso" : "scribble";
+    rc = PostMaskInteraction(cli, m_ActiveSession, kind, prompt.mask, region, prompt.foreground, storage);
   }
   cli.RemoveProgressCallback();
-  if (!rc)
-    throw IRISException("Error sending the interaction to the deep learning server: %s", cli.GetErrorString());
-  this->CheckServerReply(cli.GetOutput());
+  this->CheckReply(cli, rc, "Error sending the interaction to the deep learning server");
 
   // The mask, on the grid of the segmentation
-  return this->DecodeMaskRuns(cli.GetOutput(), seg->GetImageBase()->GetBufferedRegion());
+  Json::Reader json_reader;
+  Json::Value  root;
+  if (!json_reader.parse(cli.GetOutput(), root, false))
+    throw IRISException("The deep learning server returned an unexpected reply");
+  return DecodeMaskRuns(root, region);
 }
 
 void
@@ -1594,9 +1566,8 @@ DeepLearningSegmentationModel::Reset()
   std::lock_guard<std::mutex> guard(m_Mutex);
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
-  if (!cli.Get("v2/reset_interactions/%s", m_ActiveSession.c_str()))
-    throw IRISException("Error resetting the deep learning server: %s", cli.GetErrorString());
-  this->CheckServerReply(cli.GetOutput());
+  bool rc = cli.Post("v3/sessions/%s/reset", "", m_ActiveSession.c_str());
+  this->CheckReply(cli, rc, "Error resetting the deep learning server");
 }
 
 void
@@ -1611,22 +1582,22 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
   std::lock_guard<std::mutex> guard(m_Mutex);
   BusyGuard waiting(m_ProgressDelegate);
 
-  // The mask (an empty one if there is none), its metadata, the prompts, and
-  // a volume for each scribble or lasso. The form keeps pointers to the
-  // encoded data, so it lives in a list until the request is sent
-  auto *ref = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase();
+  // The mask (an empty one if there is none), the prompts, and a mask for each
+  // scribble or lasso, in a form field that the prompt names. The form keeps
+  // pointers to the encoded masks, so they live in a list until the request
+  // is sent
+  auto region = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion();
   RESTMultipartData mpd;
   std::list<std::string> storage;
-  std::list<std::string> fields;
   storage.emplace_back();
-  EncodeMask(mpd, mask, ref, storage.back(), "file", true);
+  AddMask(mpd, "mask", mask, region, storage.back());
 
   Json::Value list(Json::arrayValue);
   for (size_t i = 0; i < prompts.size(); i++)
   {
     const Prompt &p = prompts[i];
     Json::Value jp(Json::objectValue);
-    jp["fg"] = p.foreground;
+    jp["foreground"] = p.foreground;
     if (p.type == Prompt::POINT)
     {
       jp["type"] = "point";
@@ -1636,11 +1607,11 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
     }
     else
     {
+      std::string field = "mask" + std::to_string(i);
       jp["type"] = p.type == Prompt::LASSO ? "lasso" : "scribble";
-      fields.push_back("volume" + std::to_string(i));
-      jp["file"] = fields.back();
+      jp["mask"] = field;
       storage.emplace_back();
-      EncodeMask(mpd, p.mask, ref, storage.back(), fields.back().c_str(), false);
+      AddMask(mpd, field.c_str(), p.mask, region, storage.back());
     }
     list.append(jp);
   }
@@ -1649,9 +1620,8 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
 
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
-  if (!cli.PostMultipart("v2/restore_state/%s", &mpd, m_ActiveSession.c_str()))
-    throw IRISException("Error restoring the state of the deep learning server: %s", cli.GetErrorString());
-  this->CheckServerReply(cli.GetOutput());
+  bool rc = cli.PostMultipart("v3/sessions/%s/restore", &mpd, m_ActiveSession.c_str());
+  this->CheckReply(cli, rc, "Error restoring the state of the deep learning server");
 }
 
 const dls_model::RemoteModelMetadata &

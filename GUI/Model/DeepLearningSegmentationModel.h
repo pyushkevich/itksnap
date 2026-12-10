@@ -381,7 +381,7 @@ public:
   /** AbstractDLSBackend: start a new, empty object */
   void Reset() override;
 
-  /** AbstractDLSBackend: put the server back to a state (restore_state) */
+  /** AbstractDLSBackend: put the server back to a state (the v3 restore route) */
   void RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts) override;
 
   /** Set a delegate for reporting progress */
@@ -478,22 +478,20 @@ protected:
   // knowing
   unsigned long m_ServerStateGeneration = 1;
 
-  // Throw if the server's reply is an error. If the server ended our session,
-  // forget it (the next request starts a new one) and throw
-  // SessionLostException
-  void CheckServerReply(const char *json);
+  // Check the reply to a request (rc is what the request returned), and throw
+  // an exception with the server's message, after what, if it is an error. If
+  // the server ended our session, forget it (the next request starts a new
+  // one) and throw SessionLostException
+  void CheckReply(RESTClientType &cli, bool rc, const char *what);
 
-  // The mask in a server's reply (base64 of gzipped bytes, one per voxel)
-  std::string DecodeMask(const char *json, size_t expected_size);
-
-  // The same, as runs, without the whole mask ever being in memory; throws
-  // if its size doesn't match the region
-  DLSMask DecodeMaskRuns(const char *json, const itk::ImageRegion<3> &region);
-  bool UpdateSegmentation(const std::string &model_id, int axis, const char *json, const char *commit_name);
+  // Apply the reply to an interaction of the AI brush or lasso without
+  // objects to the segmentation (rc is what the request returned)
+  bool UpdateSegmentation(const std::string &model_id, int axis, RESTClientType &cli, bool rc,
+                          const char *commit_name);
 
   // The AI brush and lasso without objects (see PerformSimpleInteraction)
   bool PerformPointInteraction(std::string model_id, ImageWrapperBase *layer, int axis, Vector3i pos, bool reverse);
-  bool PerformScribbleOrLassoInteraction(const char        *target_url,
+  bool PerformScribbleOrLassoInteraction(const char        *kind,
                                          std::string        model_id,
                                          ImageWrapperBase  *layer,
                                          int                axis,

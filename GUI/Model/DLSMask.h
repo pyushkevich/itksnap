@@ -33,8 +33,9 @@
   runs. Lesions and strokes are small compared to the image, so a mask takes
   little space, and even a large mask takes much less than the image. Masks
   are never made into full images except for the tests: they are read a row
-  (FillRow) or a run (ForEachRun) at a time, also when they are sent to the
-  server.
+  (FillRow, GetRow) or a run (ForEachRun) at a time. They are also sent to
+  the server as runs within the bounding box (see
+  DeepLearningSegmentationModel.cxx).
 
   Voxels are added in the order of the image region (x fastest), a run at a
   time (or a voxel at a time); the run-length image is made when the set is
@@ -44,7 +45,7 @@
 
   Voxels are given by their index in the segmentation image. Offsets (see
   Offset()) are only used for data that comes as a flat array of voxels, like
-  the masks the server sends back (AppendOffsets).
+  a mask image (FromImage, AppendOffsets).
   */
 class DLSMask
 {
