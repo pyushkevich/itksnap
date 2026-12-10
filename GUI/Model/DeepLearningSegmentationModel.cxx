@@ -1427,8 +1427,8 @@ DeepLearningSegmentationModel::PerformScribbleOrLassoInteraction(const char     
     return false;
   InteractionInProgressGuard busy(m_InteractionInProgress);
 
-  // Scribble and lasso interactions send the whole 3D segmentation, which
-  // only makes sense for 3D models
+  // Scribbles and lassos are sent as 3D masks, which only makes sense for 3D
+  // models
   if (this->GetRemoteModelMetadata(model_id).dimensions != 3)
     throw IRISException("The deep learning model %s does not support this interaction, "
                         "because it is not a 3D model.", model_id.c_str());
@@ -1534,6 +1534,8 @@ DeepLearningSegmentationModel::Interact(const Prompt &prompt)
   ProgressTaskGuard task_tracker(m_ProgressDelegate,
                                  prompt.type == Prompt::POINT
                                    ? SNAP_TRANSLATE_NOOP("ProgressTask", "Performing point interaction")
+                                 : prompt.type == Prompt::LASSO
+                                   ? SNAP_TRANSLATE_NOOP("ProgressTask", "Performing lasso interaction")
                                    : SNAP_TRANSLATE_NOOP("ProgressTask", "Performing scribble interaction"));
   cli.SetProgressCallback(&task_tracker, &ProgressTaskGuard::ProgressCallback);
 

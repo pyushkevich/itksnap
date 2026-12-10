@@ -1031,7 +1031,12 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   after.k = obj->k;
   after.handle = obj->undo_handle;
   auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before, after);
-  seg->StoreUndoPoint(undo_name, label_delta, payload);
+
+  // A step that changed no labels still needs its undo point, since the
+  // prompt is in the object's history (undoing it takes the server back a
+  // step), but undoing it changes nothing the user can see. The name says so
+  std::string name = changed ? undo_name : std::string(undo_name) + " (no change)";
+  seg->StoreUndoPoint(name.c_str(), label_delta, payload);
 
   // Let everyone know the segmentation changed
   seg->PixelsModified();

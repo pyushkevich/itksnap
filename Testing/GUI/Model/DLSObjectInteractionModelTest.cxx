@@ -535,6 +535,21 @@ int main(int argc, char *argv[])
     check(backend.last_restore_prompts == k - 1, "with the prompts so far");
     check(label_count(1) == with_step, "and gives the same result");
 
+    // The same click once more gives the same ball, so nothing changes. It is
+    // still a step, with an undo point, whose name says it changed nothing
+    auto last_undo_name = [&]() {
+      auto *um = seg->GetUndoManager();
+      return um->PeekCommit(um->GetNumberOfCommits() - 1).GetName();
+    };
+    check(last_undo_name() == "Deep learning point interaction",
+          "a step's undo point is named after the interaction (" + last_undo_name() + ")");
+    size_t n_commits = seg->GetUndoManager()->GetNumberOfCommits();
+    model->Interact(Click(A2));
+    check(label_count(1) == with_step && model->GetSelectedObject()->k == k + 1 &&
+            seg->GetUndoManager()->GetNumberOfCommits() == n_commits + 1 &&
+            last_undo_name() == "Deep learning point interaction (no change)",
+          "a step that changes nothing still has an undo point, named so (" + last_undo_name() + ")");
+
     std::cout << "Manual edits" << std::endl;
     // Erase part of A by hand
     {

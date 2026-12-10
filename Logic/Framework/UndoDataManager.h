@@ -135,6 +135,10 @@ public:
   size_t GetNumberOfRLEs() const;
   const DList &GetDeltas() const { return m_Deltas; }
 
+  /** What the commit did, e.g., "Drawing with paintbrush" (not shown in the
+      GUI yet, but it could be, e.g., in the undo menu item) */
+  const std::string &GetName() const { return m_Name; }
+
   /** The payload of the commit, or nullptr */
   UndoCommitPayload *GetPayload() const { return m_Payload.get(); }
 
