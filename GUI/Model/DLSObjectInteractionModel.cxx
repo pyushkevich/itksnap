@@ -2,6 +2,8 @@
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
 #include "GlobalState.h"
+#include "ColorLabelTable.h"
+#include "DisplayMappingPolicy.h"
 #include "UndoDataManager.h"
 #include "SNAPEventListenerCallbacks.h"
 #include "RLERowPieces.h"
@@ -915,7 +917,8 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   DLSMask voxels(full);
 
   // The paint over rule, the same as when painting with the other tools
-  DrawOverFilter draw_over = driver->GetGlobalState()->GetDrawOverFilter();
+  PaintOverRule draw_over(driver->GetGlobalState()->GetDrawOverFilter(),
+                          seg->GetDisplayMapping()->GetLabelColorTable());
   size_t changed = 0;
 
   // We go through each row of the region a stretch at a time, where a stretch

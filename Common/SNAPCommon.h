@@ -180,15 +180,17 @@ struct DrawOverFilter
   /**
     Whether painting may change a voxel that has the given label. With paint
     over all, every voxel can be painted; with paint over one label, only the
-    voxels of that label; and with paint over visible labels, every voxel
-    that isn't clear. This is the rule all the drawing tools use, through
-    SegmentationUpdateIterator
+    voxels of that label; and with paint over visible labels, the voxels whose
+    label is visible, i.e., not hidden in all windows (the clear label is
+    hidden unless the user made it visible). This is the rule all the drawing
+    tools use, through PaintOverRule (ColorLabelTable.h), which knows which
+    labels are visible
     */
-  bool CanPaintOver(LabelType label) const
+  bool CanPaintOver(LabelType label, bool visible) const
   {
     return CoverageMode == PAINT_OVER_ALL ||
            (CoverageMode == PAINT_OVER_ONE && label == DrawOverLabel) ||
-           (CoverageMode == PAINT_OVER_VISIBLE && label != 0);
+           (CoverageMode == PAINT_OVER_VISIBLE && visible);
   }
 };
 

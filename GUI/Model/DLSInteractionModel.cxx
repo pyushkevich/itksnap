@@ -2,6 +2,8 @@
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
 #include "GlobalState.h"
+#include "ColorLabelTable.h"
+#include "DisplayMappingPolicy.h"
 
 DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it)
 {
@@ -58,7 +60,7 @@ DLSMask DLSInteractionModel::PaintableVoxels(const DLSMask &drawing) const
   // Drawings are small, so we look the voxels up one at a time
   GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
   LabelType active = gs->GetDrawingColorLabel();
-  DrawOverFilter draw_over = gs->GetDrawOverFilter();
+  PaintOverRule draw_over(gs->GetDrawOverFilter(), seg->GetDisplayMapping()->GetLabelColorTable());
   auto *labels = seg->GetImage();
   DLSMask paintable(drawing.GetImageRegion());
   drawing.ForEachRun([&](const itk::Index<3> &start, size_t length) {

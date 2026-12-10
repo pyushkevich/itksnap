@@ -672,12 +672,38 @@ int main(int argc, char *argv[])
 
     std::cout << "The paint over rule" << std::endl;
     {
-    // The rule itself, in each of its modes
+    // The rule itself, in each of its modes. Label 6 is hidden in all
+    // windows, so painting over visible labels leaves it alone, like clear
+    ColorLabelTable *table = seg->GetDisplayMapping()->GetLabelColorTable();
+    auto set_hidden = [&](LabelType l, bool hidden) {
+      ColorLabel cl = table->GetColorLabel(l);
+      cl.SetVisible(!hidden);
+      table->SetColorLabel(l, cl);
+    };
+    set_hidden(6, true);
     DrawOverFilter all(PAINT_OVER_ALL, 0), one(PAINT_OVER_ONE, 4), visible(PAINT_OVER_VISIBLE, 0);
-    check(all.CanPaintOver(0) && all.CanPaintOver(4) &&
-            one.CanPaintOver(4) && !one.CanPaintOver(0) && !one.CanPaintOver(6) &&
-            visible.CanPaintOver(4) && !visible.CanPaintOver(0),
-          "painting over all, one label and visible labels allows the right labels");
+    PaintOverRule r_all(all, table), r_one(one, table), r_visible(visible, table), r_no_table(visible, nullptr);
+    check(r_all.CanPaintOver(0) && r_all.CanPaintOver(4) && r_all.CanPaintOver(6) &&
+            r_one.CanPaintOver(4) && !r_one.CanPaintOver(0) && !r_one.CanPaintOver(6) &&
+            r_visible.CanPaintOver(4) && r_visible.CanPaintOver(1000) && !r_visible.CanPaintOver(0) &&
+            !r_visible.CanPaintOver(6) && r_no_table.CanPaintOver(6) && !r_no_table.CanPaintOver(0),
+          "painting over all, one label and visible labels allows the right labels, and hidden ones aren't visible");
+
+    // The other drawing tools paint through SegmentationUpdateIterator. Over
+    // visible labels, it paints a voxel of label 4 and leaves one of the
+    // hidden label 6 and a clear one alone
+    {
+    Vector3i P4(40, 20, 50), P6(41, 20, 50), P0(42, 20, 50);
+    paint_by_hand(P4, 4);
+    paint_by_hand(P6, 6);
+    itk::ImageRegion<3> row(to_itkIndex(P4), {{ 3, 1, 1 }});
+    SegmentationUpdateIterator itp(seg, row, 8, visible);
+    for(; !itp.IsAtEnd(); ++itp)
+      itp.PaintAsForeground();
+    itp.Finalize("Paint over visible labels");
+    check(label_at(P4) == 8 && label_at(P6) == 6 && label_at(P0) == 0,
+          "painting over visible labels skips the hidden label and clear");
+    }
 
     // The AI brush follows it: painting over label 4 only, a click takes the
     // voxel of label 4 next to it, and not the one of label 6 or clear ones
@@ -708,6 +734,19 @@ int main(int argc, char *argv[])
     backend.on_interact = nullptr;
     check(shown.GetCount() == 1 && shown.Contains(to_itkIndex(J4)) && !model->GetDrawingInProgress(),
           "while the server works, only the voxels the stroke would paint are shown");
+
+    // Painting over visible labels, the AI brush takes the voxel of label 4
+    // next to the click, and not the one of the hidden label 6 or clear ones
+    Vector3i K(30, 90, 50), K4(31, 90, 50), K6(29, 90, 50);
+    paint_by_hand(K4, 4);
+    paint_by_hand(K6, 6);
+    size_t n7 = label_count(7);
+    gs->SetDrawOverFilter(visible);
+    model->Deselect();
+    model->Interact(Click(K));
+    check(label_at(K4) == 7 && label_at(K6) == 6 && label_at(K) == 0 && label_count(7) == n7 + 1,
+          "over visible labels, the AI brush leaves the hidden label alone (" + model->GetLastReason() + ")");
+    set_hidden(6, false);
     gs->SetDrawOverFilter(all);
     }
 
