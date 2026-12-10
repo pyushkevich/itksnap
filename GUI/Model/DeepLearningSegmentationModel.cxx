@@ -847,6 +847,16 @@ DeepLearningSegmentationModel::GetRemotePipelines()
   return m_RemoteModelMetadata;
 }
 
+const dls_model::RemoteModelMetadata *
+DeepLearningSegmentationModel::FindRemoteModelMetadata(const std::string &id)
+{
+  if(this->GetServerStatus().status != dls_model::CONN_CONNECTED)
+    return nullptr;
+
+  auto it = m_RemoteModelMetadata.find(id);
+  return it == m_RemoteModelMetadata.end() ? nullptr : &it->second;
+}
+
 std::map<std::string, dls_model::RemoteModelMetadata>
 DeepLearningSegmentationModel::FetchRemotePipelines(RESTClientType &cli)
 {

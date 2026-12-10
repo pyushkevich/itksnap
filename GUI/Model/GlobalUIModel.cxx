@@ -1198,9 +1198,8 @@ DLSInteractionModel *
 GlobalUIModel::GetDLSInteractionModel(const std::string &model_id)
 {
   // Objects need a 3D model whose state the server can put back
-  auto pipelines = m_DeepLearningSegmentationModel->GetRemotePipelines();
-  auto it = pipelines.find(model_id);
-  if (it != pipelines.end() && it->second.dimensions == 3 && it->second.supports_restore)
+  const auto *mm = m_DeepLearningSegmentationModel->FindRemoteModelMetadata(model_id);
+  if (mm && mm->dimensions == 3 && mm->supports_restore)
     return m_DLSObjectInteractionModel;
   return m_DLSSimpleInteractionModel;
 }

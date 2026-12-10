@@ -8,6 +8,7 @@
 #include <itkImageRegionConstIteratorWithIndex.h>
 #include <algorithm>
 #include <tuple>
+#include <unordered_map>
 
 // ---------------------------------------------------------------- regions
 
@@ -43,13 +44,15 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
   itk::IndexValueType y0 = full.GetIndex(1), z0 = full.GetIndex(2);
   itk::IndexValueType ny = full.GetSize(1), nz = full.GetSize(2);
 
-  // The pieces of each row that could be part of the region. A row is only
-  // read when the fill first gets to it
-  std::vector<RowSegments> rows(ny * nz);
-  std::vector<bool> row_done(ny * nz, false);
-  std::vector<size_t> rows_used;
+  // The pieces of each row that could be part of the region, by row number
+  // (y + ny * z). A row is only read when the fill first gets to it, so only
+  // the rows the fill reaches are kept, which for a small region is far fewer
+  // than the rows of the image. The map's elements don't move as it grows, so
+  // a reference to a row stays good
+  std::unordered_map<size_t, RowSegments> rows;
   auto get_row = [&](size_t r) -> RowSegments & {
-    if(!row_done[r])
+    auto [it, added] = rows.try_emplace(r);
+    if(added)
       {
       itk::IndexValueType y = y0 + r % ny, z = z0 + r / ny;
       auto pieces = RLERowPieces::Find(labels, y, z, [label](LabelType l) { return l == label; });
@@ -57,11 +60,9 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
         pieces = RLERowPieces::Intersect(
           pieces, RLERowPieces::Find(ids, y, z, [](LabelImageWrapper::ObjectIdType id) { return id == 0; }));
       for(const auto &p : pieces)
-        rows[r].push_back({ p.x0, p.x1, false });
-      row_done[r] = true;
-      rows_used.push_back(r);
+        it->second.push_back({ p.x0, p.x1, false });
       }
-    return rows[r];
+    return it->second;
   };
 
   // We start with the piece that contains the seed. If the seed has an object
@@ -95,7 +96,8 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
     {
     auto [r, i] = stack.back();
     stack.pop_back();
-    itk::IndexValueType a = rows[r][i].x0, b = rows[r][i].x1;
+    const RowSegment &s = rows[r][i];
+    itk::IndexValueType a = s.x0, b = s.x1;
     itk::IndexValueType y = r % ny, z = r / ny;
     for(auto [dy, dz] : { std::pair(-1, 0), std::pair(1, 0), std::pair(0, -1), std::pair(0, 1) })
       {
@@ -114,6 +116,9 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
 
   // The region is made of all the pieces reached. DLSMask needs them added in
   // order, so the rows are sorted first
+  std::vector<size_t> rows_used;
+  for(const auto &row : rows)
+    rows_used.push_back(row.first);
   std::sort(rows_used.begin(), rows_used.end());
   DLSMask mask(full);
   for(size_t r : rows_used)

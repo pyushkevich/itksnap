@@ -341,6 +341,14 @@ public:
    */
   std::map<std::string, dls_model::RemoteModelMetadata> GetRemotePipelines();
 
+  /**
+   * The description of one model on the server, or nullptr if there is no
+   * such model or we are not connected. Like GetRemotePipelines(), this does
+   * not access the network, and it doesn't copy the list either, so it is
+   * cheap enough to call on every mouse event.
+   */
+  const dls_model::RemoteModelMetadata *FindRemoteModelMetadata(const std::string &id);
+
   /** Get the ids of the available models, in the order listed by the server */
   std::vector<std::string> GetRemotePipelineIdsInServerOrder();
 

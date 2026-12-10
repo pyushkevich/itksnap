@@ -287,8 +287,8 @@ PaintbrushModel::CommitDrawing()
   {
     std::string pipeline_id =
       m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
-    auto dl_model_props =
-      m_Parent->GetParentUI()->GetDeepLearningSegmentationModel()->GetRemotePipelines()[pipeline_id];
+    const auto *dl_model_props =
+      m_Parent->GetParentUI()->GetDeepLearningSegmentationModel()->FindRemoteModelMetadata(pipeline_id);
 
     // The AI brush didn't paint anything (see ApplyBrush). The prompt is the
     // whole stroke, including the voxels that already have the label: a stroke
@@ -309,7 +309,7 @@ PaintbrushModel::CommitDrawing()
     // does not support scribble interactions, although in this case, we might
     // want to consider sending a multi-point interaction. A scribble starts
     // where the button was pressed
-    bool is_point = (n_voxels <= 1 && m_MouseInside) || !dl_model_props.supports_scribble;
+    bool is_point = (n_voxels <= 1 && m_MouseInside) || !(dl_model_props && dl_model_props->supports_scribble);
 
     it.model_id = pipeline_id;
     it.layer = driver->GetCurrentImageData()->GetMain();
