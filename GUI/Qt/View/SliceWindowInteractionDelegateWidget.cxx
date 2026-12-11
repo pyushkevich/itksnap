@@ -5,7 +5,10 @@
 #include "SliceViewPanel.h"
 #include "SNAPQtCommon.h"
 #include "LabelPickingModel.h"
+#include "DLSObjectInteractionModel.h"
 #include "IRISApplication.h"
+#include <QKeyEvent>
+#include <QMouseEvent>
 #include "GenericImageData.h"
 
 SliceWindowInteractionDelegateWidget ::SliceWindowInteractionDelegateWidget(QWidget *parent,
@@ -78,15 +81,105 @@ SliceWindowInteractionDelegateWidget::GetLabelPickKind(QMouseEvent *ev)
 {
   if(ev->button() != Qt::LeftButton || !IsMouseOverFullLayer())
     return NO_LABEL_PICK;
+  return GetLabelPickKind(ev->modifiers());
+}
 
+SliceWindowInteractionDelegateWidget::LabelPickKind
+SliceWindowInteractionDelegateWidget::GetLabelPickKind(Qt::KeyboardModifiers mods)
+{
   // Only Ctrl and Shift may be held, so that other combinations keep working
-  Qt::KeyboardModifiers mods = ev->modifiers() &
-      (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+  mods &= (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
   if(mods == Qt::ControlModifier)
     return PICK_ACTIVE_LABEL;
   if(mods == (Qt::ControlModifier | Qt::ShiftModifier))
     return PICK_PAINT_OVER;
   return NO_LABEL_PICK;
+}
+
+bool SliceWindowInteractionDelegateWidget::IsCursorClick(QMouseEvent *ev)
+{
+  Qt::KeyboardModifiers mods = ev->modifiers() &
+      (Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+  return ev->button() == Qt::LeftButton && mods == Qt::AltModifier;
+}
+
+bool SliceWindowInteractionDelegateWidget::eventFilter(QObject *obj, QEvent *ev)
+{
+  if(m_PassCursorClicks)
+    {
+    // A press decides whether this is a cursor click, and the moves and the
+    // release that follow it go the same way, even if Option is let go of
+    // in the meantime
+    bool pass = false;
+    switch(ev->type())
+      {
+      case QEvent::MouseButtonPress:
+      case QEvent::MouseButtonDblClick:
+        m_CursorClickInProgress = IsCursorClick(static_cast<QMouseEvent *>(ev));
+        pass = m_CursorClickInProgress;
+        break;
+      case QEvent::MouseMove:
+        pass = m_CursorClickInProgress;
+        break;
+      case QEvent::MouseButtonRelease:
+        pass = m_CursorClickInProgress;
+        if(static_cast<QMouseEvent *>(ev)->button() == Qt::LeftButton)
+          m_CursorClickInProgress = false;
+        break;
+      default:
+        break;
+      }
+
+    // Returning false lets the next mode in the chain have the event
+    if(pass)
+      return false;
+    }
+
+  return QtInteractionDelegateWidget::eventFilter(obj, ev);
+}
+
+bool SliceWindowInteractionDelegateWidget::DeselectDLSObjectOnEscape(QKeyEvent *ev)
+{
+  if(ev->key() != Qt::Key_Escape)
+    return false;
+
+  DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel();
+  if(!dls || !dls->UsesObjects())
+    return false;
+
+  dls->Deselect();
+  ev->accept();
+  return true;
+}
+
+void SliceWindowInteractionDelegateWidget::UpdateDLSHover(bool active, const Vector3i &voxel,
+                                                          Qt::KeyboardModifiers mods)
+{
+  m_DLSHoverActive = active;
+  m_DLSHoverVoxel = voxel;
+
+  // Only the object model highlights anything, and only while its tool is in
+  // use with a deep learning model that works with objects
+  GlobalUIModel *ui = m_ParentModel->GetParentUI();
+  DLSObjectInteractionModel *objects = ui->GetDLSObjectInteractionModel();
+  unsigned int view = m_ParentModel->GetId();
+  if(active && ui->GetActiveDLSInteractionModel() == objects)
+    objects->SetHover(view, voxel, GetLabelPickKind(mods) == PICK_ACTIVE_LABEL);
+  else
+    objects->ClearHover(view);
+
+  // A pointing hand over a region that a click would select
+  bool over = objects->GetHoverMask(view) != nullptr;
+  if(over != m_DLSHoverCursorShown)
+    {
+    m_DLSHoverCursorShown = over;
+    this->setCursor(over ? QCursor(Qt::PointingHandCursor) : QCursor());
+    }
+}
+
+void SliceWindowInteractionDelegateWidget::UpdateDLSHoverModifiers(Qt::KeyboardModifiers mods)
+{
+  this->UpdateDLSHover(m_DLSHoverActive, m_DLSHoverVoxel, mods);
 }
 
 void SliceWindowInteractionDelegateWidget::PickLabelAt(LabelPickKind kind, const Vector3d &xSlice)

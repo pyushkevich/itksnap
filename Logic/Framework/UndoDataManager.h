@@ -37,6 +37,7 @@
 
 #include <vector>
 #include <list>
+#include <memory>
 
 #include <RLEImage.h>
 
@@ -60,6 +61,9 @@ public:
   { return m_Region; }
 
   void Encode(const TPixel &value);
+
+  /** Encode the same value for a run of voxels */
+  void Encode(const TPixel &value, size_t count);
 
   void FinishEncoding();
 
@@ -93,6 +97,25 @@ protected:
 };
 
 /**
+ * Some edits change more than the label image: for example, the AI brush also
+ * keeps track of which of its objects each voxel belongs to, and which object
+ * is selected. Such an edit attaches a payload to its commit, and the undo
+ * system calls the payload after the commit's deltas have been undone or
+ * redone, so that it can put back its own state.
+ */
+class UndoCommitPayload
+{
+public:
+  virtual ~UndoCommitPayload() {}
+
+  /** Called after the commit's deltas have been undone */
+  virtual void OnUndo() = 0;
+
+  /** Called after the commit's deltas have been redone */
+  virtual void OnRedo() = 0;
+};
+
+/**
  * A "commit" to the undo system consists of one or more deltas. For example
  * in paintbrush drawing, as you drag the paintbrush, deltas are generated, but
  * these deltas are associated with a single commit. The commit owns the deltas
@@ -106,14 +129,25 @@ public:
   typedef typename DList::iterator DIterator;
   typedef typename DList::const_iterator DConstIterator;
 
-  UndoDataManagerCommit(const DList &list, const char *name);
+  UndoDataManagerCommit(const DList &list, const char *name,
+                        std::shared_ptr<UndoCommitPayload> payload = nullptr);
   void DeleteDeltas();
   size_t GetNumberOfRLEs() const;
   const DList &GetDeltas() const { return m_Deltas; }
 
+  /** What the commit did, e.g., "Drawing with paintbrush" (not shown in the
+      GUI yet, but it could be, e.g., in the undo menu item) */
+  const std::string &GetName() const { return m_Name; }
+
+  /** The payload of the commit, or nullptr */
+  UndoCommitPayload *GetPayload() const { return m_Payload.get(); }
+
 protected:
   DList m_Deltas;
   std::string m_Name;
+
+  // Shared, since commits are copied into the commit list
+  std::shared_ptr<UndoCommitPayload> m_Payload;
 };
 
 
@@ -142,8 +176,11 @@ public:
   /** Add a delta to the staging list. The staging list must be committed */
   void AddDeltaToStaging(Delta *delta);
 
-  /** Commit the deltas in the staging list - returns total number of RLEs updated */
-  int CommitStaging(const char *text);
+  /**
+   * Commit the deltas in the staging list - returns total number of RLEs
+   * updated. A commit with no RLEs is dropped, unless it has a payload
+   */
+  int CommitStaging(const char *text, std::shared_ptr<UndoCommitPayload> payload = nullptr);
 
   /** Clear the undo stack (removes all commits) */
   void Clear();

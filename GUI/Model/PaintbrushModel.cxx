@@ -7,6 +7,7 @@
 #include "SegmentationUpdateIterator.h"
 #include "BrushWatershedPipeline.hxx"
 #include "DeepLearningSegmentationModel.h"
+#include "DLSObjectInteractionModel.h"
 #include "PaintbrushSettingsModel.h"
 #include "IRISException.h"
 
@@ -146,11 +147,17 @@ PaintbrushModel ::ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &grid
                          "segmentation image, so this location cannot be painted.");
     }
 
+    // Remember where the press was: a stroke starting on an object of the AI
+    // brush works on that object
+    m_PressPosition = m_MousePosition;
+    m_DLSStroke.clear();
+
     // Check if the right button was pressed
     ApplyBrush(reverse_mode, false, false);
 
     // Store the reverse mode
     m_ReverseMode = reverse_mode;
+    ShowDLSStroke();
 
     // Store this as the last apply position
     m_LastApplyX = xSlice;
@@ -214,6 +221,10 @@ PaintbrushModel ::ProcessDragEvent(const Vector3d &xSlice,
 
       // Store this as the last apply position
       m_LastApplyX = xSlice;
+
+      // Once for all the steps above, which can be many for a fast drag
+      if (!release)
+        ShowDLSStroke();
     }
 
     // If the mouse is being released, we need to commit the drawing
@@ -232,6 +243,18 @@ PaintbrushModel ::ProcessDragEvent(const Vector3d &xSlice,
     return 0;
 }
 
+void
+PaintbrushModel::ShowDLSStroke()
+{
+  // The AI brush doesn't paint as the stroke is drawn, but shows the stroke so
+  // far, the way it would look painted
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+  LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
+  if (dls && seg)
+    dls->SetDrawingInProgress(DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke),
+                              !m_ReverseMode, m_Parent->GetId());
+}
+
 bool
 PaintbrushModel::ProcessMouseMoveEvent(const Vector3d &xSlice)
 {
@@ -248,8 +271,6 @@ PaintbrushModel::ProcessMouseLeaveEvent()
   return true;
 }
 
-#include "UndoDataManager.h"
-
 void
 PaintbrushModel::CommitDrawing()
 {
@@ -260,49 +281,55 @@ PaintbrushModel::CommitDrawing()
 
   // Handle the deep learning case. Deep learning interactions are along the
   // slice axes, so in free rotation mode the stroke is kept as drawn (the
-  // deep learning mode button is disabled in this case)
-  if (pbs.smart_mode == PAINTBRUSH_DLS && !HasMainImageTransformed())
+  // deep learning mode button is disabled in this case, and there is no
+  // active AI tool)
+  if (DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel())
   {
-    // Get the model
-    auto *model = m_Parent->GetParentUI()->GetDeepLearningSegmentationModel();
-    auto *img = m_Parent->GetDriver()->GetCurrentImageData()->GetMain();
-
-    // Undo the drawing we just did. The drawing may have changed nothing (e.g.,
-    // a click on voxels that already have the drawing label), in which case no
-    // undo point is created and there is nothing to undo
-    const LabelImageWrapper::UndoDataManagerCommitType *commit = nullptr;
-    if (seg->StoreUndoPoint("Temporary undo point"))
-    {
-      seg->Undo();
-      commit = &seg->GetUndoManager()->PeekCommit(seg->GetUndoManager()->GetNumberOfCommits() - 1);
-    }
-    size_t n_deltas = commit ? commit->GetDeltas().size() : 0;
-
-    // Get the remote model properties
     std::string pipeline_id =
       m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
-    auto dl_model_props = model->GetRemotePipelines()[pipeline_id];
+    const auto *dl_model_props =
+      m_Parent->GetParentUI()->GetDeepLearningSegmentationModel()->FindRemoteModelMetadata(pipeline_id);
 
-    // If only one delta, then treat it as a point interaction; also treat as point interaction if the model
-    // does not support scribble interactions, although in this case, we might want to consider sending a
-    // multi-point interaction
-    bool rc = false;
-    if((n_deltas <= 1 && m_MouseInside) || !dl_model_props.supports_scribble)
+    // The AI brush didn't paint anything (see ApplyBrush). The prompt is the
+    // whole stroke, including the voxels that already have the label: a stroke
+    // that starts in the selected object touches it
+    DLSInteractionModel::Interaction it;
+    it.prompt.mask = DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke);
+    it.prompt.foreground = !m_ReverseMode;
+    it.drawing = it.prompt.mask;
+    size_t n_voxels = it.prompt.mask.GetCount();
+    m_DLSStroke.clear();
+    if (n_voxels == 0)
     {
-      rc = model->PerformPointInteraction(pipeline_id, img, m_Parent->GetId(), m_MousePosition, m_ReverseMode);
-    }
-    else if(n_deltas > 1)
-    {
-      // Compute the image corresponding to the last drawing
-      SmartPtr<LabelImageWrapper> w_delta = LabelImageWrapper::New();
-      w_delta->InitializeToWrapper(seg, (LabelType) 0);
-      auto *img_delta = const_cast<LabelImageWrapper::ImageType *>(w_delta->GetImage());
-      auto counts = seg->GenerateImageForRedo(*commit, img_delta, gs->GetDrawingColorLabel());
-      w_delta->PixelsModified();
-
-      model->PerformScribbleInteraction(pipeline_id, img, m_Parent->GetId(), w_delta, counts.n_background > counts.n_foreground);
+      dls->SetDrawingInProgress(DLSMask(), true, m_Parent->GetId());
+      return;
     }
 
+    // A single voxel is a point interaction; so is any stroke if the model
+    // does not support scribble interactions, although in this case, we might
+    // want to consider sending a multi-point interaction. A scribble starts
+    // where the button was pressed
+    bool is_point = (n_voxels <= 1 && m_MouseInside) || !(dl_model_props && dl_model_props->supports_scribble);
+
+    it.model_id = pipeline_id;
+    it.layer = driver->GetCurrentImageData()->GetMain();
+    it.axis = m_Parent->GetId();
+    it.add = m_AddModifier;
+    if (is_point)
+    {
+      it.prompt.type = AbstractDLSBackend::Prompt::POINT;
+      it.prompt.point = m_MousePosition;
+      it.prompt.mask = DLSMask();
+    }
+    else
+    {
+      it.prompt.type = AbstractDLSBackend::Prompt::SCRIBBLE;
+      it.prompt.point = m_PressPosition;
+    }
+
+    // The interaction model applies the result and stores the undo point
+    dls->Interact(it);
+    return;
   }
 
   // We need to commit the drawing
@@ -312,6 +339,19 @@ PaintbrushModel::CommitDrawing()
   // TODO: this is ugly. The code for applying a brush should really be
   // placed in the IRISApplication.
   driver->InvokeEvent(SegmentationChangeEvent());
+}
+
+bool
+PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
+{
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+  if (!dls || !dls->UsesObjects())
+    return false;
+
+  ComputeMousePosition(xSlice);
+  if (m_MouseInside)
+    m_Parent->GetParentUI()->GetDLSObjectInteractionModel()->Pick(m_MousePosition);
+  return true;
 }
 
 void
@@ -329,6 +369,7 @@ PaintbrushModel::AcceptAtCursor()
 
   m_MousePosition = cursor;
   m_MouseInside = true;
+  m_DLSStroke.clear();
   ApplyBrush(false, true, true);
   CommitDrawing();
 }
@@ -433,6 +474,9 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
   // Shift vector (different depending on whether the brush has odd/even diameter
   Vector3d offset = ComputeOffset();
 
+  // The AI brush and its deep learning model, if the brush is in AI mode
+  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+
   // Iterate over the region using
   SegmentationUpdateIterator it_update(imgLabel, xTestRegion, drawing_color, drawover);
 
@@ -459,12 +503,24 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
         continue;
     }
 
+    // The AI brush doesn't paint: it remembers every voxel of the stroke,
+    // which becomes the prompt, and the result is what gets painted
+    if (dls)
+    {
+      m_DLSStroke.push_back(idx);
+      continue;
+    }
+
     // Paint the pixel
     if (reverse_mode)
       it_update.PaintAsBackground();
     else
       it_update.PaintAsForeground();
   }
+
+  // The AI brush painted nothing (see ShowDLSStroke)
+  if (dls)
+    return true;
 
   // Finalize the iteration
   if (!it_update.Finalize())

@@ -20,6 +20,9 @@ public:
 
   irisIsMacro(MouseInside)
 
+  /** The voxel under the center of the brush, while the mouse is inside */
+  irisGetMacro(MousePosition, Vector3i)
+
   FIRES(PaintbrushMovedEvent)
 
   bool ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &gridCell, bool reverse_mode);
@@ -40,6 +43,15 @@ public:
   // Get whether main image has been transformed
   bool HasMainImageTransformed();
 
+  /** Set at each press: the add modifier (Shift) adds to the selected object
+      without asking */
+  irisSetMacro(AddModifier, bool)
+
+  /** Ctrl/Cmd+click with the AI brush: select the object under the mouse
+      and make its label active. Returns false if the AI brush doesn't work
+      with objects, so that the click picks a label instead */
+  bool PickDLSObject(const Vector3d &xSlice);
+
   bool TestInside(const Vector2d &x, const PaintbrushSettings &ps);
   bool TestInside(const Vector3d &x, const PaintbrushSettings &ps);
 
@@ -58,7 +70,17 @@ protected:
 
   // Mouse position in voxel coordinates
   Vector3i  m_MousePosition;
+
+  // Where the last press was (where a stroke started), and the add modifier
+  Vector3i  m_PressPosition;
+  bool m_AddModifier = false;
   bool      m_MouseInside;
+
+  // The voxels the AI brush went over, which make the scribble. The AI brush
+  // doesn't paint them (the model's result is what gets painted), but shows
+  // them with ShowDLSStroke as the stroke is drawn
+  std::vector<itk::Index<3>> m_DLSStroke;
+  void ShowDLSStroke();
 
   // Mouse position in slice coordinates from which we need to draw the
   // next segment

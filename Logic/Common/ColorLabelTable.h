@@ -42,6 +42,7 @@
 #include "SNAPEvents.h"
 #include "itkObjectFactory.h"
 #include "itkTimeStamp.h"
+#include <vector>
 
 /**
  * \class ColorLabelTable
@@ -133,6 +134,34 @@ protected:
   static const char *m_ColorList[];
   static const size_t m_ColorListSize;
   static const char *m_FileHeader;
+};
+
+/**
+  The paint over rule (DrawOverFilter::CanPaintOver), for painting many voxels
+  at once. Painting over visible labels needs to know which labels are hidden
+  in all windows, so these are looked up in the table once, when the rule is
+  made, rather than for every voxel. Changes to the table after that aren't
+  seen, which is fine, since the rule only lasts as long as one painting
+  operation. All the drawing tools use this, through
+  SegmentationUpdateIterator, and so does the AI brush
+  */
+class PaintOverRule
+{
+public:
+  // The table may be null, in which case only the clear label is hidden
+  PaintOverRule(const DrawOverFilter &filter, const ColorLabelTable *table);
+
+  bool CanPaintOver(LabelType label) const
+  {
+    bool visible = m_Hidden.empty() ? label != 0 : !m_Hidden[label];
+    return m_Filter.CanPaintOver(label, visible);
+  }
+
+private:
+  DrawOverFilter m_Filter;
+
+  // Whether each label is hidden, only for painting over visible labels
+  std::vector<bool> m_Hidden;
 };
 
 

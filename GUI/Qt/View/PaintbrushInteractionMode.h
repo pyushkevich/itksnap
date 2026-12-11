@@ -27,6 +27,7 @@ public:
   virtual void leaveEvent(QEvent *) override;
 
   virtual void keyPressEvent(QKeyEvent *ev) override;
+  virtual void keyReleaseEvent(QKeyEvent *ev) override;
 
 public slots:
 

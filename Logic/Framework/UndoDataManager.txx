@@ -68,6 +68,26 @@ UndoDelta<TPixel>
 template<typename TPixel>
 void
 UndoDelta<TPixel>
+::Encode(const TPixel &value, size_t count)
+{
+  if(count == 0)
+    return;
+  if(m_CurrentLength > 0 && value == m_LastValue)
+    {
+    m_CurrentLength += count;
+    }
+  else
+    {
+    if(m_CurrentLength > 0)
+      m_Array.push_back(std::make_pair(m_CurrentLength, m_LastValue));
+    m_CurrentLength = count;
+    m_LastValue = value;
+    }
+}
+
+template<typename TPixel>
+void
+UndoDelta<TPixel>
 ::FinishEncoding()
 {
   if(m_CurrentLength > 0)
@@ -128,10 +148,10 @@ UndoDataManager<TPixel>
 template<typename TPixel>
 int
 UndoDataManager<TPixel>
-::CommitStaging(const char *text)
+::CommitStaging(const char *text, std::shared_ptr<UndoCommitPayload> payload)
 {
   // Create a commit that we will be adding
-  Commit new_commit(m_StagingList, text);
+  Commit new_commit(m_StagingList, text, payload);
 
   // Empty the staging list
   m_StagingList.clear();
@@ -141,8 +161,9 @@ UndoDataManager<TPixel>
 
   // If there are no new rles, the just bail out. This must happen before the
   // redo commits are pruned below, so that an edit that changed nothing (e.g.,
-  // a paintbrush click on voxels that already have the label) keeps them
-  if(n_new_rles == 0)
+  // a paintbrush click on voxels that already have the label) keeps them. A
+  // commit with a payload is kept anyway, since it changes the payload's state
+  if(n_new_rles == 0 && !payload)
     {
     new_commit.DeleteDeltas();
     return 0;
@@ -237,10 +258,12 @@ UndoDataManager<TPixel>::PeekCommit(unsigned int commit) const
 }
 
 template<typename TPixel>
-UndoDataManagerCommit<TPixel>::UndoDataManagerCommit(const DList &list, const char *name)
+UndoDataManagerCommit<TPixel>::UndoDataManagerCommit(const DList &list, const char *name,
+                                                     std::shared_ptr<UndoCommitPayload> payload)
 {
   m_Deltas = list;
   m_Name = name;
+  m_Payload = payload;
 }
 
 template<typename TPixel>

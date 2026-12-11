@@ -545,27 +545,6 @@ IRISApplication::GetSelectedSegmentationLayer() const
     id->FindLayer(m_GlobalState->GetSelectedSegmentationLayerId(), false, LABEL_ROLE));
 }
 
-inline LabelType
-IRISApplication ::DrawOverLabel(LabelType iTarget)
-{
-  // Get the current merge settings
-  const DrawOverFilter &filter = m_GlobalState->GetDrawOverFilter();
-  const LabelType      &iDrawing = m_GlobalState->GetDrawingColorLabel();
-
-  // If mode is paint over all, the victim is overridden
-  if (filter.CoverageMode == PAINT_OVER_ALL)
-    return iDrawing;
-
-  if (filter.CoverageMode == PAINT_OVER_ONE && filter.DrawOverLabel == iTarget)
-    return iDrawing;
-
-  if (filter.CoverageMode == PAINT_OVER_VISIBLE &&
-      m_ColorLabelTable->GetColorLabel(iTarget).IsVisible())
-    return iDrawing;
-
-  return iTarget;
-}
-
 unsigned int
 IRISApplication ::UpdateSegmentationWithSliceDrawing(IRISApplication::SliceBinaryImageType *drawing,
                                                      const ImageCoordinateTransform *xfmSliceToImage,

@@ -59,6 +59,12 @@ public:
   void SetMouseButtonBehaviorToCrosshairsMode();
   void SetMouseButtonBehaviorToZoomPanMode();
 
+  // Option+click (Alt+click elsewhere) normally stands in for the middle
+  // button, which pans in crosshairs mode. When this mode is only the
+  // fallback behind a mode that draws or edits, Option+click moves the cursor
+  // instead, as the tooltips of those modes say
+  void SetAltClickMovesCursor(bool value) { m_AltClickMovesCursor = value; }
+
   // Set the widget to which the wheel events should be forwarded
   void SetWheelEventTargetWidget(QWidget *w);
 
@@ -78,6 +84,9 @@ protected:
   // Internal used to emulate right/middle button
   Qt::MouseButton GetButtonForEvent(QMouseEvent *ev);
   Qt::MouseButton m_LastPressEmulatedButton;
+
+  // See SetAltClickMovesCursor
+  bool m_AltClickMovesCursor = false;
 
   // Start what the (emulated) button does when dragged
   void BeginDrag(Qt::MouseButton btn);

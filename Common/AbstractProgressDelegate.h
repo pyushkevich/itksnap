@@ -53,6 +53,42 @@ public:
    * Mark the task complete and dismiss it from the UI.
    */
   virtual void CompleteTask(const std::string &task_id) = 0;
+
+  /**
+   * The application is busy until the matching EndBusy (e.g., waiting for a
+   * server): the user interface may show it, e.g., with a wait cursor. Calls
+   * can be nested. Does nothing by default. Use BusyGuard to pair them.
+   */
+  virtual void BeginBusy() {}
+  virtual void EndBusy() {}
+};
+
+/**
+ * Marks the application as busy (AbstractProgressDelegate::BeginBusy) for the
+ * scope of the guard. Lets toolkit-independent code (e.g., models) ask for a
+ * wait cursor without knowing about the user interface toolkit. A null
+ * delegate is allowed, and then nothing happens.
+ */
+class BusyGuard
+{
+public:
+  explicit BusyGuard(AbstractProgressDelegate *delegate) : m_Delegate(delegate)
+  {
+    if (m_Delegate)
+      m_Delegate->BeginBusy();
+  }
+
+  ~BusyGuard()
+  {
+    if (m_Delegate)
+      m_Delegate->EndBusy();
+  }
+
+  BusyGuard(const BusyGuard &) = delete;
+  BusyGuard &operator=(const BusyGuard &) = delete;
+
+private:
+  AbstractProgressDelegate *m_Delegate;
 };
 
 

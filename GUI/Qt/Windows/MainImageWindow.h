@@ -44,6 +44,7 @@ class QStackedWidget;
 
 class LabelEditorDialog;
 class LayerInspectorDialog;
+class QtDLSObjectChoiceDelegate;
 class QtProgressReporterDelegate;
 class ReorientImageDialog;
 class RegistrationDialog;
@@ -485,6 +486,9 @@ private:
 
   QtProgressReporterDelegate *m_ProgressReporterDelegate;
 
+  // Asks the AI brush's add-or-new question (#217)
+  QtDLSObjectChoiceDelegate *m_DLSObjectChoiceDelegate = nullptr;
+
   SplashPanel *m_SplashPanel;
 
   AboutDialog *m_AboutDialog;
@@ -504,6 +508,9 @@ private:
   QTimer *m_4DReplayTimer;
   bool m_Is4DReplayOn = false;
   int m_Crnt4DReplayInteval = 50;
+
+  // An image sent by another ITK-SNAP is waiting to be opened (see onIPCDrop)
+  bool m_IPCDropDeferred = false;
 
   // A timer used to animate components
   QTimer *m_AnimateTimer;

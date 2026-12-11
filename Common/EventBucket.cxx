@@ -51,6 +51,12 @@ bool EventBucket::IsEmpty() const
   return m_Bucket.size() == 0;
 }
 
+size_t EventBucket::GetSize() const
+{
+  std::lock_guard<std::recursive_mutex> guard(m_Mutex);
+  return m_Bucket.size();
+}
+
 void EventBucket::PutEvent(const itk::EventObject &evt, const itk::Object *source)
 {
   // Prevent parallel access by multiple threads

@@ -1,6 +1,9 @@
 #include "RLEImageRegionIterator.h"
 #include "RLERegionOfInterestImageFilter.h"
+#include "RLERowPieces.h"
+#include <functional>
 #include <iostream>
+#include <set>
 #include <string>
 #include <itkImageFileReader.h>
 #include <itkImageFileWriter.h>
@@ -181,6 +184,129 @@ int testCleanUp(shortRLEImage *source)
     return failures;
 }
 
+// The pieces of the rows of an RLE image where a test holds (RLERowPieces)
+// should be the same as found voxel by voxel in the ITK image. We check the
+// pieces of each label, an intersection, and pieces cut to the middle of the
+// row
+int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
+{
+    typedef RLERowPieces::Pieces Pieces;
+    auto region = img->GetBufferedRegion();
+    itk::IndexValueType x_lo = region.GetIndex(0), nx = region.GetSize(0);
+
+    // The pieces of a row between x0 and x1 where a test holds, voxel by voxel
+    auto by_voxel = [&](itk::IndexValueType y, itk::IndexValueType z, std::function<bool(short)> test,
+                        itk::IndexValueType x0, itk::IndexValueType x1) {
+        Pieces out;
+        for (itk::IndexValueType x = x0; x < x1; x++)
+        {
+            if (!test(img->GetPixel({{ x, y, z }})))
+                continue;
+            if (!out.empty() && out.back().x1 == x)
+                out.back().x1++;
+            else
+                out.push_back({ x, x + 1 });
+        }
+        return out;
+    };
+    auto same = [](const Pieces &a, const Pieces &b) {
+        if (a.size() != b.size())
+            return false;
+        for (size_t i = 0; i < a.size(); i++)
+            if (a[i].x0 != b[i].x0 || a[i].x1 != b[i].x1)
+                return false;
+        return true;
+    };
+
+    // The labels in the image
+    std::set<short> labels;
+    for (itk::ImageRegionConstIterator<Seg3DImageType> it(img, region); !it.IsAtEnd(); ++it)
+        labels.insert(it.Get());
+
+    int failures = 0;
+    for (itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
+        for (itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+        {
+            for (short l : labels)
+            {
+                auto is_l = [l](short v) { return v == l; };
+                if (!same(RLERowPieces::Find(rle, y, z, is_l), by_voxel(y, z, is_l, x_lo, x_lo + nx)))
+                    failures++;
+            }
+
+            auto labeled = [](short v) { return v != 0; };
+            auto odd = [](short v) { return v % 2 != 0; };
+            Pieces both = RLERowPieces::Intersect(RLERowPieces::Find(rle, y, z, labeled),
+                                                  RLERowPieces::Find(rle, y, z, odd));
+            if (!same(both, by_voxel(y, z, [](short v) { return v != 0 && v % 2 != 0; }, x_lo, x_lo + nx)))
+                failures++;
+            Pieces first_only = RLERowPieces::Subtract(RLERowPieces::Find(rle, y, z, labeled),
+                                                       RLERowPieces::Find(rle, y, z, odd));
+            if (!same(first_only, by_voxel(y, z, [](short v) { return v != 0 && v % 2 == 0; }, x_lo, x_lo + nx)))
+                failures++;
+
+            itk::IndexValueType c0 = x_lo + nx / 4, c1 = x_lo + 3 * nx / 4;
+            if (!same(RLERowPieces::Clip(RLERowPieces::Find(rle, y, z, labeled), c0, c1),
+                      by_voxel(y, z, labeled, c0, c1)))
+                failures++;
+        }
+
+    std::cout << "Row pieces of " << labels.size() << " labels, rows with differences: " << failures << std::endl;
+
+    // Going through the pieces with lists (Find, Intersect, Clip) or with
+    // iterators (Iterate, ForEachIntersection), the way the AI brush finds an
+    // object's voxels: the voxels of a label that pass another test (here,
+    // odd values), in the middle of the rows. Both should find the same
+    // voxels; we time them over all the rows, for each label, many times
+    itk::IndexValueType c0 = x_lo + nx / 8, c1 = x_lo + 7 * nx / 8;
+    auto odd = [](short v) { return v % 2 != 0; };
+    size_t n_lists = 0, n_iterators = 0;
+    int repeats = 50;
+    itk::TimeProbe t_lists, t_iterators;
+    t_lists.Start();
+    for (int r = 0; r < repeats; r++)
+        for (short l : labels)
+        {
+            auto is_l = [l](short v) { return v == l; };
+            for (itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
+                for (itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+                {
+                    Pieces p = RLERowPieces::Find(rle, y, z, is_l);
+                    if (p.empty())
+                        continue;
+                    p = RLERowPieces::Intersect(p, RLERowPieces::Find(rle, y, z, odd));
+                    for (const auto &q : RLERowPieces::Clip(p, c0, c1))
+                        n_lists += q.x1 - q.x0;
+                }
+        }
+    t_lists.Stop();
+    t_iterators.Start();
+    for (int r = 0; r < repeats; r++)
+        for (short l : labels)
+        {
+            auto is_l = [l](short v) { return v == l; };
+            for (itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
+                for (itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
+                    RLERowPieces::ForEachIntersection(RLERowPieces::Iterate(rle, y, z, is_l),
+                                                      RLERowPieces::Iterate(rle, y, z, odd),
+                                                      [&](itk::IndexValueType x0, itk::IndexValueType x1) {
+                                                          x0 = std::max(x0, c0);
+                                                          x1 = std::min(x1, c1);
+                                                          if (x0 < x1)
+                                                              n_iterators += x1 - x0;
+                                                      });
+        }
+    t_iterators.Stop();
+    std::cout << "Row pieces, " << repeats << " passes over all rows for each label: "
+              << t_lists.GetTotal() * 1000 << " ms with lists, " << t_iterators.GetTotal() * 1000
+              << " ms with iterators (" << n_lists / repeats << " and " << n_iterators / repeats
+              << " voxels found per pass)" << std::endl;
+    if (n_lists != n_iterators)
+        failures++;
+
+    return failures > 0 ? 1 : 0;
+}
+
 int main(int argc, char* argv[])
 {
     if (argc < 2)
@@ -231,6 +357,9 @@ int main(int argc, char* argv[])
 
     // Merging of adjacent runs
     nFailures += testCleanUp(test);
+
+    // Reading rows a run at a time
+    nFailures += testRowPieces(test, inImage);
 
     std::cout << "All tests finished, " << nFailures << " comparison(s) with differences" << std::endl;
     return nFailures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

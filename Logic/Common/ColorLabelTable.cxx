@@ -548,3 +548,17 @@ LabelType ColorLabelTable::FindNextValidLabel(
   return 0;
 }
 
+PaintOverRule::PaintOverRule(const DrawOverFilter &filter, const ColorLabelTable *table)
+  : m_Filter(filter)
+{
+  // Only painting over visible labels needs to know which are hidden. Labels
+  // that aren't in the table have the default visibility: all but clear
+  if(filter.CoverageMode == PAINT_OVER_VISIBLE)
+    {
+    m_Hidden.assign(MAX_COLOR_LABELS + 1, false);
+    m_Hidden[0] = true;
+    if(table)
+      for(const auto &it : table->GetValidLabels())
+        m_Hidden[it.first] = !it.second.IsVisible();
+    }
+}

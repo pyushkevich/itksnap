@@ -277,6 +277,23 @@ SNAPAppearanceSettings
   elt->SetLineThickness(2.0);
   elt->SetLineType(vtkPen::SOLID_LINE);
   elt->SetVisibilityFlag(true);
+
+  // The object a click of the AI brush would select: its outline, and a fill
+  // of the same color, lighter
+  elt = m_DefaultElementSettings[DLS_OBJECT_HOVER];
+  elt->SetColor(Vector3d(1.0, 1.0, 1.0));
+  elt->SetAlpha(0.9);
+  elt->SetLineThickness(1.5);
+  elt->SetLineType(vtkPen::SOLID_LINE);
+  elt->SetVisibilityFlag(true);
+
+  // The AI brush's selected object: its outline
+  elt = m_DefaultElementSettings[DLS_OBJECT_SELECTED];
+  elt->SetColor(Vector3d(1.0, 1.0, 1.0));
+  elt->SetAlpha(1.0);
+  elt->SetLineThickness(2.0);
+  elt->SetLineType(vtkPen::SOLID_LINE);
+  elt->SetVisibilityFlag(true);
 }
 
 const char *SNAPAppearanceSettings ::m_ElementNames[SNAPAppearanceSettings::ELEMENT_COUNT] = {
@@ -306,7 +323,9 @@ const char *SNAPAppearanceSettings ::m_ElementNames[SNAPAppearanceSettings::ELEM
   "REGISTRATION_WIDGETS_ACTIVE",
   "REGISTRATION_GRID",
   "MESH_OUTLINE",
-  "GRID_LINES"
+  "GRID_LINES",
+  "DLS_OBJECT_HOVER",
+  "DLS_OBJECT_SELECTED"
 };
 
 SNAPAppearanceSettings

@@ -79,6 +79,8 @@
 #include "InteractiveRegistrationModel.h"
 #include "DistributedSegmentationModel.h"
 #include "DeepLearningSegmentationModel.h"
+#include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
 #include "ImageMeshLayers.h"
 
 #include <itksys/SystemTools.hxx>
@@ -109,6 +111,14 @@ GlobalUIModel::GlobalUIModel()
   // Distributed segmentation model
   m_DeepLearningSegmentationModel = DeepLearningSegmentationModel::New();
   m_DeepLearningSegmentationModel->SetParentModel(this);
+
+  // The AI brush's interactions talk to the deep learning server through it
+  m_DLSObjectInteractionModel = DLSObjectInteractionModel::New();
+  m_DLSObjectInteractionModel->SetParentModel(this);
+  m_DLSObjectInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
+  m_DLSSimpleInteractionModel = DLSSimpleInteractionModel::New();
+  m_DLSSimpleInteractionModel->SetParentModel(this);
+  m_DLSSimpleInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
 
   // Display layout model
   m_DisplayLayoutModel = DisplayLayoutModel::New();
@@ -1182,4 +1192,28 @@ GlobalUIModel ::GetDefault4DReplayInterval() const
   }
 
   return ret;
+}
+
+DLSInteractionModel *
+GlobalUIModel::GetDLSInteractionModel(const std::string &model_id)
+{
+  // Objects need a 3D model whose state the server can put back
+  const auto *mm = m_DeepLearningSegmentationModel->FindRemoteModelMetadata(model_id);
+  if (mm && mm->dimensions == 3 && mm->supports_restore)
+    return m_DLSObjectInteractionModel;
+  return m_DLSSimpleInteractionModel;
+}
+
+DLSInteractionModel *
+GlobalUIModel::GetActiveDLSInteractionModel()
+{
+  GlobalState *gs = m_Driver->GetGlobalState();
+  if (gs->GetToolbarMode() == PAINTBRUSH_MODE && gs->GetPaintbrushSettings().smart_mode == PAINTBRUSH_DLS &&
+      !m_Driver->GetCurrentImageData()->IsFreeRotation())
+    return this->GetDLSInteractionModel(m_PaintbrushSettingsModel->GetEffectiveDeepLearningPipeline());
+
+  if (gs->GetToolbarMode() == POLYGON_DRAWING_MODE && m_PolygonSettingsModel->GetDeepLearningMode())
+    return this->GetDLSInteractionModel(m_PolygonSettingsModel->GetEffectiveDeepLearningPipeline());
+
+  return nullptr;
 }

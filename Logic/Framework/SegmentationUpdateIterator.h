@@ -47,6 +47,8 @@
 #include "ImageWrapperTraits.h"
 #include "UndoDataManager.h"
 #include "LabelImageWrapper.h"
+#include "ColorLabelTable.h"
+#include "DisplayMappingPolicy.h"
 
 /**
  * \class SegmentationUpdate
@@ -73,7 +75,7 @@ public:
     : m_Wrapper(seg_wrapper),
       m_Region(region),
       m_ActiveLabel(active_label),
-      m_DrawOver(draw_over),
+      m_PaintOver(draw_over, seg_wrapper->GetDisplayMapping()->GetLabelColorTable()),
       m_Iterator(seg_wrapper->GetModifiableImage(), region),
       m_ChangedVoxels(0)
   {
@@ -117,9 +119,7 @@ public:
   {
     LabelType lOld = m_Iterator.Get();
 
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_PaintOver.CanPaintOver(lOld))
       {
       if(lOld != new_label)
         {
@@ -148,9 +148,7 @@ public:
     if(lOld == 0)
       return;
 
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_PaintOver.CanPaintOver(lOld))
       {
       if(lOld != m_ActiveLabel)
         {
@@ -208,9 +206,7 @@ public:
       return;
 
     // Apply the draw over test
-    if(m_DrawOver.CoverageMode == PAINT_OVER_ALL ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_ONE && lOld == m_DrawOver.DrawOverLabel) ||
-       (m_DrawOver.CoverageMode == PAINT_OVER_VISIBLE && lOld != 0))
+    if(m_PaintOver.CanPaintOver(lOld))
       {
       m_VoxelDelta += new_label - lOld;
       m_Iterator.Set(new_label);
@@ -277,8 +273,8 @@ protected:
   // Active label for the registration update
   LabelType m_ActiveLabel;
 
-  // Coverage mode
-  DrawOverFilter m_DrawOver;
+  // The paint over rule, which knows which labels are hidden
+  PaintOverRule m_PaintOver;
 
   // RLE encoding of the segmentation update - for storing undo/redo points
   UndoDelta *m_Delta;
