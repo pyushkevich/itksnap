@@ -1446,6 +1446,10 @@ ADD_EXECUTABLE(testTDigest Testing/Logic/TestTDigest.cxx)
 TARGET_LINK_LIBRARIES(testTDigest ${ITK_LIBRARIES})
 TARGET_INCLUDE_DIRECTORIES(testTDigest PUBLIC ${SNAP_INCLUDE_DIRS})
 
+ADD_EXECUTABLE(testTDigestSampling Testing/Logic/TestTDigestSampling.cxx)
+TARGET_LINK_LIBRARIES(testTDigestSampling ${ITK_LIBRARIES})
+TARGET_INCLUDE_DIRECTORIES(testTDigestSampling PUBLIC ${SNAP_INCLUDE_DIRS})
+
 ADD_EXECUTABLE(iteratorTests
     Testing/Logic/itkRegionOfInterestImageFilterTest.cxx
     Testing/Logic/itkIteratorTests.cxx
@@ -1508,6 +1512,9 @@ add_test(NAME SlicingPerformanceTestZ150 COMMAND itkTestDriver
 )
 
 add_test(NAME TDigestTest COMMAND testTDigest ${TESTDATA_DIR}/tdigest_test.nii.gz 0.98)
+
+# The exact image min and max when the t-digest samples the image (#332)
+add_test(NAME TDigestSampling COMMAND testTDigestSampling)
 
 # RLE image (segmentation storage): slicing along every axis permutation and
 # direction, and conversion to and from itk::Image, on a full-size and on a
