@@ -2270,14 +2270,19 @@ TARGET_INCLUDE_DIRECTORIES(DLSObjectInteractionModelTest PUBLIC ${SNAP_INCLUDE_D
 add_test(NAME DLSObjectInteraction COMMAND DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: the AI brush's objects with a real deep learning server (#217). It is
-# skipped (return code 77) unless ITKSNAP_DLS_TEST_URL=host:port is set
+# only added when ITKSNAP_DLS_TEST_URL=host:port is set when CMake configures,
+# because the CI counts skipped tests as failures. The executable is always built
 ADD_EXECUTABLE(DLSServerBackendTest
     Testing/GUI/Model/DLSServerBackendTest.cxx)
 TARGET_LINK_LIBRARIES(DLSServerBackendTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
 TARGET_INCLUDE_DIRECTORIES(DLSServerBackendTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
-add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
-set_tests_properties(DLSServerBackend PROPERTIES SKIP_RETURN_CODE 77)
+if(DEFINED ENV{ITKSNAP_DLS_TEST_URL})
+  add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
+  set_tests_properties(DLSServerBackend PROPERTIES
+    SKIP_RETURN_CODE 77
+    ENVIRONMENT "ITKSNAP_DLS_TEST_URL=$ENV{ITKSNAP_DLS_TEST_URL}")
+endif()
 
 # Test: picking the active and paint over labels by clicking on a voxel (#208)
 ADD_EXECUTABLE(LabelPickingTest
