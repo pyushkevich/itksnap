@@ -2245,6 +2245,14 @@ TARGET_INCLUDE_DIRECTORIES(LabelPickingTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME LabelPicking COMMAND LabelPickingTest ${TESTDATA_DIR} ${TEMP})
 
+# Test: bugs found by the FlyWheel web port of ITK-SNAP (#336)
+ADD_EXECUTABLE(PortReviewFixesTest
+    Testing/GUI/Model/PortReviewFixesTest.cxx)
+TARGET_LINK_LIBRARIES(PortReviewFixesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(PortReviewFixesTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME PortReviewFixes COMMAND PortReviewFixesTest ${TESTDATA_DIR} ${TEMP})
+
 # Test: images and workspaces reopen at the saved cursor and time point (#157)
 ADD_EXECUTABLE(CursorRestoreTest
     Testing/GUI/Model/CursorRestoreTest.cxx)

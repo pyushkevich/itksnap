@@ -678,8 +678,8 @@ void AnnotationModel::GoToNextOrPrevAnnotation(int direction)
       }
     else
       {
-      // Start from the beginning and find something on the current slice or after it
-      for(AnnotRevIter it = annot_list.rbegin(); it!=annot_list.rend(); --it)
+      // Start from the end and find something on the current slice or before it
+      for(AnnotRevIter it = annot_list.rbegin(); it!=annot_list.rend(); ++it)
         if(this->GetAnnotationSliceIndex(it->second) <=
            m_Parent->GetSliceIndex())
           {

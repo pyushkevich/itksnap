@@ -639,8 +639,8 @@ BinaryWeightedAveragingFilter<TLabelImage, TMainImage>::GenerateData()
               if ((gmin_low <= 0) && (gmin_high >= 0))
               {
 
-                tdash_min = n * (double(1) / numElements);
-                tdash_max = (n + 1) * (double(1) / numElements);
+                tdash_min = n * (double(1) / (numElements - 1));
+                tdash_max = (n + 1) * (double(1) / (numElements - 1));
                 double dist_low = 0 - gmin_low;
                 double dist_high = gmin_high - 0;
                 tdash = dist_high / (dist_low + dist_high) * tdash_min +
@@ -710,8 +710,8 @@ BinaryWeightedAveragingFilter<TLabelImage, TMainImage>::GenerateData()
 
             if ((gmin_low <= 0) && (gmin_high >= 0))
             {
-              tdash_min = n * (double(1) / numElements);
-              tdash_max = (n + 1) * (double(1) / numElements);
+              tdash_min = n * (double(1) / (numElements - 1));
+              tdash_max = (n + 1) * (double(1) / (numElements - 1));
               double dist_low = 0 - gmin_low;
               double dist_high = gmin_high - 0;
               tdash = dist_high / (dist_low + dist_high) * tdash_min +

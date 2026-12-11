@@ -73,7 +73,11 @@ void VoxelChangeReportDialog::showReport()
                   labelLine->setText(1, QString::number(lit->first)); // label
                   labelLine->setIcon(1, ic); // label color
                   labelLine->setText(2, QString::number(lit->second->vol_before_mm3)); // volume before
-                  labelLine->setText(3, QString{"%1%"}.arg(lit->second->vol_change_pct)); // volume change %
+                  // volume change %, or "new" for a label that was not there before
+                  if (lit->second->cnt_before > 0)
+                    labelLine->setText(3, QString{"%1%"}.arg(lit->second->vol_change_pct, 0, 'f', 2));
+                  else
+                    labelLine->setText(3, tr("new"));
                 }
             }
         }

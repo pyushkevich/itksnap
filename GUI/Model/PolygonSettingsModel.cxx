@@ -97,6 +97,9 @@ PolygonSettingsModel::PolygonSettingsModel()
 {
   m_ParentModel = NULL;
 
+  // Zero means no rate is remembered yet (this was left uninitialized)
+  m_LastFreehandRate = 0;
+
   m_FreehandSegmentLengthModel = wrapGetterSetterPairAsProperty(
         this,
         &Self::GetFreehandSegmentLengthValueAndRange,

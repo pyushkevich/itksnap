@@ -174,8 +174,6 @@ void CursorInspector::UpdateVoxelTableRow(int i, const LayerCurrentVoxelInfo &vi
   // item_layer->setForeground(QBrush(QColor(Qt::darkGray)));
   // item_intensity->setForeground(QBrush(QColor(Qt::darkGray)));
 
-  QString tooltip_annot;
-
   // By default the color of the items is black
   item_layer->setForeground(QBrush(this->palette().color(QPalette::Text)));
   item_intensity->setForeground(QBrush(this->palette().color(QPalette::Text)));
@@ -203,10 +201,6 @@ void CursorInspector::UpdateVoxelTableRow(int i, const LayerCurrentVoxelInfo &vi
     item_layer->setFont(font);
     item_layer->setToolTip(from_utf8(vi.LayerName));
     }
-
-  // Set the tooltip
-  item_layer->setToolTip(
-        QString("<p>%1</p><p>%2</p>").arg(from_utf8(vi.LayerName)).arg(tooltip_annot));
 
   // Set the color icon. Outside of the image there is no color; the stored
   // color is cleared so that the icon comes back when the cursor returns

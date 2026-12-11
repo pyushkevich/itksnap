@@ -145,12 +145,51 @@ PaintbrushToolPanel::onModelUpdate(const EventBucket &bucket)
 
 void PaintbrushToolPanel::on_actionBrushStyle_triggered()
 {
-  if(ui->btnSquare->isChecked())
-    ui->btnRound->setChecked(true);
-  else if(ui->btnRound->isChecked())
-    ui->btnWatershed->setChecked(true);
-  else if(ui->btnWatershed->isChecked())
-    ui->btnSquare->setChecked(true);
+  // Cycle square -> round -> adaptive -> AI -> square. The shape and the mode
+  // buttons are in different groups, so the shape stays checked while the
+  // adaptive or AI brush is on; we have to test the mode first, or we get
+  // stuck on adaptive
+  enum { SQUARE, ROUND, ADAPTIVE, AI, N_STYLES };
+  int current = ui->btnDeepLearning->isChecked() ? AI
+                : ui->btnWatershed->isChecked()  ? ADAPTIVE
+                : ui->btnRound->isChecked()      ? ROUND
+                                                 : SQUARE;
+
+  // Skip the adaptive and AI brushes when their buttons are disabled. The AI
+  // brush is also skipped without a server, since choosing it then opens the
+  // dialog about the AI extensions
+  auto *dls = m_Model->GetParentModel()->GetDeepLearningSegmentationModel();
+  auto available = [&](int style) {
+    if(style == ADAPTIVE)
+      return ui->btnWatershed->isEnabled();
+    if(style == AI)
+      return ui->btnDeepLearning->isEnabled() &&
+             dls->GetServerStatus().status == dls_model::CONN_CONNECTED;
+    return true;
+  };
+
+  int next = current;
+  do
+    next = (next + 1) % N_STYLES;
+  while(!available(next));
+
+  switch(next)
+    {
+    case SQUARE:
+      ui->btnManual->setChecked(true);
+      ui->btnSquare->setChecked(true);
+      break;
+    case ROUND:
+      ui->btnManual->setChecked(true);
+      ui->btnRound->setChecked(true);
+      break;
+    case ADAPTIVE:
+      ui->btnWatershed->setChecked(true);
+      break;
+    case AI:
+      ui->btnDeepLearning->setChecked(true);
+      break;
+    }
 }
 
 void
