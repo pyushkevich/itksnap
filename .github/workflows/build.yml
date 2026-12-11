@@ -51,6 +51,11 @@ concurrency:
 jobs:
   build_itksnap:
     name: Build and Package ITK-SNAP on ${{ matrix.platform || matrix.os }}
+    # A pull request from a branch of this repository is already built by the push to that
+    # branch, which also packages it, so building it again for the pull_request event only
+    # doubled the jobs (and cancelling the extra ones showed up as failed checks on the PR).
+    # Pull requests from forks have no push run here, so they are still built.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ${{ matrix.os }}
     # Linux x64 builds in a Rocky Linux 8 container (see the matrix below)
     container: ${{ matrix.container }}
