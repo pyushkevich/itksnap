@@ -98,9 +98,6 @@ font-size:11px;
             <iconset resource="../Resources/SNAPResources.qrc">
              <normaloff>:/root/brush_shape_square.png</normaloff>:/root/brush_shape_square.png</iconset>
            </property>
-           <property name="shortcut">
-            <string>Ctrl+S</string>
-           </property>
            <property name="checkable">
             <bool>true</bool>
            </property>
@@ -193,9 +190,6 @@ font-size:11px;
            <property name="icon">
             <iconset resource="../Resources/SNAPResources.qrc">
              <normaloff>:/root/paintbrush.gif</normaloff>:/root/paintbrush.gif</iconset>
-           </property>
-           <property name="shortcut">
-            <string>Ctrl+S</string>
            </property>
            <property name="checkable">
             <bool>true</bool>
@@ -766,9 +760,6 @@ li.checked::marker { content: &quot;\2612&quot;; }
   <action name="actionSmoothnessIncrease">
    <property name="text">
     <string>SmoothnessIncrease</string>
-   </property>
-   <property name="shortcut">
-    <string>Alt+Tab</string>
    </property>
   </action>
   <action name="actionSmoothnessDecrease">

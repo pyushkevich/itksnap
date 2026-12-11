@@ -262,8 +262,9 @@ bool LabelEditorModel::MakeNewLabel(bool copyCurrent)
     if(copyCurrent)
       {
       // Append ' copy' to the text of the color label
+      // (a description shorter than " copy" made substr throw)
       std::string title = m_SelectedColorLabel.GetLabel();
-      if(title.substr(title.size() - 5) != " copy")
+      if(title.size() < 5 || title.substr(title.size() - 5) != " copy")
         title += " copy";
       m_SelectedColorLabel.SetLabel(title.c_str());
       m_LabelTable->SetColorLabel(insertpos, m_SelectedColorLabel);

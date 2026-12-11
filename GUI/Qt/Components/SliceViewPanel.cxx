@@ -283,6 +283,12 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   connect(ui->actionPaste, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onPastePolygon);
   connect(ui->actionClearDrawing, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCancelDrawing);
   connect(ui->actionComplete, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndEdit);
+  connect(ui->actionCompleteAndAccept, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndAccept);
+
+  // This action has no button, so we add it to the panel for its Ctrl+Return
+  // to work. Each slice view has its own copy, hence the narrower context
+  ui->actionCompleteAndAccept->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+  addAction(ui->actionCompleteAndAccept);
   connect(ui->actionDeleteSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onDeleteSelected);
   connect(ui->actionClearPolygon, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onClearPolygon);
   connect(ui->actionSplitSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onSplitSelected);

@@ -22,6 +22,9 @@
  * has two 3D series and one 4D CTA series. Voxel intensity encodes the series,
  * slice and frame, so reading the wrong series, slice or frame order shows up.
  *
+ * A 4D CTA series with a tilted slice plane (dicom_cta_oblique) must not load
+ * mirrored (#336).
+ *
  * Usage: TestDicomSeriesDetection <testdata_dir>
  */
 
@@ -268,6 +271,55 @@ TestUnevenSeries(const std::string &dir)
   CHECK(!io_ct->IsDICOMNonUniformImagesPerPosition(), "[Axial 3D A] reported as uneven");
 }
 
+// A 4D CTA series whose slice plane is tilted by 20 degrees (#336). The reader
+// flipped the slice axis only when it was exactly (0,0,1), so this series
+// loaded mirrored along the slices (see make_dicom_cta_oblique.py)
+static void
+TestObliqueCTA(const std::string &dir)
+{
+  std::string tag = "[oblique CTA] ";
+  GuidedNativeImageIO::Pointer io = GuidedNativeImageIO::New();
+  Registry                     hints;
+  try
+  {
+    io->ReadNativeImage((dir + "/c_0001.dcm").c_str(), hints);
+  }
+  catch (std::exception &exc)
+  {
+    CHECK(false, tag << "exception while loading: " << exc.what());
+    return;
+  }
+
+  using NativeType = itk::VectorImage<short, 4>;
+  auto *nimg = dynamic_cast<NativeType *>(io->GetNativeImage());
+  CHECK(nimg, tag << "native image has unexpected pixel type");
+  if (!nimg)
+    return;
+  auto size = nimg->GetBufferedRegion().GetSize();
+  CHECK(size[2] == 5 && size[3] == 3, tag << "size " << size << ", expected 16 x 16 x 5 x 3");
+  if (size[2] != 5 || size[3] != 3)
+    return;
+
+  // Slice k is 2k mm along the normal of the slice plane
+  double a = 20.0 * M_PI / 180.0;
+  double normal[3] = { 0.0, -std::sin(a), std::cos(a) };
+  int    n_bad = 0;
+  for (unsigned int t = 0; t < 3; t++)
+    for (unsigned int z = 0; z < 5; z++)
+    {
+      NativeType::IndexType idx = { { 0, 0, (long)z, (long)t } };
+      NativeType::PointType pt;
+      nimg->TransformIndexToPhysicalPoint(idx, pt);
+      double d = pt[0] * normal[0] + pt[1] * normal[1] + pt[2] * normal[2];
+      int    expected = 100 * t + (int)std::lround(d / 2.0);
+      int    actual = nimg->GetPixel(idx)[0];
+      if (actual != expected && n_bad++ == 0)
+        std::cerr << tag << "slice " << z << " frame " << t << ": " << actual << ", expected "
+                  << expected << std::endl;
+    }
+  CHECK(n_bad == 0, tag << n_bad << " slices have the wrong intensity");
+}
+
 int
 main(int argc, char *argv[])
 {
@@ -283,6 +335,7 @@ main(int argc, char *argv[])
   TestParse(dir);
   TestLoad(dir);
   TestUnevenSeries(std::string(argv[1]) + "/dicom_uneven_series");
+  TestObliqueCTA(std::string(argv[1]) + "/dicom_cta_oblique");
 
   if (g_Failures)
   {
