@@ -374,16 +374,25 @@ protected:
   Outcome DoInteract(const Interaction &it) override;
 
   /**
-    What to do with an interaction: add to the selected object, start a new
-    object, or nothing more (e.g., the click only selected an object, or the
-    user cancelled). Decide() works this out using the rules in the class
-    description, and may change the selection or ask the user along the way.
+    What to do with an interaction: send its prompt to the server, for the
+    selected object (ADD) or for a new one (NEW), or nothing more, because the
+    click only selected an object (ONLY_SELECTED), there was nothing to do
+    (NOTHING_TO_DO), or the user cancelled (USER_CANCELLED). Decide() works
+    this out using the rules in the class description, and may change the
+    selection or ask the user along the way.
     */
-  enum Decision { ADD, NEW, DONE };
+  enum Decision { ADD, NEW, ONLY_SELECTED, NOTHING_TO_DO, USER_CANCELLED };
   Decision Decide(const Interaction &it);
 
-  /** Select a region: its object, or a new object that starts from it */
-  void Select(const Region &region);
+  /** Record why a decision was made (see GetLastReason), and return it */
+  Decision Because(Decision decision, const char *reason);
+
+  /**
+    Select a region: its object, or a new object that starts from it. The
+    region is copied, since it usually lives in the cache of GetSelectableAt,
+    which may be filled again by anyone listening to the events fired here
+    */
+  void Select(Region region);
 
   /**
     Create an object of the active label, starting from some voxels. Objects
@@ -487,9 +496,6 @@ protected:
   void CheckCaches();
 
   std::string m_LastReason;
-
-  // Set when the user cancelled the add-or-new question
-  bool m_Cancelled = false;
 
   // Where the mouse is (see SetHover)
   bool m_HoverOn = false;

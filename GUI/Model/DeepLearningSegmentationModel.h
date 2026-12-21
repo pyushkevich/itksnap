@@ -352,27 +352,16 @@ public:
   /** Get the ids of the available models, in the order listed by the server */
   std::vector<std::string> GetRemotePipelineIdsInServerOrder();
 
-  /** Select the segmentation layer for AI operations, specifying which model to use */
-  void SetSourceImage(const std::string &model_id, ImageWrapperBase *layer, unsigned int axis);
-
-  /** Reset interactions on the current layer */
-  void ResetInteractions();
-
   /** Reset all statuses and proxy URL to inital state */
   void ResetConnection();
 
-  /** AbstractDLSBackend: the AI brush without objects, which is used for 2D
-      models and models that can't restore their state. The server keeps
-      track of its own state, and the result replaces the voxels of the active
-      label */
-  bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *layer,
-                                const Prompt &prompt, int axis) override;
+  /** AbstractDLSBackend: a session with the model and the image to segment.
+      The image (or for a 2D model, its slice in the view) is only sent when
+      it is not the one the server already has */
+  void Prepare(const std::string &model_id, ImageWrapperBase *layer, int view) override;
 
-  /** AbstractDLSBackend: a session with the model and the image to segment */
-  void Prepare(const std::string &model_id, ImageWrapperBase *layer) override;
-
-  /** AbstractDLSBackend: changes with a new session or image, or when the
-      server's state is changed by the interactions above */
+  /** AbstractDLSBackend: changes with a new session or image, and with each
+      of the calls below */
   unsigned long GetStateGeneration() const override { return m_ServerStateGeneration; }
 
   /** AbstractDLSBackend: run a prompt and return the server's mask */
@@ -457,25 +446,18 @@ protected:
   // The current view of the image that is available to the DLS server
   size_t m_RemoteImageViewHash = 0;
 
-  using LabelSelection = int;
-  LabelSelection m_LabelState = -1;
-
-  // Set while a point/scribble/lasso interaction is running on the GUI thread.
-  // The progress display processes events while waiting for the server, so a
-  // new interaction can be requested before the previous one returns.
-  bool m_InteractionInProgress = false;
+  // The slice view of the session's image, which a 2D model's clicks and
+  // results are in (see Prepare)
+  int m_SessionView = 0;
 
   bool GetServerValueAndRange(int &value, ServerDomain *domain);
   void SetServerValue(int value);
   bool GetServerIsConfiguredValue(bool &value);
   bool GetServerDisplayURLValue(std::string &value);
 
-  bool ResetInteractionsIfNeeded();
-
-  // Changes whenever the server may have lost the state of the AI brush's
-  // current object: a new session, a new image, or one of the older
-  // interactions above, which change the server's state without the objects
-  // knowing
+  // Changes whenever the server's state for the AI brush's current object
+  // changes or may have been lost: a new session, a new image, or a prompt,
+  // reset or restore (see AbstractDLSBackend::GetStateGeneration)
   unsigned long m_ServerStateGeneration = 1;
 
   // Check the reply to a request (rc is what the request returned), and throw
@@ -484,19 +466,12 @@ protected:
   // one) and throw SessionLostException
   void CheckReply(RESTClientType &cli, bool rc, const char *what);
 
-  // Apply the reply to an interaction of the AI brush or lasso without
-  // objects to the segmentation (rc is what the request returned)
-  bool UpdateSegmentation(const std::string &model_id, int axis, RESTClientType &cli, bool rc,
-                          const char *commit_name);
+  // Forget the session with the server, so that the next Prepare starts a
+  // new one and sends the image again
+  void ForgetSession();
 
-  // The AI brush and lasso without objects (see PerformSimpleInteraction)
-  bool PerformPointInteraction(std::string model_id, ImageWrapperBase *layer, int axis, Vector3i pos, bool reverse);
-  bool PerformScribbleOrLassoInteraction(const char        *kind,
-                                         std::string        model_id,
-                                         ImageWrapperBase  *layer,
-                                         int                axis,
-                                         const DLSMask     &mask,
-                                         bool               reverse);
+  // The image region of the active segmentation, whose grid the masks are on
+  itk::ImageRegion<3> GetSegmentationRegion();
 
   // Get the server metadata for a model with a given ID or throw exception if model
   // is not in the metadata list

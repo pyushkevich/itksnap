@@ -7,7 +7,7 @@
 #include "IRISApplication.h"
 #include "IRISException.h"
 #include "UIReporterDelegates.h"
-#include "SegmentationUpdateIterator.h"
+#include "LabelImageWrapper.h"
 #include "AllPurposeProgressAccumulator.h"
 #include "base64.h"
 #include <chrono>
@@ -24,15 +24,6 @@
 const char *DeepLearningSegmentationModel::MINIMUM_SERVER_VERSION = "0.1.7";
 
 typedef std::chrono::high_resolution_clock Clock;
-
-// Sets a flag for its lifetime, so that the flag is cleared even if an
-// exception is thrown
-struct InteractionInProgressGuard
-{
-  bool &flag;
-  explicit InteractionInProgressGuard(bool &f) : flag(f) { flag = true; }
-  ~InteractionInProgressGuard() { flag = false; }
-};
 
 #if defined(ITKZLIB) && !defined(ITK_USE_SYSTEM_ZLIB)
 #include "itk_zlib.h"
@@ -336,6 +327,61 @@ DecodeMaskRuns(const Json::Value &reply, const itk::ImageRegion<3> &region)
   return mask;
 }
 
+// The mask in a reply from a 2D model, as voxels of the segmentation. The
+// model works on the slice shown in a slice view (the one the cursor is in),
+// so its mask is in the pixels of that slice, and the image region of the
+// mask we return is the slice as a region of the segmentation
+static DLSMask
+DecodeSliceMask(const Json::Value &reply, LabelImageWrapper *seg, unsigned int view, const Vector3d &cursor)
+{
+  // The mask in the slice, which the server sends one voxel deep
+  auto *slice = seg->GetSlice(DisplaySliceIndex(view, DISPLAY_SLICE_MAIN));
+  slice->Update();
+  auto sr = slice->GetBufferedRegion();
+  itk::ImageRegion<3> slice_region({ { sr.GetIndex(0), sr.GetIndex(1), 0 } }, { { sr.GetSize(0), sr.GetSize(1), 1 } });
+  DLSMask slice_mask = DecodeMaskRuns(reply, slice_region);
+
+  // The voxel of a pixel of the slice
+  const ImageCoordinateTransform *xfm = seg->GetImageGeometry()->GetDisplayToImageTransform(view);
+  double z = seg->MapImageCIndexToSliceCIndex(view, cursor + Vector3d(0.5))[2];
+  auto voxel = [&](itk::IndexValueType u, itk::IndexValueType v) {
+    Vector3d x = xfm->TransformPoint(Vector3d(u + 0.5, v + 0.5, z));
+    return itk::Index<3>({ { (itk::IndexValueType) std::floor(x[0]), (itk::IndexValueType) std::floor(x[1]),
+                             (itk::IndexValueType) std::floor(x[2]) } });
+  };
+
+  // The slice as a region of the segmentation, from its corners
+  itk::Index<3> c0 = voxel(sr.GetIndex(0), sr.GetIndex(1)), c1 = voxel(sr.GetUpperIndex()[0], sr.GetUpperIndex()[1]);
+  itk::ImageRegion<3> region;
+  for (unsigned int d = 0; d < 3; d++)
+  {
+    region.SetIndex(d, std::min(c0[d], c1[d]));
+    region.SetSize(d, std::abs(c1[d] - c0[d]) + 1);
+  }
+  if (!region.Crop(seg->GetBufferedRegion()))
+    throw IRISException("The slice segmented by the deep learning server is outside of the segmentation");
+
+  std::vector<itk::Index<3>> voxels;
+  voxels.reserve(slice_mask.GetCount());
+  slice_mask.ForEachRun([&](const itk::Index<3> &start, size_t length) {
+    for (size_t i = 0; i < length; i++)
+    {
+      itk::Index<3> idx = voxel(start[0] + i, start[1]);
+      if (region.IsInside(idx))
+        voxels.push_back(idx);
+    }
+  });
+  return DLSMask::FromVoxels(region, std::move(voxels));
+}
+
+// What the server calls each type of prompt
+static const char *
+PromptKind(AbstractDLSBackend::Prompt::Type type)
+{
+  return type == AbstractDLSBackend::Prompt::POINT ? "point"
+         : type == AbstractDLSBackend::Prompt::LASSO ? "lasso" : "scribble";
+}
+
 // Send a click: the voxel (x, y, z for a 3D model, x, y for a 2D one), and
 // whether it adds to the object or takes away from it
 template <class TClient>
@@ -574,9 +620,7 @@ DeepLearningSegmentationModel::SetServerValue(int value)
   m_ServerIndex = value;
 
   // Reset the session variables - we are starting over
-  m_ActiveSession = std::string();
-  m_ActiveSessionModel = std::string();
-  m_ServerStateGeneration++;
+  this->ForgetSession();
 
   // Reset the connection
   ResetConnection();
@@ -973,8 +1017,11 @@ DeepLearningSegmentationModel::GetRemotePipelineIdsInServerOrder()
 }
 
 void
-DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, ImageWrapperBase *layer, unsigned int axis)
+DeepLearningSegmentationModel::Prepare(const std::string &model_id, ImageWrapperBase *layer, int view)
 {
+  if (!layer || model_id.empty())
+    throw IRISException("The AI brush has no image or deep learning model to work with");
+
   std::lock_guard<std::mutex> guard(m_Mutex); // Prevent two threads doing IO at once
 
   // Show that we are waiting for the server (a wait cursor in the GUI)
@@ -992,10 +1039,7 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
     ProgressTaskGuard task_tracker(m_ProgressDelegate,
                                    SNAP_TRANSLATE_NOOP("ProgressTask", "Ending prior session"));
     cli.Delete("v3/sessions/%s", m_ActiveSession.c_str());
-    m_ActiveSession.clear();
-    m_ActiveSessionModel.clear();
-    m_RemoteImageViewHash = 0;
-    m_ServerStateGeneration++;
+    this->ForgetSession();
   }
 
   // Check if we have an open session with the server, if not establish it
@@ -1058,8 +1102,8 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
   rview_hash ^= std::hash<unsigned long>{}(ref_wrapper->GetUniqueId()) << 1;
   if(model_metadata.dimensions == 2)
   {
-    auto zpos = layer->MapImageCIndexToSliceCIndex(axis, to_double(driver->GetCursorPosition()))[2];
-    rview_hash ^= std::hash<unsigned int>{}(axis);
+    auto zpos = layer->MapImageCIndexToSliceCIndex(view, to_double(driver->GetCursorPosition()))[2];
+    rview_hash ^= std::hash<unsigned int>{}(view);
     rview_hash ^= std::hash<double>{}(zpos);
   }
 
@@ -1133,7 +1177,7 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
     else if(model_metadata.dimensions == 2)
     {
       // We need to extract a slice along the current dimension
-      auto di = DisplaySliceIndex(axis, DISPLAY_SLICE_MAIN);
+      auto di = DisplaySliceIndex(view, DISPLAY_SLICE_MAIN);
       if(actual_layer->IsScalar())
       {
         auto *fsrc = actual_layer->CreateCastToFloatSlicePipeline("DLSExport", di);
@@ -1189,142 +1233,11 @@ DeepLearningSegmentationModel::SetSourceImage(const std::string &model_id, Image
               << std::endl;
 
     m_RemoteImageViewHash = rview_hash;
-    m_LabelState = -1;
     m_ServerStateGeneration++;
   }
-}
 
-void
-DeepLearningSegmentationModel::ResetInteractions()
-{
-  std::lock_guard<std::mutex> guard(m_Mutex); // Prevent two threads doing IO at once
-
-  // Perform the drawing command
-  RESTClientType cli(m_RESTSharedData);
-  cli.SetServerURL(GetActualServerURL().c_str());
-
-  bool rc = cli.Post("v3/sessions/%s/reset", "", m_ActiveSession.c_str());
-  m_ServerStateGeneration++;
-  this->CheckReply(cli, rc, "Failed to reset interactions");
-  std::cout << "RESET INTERACTIONS" << std::endl;
-}
-
-
-bool
-DeepLearningSegmentationModel::ResetInteractionsIfNeeded()
-{
-  // Check if the interaction state needs to be reset - if the active label has changed
-  auto *gs = m_ParentModel->GetGlobalState();
-  if(m_LabelState >= 0 && m_LabelState != gs->GetDrawingColorLabel())
-  {
-    this->ResetInteractions();
-    return true;
-  }
-  return false;
-}
-
-bool
-DeepLearningSegmentationModel::UpdateSegmentation(const std::string &model_id,
-                                                  int                axis,
-                                                  RESTClientType    &cli,
-                                                  bool               rc,
-                                                  const char        *commit_name)
-{
-  auto *gs = m_ParentModel->GetGlobalState();
-
-  // An error reply. A session the server ended is started again with the
-  // next interaction
-  try
-  {
-    this->CheckReply(cli, rc, "Error in the deep learning interaction");
-  }
-  catch(SessionLostException &)
-  {
-    throw IRISException("The deep learning server had ended the session. Please try again.");
-  }
-
-  Json::Reader json_reader;
-  Json::Value  root;
-  if (json_reader.parse(cli.GetOutput(), root, false))
-  {
-    // Current segmentation
-    auto *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
-
-    // Save the current label state
-    m_LabelState = gs->GetDrawingColorLabel();
-
-    auto &model_metadata = GetRemoteModelMetadata(model_id);
-    if(model_metadata.dimensions == 3)
-    {
-      // The result, as runs (it checks that the size matches the image)
-      auto region = seg->GetImageBase()->GetBufferedRegion();
-      DLSMask result = DecodeMaskRuns(root, region);
-
-      // Paint the result with the active label, a row at a time; the rest of
-      // the active label is erased
-      SegmentationUpdateIterator itVol(seg, region, gs->GetDrawingColorLabel(), gs->GetDrawOverFilter());
-      size_t nx = region.GetSize(0), x = nx;
-      std::vector<unsigned char> row(nx);
-      for (; !itVol.IsAtEnd(); ++itVol, ++x)
-      {
-        if (x == nx)
-        {
-          auto idx = itVol.GetIndex();
-          result.FillRow(idx[1], idx[2], idx[0], nx, row.data());
-          x = 0;
-        }
-        if (row[x])
-          itVol.PaintAsForeground();
-        else
-          itVol.PaintAsBackground();
-      }
-      if (itVol.Finalize(commit_name))
-      {
-        m_ParentModel->GetDriver()->RecordCurrentLabelUse();
-        m_ParentModel->GetDriver()->InvokeEvent(SegmentationChangeEvent());
-        return true;
-      }
-    }
-    else
-    {
-      // Determine the size of the region
-      auto di = DisplaySliceIndex(axis, DISPLAY_SLICE_MAIN);
-      auto *seg_slice = seg->GetSlice(di);
-
-      // TODO: seems wasteful just to get region information
-      seg_slice->Update();
-
-      // The result, a slice, which comes as a mask one voxel deep
-      auto slice_region = seg_slice->GetBufferedRegion();
-      itk::ImageRegion<3> region({ { slice_region.GetIndex(0), slice_region.GetIndex(1), 0 } },
-                                 { { slice_region.GetSize(0), slice_region.GetSize(1), 1 } });
-      DLSMask result = DecodeMaskRuns(root, region);
-      size_t nx = slice_region.GetSize(0), ny = slice_region.GetSize(1);
-      std::vector<unsigned char> result_raw(nx * ny);
-      for (size_t y = 0; y < ny; y++)
-        result.FillRow(region.GetIndex(1) + y, 0, region.GetIndex(0), nx, result_raw.data() + y * nx);
-
-      // Create an ITK image of the segmentation for this label
-      using ImageType = itk::Image<unsigned char, 2>;
-      ImageType::Pointer result_img = ImageType::New();
-      result_img->CopyInformation(seg_slice);
-      result_img->SetRegions(slice_region);
-      result_img->GetPixelContainer()->SetImportPointer(result_raw.data(), result_raw.size(), false);
-
-      // Get the position of the current slice
-      auto xSlice = seg->MapImageCIndexToSliceCIndex(
-        axis, to_double(m_ParentModel->GetDriver()->GetCursorPosition()));
-
-      // Update the global segmentation. It returns the number of voxels that
-      // changed, so that, like for 3D models, we can tell whether anything did
-      return m_ParentModel->GetDriver()->UpdateSegmentationWithSliceDrawing(
-               result_img,
-               seg->GetImageGeometry()->GetDisplayToImageTransform(axis),
-               xSlice[2], false,
-               "DLS result") > 0;
-    }
-  }
-  return false;
+  // A 2D model's clicks and results are in the slice of this view
+  m_SessionView = view;
 }
 
 std::string
@@ -1355,114 +1268,6 @@ DeepLearningSegmentationModel::GetActualServerURL()
 }
 
 
-bool
-DeepLearningSegmentationModel::PerformPointInteraction(std::string       model_id,
-                                                       ImageWrapperBase *layer,
-                                                       int               axis,
-                                                       Vector3i          pos,
-                                                       bool              reverse)
-{
-  // A click made while a previous interaction is still waiting for the server
-  // would re-enter this method on the same thread and deadlock on m_Mutex, so
-  // it is ignored instead
-  if (m_InteractionInProgress)
-    return false;
-  InteractionInProgressGuard busy(m_InteractionInProgress);
-
-  // Update the source image
-  this->SetSourceImage(model_id, layer, axis);
-
-  // Reset interactions if needed
-  this->ResetInteractionsIfNeeded();
-
-  std::lock_guard<std::mutex> guard(m_Mutex); // Prevent two threads doing IO at once
-
-  // Show that we are waiting for the server (a wait cursor in the GUI)
-  BusyGuard waiting(m_ProgressDelegate);
-  
-  // Perform the drawing command
-  Clock::time_point t0, t1, t2, t3;
-  t0 = Clock::now();
-  RESTClientType cli(m_RESTSharedData);
-  cli.SetServerURL(GetActualServerURL().c_str());
-
-  // Start a task tracker
-  ProgressTaskGuard task_tracker(m_ProgressDelegate,
-                                 SNAP_TRANSLATE_NOOP("ProgressTask", "Performing point interaction"));
-  cli.SetProgressCallback(&task_tracker, &ProgressTaskGuard::ProgressCallback);
-
-  // What's the dimensionality of our model?
-  auto &model_metadata = GetRemoteModelMetadata(model_id);
-  bool rc;
-  if(model_metadata.dimensions == 3)
-  {
-    rc = PostPoint(cli, m_ActiveSession, { pos[0], pos[1], pos[2] }, !reverse);
-  }
-  else
-  {
-    // TODO: this is the wrong calculation!
-    Vector3i spos = to_int(layer->MapImageCIndexToSliceCIndex(axis, to_double(pos) + Vector3d(0.5)));
-    rc = PostPoint(cli, m_ActiveSession, { spos[0], spos[1] }, !reverse);
-  }
-  cli.RemoveProgressCallback();
-  t1 = Clock::now();
-  std::cout << "Interaction time: "
-            << std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count() << " ms "
-            << std::endl;
-
-  m_ServerStateGeneration++;
-  return this->UpdateSegmentation(model_id, axis, cli, rc, "Deep learning point interaction");
-}
-
-bool
-DeepLearningSegmentationModel::PerformScribbleOrLassoInteraction(const char        *kind,
-                                                                 std::string        model_id,
-                                                                 ImageWrapperBase  *layer,
-                                                                 int                axis,
-                                                                 const DLSMask     &mask,
-                                                                 bool               reverse)
-{
-  // Ignore re-entrant requests; see PerformPointInteraction
-  if (m_InteractionInProgress)
-    return false;
-  InteractionInProgressGuard busy(m_InteractionInProgress);
-
-  // Scribbles and lassos are sent as 3D masks, which only makes sense for 3D
-  // models
-  if (this->GetRemoteModelMetadata(model_id).dimensions != 3)
-    throw IRISException("The deep learning model %s does not support this interaction, "
-                        "because it is not a 3D model.", model_id.c_str());
-
-  // Update the source image
-  this->SetSourceImage(model_id, layer, axis);
-
-  // Reset interactions if needed
-  this->ResetInteractionsIfNeeded();
-
-  std::lock_guard<std::mutex> guard(m_Mutex); // Prevent two threads doing IO at once
-
-  // Show that we are waiting for the server (a wait cursor in the GUI)
-  BusyGuard waiting(m_ProgressDelegate);
-
-  // Send the scribble or lasso
-  auto t0 = Clock::now();
-  RESTClientType cli(m_RESTSharedData);
-  cli.SetServerURL(GetActualServerURL().c_str());
-  std::string storage;
-  bool rc = PostMaskInteraction(cli, m_ActiveSession, kind, mask,
-                                m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion(),
-                                !reverse, storage);
-  auto t1 = Clock::now();
-  std::cout << "Interaction time: "
-            << std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count() << " ms "
-            << std::endl;
-
-  const char *commit_name = strcmp(kind, "lasso") == 0 ? "Deep learning lasso interaction"
-                                                       : "Deep learning scribble interaction";
-  m_ServerStateGeneration++;
-  return this->UpdateSegmentation(model_id, axis, cli, rc, commit_name);
-}
-
 void
 DeepLearningSegmentationModel::CheckReply(RESTClientType &cli, bool rc, const char *what)
 {
@@ -1481,51 +1286,42 @@ DeepLearningSegmentationModel::CheckReply(RESTClientType &cli, bool rc, const ch
   {
     // The server ends sessions when it has too many; forget ours, so that the
     // next request starts a new one and sends the image again
-    m_ActiveSession.clear();
-    m_ActiveSessionModel.clear();
-    m_RemoteImageViewHash = 0;
-    m_ServerStateGeneration++;
+    this->ForgetSession();
     throw SessionLostException();
   }
   throw IRISException("%s: %s", what, detail.size() ? detail.c_str() : cli.GetErrorString());
 }
 
-bool
-DeepLearningSegmentationModel::PerformSimpleInteraction(const std::string &model_id,
-                                                        ImageWrapperBase  *layer,
-                                                        const Prompt      &prompt,
-                                                        int                axis)
+void
+DeepLearningSegmentationModel::ForgetSession()
 {
-  if (!layer || model_id.empty())
-    throw IRISException("The AI brush has no image or deep learning model to work with");
-
-  switch (prompt.type)
-  {
-    case Prompt::POINT:
-      return this->PerformPointInteraction(model_id, layer, axis, prompt.point, !prompt.foreground);
-    case Prompt::SCRIBBLE:
-      return this->PerformScribbleOrLassoInteraction("scribble",
-        model_id, layer, axis, prompt.mask, !prompt.foreground);
-    case Prompt::LASSO:
-      return this->PerformScribbleOrLassoInteraction("lasso",
-        model_id, layer, axis, prompt.mask, !prompt.foreground);
-  }
-  return false;
+  m_ActiveSession.clear();
+  m_ActiveSessionModel.clear();
+  m_RemoteImageViewHash = 0;
+  m_ServerStateGeneration++;
 }
 
-void
-DeepLearningSegmentationModel::Prepare(const std::string &model_id, ImageWrapperBase *layer)
+itk::ImageRegion<3>
+DeepLearningSegmentationModel::GetSegmentationRegion()
 {
-  if (!layer || model_id.empty())
-    throw IRISException("The AI brush has no image or deep learning model to work with");
-  if (this->GetRemoteModelMetadata(model_id).dimensions != 3)
-    throw IRISException("The deep learning model %s is not a 3D model", model_id.c_str());
-  this->SetSourceImage(model_id, layer, 0);
+  auto *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
+  if (!seg)
+    throw IRISException("There is no segmentation for the deep learning model to work on");
+  return seg->GetImageBase()->GetBufferedRegion();
 }
 
 DLSMask
 DeepLearningSegmentationModel::Interact(const Prompt &prompt)
 {
+  // A 2D model works on the slice sent by Prepare, and it only takes clicks,
+  // because scribbles and lassos are sent as 3D masks
+  auto region = this->GetSegmentationRegion();
+  auto *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
+  bool is_2d = this->GetRemoteModelMetadata(m_ActiveSessionModel).dimensions == 2;
+  if (is_2d && prompt.type != Prompt::POINT)
+    throw IRISException("The deep learning model %s does not support this interaction, "
+                        "because it is not a 3D model.", m_ActiveSessionModel.c_str());
+
   std::lock_guard<std::mutex> guard(m_Mutex); // Prevent two threads doing IO at once
   BusyGuard waiting(m_ProgressDelegate);
 
@@ -1541,17 +1337,26 @@ DeepLearningSegmentationModel::Interact(const Prompt &prompt)
 
   bool rc;
   std::string storage;
-  auto region = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion();
   if (prompt.type == Prompt::POINT)
   {
-    rc = PostPoint(cli, m_ActiveSession, { prompt.point[0], prompt.point[1], prompt.point[2] }, prompt.foreground);
+    // The voxel, or for a 2D model, the pixel of the slice that it is in
+    std::vector<int> point = { prompt.point[0], prompt.point[1], prompt.point[2] };
+    if (is_2d)
+    {
+      Vector3i spos = to_int(seg->MapImageCIndexToSliceCIndex(m_SessionView, to_double(prompt.point) + Vector3d(0.5)));
+      point = { spos[0], spos[1] };
+    }
+    rc = PostPoint(cli, m_ActiveSession, point, prompt.foreground);
   }
   else
   {
-    const char *kind = prompt.type == Prompt::LASSO ? "lasso" : "scribble";
-    rc = PostMaskInteraction(cli, m_ActiveSession, kind, prompt.mask, region, prompt.foreground, storage);
+    rc = PostMaskInteraction(cli, m_ActiveSession, PromptKind(prompt.type), prompt.mask, region, prompt.foreground,
+                             storage);
   }
   cli.RemoveProgressCallback();
+
+  // Whatever the reply is, the server's state may have changed
+  m_ServerStateGeneration++;
   this->CheckReply(cli, rc, "Error sending the interaction to the deep learning server");
 
   // The mask, on the grid of the segmentation
@@ -1559,7 +1364,8 @@ DeepLearningSegmentationModel::Interact(const Prompt &prompt)
   Json::Value  root;
   if (!json_reader.parse(cli.GetOutput(), root, false))
     throw IRISException("The deep learning server returned an unexpected reply");
-  return DecodeMaskRuns(root, region);
+  return is_2d ? DecodeSliceMask(root, seg, m_SessionView, to_double(m_ParentModel->GetDriver()->GetCursorPosition()))
+               : DecodeMaskRuns(root, region);
 }
 
 void
@@ -1569,6 +1375,7 @@ DeepLearningSegmentationModel::Reset()
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
   bool rc = cli.Post("v3/sessions/%s/reset", "", m_ActiveSession.c_str());
+  m_ServerStateGeneration++;
   this->CheckReply(cli, rc, "Error resetting the deep learning server");
 }
 
@@ -1581,6 +1388,7 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
                         "Please update the server (itksnap-dls %s or newer).",
                         m_ActiveSessionModel.c_str(), MINIMUM_SERVER_VERSION);
 
+  auto region = this->GetSegmentationRegion();
   std::lock_guard<std::mutex> guard(m_Mutex);
   BusyGuard waiting(m_ProgressDelegate);
 
@@ -1588,7 +1396,6 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
   // scribble or lasso, in a form field that the prompt names. The form keeps
   // pointers to the encoded masks, so they live in a list until the request
   // is sent
-  auto region = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer()->GetImageBase()->GetBufferedRegion();
   RESTMultipartData mpd;
   std::list<std::string> storage;
   storage.emplace_back();
@@ -1600,9 +1407,9 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
     const Prompt &p = prompts[i];
     Json::Value jp(Json::objectValue);
     jp["foreground"] = p.foreground;
+    jp["type"] = PromptKind(p.type);
     if (p.type == Prompt::POINT)
     {
-      jp["type"] = "point";
       jp["point"] = Json::Value(Json::arrayValue);
       for (unsigned int d = 0; d < 3; d++)
         jp["point"].append(p.point[d]);
@@ -1610,7 +1417,6 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
     else
     {
       std::string field = "mask" + std::to_string(i);
-      jp["type"] = p.type == Prompt::LASSO ? "lasso" : "scribble";
       jp["mask"] = field;
       storage.emplace_back();
       AddMask(mpd, field.c_str(), p.mask, region, storage.back());
@@ -1623,6 +1429,7 @@ DeepLearningSegmentationModel::RestoreState(const DLSMask &mask, const std::vect
   RESTClientType cli(m_RESTSharedData);
   cli.SetServerURL(GetActualServerURL().c_str());
   bool rc = cli.PostMultipart("v3/sessions/%s/restore", &mpd, m_ActiveSession.c_str());
+  m_ServerStateGeneration++;
   this->CheckReply(cli, rc, "Error restoring the state of the deep learning server");
 }
 

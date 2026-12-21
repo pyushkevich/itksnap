@@ -13,10 +13,12 @@ class ImageWrapperBase;
   What the AI brush and lasso (DLSInteractionModel) need from a deep learning
   segmentation server.
 
-  With 3D models that can restore their state, the AI brush's objects
-  (DLSObjectInteractionModel) need prompts on the object being worked on, and
-  resetting or restoring the server's state for that object. Other models
-  (DLSSimpleInteractionModel) only need PerformSimpleInteraction().
+  The backend only talks to the server: it sends prompts and returns the
+  server's masks. What to do with a mask is up to the interaction models. With
+  3D models that can restore their state, the AI brush's objects
+  (DLSObjectInteractionModel) apply it to the object being worked on, and
+  reset or restore the server's state for that object. With other models,
+  DLSSimpleInteractionModel paints it with the active label.
 
   The server works on one object at a time. Its state is the mask so far and
   the prompts that led to it, so the client can put it back to any earlier (or
@@ -62,35 +64,31 @@ public:
   virtual ~AbstractDLSBackend() {}
 
   /**
-    Run a prompt the way the AI brush worked before objects. The deep
-    learning model (model_id) segments the image in layer, the server keeps
-    track of its own state, and the result replaces all the voxels of the
-    active label, with an undo point. 2D models segment the slice shown in the
-    slice view with the given axis. Returns whether the segmentation changed.
+    Make sure the server has a session with the deep learning model
+    (model_id) and the image in layer, starting a new one if needed. The other
+    calls below work on this session. A 2D model segments the slice shown in
+    a slice view (given by its index), and a 3D model doesn't use the view.
 
     The backend doesn't hold on to the layer after the call, so that an image
     that is unloaded isn't kept in memory.
     */
-  virtual bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *layer,
-                                        const Prompt &prompt, int axis) = 0;
+  virtual void Prepare(const std::string &model_id, ImageWrapperBase *layer, int view) = 0;
 
   /**
-    Make sure the server has a session with the deep learning model
-    (model_id) and the image in layer, starting a new one if needed. The other
-    calls below work on this session. As above, the layer is not held on to
-    after the call.
-    */
-  virtual void Prepare(const std::string &model_id, ImageWrapperBase *layer) = 0;
-
-  /**
-    A number that changes whenever the server may have lost the state of the
-    object (a new session, a new image, an interaction we didn't make). The
-    caller remembers the number from when it last set the state, and puts the
-    state back if it changed
+    A number that changes whenever the server's state for the object changes
+    or may have been lost (a new session, a new image, or any of the calls
+    below). A caller remembers the number from after it last set the state,
+    and if it is different later, something else changed the state in the
+    meantime, and the caller has to put it back
     */
   virtual unsigned long GetStateGeneration() const = 0;
 
-  /** Run a prompt on the current object, and return the server's mask after it */
+  /**
+    Run a prompt on the current object, and return the server's mask after
+    it. The mask's image region (DLSMask::GetImageRegion) is the part of the
+    segmentation the deep learning model segmented: all of it for a 3D model,
+    and for a 2D model, the slice of the session
+    */
   virtual DLSMask Interact(const Prompt &prompt) = 0;
 
   /** Start a new, empty object */

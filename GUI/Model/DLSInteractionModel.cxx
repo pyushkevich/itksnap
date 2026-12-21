@@ -49,6 +49,17 @@ const DLSMask *DLSInteractionModel::GetDrawingInProgress() const
   return m_Drawing.IsEmpty() ? nullptr : &m_Drawing;
 }
 
+const char *DLSInteractionModel::UndoName(AbstractDLSBackend::Prompt::Type type)
+{
+  switch(type)
+    {
+    case AbstractDLSBackend::Prompt::POINT: return "Deep learning point interaction";
+    case AbstractDLSBackend::Prompt::SCRIBBLE: return "Deep learning scribble interaction";
+    case AbstractDLSBackend::Prompt::LASSO: return "Deep learning lasso interaction";
+    }
+  return "Deep learning interaction";
+}
+
 DLSMask DLSInteractionModel::PaintableVoxels(const DLSMask &drawing) const
 {
   LabelImageWrapper *seg = m_Parent ? m_Parent->GetDriver()->GetSelectedSegmentationLayer() : nullptr;

@@ -19,6 +19,7 @@
 #include "LabelImageWrapper.h"
 #include "DeepLearningSegmentationModel.h"
 #include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
 #include "GlobalState.h"
 #include "UIReporterDelegates.h"
 #include "ImageIODelegates.h"
@@ -237,16 +238,23 @@ int main(int argc, char *argv[])
     // The AI brush without objects, which models that can't restore their
     // state use, and 2D models, whose result is one slice
     std::cout << "Without objects" << std::endl;
-    AbstractDLSBackend::Prompt click;
-    click.point = Vector3i(39, 55, 20);
+    SmartPtr<DLSSimpleInteractionModel> simple = DLSSimpleInteractionModel::New();
+    simple->SetParentModel(gui);
+    simple->SetBackend(dls);
+    DLSInteractionModel::Interaction click;
+    click.layer = main_layer;
+    click.axis = 0;
+    click.model_id = "nnInteractive";
+    click.prompt.point = Vector3i(39, 55, 20);
     driver->GetGlobalState()->SetDrawingColorLabel(2);
-    check(dls->PerformSimpleInteraction("nnInteractive", main_layer, click, 0) && CountLabel(Labels(seg), 2) > 0,
+    check(simple->Interact(click) == DLSInteractionModel::APPLIED && CountLabel(Labels(seg), 2) > 0,
           "a click with nnInteractive paints the result");
-    click.point = Vector3i(39, 55, 45);
+    click.model_id = "SAM2";
+    click.prompt.point = Vector3i(39, 55, 45);
     driver->GetGlobalState()->SetDrawingColorLabel(3);
-    driver->SetCursorPosition(click.point);
-    check(dls->PerformSimpleInteraction("SAM2", main_layer, click, 0) && CountLabel(Labels(seg), 3) > 0 &&
-            InOnePlane(seg, 3, click.point),
+    driver->SetCursorPosition(click.prompt.point);
+    check(simple->Interact(click) == DLSInteractionModel::APPLIED && CountLabel(Labels(seg), 3) > 0 &&
+            InOnePlane(seg, 3, click.prompt.point),
           "a click with SAM2 paints the result in the slice of the click");
 
     if(getenv("ITKSNAP_DLS_TEST_EVICT"))

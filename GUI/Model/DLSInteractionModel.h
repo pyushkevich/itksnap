@@ -117,6 +117,9 @@ protected:
     */
   DLSMask PaintableVoxels(const DLSMask &drawing) const;
 
+  /** The name of the undo point of an interaction, by the kind of its prompt */
+  static const char *UndoName(AbstractDLSBackend::Prompt::Type type);
+
   GlobalUIModel *m_Parent = nullptr;
   AbstractDLSBackend *m_Backend = nullptr;
 

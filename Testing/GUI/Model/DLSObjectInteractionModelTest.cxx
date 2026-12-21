@@ -118,29 +118,7 @@ public:
   // The segmentation was replaced: work on the new one
   void SetReference(const itk::ImageBase<3> *reference) { m_Reference = reference; m_Mask = nullptr; }
 
-  // Without objects, the result (the ball or the stroke) is painted with the
-  // active label straight into the segmentation, like UpdateSegmentation does
-  bool PerformSimpleInteraction(const std::string &model_id, ImageWrapperBase *, const Prompt &p, int) override
-  {
-    if(on_interact)
-      on_interact();
-    context = model_id;
-    calls.push_back(std::string("simple ") + (p.type == Prompt::POINT ? "point " : "stroke ") +
-                    (p.foreground ? "+" : "-"));
-    SmartPtr<MaskImage> result = this->Empty();
-    this->Paint(result, p, 1);
-    LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
-    GlobalState *gs = driver->GetGlobalState();
-    SegmentationUpdateIterator itVol(seg, seg->GetImageBase()->GetBufferedRegion(),
-                                     gs->GetDrawingColorLabel(), gs->GetDrawOverFilter());
-    const unsigned char *r = result->GetBufferPointer();
-    for(; !itVol.IsAtEnd(); ++itVol, ++r)
-      if(*r)
-        itVol.PaintAsForeground();
-    return itVol.Finalize("Fake simple interaction");
-  }
-
-  void Prepare(const std::string &model_id, ImageWrapperBase *) override
+  void Prepare(const std::string &model_id, ImageWrapperBase *, int) override
   {
     context = model_id;
     if(!m_Mask)
@@ -173,10 +151,12 @@ public:
       {
       m_Mask = next_result;
       next_result = nullptr;
+      m_Generation++;
       calls.push_back("prepared result");
       return DLSMask::FromImage(m_Mask);
       }
     this->Paint(m_Mask, p, p.foreground ? 1 : 0);
+    m_Generation++;
     std::ostringstream oss;
     oss << (p.type == Prompt::POINT ? "point " : "stroke ") << (p.foreground ? "+" : "-");
     calls.push_back(oss.str());
@@ -186,12 +166,14 @@ public:
   void Reset() override
   {
     m_Mask = this->Empty();
+    m_Generation++;
     calls.push_back("reset");
   }
 
   void RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts) override
   {
     m_Mask = mask.IsEmpty() ? this->Empty() : mask.ToImage(m_Reference);
+    m_Generation++;
     last_restore_voxels = Count(m_Mask);
     last_restore_prompts = prompts.size();
     calls.push_back("restore " + std::to_string(last_restore_voxels) + " voxels, " +
@@ -834,23 +816,39 @@ int main(int argc, char *argv[])
     simple->SetBackend(&backend);
     check(!simple->UsesObjects(), "the simple model doesn't use objects");
 
+    // The server's result replaces the voxels of the active label, so what
+    // there was of label 5 goes, and comes back with undo
     Vector3i D(60, 15, 50);
     size_t before = label_count(5);
     backend.calls.clear();
     DLSInteractionModel::Interaction it = Click(D);
     it.model_id = "SAM2";
-    check(simple->Interact(it) == DLSInteractionModel::APPLIED && label_at(D) == 5 &&
-            label_count(5) > before && backend.context == "SAM2" &&
-            backend.calls == std::vector<std::string>({ "simple point +" }),
+    check(simple->Interact(it) == DLSInteractionModel::APPLIED && label_at(D) == 5 && backend.context == "SAM2" &&
+            backend.calls == std::vector<std::string>({ "prepare (new session)", "point +" }),
           "a click goes to the backend with its model, and the result is applied");
+    size_t ball = label_count(5);
+    check(ball == 123, "the result replaces the voxels of the active label (" + std::to_string(before) + " before, " +
+                         std::to_string(ball) + " after)");
     driver->Undo();
     check(label_count(5) == before, "undo takes it back");
 
-    // A scribble is applied the same way
+    // A scribble adds to what the server has, which is still the ball
     DLSInteractionModel::Interaction stroke = Stroke(seg->GetImage(), D, 7);
-    check(simple->Interact(stroke) == DLSInteractionModel::APPLIED && label_count(5) == before + 7 &&
-            backend.calls.back() == "simple stroke +",
-          "a scribble goes to the backend, and the result is applied");
+    check(simple->Interact(stroke) == DLSInteractionModel::APPLIED && label_count(5) == ball + 3 &&
+            label_at(D + Vector3i(6, 0, 0)) == 5 && backend.calls.back() == "stroke +",
+          "a scribble goes to the backend, and the result has the click and the scribble");
+
+    // With another label, the server starts over, and the first label is left
+    // as it is, except where the new result paints over it
+    gs->SetDrawingColorLabel(6);
+    Vector3i E(60, 40, 50);
+    size_t n_calls = backend.calls.size(), six_before = label_count(6);
+    check(simple->Interact(Click(E)) == DLSInteractionModel::APPLIED &&
+            backend.calls.size() == n_calls + 2 && backend.calls[n_calls] == "reset" &&
+            label_count(6) == ball && label_count(5) == ball + 3,
+          "a prompt with another label starts over on the server (" + std::to_string(six_before) +
+            " voxels of the label before)");
+    gs->SetDrawingColorLabel(5);
 
     // The brush and the lasso make their prompt from the voxels they went
     // over, in any order and some more than once
@@ -911,7 +909,8 @@ int main(int argc, char *argv[])
     brush->ProcessDragEvent(p1, p0, 0, true);
     check(label_count(9) > 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits + 1 &&
             !simple->GetDrawingInProgress(),
-          "letting go paints the result, with one undo point (" + backend.calls.back() + ")");
+          "letting go paints the result, with one undo point (" + backend.calls.back() + ", " +
+            std::to_string(label_count(9)) + " voxels)");
     driver->Undo();
     check(label_count(9) == 0, "and undo takes it back");
 

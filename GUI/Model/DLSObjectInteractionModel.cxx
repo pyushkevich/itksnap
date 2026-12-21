@@ -634,7 +634,7 @@ DLSObject *DLSObjectInteractionModel::NewObject(const DLSMask &start)
   return p;
 }
 
-void DLSObjectInteractionModel::Select(const Region &region)
+void DLSObjectInteractionModel::Select(Region region)
 {
   // A region that is an object selects the object. Any other region becomes
   // the starting point of a new object. The old selection is let go of
@@ -652,12 +652,17 @@ void DLSObjectInteractionModel::Select(const Region &region)
   this->InvokeEvent(SelectionChangeEvent());
 }
 
+DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Because(Decision decision, const char *reason)
+{
+  m_LastReason = reason;
+  return decision;
+}
+
 DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Interaction &it)
 {
   GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   auto *labels = seg->GetImage();
-  RegionType full = labels->GetBufferedRegion();
   LabelType active = gs->GetDrawingColorLabel();
 
   const DLSMask *sel = this->GetSelectedMask();
@@ -665,15 +670,15 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   itk::Index<3> seed = to_itkIndex(it.prompt.point);
 
   // The rules here are the ones in the class description. Each one records
-  // its reason in m_LastReason, which helps a lot when debugging.
+  // its reason (see Because), which helps a lot when debugging.
   //
   // Exclude interactions always act on the selected object, and do nothing
   // if nothing is selected
   if(!it.prompt.foreground)
     {
     if(m_Selected)
-      return m_LastReason = "exclude: acts on the selection", ADD;
-    return m_LastReason = "exclude with nothing selected", DONE;
+      return Because(ADD, "exclude: acts on the selection");
+    return Because(NOTHING_TO_DO, "exclude with nothing selected");
     }
 
   if(it.prompt.type == AbstractDLSBackend::Prompt::POINT)
@@ -681,9 +686,9 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     // A click in the selected object adds to it, and so does any click with
     // the add modifier (Shift)
     if(in_sel(seed))
-      return m_LastReason = "click in the selection", ADD;
+      return Because(ADD, "click in the selection");
     if(it.add && m_Selected)
-      return m_LastReason = "add modifier", ADD;
+      return Because(ADD, "add modifier");
 
     // A plain click on another object of the active label selects it, without
     // running the model. A click inside an object of another label doesn't
@@ -691,23 +696,20 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     // segment a structure inside another one (e.g., a tumour in the liver)
     if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
       {
-      Region region = *r;
-      this->Select(region);
-      return m_LastReason = "click on an object: selected", DONE;
+      this->Select(*r);
+      return Because(ONLY_SELECTED, "click on an object: selected");
       }
     }
   else
     {
     // A scribble or lasso that starts on another object of the active label
-    // selects that object, and the prompt goes to it
-    if(full.IsInside(seed) && labels->GetPixel(seed) == active && !in_sel(seed))
+    // selects that object, and the prompt goes to it. There is nothing to
+    // select where it starts if that is in the selected object, on another
+    // label or off the image
+    if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
       {
-      if(const Region *r = this->GetSelectableAt(it.prompt.point, false))
-        {
-        Region region = *r;
-        this->Select(region);
-        return m_LastReason = "stroke starts on another object: selected it", ADD;
-        }
+      this->Select(*r);
+      return Because(ADD, "stroke starts on another object: selected it");
       }
 
     // Otherwise we check whether the stroke touches the selected object, or
@@ -734,19 +736,16 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
     // object (the result won't cover the other object's voxels anyway), or if
     // nothing is selected, selects the object it ran into and adds to that
     if(touches_sel)
-      return m_LastReason = "stroke touches the selection", ADD;
+      return Because(ADD, "stroke touches the selection");
     if(touches_other)
       {
       if(!m_Selected)
         {
         if(const Region *r = this->GetSelectableAt(Vector3i(other[0], other[1], other[2]), false))
-          {
-          Region region = *r;
-          this->Select(region);
-          }
-        return m_LastReason = "stroke over another object, nothing selected: selected it", ADD;
+          this->Select(*r);
+        return Because(ADD, "stroke over another object, nothing selected: selected it");
         }
-      return m_LastReason = "stroke over another object: acts on the selection", ADD;
+      return Because(ADD, "stroke over another object: acts on the selection");
       }
     }
 
@@ -756,18 +755,17 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   // scribbles and lassos. Otherwise we can't tell whether the user means to
   // extend the selected object or start another one, so we ask
   if(!m_Selected)
-    return m_LastReason = "touches no object of the active label, nothing selected", NEW;
+    return Because(NEW, "touches no object of the active label, nothing selected");
   if(it.add)
-    return m_LastReason = "touches no object of the active label: add modifier", ADD;
+    return Because(ADD, "touches no object of the active label: add modifier");
 
   DLSObjectChoiceDelegate::Choice choice =
     m_ChoiceDelegate ? m_ChoiceDelegate->AskAddOrNew(this, it) : DLSObjectChoiceDelegate::ADD;
   if(choice == DLSObjectChoiceDelegate::ADD)
-    return m_LastReason = "touches no object of the active label: asked, add", ADD;
+    return Because(ADD, "touches no object of the active label: asked, add");
   if(choice == DLSObjectChoiceDelegate::NEW)
-    return m_LastReason = "touches no object of the active label: asked, new", NEW;
-  m_Cancelled = true;
-  return m_LastReason = "touches no object of the active label: asked, cancelled", DONE;
+    return Because(NEW, "touches no object of the active label: asked, new");
+  return Because(USER_CANCELLED, "touches no object of the active label: asked, cancelled");
 }
 
 void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
@@ -812,18 +810,14 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   // Catch up with any changes upstream (see OnUpdate)
   this->Update();
   m_LastReason.clear();
-  m_Cancelled = false;
 
   // Work out which object the interaction is about. If it was only a
-  // selection, or the user cancelled, we are done
-  DLSObject *selected_before = m_Selected;
+  // selection, there was nothing to do, or the user cancelled, we are done
   Decision d = this->Decide(it);
-  if(d == DONE)
+  if(d != ADD && d != NEW)
     {
     this->InvokeEvent(SelectionChangeEvent());
-    if(m_Cancelled)
-      return CANCELLED;
-    return m_Selected != selected_before ? SELECTED : NOTHING;
+    return d == ONLY_SELECTED ? SELECTED : d == USER_CANCELLED ? CANCELLED : NOTHING;
     }
 
   DLSObject *obj;
@@ -875,7 +869,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
     {
     try
       {
-      m_Backend->Prepare(it.model_id, it.layer);
+      m_Backend->Prepare(it.model_id, it.layer, it.axis);
       this->SyncServer(obj);
       m_ServerAt.valid = false;
       result = m_Backend->Interact(it.prompt);
@@ -897,11 +891,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
   if(step.prompt.type == AbstractDLSBackend::Prompt::POINT)
     step.prompt.mask = DLSMask();
 
-  auto type = it.prompt.type;
-  const char *name = type == AbstractDLSBackend::Prompt::POINT    ? "Deep learning point interaction"
-                     : type == AbstractDLSBackend::Prompt::SCRIBBLE ? "Deep learning scribble interaction"
-                                                                    : "Deep learning lasso interaction";
-  size_t changed = this->ApplyResult(obj, result, step, name, before);
+  size_t changed = this->ApplyResult(obj, result, step, UndoName(it.prompt.type), before);
 
   // The server is now at the object's new step
   m_ServerAt.valid = true;
