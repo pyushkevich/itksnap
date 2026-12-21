@@ -37,6 +37,7 @@
 #include "itksys/Directory.hxx"
 
 #include <cmath>
+#include <vnl/vnl_math.h>
 #include <iostream>
 #include <string>
 #include <utility>
@@ -301,7 +302,7 @@ TestObliqueCTA(const std::string &dir)
     return;
 
   // Slice k is 2k mm along the normal of the slice plane
-  double a = 20.0 * M_PI / 180.0;
+  double a = 20.0 * vnl_math::pi / 180.0;
   double normal[3] = { 0.0, -std::sin(a), std::cos(a) };
   int    n_bad = 0;
   for (unsigned int t = 0; t < 3; t++)
