@@ -1,6 +1,8 @@
 #include "DLSObjectInteractionModel.h"
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
+#include "GenericImageData.h"
+#include "LayerIterator.h"
 #include "GlobalState.h"
 #include "ColorLabelTable.h"
 #include "DisplayMappingPolicy.h"
@@ -33,14 +35,21 @@ typedef std::vector<RowSegment> RowSegments;
 // using only voxels that don't belong to any object. This is what a click on a
 // segmentation that wasn't made with the AI brush selects.
 //
+// A voxel belongs to an object if it has the object's id and its label, so a
+// voxel of the label only belongs to an object if its id is that of an object
+// of this label. The owned test tells us that: it is given an object id, and
+// returns whether it is the id of an object of this label. Other ids don't
+// count: e.g., the voxels of an object that the user painted over with this
+// label still have the object's id, but no longer belong to it. The seed must
+// not belong to an object.
+//
 // A large region, like a liver, can have millions of voxels but only thousands
 // of runs, so rather than going voxel by voxel, we fill a piece of a row at a
-// time, reading the runs of the labels and object ids directly. The seed is
-// always included in the region, as it would be in a regular flood fill, even
-// if it has an object id (left over from an object that was forgotten)
+// time, reading the runs of the labels and object ids directly
+template <class TOwnedTest>
 static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
                                const LabelImageWrapper::ObjectIdImageType *ids,
-                               const itk::Index<3> &seed, LabelType label)
+                               const itk::Index<3> &seed, LabelType label, TOwnedTest owned)
 {
   RegionType full = labels->GetBufferedRegion();
   itk::IndexValueType y0 = full.GetIndex(1), z0 = full.GetIndex(2);
@@ -60,35 +69,22 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
       auto pieces = RLERowPieces::Find(labels, y, z, [label](LabelType l) { return l == label; });
       if(ids && !pieces.empty())
         pieces = RLERowPieces::Intersect(
-          pieces, RLERowPieces::Find(ids, y, z, [](LabelImageWrapper::ObjectIdType id) { return id == 0; }));
+          pieces, RLERowPieces::Find(ids, y, z, [&](LabelImageWrapper::ObjectIdType id) { return id == 0 || !owned(id); }));
       for(const auto &p : pieces)
         it->second.push_back({ p.x0, p.x1, false });
       }
     return it->second;
   };
 
-  // We start with the piece that contains the seed. If the seed has an object
-  // id, it won't be in any piece, so we make a piece just for it, joined with
-  // any pieces next to it
+  // We start with the piece that contains the seed. There is none if the seed
+  // doesn't have the label or belongs to an object, and then the region is
+  // empty
   size_t r_seed = (seed[1] - y0) + ny * (seed[2] - z0);
   RowSegments &seed_row = get_row(r_seed);
   auto it = std::find_if(seed_row.begin(), seed_row.end(),
                          [&](const RowSegment &s) { return s.x1 > seed[0]; });
   if(it == seed_row.end() || it->x0 > seed[0])
-    {
-    RowSegment s = { seed[0], seed[0] + 1, false };
-    if(it != seed_row.end() && it->x0 == s.x1)
-      {
-      s.x1 = it->x1;
-      it = seed_row.erase(it);
-      }
-    if(it != seed_row.begin() && std::prev(it)->x1 == s.x0)
-      {
-      s.x0 = std::prev(it)->x0;
-      it = seed_row.erase(std::prev(it));
-      }
-    it = seed_row.insert(it, s);
-    }
+    return DLSMask(full);
   it->seen = true;
 
   // From each piece reached, the fill spreads to the pieces in the rows above,
@@ -208,6 +204,12 @@ std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, i
   the undo point's deltas as usual, and this payload carries everything else
   that has to be put back on undo and redo: the changes to the object ids, and
   which object was selected (and at which step) before and after the step.
+
+  The payload only means something while its object is around. When the
+  objects are forgotten (e.g., the user went to another time point), their ids
+  are dropped too, and the model's object generation changes. Undoing or
+  redoing the step after that still changes the labels, but the payload does
+  nothing, since there are no object ids or objects to put back.
   */
 class DLSObjectPayload : public UndoCommitPayload
 {
@@ -217,22 +219,28 @@ public:
   DLSObjectPayload(DLSObjectInteractionModel *model, LabelImageWrapper *seg, unsigned int time_point,
                    LabelImageWrapper::ObjectIdDelta *delta,
                    const SelectionState &before, const SelectionState &after)
-    : m_Model(model), m_Seg(seg), m_TimePoint(time_point), m_Delta(delta), m_Before(before), m_After(after) {}
+    : m_Model(model), m_Generation(model->GetObjectGeneration()), m_Seg(seg), m_TimePoint(time_point),
+      m_Delta(delta), m_Before(before), m_After(after) {}
 
   void OnUndo() override
   {
+    if(m_Model->GetObjectGeneration() != m_Generation)
+      return;
     m_Seg->ApplyObjectIdDelta(m_TimePoint, m_Delta.get(), false);
     m_Model->RestoreSelection(m_Before);
   }
 
   void OnRedo() override
   {
+    if(m_Model->GetObjectGeneration() != m_Generation)
+      return;
     m_Seg->ApplyObjectIdDelta(m_TimePoint, m_Delta.get(), true);
     m_Model->RestoreSelection(m_After);
   }
 
 private:
   DLSObjectInteractionModel *m_Model;
+  unsigned long m_Generation;
   LabelImageWrapper *m_Seg;
   unsigned int m_TimePoint;
   std::unique_ptr<LabelImageWrapper::ObjectIdDelta> m_Delta;
@@ -283,6 +291,18 @@ void DLSObjectInteractionModel::OnUpdate()
 
 void DLSObjectInteractionModel::ForgetObjects()
 {
+  // The object ids go with the objects, so that no ids are left in the
+  // segmentation that don't belong to any object. There is only one set of
+  // objects, so we just drop the ids of all the segmentation layers. The undo
+  // points of the forgotten objects can tell that their objects are gone from
+  // the generation (see DLSObjectPayload)
+  IRISApplication *driver = m_Parent->GetDriver();
+  if(driver->IsMainImageLoaded())
+    for(LayerIterator it = driver->GetCurrentImageData()->GetLayers(LABEL_ROLE); !it.IsAtEnd(); ++it)
+      if(auto *seg = dynamic_cast<LabelImageWrapper *>(it.GetLayer()))
+        seg->DropObjectIds();
+  m_ObjectGeneration++;
+
   m_Objects.clear();
   m_Selected = nullptr;
   m_ServerAt.valid = false;
@@ -295,8 +315,7 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
   // them to the same one, since the others are forgotten). If the user
   // switched to another layer or time point, or the layer's object ids are
   // gone because its image was replaced, the objects no longer mean anything
-  // and are forgotten. We don't reset m_NextId though, so that a new object
-  // never gets the id of voxels left over from an old one
+  // and are forgotten, and their ids are dropped from the segmentation
   if(m_Objects.empty())
     return;
 
@@ -509,8 +528,13 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   else
     {
     // Any other voxel selects the connected region of its label, made up of
-    // voxels that don't belong to any object
-    m_HoverCache.mask = ConnectedRegion(labels, ids, idx, label);
+    // voxels that don't belong to any object, i.e., that don't have the id of
+    // an object of this label
+    auto owned = [&](ObjectIdType o) {
+      auto it = m_Objects.find(o);
+      return it != m_Objects.end() && it->second->label == label;
+    };
+    m_HoverCache.mask = ConnectedRegion(labels, ids, idx, label, owned);
     m_HoverCache.object_id = 0;
     }
 
@@ -979,8 +1003,10 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
         bool in_result = cr.Value() != 0;
 
         // Are these the object's voxels? Before the first step, the starting
-        // voxels are treated as if they were (see DLSObject)
-        bool mine = (o == obj->id && l == obj->label) || (o == 0 && l == obj->label && cs.Value() != 0);
+        // voxels are treated as if they were (see DLSObject). A starting
+        // voxel may have the id of an object of another label that it was
+        // painted over, which doesn't matter
+        bool mine = l == obj->label && (o == obj->id || cs.Value() != 0);
 
         if(in_result && !mine && l != obj->label && draw_over.CanPaintOver(l))
           {

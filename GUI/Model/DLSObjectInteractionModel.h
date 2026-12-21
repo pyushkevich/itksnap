@@ -49,9 +49,10 @@ class DLSObjectInteractionModel;
 
   An object can also start from a region of the segmentation that wasn't made
   with the AI brush (e.g., one loaded from disk), when the user clicks on that
-  region. These starting voxels are stored in the object as a mask. They have
-  object id 0 in the segmentation, and until the object's first step, they are
-  what is shown as the selected object. The first step treats them as if they
+  region. These starting voxels are stored in the object as a mask. They don't
+  belong to any object in the segmentation (they don't have the id of an
+  object of their label), and until the object's first step, they are what is
+  shown as the selected object. The first step treats them as if they
   were the object's voxels: those in the server's mask are given the object's
   id, and the rest are cleared. Undoing the first step sets their ids back to
   0 and puts back the labels of those that were cleared.
@@ -359,6 +360,13 @@ public:
     */
   void RestoreSelection(const SelectionState &state);
 
+  /**
+    A number that changes each time the objects are forgotten. The undo
+    payloads remember it from when they were made, so that they do nothing
+    once their objects, and the object ids, are gone
+    */
+  irisGetMacro(ObjectGeneration, unsigned long)
+
 protected:
   DLSObjectInteractionModel();
   virtual ~DLSObjectInteractionModel() {}
@@ -410,7 +418,8 @@ protected:
     */
   void CheckObjectsAreCurrent();
 
-  /** Forget all the objects, without firing events */
+  /** Forget all the objects and drop their ids from the segmentation,
+      without firing events */
   void ForgetObjects();
 
   /**
@@ -449,11 +458,12 @@ protected:
   DLSObjectChoiceDelegate *m_ChoiceDelegate = nullptr;
 
   // All the objects, by id, and the one that is selected. Ids are never
-  // reused, so that a new object never gets the id of voxels left over from
-  // an old one
+  // reused. The object generation changes when the objects are forgotten
+  // (see GetObjectGeneration)
   std::map<ObjectIdType, std::unique_ptr<DLSObject>> m_Objects;
   DLSObject *m_Selected = nullptr;
   ObjectIdType m_NextId = 1;
+  unsigned long m_ObjectGeneration = 0;
 
   // What we think the server is working on: an object at a step. The server's
   // state generation is stored too, since it changes when the server may have

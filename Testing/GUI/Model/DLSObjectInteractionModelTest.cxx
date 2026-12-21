@@ -27,6 +27,10 @@
 //      the image it segments.
 //  14. Objects picked from regions and never worked on are dropped, unless
 //      undo or redo can still select them.
+//  15. Going to another time point forgets the objects and drops their ids:
+//      back again, their voxels select as regions, and undo and redo of their
+//      steps only change the labels. Voxels of an object painted over with
+//      another label select as a region too.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -1224,6 +1228,89 @@ int main(int argc, char *argv[])
     check(voxels.GetCount() > 0 && voxels == expected,
           "the object's voxels are the same as found voxel by voxel (" + std::to_string(voxels.GetCount()) +
             " voxels, " + us(t0, t1) + " us from runs, " + us(t1, t2) + " us voxel by voxel over the image)");
+    }
+
+    std::cout << "Going to another time point and back" << std::endl;
+    {
+    // A 4D image (38 x 35 x 38 x 11) with a blank segmentation
+    driver->OpenImage((datadir + "/img4d_11f.nii.gz").c_str(), MAIN_ROLE, wl);
+    seg = driver->GetSelectedSegmentationLayer();
+    backend.SetReference(seg->GetImage());
+    gs->SetDrawingColorLabel(1);
+    check(driver->GetNumberOfTimePoints() == 11 && label_count(1) == 0, "a 4D image with a blank segmentation");
+
+    // An object at the first time point: a ball around P
+    Vector3i P(19, 17, 19), Q(23, 17, 19);
+    model->Interact(Click(P));
+    size_t n_ball = model->GetSelectedMask() ? model->GetSelectedMask()->GetCount() : 0;
+    check(selected_id() != 0 && n_ball > 1 && label_count(1) == n_ball,
+          "a click makes an object (" + std::to_string(n_ball) + " voxels)");
+
+    // The objects are forgotten at another time point, and the segmentation
+    // there is blank
+    driver->SetCursorTimePoint(1);
+    seg = driver->GetSelectedSegmentationLayer();
+    check(selected_id() == 0 && label_count(1) == 0, "at another time point, nothing is selected");
+
+    // Back at the first time point, the object's voxels are still there, and a
+    // click on them should select all of them
+    driver->SetCursorTimePoint(0);
+    seg = driver->GetSelectedSegmentationLayer();
+    check(selected_id() == 0 && label_count(1) == n_ball, "back at the first time point, the voxels are still there");
+    const Model::Region *r = model->GetSelectableAt(P, false);
+    size_t n_region = r ? r->mask.GetCount() : 0;
+    check(n_region == n_ball, "a click on the old object would select all of it (" + std::to_string(n_region) +
+                                " of " + std::to_string(n_ball) + " voxels)");
+
+    // And the old object can be worked on again: a click selects it, and a
+    // click next to it with the add modifier makes it larger, as one object
+    model->Interact(Click(P));
+    check(selected_id() != 0, "a click selects it (" + model->GetLastReason() + ")");
+    Model::Interaction add = Click(Q);
+    add.add = true;
+    model->Interact(add);
+    size_t n_sel = model->GetSelectedMask() ? model->GetSelectedMask()->GetCount() : 0;
+    check(label_count(1) > n_ball && n_sel == label_count(1),
+          "and a click next to it adds to it (" + model->GetLastReason() + "; the selected object has " +
+            std::to_string(n_sel) + " of " + std::to_string(label_count(1)) + " voxels of the label)");
+
+    // Part of the object is painted over with another label by hand. Those
+    // voxels still have the object's id, but they no longer belong to it, so a
+    // click on them selects all of them, as a region
+    itk::ImageRegion<3> patch({{ P[0] - 1, P[1] - 1, P[2] }}, {{ 3, 3, 1 }});
+    for(itk::ImageRegionIterator<LabelImageWrapper::ImageType> it(seg->GetModifiableImage(), patch); !it.IsAtEnd(); ++it)
+      it.Set(2);
+    seg->PixelsModified();
+    gs->SetDrawingColorLabel(2);
+    r = model->GetSelectableAt(P, false);
+    n_region = r ? r->mask.GetCount() : 0;
+    check(n_region == 9 && r->object_id == 0,
+          "a click on voxels painted over the object selects all of them (" + std::to_string(n_region) + " of 9)");
+
+    // Working on them makes them an object of their own
+    model->Interact(Click(P));
+    Model::Interaction add2 = Click(P);
+    model->Interact(add2);
+    n_sel = model->GetSelectedMask() ? model->GetSelectedMask()->GetCount() : 0;
+    check(selected_id() != 0 && n_sel >= 9 && n_sel == label_count(2),
+          "and a click in them works on them as an object (" + model->GetLastReason() + "; " +
+            std::to_string(n_sel) + " of " + std::to_string(label_count(2)) + " voxels of the label)");
+
+    // The object ids go when the objects are forgotten, and undoing a step of
+    // a forgotten object then only changes the labels
+    size_t n_before_undo = label_count(2);
+    driver->SetCursorTimePoint(1);
+    seg = driver->GetSelectedSegmentationLayer();
+    check(selected_id() == 0 && !seg->HasObjectIds(), "forgetting the objects drops their ids");
+    driver->SetCursorTimePoint(0);
+    seg = driver->GetSelectedSegmentationLayer();
+    driver->Undo();
+    check(selected_id() == 0 && !seg->HasObjectIds() && label_count(2) < n_before_undo,
+          "undoing a step of a forgotten object changes the labels and nothing else (" +
+            std::to_string(n_before_undo) + " -> " + std::to_string(label_count(2)) + " voxels)");
+    driver->Redo();
+    check(selected_id() == 0 && !seg->HasObjectIds() && label_count(2) == n_before_undo, "and so does redoing it");
+    gs->SetDrawingColorLabel(1);
     }
     }
   catch(std::exception &exc)

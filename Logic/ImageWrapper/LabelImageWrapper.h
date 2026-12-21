@@ -89,7 +89,8 @@ public:
    * The AI brush's objects. For each voxel, the id of the AI object that made
    * it, or 0. The images are only made when the AI brush first needs them, so
    * that segmentations that don't use it pay nothing for them, and they are
-   * dropped when the segmentation image is replaced. An object id only counts
+   * dropped when the segmentation image is replaced, or when the AI brush
+   * forgets its objects (DropObjectIds). An object id only counts
    * while the voxel still has the object's label, so other tools don't need
    * to keep them up to date. Object ids are 32 bit, since they are never
    * reused and a long session could make more than 65535 objects. The images
