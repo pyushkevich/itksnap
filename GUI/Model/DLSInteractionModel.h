@@ -44,7 +44,7 @@ public:
     // interaction was made in (2D models segment that slice)
     std::string model_id;
     ImageWrapperBase *layer = nullptr;
-    int axis = 0;
+    int view = 0;
 
     // The prompt, as it is sent to the server
     AbstractDLSBackend::Prompt prompt;

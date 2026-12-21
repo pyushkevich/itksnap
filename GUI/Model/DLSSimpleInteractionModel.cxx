@@ -19,7 +19,7 @@ DLSSimpleInteractionModel::Outcome DLSSimpleInteractionModel::DoInteract(const I
     // clean state, and the generation tells us about that. Otherwise the
     // state is from our last interaction, and if that was for another label,
     // the server has to start over
-    m_Backend->Prepare(it.model_id, it.layer, it.axis);
+    m_Backend->Prepare(it.model_id, it.layer, it.view);
     if(m_HaveServerState && m_Backend->GetStateGeneration() == m_ServerGeneration && label != m_ServerLabel)
       m_Backend->Reset();
     m_HaveServerState = false;

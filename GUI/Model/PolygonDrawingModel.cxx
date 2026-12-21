@@ -766,7 +766,7 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
         it.model_id = model_id;
         it.layer = driver->GetCurrentImageData()->GetMain();
-        it.axis = m_Parent->GetId();
+        it.view = m_Parent->GetId();
         it.prompt.type = AbstractDLSBackend::Prompt::LASSO;
         it.add = m_AddModifier;
 

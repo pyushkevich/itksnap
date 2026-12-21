@@ -243,7 +243,7 @@ int main(int argc, char *argv[])
     simple->SetBackend(dls);
     DLSInteractionModel::Interaction click;
     click.layer = main_layer;
-    click.axis = 0;
+    click.view = 0;
     click.model_id = "nnInteractive";
     click.prompt.point = Vector3i(39, 55, 20);
     driver->GetGlobalState()->SetDrawingColorLabel(2);

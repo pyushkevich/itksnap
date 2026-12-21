@@ -355,13 +355,15 @@ void DLSObjectInteractionModel::CheckCaches()
 
 DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::CurrentSelection() const
 {
+  return m_Selected ? SelectionOf(m_Selected) : SelectionState();
+}
+
+DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::SelectionOf(const DLSObject *obj)
+{
   SelectionState state;
-  if(m_Selected)
-    {
-    state.id = m_Selected->id;
-    state.k = m_Selected->k;
-    state.handle = m_Selected->undo_handle;
-    }
+  state.id = obj->id;
+  state.k = obj->k;
+  state.handle = obj->undo_handle;
   return state;
 }
 
@@ -794,7 +796,11 @@ void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
     m_Backend->Reset();
   else
     m_Backend->RestoreState(mask, prompts);
+  this->ServerIsAt(obj);
+}
 
+void DLSObjectInteractionModel::ServerIsAt(const DLSObject *obj)
+{
   m_ServerAt.valid = true;
   m_ServerAt.id = obj->id;
   m_ServerAt.k = obj->k;
@@ -869,7 +875,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
     {
     try
       {
-      m_Backend->Prepare(it.model_id, it.layer, it.axis);
+      m_Backend->Prepare(it.model_id, it.layer, it.view);
       this->SyncServer(obj);
       m_ServerAt.valid = false;
       result = m_Backend->Interact(it.prompt);
@@ -894,10 +900,7 @@ size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &i
   size_t changed = this->ApplyResult(obj, result, step, UndoName(it.prompt.type), before);
 
   // The server is now at the object's new step
-  m_ServerAt.valid = true;
-  m_ServerAt.id = obj->id;
-  m_ServerAt.k = obj->k;
-  m_ServerAt.generation = m_Backend->GetStateGeneration();
+  this->ServerIsAt(obj);
   return changed;
 }
 
@@ -1045,11 +1048,8 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
 
   // The undo point holds the label changes, and its payload holds the object
   // id changes and the selection before and after the step
-  SelectionState after;
-  after.id = obj->id;
-  after.k = obj->k;
-  after.handle = obj->undo_handle;
-  auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before, after);
+  auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before,
+                                                    SelectionOf(obj));
 
   // A step that changed no labels still needs its undo point, since the
   // prompt is in the object's history (undoing it takes the server back a

@@ -151,9 +151,9 @@ QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel                
                                        const DLSInteractionModel::Interaction &it)
 {
   // The slice view the interaction was made in
-  SliceViewPanel    *panel = m_Window->GetSlicePanel(it.axis);
+  SliceViewPanel    *panel = m_Window->GetSlicePanel(it.view);
   QWidget           *canvas = panel->findChild<QWidget *>("sliceViewCanvas");
-  GenericSliceModel *sm = m_Window->GetModel()->GetSliceModel(it.axis);
+  GenericSliceModel *sm = m_Window->GetModel()->GetSliceModel(it.view);
   if (!canvas)
     canvas = panel;
 

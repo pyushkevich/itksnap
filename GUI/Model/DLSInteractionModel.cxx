@@ -22,7 +22,7 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
     InProgress(DLSInteractionModel *m, const Interaction &it) : model(m)
     {
       model->m_InteractionInProgress = true;
-      model->SetDrawingInProgress(it.drawing, it.prompt.foreground, it.axis);
+      model->SetDrawingInProgress(it.drawing, it.prompt.foreground, it.view);
     }
     ~InProgress()
     {

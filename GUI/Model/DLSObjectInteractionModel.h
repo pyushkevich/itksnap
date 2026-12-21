@@ -409,8 +409,10 @@ protected:
     */
   void DropUnusedObjects();
 
-  /** The selection now, as the undo payloads keep it */
+  /** The selection now, as the undo payloads keep it, and what it is when an
+      object is selected at its current step */
   SelectionState CurrentSelection() const;
+  static SelectionState SelectionOf(const DLSObject *obj);
 
   /**
     Catch up with changes upstream, which were recorded in the event bucket:
@@ -484,6 +486,9 @@ protected:
     unsigned int k = 0;
     unsigned long generation = 0;
   } m_ServerAt;
+
+  // The server now has the object at its current step
+  void ServerIsAt(const DLSObject *obj);
 
   // Cached results of GetSelectableAt and GetSelectedMask, which the display
   // asks for all the time. They are cleared whenever the segmentation or the

@@ -313,7 +313,7 @@ PaintbrushModel::CommitDrawing()
 
     it.model_id = pipeline_id;
     it.layer = driver->GetCurrentImageData()->GetMain();
-    it.axis = m_Parent->GetId();
+    it.view = m_Parent->GetId();
     it.add = m_AddModifier;
     if (is_point)
     {
