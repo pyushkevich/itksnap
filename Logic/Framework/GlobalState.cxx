@@ -40,6 +40,7 @@
 #include "NumericPropertyToggleAdaptor.h"
 #include "RemoteResourceSettings.h"
 #include "GenericImageData.h"
+#include "SNAPEventListenerCallbacks.h"
 
 GlobalState
 ::GlobalState()
@@ -150,6 +151,7 @@ GlobalState
         this,
         &Self::Get4DReplayValue,
         &Self::Set4DReplayValue);
+  AddListener(m_ToolbarModeModel, ValueChangedEvent(), this, &Self::OnToolbarModeChange);
 
   m_4DReplayIntervalModel = wrapGetterSetterPairAsProperty(
         this,
@@ -241,15 +243,23 @@ GlobalState::RegionType GlobalState::GetSegmentationROI()
   return this->GetSegmentationROISettings().GetROI();
 }
 
+bool GlobalState::Is4DReplayAllowed() const
+{
+  ToolbarModeType mode = this->GetToolbarMode();
+  return mode == CROSSHAIRS_MODE || mode == NAVIGATION_MODE;
+}
+
 bool GlobalState::Get4DReplayValue(bool &value)
 {
+  // Where replay isn't allowed the model is invalid, which deactivates the
+  // replay button
   value = this->m_4DReplay;
-  return true;
+  return this->Is4DReplayAllowed();
 }
 
 void GlobalState::Set4DReplayValue(bool value)
 {
-  this->m_4DReplay = value;
+  this->m_4DReplay = value && this->Is4DReplayAllowed();
   this->Get4DReplayModel()->InvokeEvent(ValueChangedEvent());
 }
 
@@ -257,6 +267,15 @@ bool GlobalState::Toggle4DReplay()
 {
   Set4DReplayValue(!m_4DReplay);
   return m_4DReplay;
+}
+
+void GlobalState::OnToolbarModeChange()
+{
+  // The event goes out whether or not replay was on, since the model may have
+  // become valid or invalid, and the replay button needs to know
+  if(!this->Is4DReplayAllowed())
+    this->m_4DReplay = false;
+  this->Get4DReplayModel()->InvokeEvent(ValueChangedEvent());
 }
 
 bool GlobalState::Get4DReplayIntervalValue(int &value)

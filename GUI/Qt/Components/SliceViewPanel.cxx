@@ -9,6 +9,9 @@
 #include "PolygonDrawingRenderer.h"
 #include "DeformationGridRenderer.h"
 #include "PaintbrushRenderer.h"
+#include "DLSObjectRenderer.h"
+#include "DLSObjectInteractionModel.h"
+#include "DLSSimpleInteractionModel.h"
 #include "SnakeROIRenderer.h"
 #include "SnakeROIModel.h"
 #include "SliceWindowCoordinator.h"
@@ -83,6 +86,7 @@ public:
     m_DecorationRenderer = SliceWindowDecorationRenderer::New();
     m_PolygonDrawingRenderer = PolygonDrawingRenderer::New();
     m_PaintbrushRenderer = PaintbrushRenderer::New();
+    m_DLSObjectRenderer = DLSObjectRenderer::New();
     m_AnnotationRenderer = AnnotationRenderer::New();
     m_DeformationGridRenderer = DeformationGridRenderer::New();
     m_SnakeModeRenderer = SnakeModeRenderer::New();
@@ -131,6 +135,13 @@ public:
     if (active_ir.first != this->m_CrosshairsMode)
       m_CanvasWidget->installEventFilter(active_ir.first);
 
+    // Modes that draw or edit let Option+click through, and then the
+    // crosshairs mode moves the cursor with it (in crosshairs mode itself,
+    // Option+click pans)
+    auto *active = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
+    m_CrosshairsMode->SetAltClickMovesCursor(active && active != m_CrosshairsMode &&
+                                             active->GetPassCursorClicks());
+
     // The last guy in the chain is the thumbnail interactor
     m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
 
@@ -143,6 +154,10 @@ public:
     renderer_delegates.push_back(m_CrosshairsRenderer);
     renderer_delegates.push_back(m_PolygonDrawingRenderer);
     renderer_delegates.push_back(m_AnnotationRenderer);
+
+    // The AI brush's objects, with the brush and the lasso (it draws nothing
+    // otherwise)
+    renderer_delegates.push_back(m_DLSObjectRenderer);
 
     // This is the mode-specific renderer
     if(active_ir.second)
@@ -172,6 +187,7 @@ public:
     m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
     m_DecorationRenderer->SetModel(model->GetSliceModel(index));
     m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
+    m_DLSObjectRenderer->SetModel(model->GetSliceModel(index));
     m_PolygonDrawingRenderer->SetModel(model->GetPolygonDrawingModel(index));
     m_AnnotationRenderer->SetModel(model->GetAnnotationModel(index));
     m_DeformationGridRenderer->SetModel(model->GetSliceModel(index)->GetDeformationGridModel());
@@ -200,6 +216,7 @@ private:
   SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
   SmartPtr<PolygonDrawingRenderer>        m_PolygonDrawingRenderer;
   SmartPtr<PaintbrushRenderer>            m_PaintbrushRenderer;
+  SmartPtr<DLSObjectRenderer>             m_DLSObjectRenderer;
   SmartPtr<AnnotationRenderer>            m_AnnotationRenderer;
   SmartPtr<DeformationGridRenderer>       m_DeformationGridRenderer;
   SmartPtr<SnakeModeRenderer>             m_SnakeModeRenderer;
@@ -406,6 +423,20 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_GlobalUI->GetPaintbrushModel(index),
              PaintbrushModel::PaintbrushMovedEvent());
 
+  // Listen to the AI brush's selected object, and to the object highlighted
+  // under the mouse (which may move from this view to another)
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSObjectInteractionModel::SelectionChangeEvent());
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSObjectInteractionModel::HoverChangeEvent());
+
+  // Listen to the AI brush and lasso starting and finishing an interaction
+  // (what was drawn is shown while the server works on it)
+  connectITK(m_GlobalUI->GetDLSObjectInteractionModel(),
+             DLSInteractionModel::InteractionStateChangeEvent());
+  connectITK(m_GlobalUI->GetDLSSimpleInteractionModel(),
+             DLSInteractionModel::InteractionStateChangeEvent());
+
   // Listen to annotation changes
   connectITK(m_GlobalUI->GetAnnotationModel(index), ModelUpdateEvent());
 
@@ -487,6 +518,24 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
   {
     UpdateExpandViewButton();
   }
+
+  // The drawing in progress of the AI brush or lasso changes with every mouse
+  // move while a stroke is drawn, and it is only shown in the view it is
+  // drawn in. So if that is all that changed, the other views don't need to
+  // be drawn again (the result is a segmentation change, for all views)
+  size_t n_drawing = 0;
+  bool drawn_here = false;
+  for (DLSInteractionModel *dls : { (DLSInteractionModel *)m_GlobalUI->GetDLSObjectInteractionModel(),
+                                    (DLSInteractionModel *)m_GlobalUI->GetDLSSimpleInteractionModel() })
+  {
+    if (eb.HasEvent(DLSInteractionModel::InteractionStateChangeEvent(), dls))
+    {
+      n_drawing++;
+      drawn_here = drawn_here || dls->GetDrawingView() == m_Index;
+    }
+  }
+  if (n_drawing > 0 && n_drawing == eb.GetSize() && !drawn_here)
+    return;
 
   // this is causing crash on Linux
   m_RendererCanvas->update();

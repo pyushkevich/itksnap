@@ -437,6 +437,7 @@ SET(LOGIC_HEADERS
   Logic/RLEImage/RLEImageScanlineIterator.h
   Logic/RLEImage/RLERegionOfInterestImageFilter.h
   Logic/RLEImage/RLERegionOfInterestImageFilter.txx
+  Logic/RLEImage/RLERowPieces.h
   Logic/ImageWrapper/InputSelectionImageFilter.h
   Logic/ImageWrapper/LabelImageWrapper.h
   Logic/ImageWrapper/LabelToRGBAFilter.h
@@ -537,6 +538,10 @@ SET(UI_GENERIC_CXX
   GUI/Model/DeformationGridModel.cxx
   GUI/Model/DisplayLayoutModel.cxx
   GUI/Model/DistributedSegmentationModel.cxx
+  GUI/Model/DLSInteractionModel.cxx
+  GUI/Model/DLSMask.cxx
+  GUI/Model/DLSObjectInteractionModel.cxx
+  GUI/Model/DLSSimpleInteractionModel.cxx
   GUI/Model/Generic3DModel.cxx
   GUI/Model/GenericSliceModel.cxx
   GUI/Model/GlobalPreferencesModel.cxx
@@ -579,6 +584,7 @@ SET(UI_GENERIC_CXX
   GUI/Renderer/ColorMapRenderer.cxx
   GUI/Renderer/CrosshairsRenderer.cxx
   GUI/Renderer/DeformationGridRenderer.cxx
+  GUI/Renderer/DLSObjectRenderer.cxx
   GUI/Renderer/EdgePreprocessingSettingsRenderer.cxx
   GUI/Renderer/GenericSliceRenderer.cxx
   GUI/Renderer/Generic3DRenderer.cxx
@@ -609,6 +615,7 @@ SET(UI_GENERIC_CXX
 )
 
 SET(UI_GENERIC_HEADERS
+  GUI/Model/AbstractDLSBackend.h
   GUI/Model/AbstractLayerAssociatedModel.h
   GUI/Model/AbstractLayerInfoItemSetDomain.h
   GUI/Model/AnnotationModel.h
@@ -620,6 +627,10 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/DeformationGridModel.h
   GUI/Model/DisplayLayoutModel.h
   GUI/Model/DistributedSegmentationModel.h
+  GUI/Model/DLSInteractionModel.h
+  GUI/Model/DLSMask.h
+  GUI/Model/DLSObjectInteractionModel.h
+  GUI/Model/DLSSimpleInteractionModel.h
   GUI/Model/Generic3DModel.h
   GUI/Model/GenericSliceModel.h
   GUI/Model/GlobalPreferencesModel.h
@@ -667,6 +678,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Renderer/ColorMapRenderer.h
   GUI/Renderer/CrosshairsRenderer.h
   GUI/Renderer/DeformationGridRenderer.h
+  GUI/Renderer/DLSObjectRenderer.h
   GUI/Renderer/EdgePreprocessingSettingsRenderer.h
   GUI/Renderer/Generic3DRenderer.h
   GUI/Renderer/GenericSliceRenderer.h
@@ -705,6 +717,7 @@ SET(UI_QT_CXX
   GUI/Qt/Components/ContrastInspector.cxx
   GUI/Qt/Components/CursorInspector.cxx
   GUI/Qt/Components/DarkModeToolbar.cxx
+  GUI/Qt/Components/DLSObjectChoicePopup.cxx
   GUI/Qt/Components/DisplayLayoutInspector.cxx
   GUI/Qt/Components/DICOMListingTable.cxx
   GUI/Qt/Components/ElidedTextWidgets.cxx
@@ -822,6 +835,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Components/ContrastInspector.h
   GUI/Qt/Components/CursorInspector.h
   GUI/Qt/Components/DarkModeToolbar.h
+  GUI/Qt/Components/DLSObjectChoicePopup.h
   GUI/Qt/Components/DICOMListingTable.h
   GUI/Qt/Components/DisplayLayoutInspector.h
   GUI/Qt/Components/ElidedTextWidgets.h
@@ -963,6 +977,7 @@ SET(UI_FORMS
   GUI/Qt/Components/ColorMapInspector.ui
   GUI/Qt/Components/ContrastInspector.ui
   GUI/Qt/Components/CursorInspector.ui
+  GUI/Qt/Components/DLSObjectChoicePopup.ui
   GUI/Qt/Components/DisplayLayoutInspector.ui
   GUI/Qt/Components/FileChooserPanelWithHistory.ui
   GUI/Qt/Components/ImageInfoInspector.ui
@@ -1424,6 +1439,7 @@ SET(GUI_TESTS
   ZoomInOut
   FreeRotationSegmentation
   LabelPickingClicks
+  OptionClickCursor
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush
@@ -1932,6 +1948,14 @@ TARGET_INCLUDE_DIRECTORIES(TestStripFilenameExtension PUBLIC ${SNAP_INCLUDE_DIRS
 add_test(NAME TestStripFilenameExtension COMMAND TestStripFilenameExtension)
 
 # Test: segmentation statistics with upsampled segmentations and rotated overlays
+ADD_EXECUTABLE(TestUndoPayloadAndObjectIds
+    Testing/Logic/TestUndoPayloadAndObjectIds.cxx)
+TARGET_LINK_LIBRARIES(TestUndoPayloadAndObjectIds ${SNAP_EXTERNAL_LIBS} itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(TestUndoPayloadAndObjectIds PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME TestUndoPayloadAndObjectIds
+  COMMAND TestUndoPayloadAndObjectIds ${TESTDATA_DIR} ${TEMP})
+
 ADD_EXECUTABLE(TestSegmentationStatistics
     Testing/Logic/TestSegmentationStatistics.cxx)
 TARGET_LINK_LIBRARIES(TestSegmentationStatistics ${SNAP_EXTERNAL_LIBS} itksnaplogic)
@@ -2244,6 +2268,29 @@ TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
 
+# Test: the AI brush's objects, with a fake deep learning server (#217)
+ADD_EXECUTABLE(DLSObjectInteractionModelTest
+    Testing/GUI/Model/DLSObjectInteractionModelTest.cxx)
+TARGET_LINK_LIBRARIES(DLSObjectInteractionModelTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(DLSObjectInteractionModelTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME DLSObjectInteraction COMMAND DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
+
+# Test: the AI brush's objects with a real deep learning server (#217). It is
+# only added when ITKSNAP_DLS_TEST_URL=host:port is set when CMake configures,
+# because the CI counts skipped tests as failures. The executable is always built
+ADD_EXECUTABLE(DLSServerBackendTest
+    Testing/GUI/Model/DLSServerBackendTest.cxx)
+TARGET_LINK_LIBRARIES(DLSServerBackendTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(DLSServerBackendTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+if(DEFINED ENV{ITKSNAP_DLS_TEST_URL})
+  add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
+  set_tests_properties(DLSServerBackend PROPERTIES
+    SKIP_RETURN_CODE 77
+    ENVIRONMENT "ITKSNAP_DLS_TEST_URL=$ENV{ITKSNAP_DLS_TEST_URL}")
+endif()
+
 # Test: picking the active and paint over labels by clicking on a voxel (#208)
 ADD_EXECUTABLE(LabelPickingTest
     Testing/GUI/Model/LabelPickingTest.cxx)
@@ -2267,6 +2314,14 @@ TARGET_LINK_LIBRARIES(CursorHistoryTest ${SNAP_EXTERNAL_LIBS} itksnapui_model it
 TARGET_INCLUDE_DIRECTORIES(CursorHistoryTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME CursorHistory COMMAND CursorHistoryTest ${TESTDATA_DIR} ${TEMP})
+
+# Test: 4D replay is only allowed in the crosshairs and zoom/pan modes (#217)
+ADD_EXECUTABLE(ReplayModesTest
+    Testing/GUI/Model/ReplayModesTest.cxx)
+TARGET_LINK_LIBRARIES(ReplayModesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(ReplayModesTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME ReplayModes COMMAND ReplayModesTest ${TESTDATA_DIR} ${TEMP})
 
 # SSH tunnel test
 SET(SSH_TUNNEL_TEST_CXX

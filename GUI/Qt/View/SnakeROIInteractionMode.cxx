@@ -5,6 +5,8 @@
 SnakeROIInteractionMode::SnakeROIInteractionMode(QWidget *parent, QWidget *canvasWidget)
   : SliceWindowInteractionDelegateWidget(parent, canvasWidget)
 {
+  // Option+click moves the cursor rather than the region of interest
+  m_PassCursorClicks = true;
 }
 
 SnakeROIInteractionMode::~SnakeROIInteractionMode()

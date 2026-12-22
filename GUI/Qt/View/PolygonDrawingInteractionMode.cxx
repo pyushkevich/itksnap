@@ -5,6 +5,8 @@
 #include "GenericSliceModel.h"
 #include "IRISApplication.h"
 #include <QMenu>
+#include <QKeyEvent>
+#include <QGuiApplication>
 
 QAction *setupAction(PolygonDrawingInteractionMode *w, QMenu *menu,
                      QString icon, QString sshort, QString slong,
@@ -32,6 +34,9 @@ PolygonDrawingInteractionMode ::PolygonDrawingInteractionMode(QWidget *parent, Q
   : SliceWindowInteractionDelegateWidget(parent, canvasWidget)
 {
   m_Model = NULL;
+
+  // Option+click moves the cursor rather than adding a point
+  m_PassCursorClicks = true;
 }
 
 PolygonDrawingInteractionMode
@@ -58,11 +63,13 @@ void PolygonDrawingInteractionMode::onModelUpdate(const EventBucket &bucket)
 
 void PolygonDrawingInteractionMode::mousePressEvent(QMouseEvent *ev)
 {
-  // Ctrl+click picks a label instead of adding a point (#208)
+  // Ctrl+click picks a label instead of adding a point (#208). When the AI
+  // lasso works with objects and no polygon is being drawn, it picks the
+  // object under the mouse, and with it its label
   LabelPickKind pick = this->GetLabelPickKind(ev);
   if(pick != NO_LABEL_PICK)
     {
-    this->PickLabelAt(pick, m_XSlice);
+    this->PickObjectOrLabelAt(pick, m_XSlice, m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE);
     m_LabelPickInProgress = true;
     ev->accept();
     return;
@@ -77,6 +84,18 @@ void PolygonDrawingInteractionMode::mousePressEvent(QMouseEvent *ev)
       ev->accept();
       }
     }
+  this->UpdateHover(ev->modifiers());
+}
+
+void PolygonDrawingInteractionMode::UpdateHover(Qt::KeyboardModifiers mods)
+{
+  // The AI lasso highlights what a click would select. A plain click always
+  // starts a polygon (a lasso that starts on an object works on that object),
+  // and only Ctrl/Cmd+click selects, so the highlight is only shown while the
+  // pick modifier is held, and not while a polygon is being drawn
+  bool active = m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE &&
+                GetLabelPickKind(mods) == PICK_ACTIVE_LABEL;
+  this->UpdateDLSHover(active, to_int(m_ParentModel->MapSliceToImage(m_XSlice)), mods);
 }
 
 #include <vtkRenderWindow.h>
@@ -102,6 +121,7 @@ void PolygonDrawingInteractionMode::mouseMoveEvent(QMouseEvent *ev)
       ev->accept();
       this->updateClient();
       }
+    this->UpdateHover(ev->modifiers());
     }
 }
 
@@ -121,6 +141,7 @@ void PolygonDrawingInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
       ev->accept();
       }
     }
+  this->UpdateHover(ev->modifiers());
 }
 
 void PolygonDrawingInteractionMode
@@ -151,7 +172,9 @@ void PolygonDrawingInteractionMode::onAcceptPolygon()
   // Create a warning list
   std::vector<IRISWarning> warnings;
 
-  // Call accept polygon code
+  // Call accept polygon code. Shift adds the AI lasso to the selected object
+  // without asking
+  m_Model->SetAddModifier(QGuiApplication::keyboardModifiers().testFlag(Qt::ShiftModifier));
   m_Model->AcceptPolygon(warnings);
 
   // Display the warnings
@@ -204,15 +227,39 @@ void PolygonDrawingInteractionMode::onCancelDrawing()
   m_Model->Reset();
 }
 
+void PolygonDrawingInteractionMode::keyReleaseEvent(QKeyEvent *ev)
+{
+  // The highlight comes and goes with the pick modifier, while the mouse is
+  // in this view and no button is down
+  if(m_MouseInView && this->isHovering())
+    this->UpdateHover(ev->modifiers());
+  SliceWindowInteractionDelegateWidget::keyReleaseEvent(ev);
+}
+
+void PolygonDrawingInteractionMode::keyPressEvent(QKeyEvent *ev)
+{
+  if(m_MouseInView && this->isHovering())
+    this->UpdateHover(ev->modifiers());
+
+  // Esc deselects the AI lasso's object, when no polygon is being drawn (Esc
+  // cancels the polygon otherwise)
+  if (m_Model->GetState() == PolygonDrawingModel::INACTIVE_STATE && this->DeselectDLSObjectOnEscape(ev))
+    return;
+  SliceWindowInteractionDelegateWidget::keyPressEvent(ev);
+}
+
 void
 PolygonDrawingInteractionMode::enterEvent(QEnterEvent *)
 {
   this->setMouseMotionTracking(true);
+  m_MouseInView = true;
 }
 
 void PolygonDrawingInteractionMode::leaveEvent(QEvent *)
 {
   this->setMouseMotionTracking(false);
+  m_MouseInView = false;
+  this->UpdateDLSHover(false, Vector3i(0, 0, 0), Qt::NoModifier);
 }
 
 

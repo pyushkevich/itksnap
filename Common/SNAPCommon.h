@@ -176,6 +176,22 @@ struct DrawOverFilter
     : CoverageMode(cm), DrawOverLabel(label) {}
   DrawOverFilter(const DrawOverFilter &ref)
     : CoverageMode(ref.CoverageMode), DrawOverLabel(ref.DrawOverLabel) {}
+
+  /**
+    Whether painting may change a voxel that has the given label. With paint
+    over all, every voxel can be painted; with paint over one label, only the
+    voxels of that label; and with paint over visible labels, the voxels whose
+    label is visible, i.e., not hidden in all windows (the clear label is
+    hidden unless the user made it visible). This is the rule all the drawing
+    tools use, through PaintOverRule (ColorLabelTable.h), which knows which
+    labels are visible
+    */
+  bool CanPaintOver(LabelType label, bool visible) const
+  {
+    return CoverageMode == PAINT_OVER_ALL ||
+           (CoverageMode == PAINT_OVER_ONE && label == DrawOverLabel) ||
+           (CoverageMode == PAINT_OVER_VISIBLE && visible);
+  }
 };
 
 #define MAX_COLOR_LABELS 0xffff

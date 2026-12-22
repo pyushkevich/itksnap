@@ -64,6 +64,10 @@ PreferencesDialog::PreferencesDialog(QWidget *parent)
   append_appearance_item(
     itemSliceViews, SNAPAppearanceSettings::ROI_BOX_ACTIVE, tr("ROI Edges (selected)"));
   append_appearance_item(itemSliceViews, SNAPAppearanceSettings::PAINTBRUSH_OUTLINE, tr("Paintbrush"));
+  append_appearance_item(
+    itemSliceViews, SNAPAppearanceSettings::DLS_OBJECT_HOVER, tr("AI brush object (under the mouse)"));
+  append_appearance_item(
+    itemSliceViews, SNAPAppearanceSettings::DLS_OBJECT_SELECTED, tr("AI brush object (selected)"));
   append_appearance_item(itemSliceViews, SNAPAppearanceSettings::GRID_LINES, tr("Deformation Grid"));
 
   QStandardItem *item3DView = append_category_item(model->invisibleRootItem(), tr("3D View"));

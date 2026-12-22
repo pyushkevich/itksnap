@@ -78,7 +78,7 @@ CrosshairsInteractionMode
   else if(ev->button() == Qt::LeftButton && ev->modifiers() == Qt::ControlModifier)
     return Qt::RightButton;
   else if(ev->button() == Qt::LeftButton && ev->modifiers() == Qt::AltModifier)
-    return Qt::MiddleButton;
+    return m_AltClickMovesCursor ? m_BtnCursor : Qt::MiddleButton;
   else if(ev->button() == Qt::LeftButton)
     return Qt::LeftButton;
   else return Qt::NoButton;
@@ -210,8 +210,9 @@ void CrosshairsInteractionMode::mouseReleaseEvent(QMouseEvent *ev)
     return;
     }
 
-  // Get the button after emulation
-  Qt::MouseButton btn = this->GetButtonForEvent(ev);
+  // The button after emulation, as it was when the button was pressed, so
+  // that letting go of a modifier key first doesn't end a different action
+  Qt::MouseButton btn = m_LastPressEmulatedButton;
 
   if(isDragging())
     {

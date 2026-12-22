@@ -199,6 +199,11 @@ public:
   bool GetVA(const char *rel_url, std::va_list args);
 
   /**
+   * DELETE command, like Get. Returns true if HTTP code of 200 is received
+   */
+  bool Delete(const char *rel_url, ...);
+
+  /**
    * Basic POST command - give a relative URL and fields to send. Both the
    * rel_url and the post_string can have printf-like expressions, which are
    * evaluated in sequential order
