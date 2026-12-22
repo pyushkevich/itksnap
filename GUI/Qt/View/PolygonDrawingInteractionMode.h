@@ -24,6 +24,11 @@ public:
   virtual void mousePressEvent(QMouseEvent *ev) override;
   virtual void mouseMoveEvent(QMouseEvent *ev) override;
   virtual void mouseReleaseEvent(QMouseEvent *ev) override;
+
+  // The AI lasso's highlight comes and goes with the pick modifier
+  // (Ctrl/Cmd), and Esc deselects its object when no polygon is being drawn
+  virtual void keyPressEvent(QKeyEvent *ev) override;
+  virtual void keyReleaseEvent(QKeyEvent *ev) override;
   virtual void enterEvent(QEnterEvent *) override;
   virtual void leaveEvent(QEvent *) override;
 
@@ -52,6 +57,12 @@ protected:
 
   PolygonDrawingModel *m_Model;
 
+  // Highlight what a Ctrl/Cmd+click of the AI lasso would select, under the
+  // mouse, while the modifier is held
+  void UpdateHover(Qt::KeyboardModifiers mods);
+
+  // Whether the mouse is in this view
+  bool m_MouseInView = false;
 };
 
 #endif // POLYGONDRAWINGINTERACTIONMODE_H

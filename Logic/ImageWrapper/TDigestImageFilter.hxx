@@ -289,10 +289,10 @@ TDigestImageFilter<TInputImage>
     std::seed_seq seed2{r(), r(), r(), r(), r(), r(), r(), r()};
     std::ranlux48_base rand_src(seed2);
 
-    // Keep track of the min/max of the skipped pixels, they need to be added to the digest
-    unsigned long dummy_nan_count;
+    // Track the region's true min/max (use lowest(), not min(), for negative floats)
+    unsigned long dummy_nan_count = 0;
     ComponentType skip_min = std::numeric_limits<ComponentType>::max();
-    ComponentType skip_max = std::numeric_limits<ComponentType>::min();
+    ComponentType skip_max = std::numeric_limits<ComponentType>::lowest();
 
     // If not sampling, the procedure is basic
     while(!it.IsAtEnd())
@@ -314,11 +314,15 @@ TDigestImageFilter<TInputImage>
         }
       }
 
-    // Incorporate the min/max into the digest.
-    if(skip_max > thread_digest.get_max_value())
-      thread_digest.update(skip_max);
-    if(skip_min > thread_digest.get_min_value())
-      thread_digest.update(skip_min);
+    // Add the region's true extremes to the digest. Skip if no finite values were seen,
+    // and check is_empty() since get_min/max_value() throw on an empty digest.
+    if(skip_min <= skip_max)
+      {
+      if(thread_digest.is_empty() || skip_max > thread_digest.get_max_value())
+        thread_digest.update(skip_max);
+      if(thread_digest.is_empty() || skip_min < thread_digest.get_min_value())
+        thread_digest.update(skip_min);
+      }
     }
 
   // Get rid of the buffer

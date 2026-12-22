@@ -552,13 +552,6 @@ public:
    */
   void ExportSegmentationMesh(const MeshExportSettings &sets, itk::Command *cmd);
 
-  /** 
-   * This method is used to selectively override labels in a target 
-   * segmentation image with the current drawing color.  It uses the 
-   * current coverage mode to determine whether to override the pixel 
-   * or to keep it */
-  LabelType DrawOverLabel(LabelType iTarget);
-
   /**
    * Really simple replacement of one label with another. Returns the 
    * number of voxels changed.

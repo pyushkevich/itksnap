@@ -9,6 +9,7 @@
 #include "itkCommand.h"
 #include <mutex>
 #include "AbstractProgressDelegate.h"
+#include "AbstractDLSBackend.h"
 
 class GlobalUIModel;
 class ImageWrapperBase;
@@ -95,6 +96,10 @@ struct RemoteModelMetadata
   int order = 0;
   bool supports_point = false, supports_box = false, supports_lasso = false, supports_scribble = false;
 
+  // Whether the server can put the model's state back (restore_state), which
+  // the AI brush's objects need for undo and redo
+  bool supports_restore = false;
+
   // Check if the given number of channels is supported by the model
   bool supports_channels(unsigned int k) const
   {
@@ -105,7 +110,8 @@ struct RemoteModelMetadata
   {
     return dimensions == o.dimensions && channels == o.channels && order == o.order &&
            supports_point == o.supports_point && supports_box == o.supports_box &&
-           supports_lasso == o.supports_lasso && supports_scribble == o.supports_scribble;
+           supports_lasso == o.supports_lasso && supports_scribble == o.supports_scribble &&
+           supports_restore == o.supports_restore;
   }
 };
 
@@ -218,7 +224,7 @@ using DeepLearningSegmentationProgressDelegate = AbstractProgressDelegate;
 
 
 
-class DeepLearningSegmentationModel : public AbstractModel
+class DeepLearningSegmentationModel : public AbstractModel, public AbstractDLSBackend
 {
 public:
   static const char *MINIMUM_SERVER_VERSION;
@@ -335,32 +341,37 @@ public:
    */
   std::map<std::string, dls_model::RemoteModelMetadata> GetRemotePipelines();
 
+  /**
+   * The description of one model on the server, or nullptr if there is no
+   * such model or we are not connected. Like GetRemotePipelines(), this does
+   * not access the network, and it doesn't copy the list either, so it is
+   * cheap enough to call on every mouse event.
+   */
+  const dls_model::RemoteModelMetadata *FindRemoteModelMetadata(const std::string &id);
+
   /** Get the ids of the available models, in the order listed by the server */
   std::vector<std::string> GetRemotePipelineIdsInServerOrder();
 
-  /** Select the segmentation layer for AI operations, specifying which model to use */
-  void SetSourceImage(const std::string &model_id, ImageWrapperBase *layer, unsigned int axis);
-
-  /** Reset interactions on the current layer */
-  void ResetInteractions();
-
-  /** Perform a point interaction */
-  bool PerformPointInteraction(std::string model_id, ImageWrapperBase *layer, int axis, Vector3i pos, bool reverse);
-
-  /** Perform a scribble interaction */
-  bool PerformScribbleInteraction(std::string model_id, ImageWrapperBase *layer, int axis, LabelImageWrapper *seg, bool reverse)
-  {
-    return this->PerformScribbleOrLassoInteraction("process_scribble_interaction", model_id, layer, axis, seg, reverse);
-  }
-
-  /** Perform a lasso interaction */
-  bool PerformLassoInteraction(std::string model_id, ImageWrapperBase *layer, int axis, LabelImageWrapper *seg, bool reverse)
-  {
-    return this->PerformScribbleOrLassoInteraction("process_lasso_interaction", model_id, layer, axis, seg, reverse);
-  }
-
   /** Reset all statuses and proxy URL to inital state */
   void ResetConnection();
+
+  /** AbstractDLSBackend: a session with the model and the image to segment.
+      The image (or for a 2D model, its slice in the view) is only sent when
+      it is not the one the server already has */
+  void Prepare(const std::string &model_id, ImageWrapperBase *layer, int view) override;
+
+  /** AbstractDLSBackend: changes with a new session or image, and with each
+      of the calls below */
+  unsigned long GetStateGeneration() const override { return m_ServerStateGeneration; }
+
+  /** AbstractDLSBackend: run a prompt and return the server's mask */
+  DLSMask Interact(const Prompt &prompt) override;
+
+  /** AbstractDLSBackend: start a new, empty object */
+  void Reset() override;
+
+  /** AbstractDLSBackend: put the server back to a state (the v3 restore route) */
+  void RestoreState(const DLSMask &mask, const std::vector<Prompt> &prompts) override;
 
   /** Set a delegate for reporting progress */
   irisGetSetMacro(ProgressDelegate, AbstractProgressDelegate *)
@@ -435,28 +446,32 @@ protected:
   // The current view of the image that is available to the DLS server
   size_t m_RemoteImageViewHash = 0;
 
-  using LabelSelection = int;
-  LabelSelection m_LabelState = -1;
-
-  // Set while a point/scribble/lasso interaction is running on the GUI thread.
-  // The progress display processes events while waiting for the server, so a
-  // new interaction can be requested before the previous one returns.
-  bool m_InteractionInProgress = false;
+  // The slice view of the session's image, which a 2D model's clicks and
+  // results are in (see Prepare)
+  int m_SessionView = 0;
 
   bool GetServerValueAndRange(int &value, ServerDomain *domain);
   void SetServerValue(int value);
   bool GetServerIsConfiguredValue(bool &value);
   bool GetServerDisplayURLValue(std::string &value);
 
-  bool ResetInteractionsIfNeeded();
-  bool UpdateSegmentation(const std::string &model_id, int axis, const char *json, const char *commit_name);
+  // Changes whenever the server's state for the AI brush's current object
+  // changes or may have been lost: a new session, a new image, or a prompt,
+  // reset or restore (see AbstractDLSBackend::GetStateGeneration)
+  unsigned long m_ServerStateGeneration = 1;
 
-  bool PerformScribbleOrLassoInteraction(const char        *target_url,
-                                         std::string        model_id,
-                                         ImageWrapperBase  *layer,
-                                         int                axis,
-                                         LabelImageWrapper *seg,
-                                         bool               reverse);
+  // Check the reply to a request (rc is what the request returned), and throw
+  // an exception with the server's message, after what, if it is an error. If
+  // the server ended our session, forget it (the next request starts a new
+  // one) and throw SessionLostException
+  void CheckReply(RESTClientType &cli, bool rc, const char *what);
+
+  // Forget the session with the server, so that the next Prepare starts a
+  // new one and sends the image again
+  void ForgetSession();
+
+  // The image region of the active segmentation, whose grid the masks are on
+  itk::ImageRegion<3> GetSegmentationRegion();
 
   // Get the server metadata for a model with a given ID or throw exception if model
   // is not in the metadata list

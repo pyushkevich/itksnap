@@ -8,6 +8,9 @@ AnnotationInteractionMode::AnnotationInteractionMode(QWidget *parent, QWidget *c
   : SliceWindowInteractionDelegateWidget(parent, canvasWidget)
 {
   m_Model = NULL;
+
+  // Option+click moves the cursor rather than drawing an annotation
+  m_PassCursorClicks = true;
 }
 
 AnnotationInteractionMode::~AnnotationInteractionMode()

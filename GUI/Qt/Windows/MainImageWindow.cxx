@@ -27,6 +27,8 @@
 #include "ProgressReportWidget.h"
 #include "ProgressReportDialog.h"
 #include "QtProgressDelegate.h"
+#include "DLSObjectChoicePopup.h"
+#include "DLSSimpleInteractionModel.h"
 #include "QtSSHAuthDelegate.h"
 #include "ui_MainImageWindow.h"
 
@@ -479,6 +481,11 @@ MainImageWindow::MainImageWindow(QWidget *parent) :
 
 MainImageWindow::~MainImageWindow()
 {
+  if (m_DLSObjectChoiceDelegate)
+  {
+    m_Model->GetDLSObjectInteractionModel()->SetChoiceDelegate(nullptr);
+    delete m_DLSObjectChoiceDelegate;
+  }
   delete m_ProgressReporterDelegate;
   delete ui;
 }
@@ -527,6 +534,11 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
 
   // Attach the progress reporter delegate to the model
   m_Model->SetProgressReporterDelegate(m_ProgressReporterDelegate);
+
+  // The AI brush and lasso ask whether to add to the selected object or start
+  // a new one with a popup
+  m_DLSObjectChoiceDelegate = new QtDLSObjectChoiceDelegate(this);
+  m_Model->GetDLSObjectInteractionModel()->SetChoiceDelegate(m_DLSObjectChoiceDelegate);
 
   // Attach a progress delegate to IRISApplication so remote image downloads
   // (scp://, sftp:// URLs) show in the same overlay widget as DLS tasks.
@@ -1868,7 +1880,10 @@ void MainImageWindow::onAnimationTimeout()
 
 void MainImageWindow::on4DReplayTimeout()
 {
-  if(m_Model && m_Model->GetDriver()->GetNumberOfTimePoints() > 1)
+  // Replay may have been turned off since this tick was queued, e.g., by
+  // going into a mode that doesn't allow it, while the timer is only stopped
+  // when the event reaches the window
+  if(m_Model && m_Model->GetGlobalState()->Get4DReplay() && m_Model->GetDriver()->GetNumberOfTimePoints() > 1)
     {
     // Skip this frame if a background mesh computation is running. Advancing
     // the time point calls SetTimePointIndex which mutates the ITK pipeline,
@@ -2809,6 +2824,31 @@ void MainImageWindow::onIPCDrop()
   std::string fn = m_Model->GetSynchronizationModel()->GetPendingDropFilename();
   if (fn.empty())
     return;
+
+  // Opening an image changes the images under whatever is going on, so we
+  // wait while a modal dialog is open (e.g., the AI brush asking whether to
+  // add to an object) or the AI brush is waiting for the server, which
+  // processes events. We try again in a bit, with only one retry pending at
+  // a time. If the image is opened before the retry (another drop came in),
+  // the retry does nothing
+  if (QApplication::activeModalWidget() ||
+      m_Model->GetDLSObjectInteractionModel()->IsInteractionInProgress() ||
+      m_Model->GetDLSSimpleInteractionModel()->IsInteractionInProgress())
+  {
+    if (!m_IPCDropDeferred)
+    {
+      m_IPCDropDeferred = true;
+      QTimer::singleShot(500, this, [this]() {
+        if (m_IPCDropDeferred)
+        {
+          m_IPCDropDeferred = false;
+          onIPCDrop();
+        }
+      });
+    }
+    return;
+  }
+  m_IPCDropDeferred = false;
 
   // Bring this window to the front before showing the drop dialog
   raise();

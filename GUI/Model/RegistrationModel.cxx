@@ -762,6 +762,12 @@ void RegistrationModel::SetIterationCommand(itk::Command *command)
 #include "GreedyAPI.h"
 void RegistrationModel::RunAutoRegistration()
 {
+  // The images registered are those at the current time point, and events
+  // are processed after each iteration, so 4D replay would change the time
+  // point while greedy is reading the images. It is turned off, whatever the
+  // mode (registration can be run from the dialog in crosshairs mode)
+  m_Parent->GetGlobalState()->Set4DReplay(false);
+
   // Obtain the fixed and moving images.
   ImageWrapperBase *fixed = this->GetParent()->GetDriver()->GetCurrentImageData()->GetMain();
   ImageWrapperBase *moving = this->GetMovingLayerWrapper();

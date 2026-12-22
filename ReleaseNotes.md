@@ -30,6 +30,12 @@
   - Ctrl+Shift+click (⇧⌘-click on the Mac) makes it the "paint over" label. On background, it goes back to the paint over mode used last (all labels, all visible labels or the clear label), and clicking again goes through the three
   - A label is never left painted over itself: if a pick would do that, the other label is changed instead (e.g., painting over the active label makes the clear label active, so the label gets erased)
   - A short message at the bottom of the window says what was picked. Picking does not move the cursor, paint or add polygon points. In the crosshair mode, Ctrl+drag (⌘-drag) still zooms
+- The AI brush and the AI lasso work on one object at a time, so segmenting a second lesion no longer changes the first one (#217):
+  - The object the AI is working on is outlined. Clicking another object of the active label selects it, to keep working on it, and ⌘/Ctrl-click selects an object of any label and makes its label active. Esc deselects
+  - A click, scribble or lasso that doesn't touch the selected object asks whether to add it to the selected object or start a new object. Shift-click (or holding Shift when accepting the polygon) adds without asking
+  - A scribble or lasso that starts on another object of the active label works on that object
+  - Undo and redo bring back the objects and the selected object, and the AI continues from there
+  - Models that work on 2D slices work as before
 - Synchronized ITK-SNAP sessions: opening an image no longer moves the other sessions, and an image opened in a new session starts at their cursor position (#157). This can be turned off in Preferences
 - `--color-scheme dark|light` command line option, to run ITK-SNAP in dark or light mode regardless of the system setting
 
@@ -47,6 +53,7 @@
 - In Image Free Rotation, "Label under cursor" showed the label of the unrotated voxel, not of the one drawn under the cursor (#176)
 - After opening an image from the command line or the Recent panel, the arrow keys did nothing until the mouse was moved, even with the mouse over a slice view. That slice view now gets the keyboard focus (#324)
 - A workspace saved while a segmentation with a different grid than the main image was active did not restore the settings of the main image (label descriptions, label and bounding box settings) when opened
+- The AI lasso was applied as a plain polygon, without the AI, since 4.6.0
 
 ## Version 4.6.0
 

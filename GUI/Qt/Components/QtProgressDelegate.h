@@ -2,6 +2,8 @@
 
 #include <QObject>
 #include <QCoreApplication>
+#include <QApplication>
+#include <QCursor>
 #include "AbstractProgressDelegate.h"
 #include "ProgressReportWidget.h"
 
@@ -46,6 +48,17 @@ public:
   void CompleteTask(const std::string &task_id) override
   {
     m_Widget->finishTask(QString::fromStdString(task_id));
+  }
+
+  // Busy: a wait cursor (Qt keeps a stack of override cursors, so these nest)
+  void BeginBusy() override
+  {
+    QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
+  }
+
+  void EndBusy() override
+  {
+    QApplication::restoreOverrideCursor();
   }
 
 private:

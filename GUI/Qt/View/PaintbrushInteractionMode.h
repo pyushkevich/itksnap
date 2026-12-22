@@ -28,6 +28,10 @@ public:
 
   virtual void keyPressEvent(QKeyEvent *ev) override;
 
+  // The AI brush highlights objects of all labels while the pick modifier
+  // (Ctrl/Cmd) is held, so the highlight is updated when a key goes up
+  virtual void keyReleaseEvent(QKeyEvent *ev) override;
+
 public slots:
 
   virtual void onModelUpdate(const EventBucket &bucket) override;
