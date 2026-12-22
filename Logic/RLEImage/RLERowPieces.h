@@ -24,11 +24,13 @@
 namespace RLERowPieces
 {
 
+/** A piece of a row, from x0 up to (but not including) x1 */
 struct Piece
 {
   itk::IndexValueType x0, x1;
 };
 
+/** The pieces of a row, sorted along x */
 typedef std::vector<Piece> Pieces;
 
 /**
@@ -123,6 +125,8 @@ public:
     this->Next();
   }
 
+  /** Whether there are no more pieces, the current piece, and on to the
+      next one */
   bool IsAtEnd() const { return m_AtEnd; }
   const Piece &Get() const { return m_Piece; }
   PieceIterator &operator++() { this->Next(); return *this; }
@@ -145,6 +149,8 @@ private:
     m_Piece.x1 = m_X;
   }
 
+  // The row and the test, the next run to look at and the x where it
+  // starts, and the current piece
   const RLLine &m_Line;
   F m_Test;
   itk::IndexValueType m_X;
@@ -195,6 +201,7 @@ public:
   RunCursor(const TLine *line, itk::IndexValueType x0, itk::IndexValueType x1)
     : m_Line(line), m_X0(x0), m_X1(x1), m_RunStart(x0), m_X(x0) {}
 
+  /** Move forward to x (the cursor can't go back) */
   void Seek(itk::IndexValueType x)
   {
     m_X = x;
@@ -203,6 +210,7 @@ public:
         m_RunStart += (*m_Line)[m_Run++].first;
   }
 
+  /** The value at the x we are at, which is 0 outside of the row */
   ValueType Value() const
   {
     if(!m_Line || m_X < m_X0 || m_X >= m_X1 || m_Run >= m_Line->size())
@@ -210,6 +218,8 @@ public:
     return (*m_Line)[m_Run].second;
   }
 
+  /** Where the value we are at ends, i.e., the x of the next value. Past
+      the end of the row, this is the largest x there is */
   itk::IndexValueType RunEnd() const
   {
     if(!m_Line || m_X >= m_X1 || m_Run >= m_Line->size())
@@ -220,6 +230,8 @@ public:
   }
 
 private:
+  // The row and its range, the run we are in and where it starts, and the
+  // x we are at
   const TLine *m_Line;
   itk::IndexValueType m_X0, m_X1, m_RunStart, m_X;
   size_t m_Run = 0;
@@ -237,6 +249,7 @@ public:
   typedef typename TLine::value_type::first_type CounterType;
   typedef typename TLine::value_type::second_type ValueType;
 
+  /** Append a run of a value. A run with no length is left out */
   void Append(ValueType value, itk::IndexValueType length)
   {
     if(length <= 0)
@@ -261,9 +274,11 @@ public:
       }
   }
 
+  /** The row built so far */
   TLine &GetLine() { return m_Line; }
 
 private:
+  // The row being built
   TLine m_Line;
 };
 

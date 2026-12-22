@@ -26,6 +26,8 @@ protected:
   DLSSimpleInteractionModel() {}
   virtual ~DLSSimpleInteractionModel() {}
 
+  /** Send the prompt to the server and paint the result. The server is
+      told to start over first, if the active label has changed */
   Outcome DoInteract(const Interaction &it) override;
 
   /**

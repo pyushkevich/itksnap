@@ -519,6 +519,8 @@ protected:
 
          // Model for DSS
   SmartPtr<DeepLearningSegmentationModel> m_DeepLearningSegmentationModel;
+
+  // Models for the AI brush and lasso, with and without objects
   SmartPtr<DLSObjectInteractionModel> m_DLSObjectInteractionModel;
   SmartPtr<DLSSimpleInteractionModel> m_DLSSimpleInteractionModel;
 

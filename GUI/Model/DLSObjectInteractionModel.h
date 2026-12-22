@@ -74,6 +74,8 @@ class DLSObjectInteractionModel;
   */
 struct DLSObject
 {
+  // Object ids are those of the object id image, and prompts are those sent
+  // to the server
   typedef LabelImageWrapper::ObjectIdType ObjectIdType;
   typedef AbstractDLSBackend::Prompt Prompt;
 
@@ -180,13 +182,17 @@ struct DLSObject
   to extend the selected object or start a new one, so we ask. This delegate
   does the asking, so that the model doesn't need to know about the GUI. In Qt
   it is a small popup next to where the prompt was made, i.e., next to the
-  interaction's point in the slice view given by its axis.
+  interaction's point in its slice view.
   */
 class DLSObjectChoiceDelegate
 {
 public:
+  /** Add to the selected object, start a new one, or drop the interaction */
   enum Choice { ADD, NEW, CANCEL };
   virtual ~DLSObjectChoiceDelegate() {}
+
+  /** Ask the user. The model waits for the answer, and the interaction tells
+      where it was made, so that the question can be shown next to it */
   virtual Choice AskAddOrNew(DLSObjectInteractionModel *model,
                              const DLSInteractionModel::Interaction &it) = 0;
 };
@@ -239,6 +245,7 @@ class DLSObjectInteractionModel : public DLSInteractionModel
 public:
   irisITKObjectMacro(DLSObjectInteractionModel, DLSInteractionModel)
 
+  // The ids of the objects (see LabelImageWrapper::GetObjectIdImage)
   typedef LabelImageWrapper::ObjectIdType ObjectIdType;
 
   /** Fired when the selected object, or its voxels, change */
@@ -249,11 +256,14 @@ public:
   itkEventMacro(HoverChangeEvent, IRISEvent)
   FIRES(HoverChangeEvent)
 
+  /** The model also listens to the changes that can make the objects or the
+      selection out of date (see OnUpdate) */
   void SetParentModel(GlobalUIModel *parent) override;
 
   /** The delegate that asks the user whether to add or start a new object */
   irisGetSetMacro(ChoiceDelegate, DLSObjectChoiceDelegate *)
 
+  /** This is the model that works with objects */
   bool UsesObjects() const override { return true; }
 
   /**
@@ -298,6 +308,7 @@ public:
   /** A part of the segmentation that a click would select */
   struct Region
   {
+    // Its voxels, and the label they all have
     DLSMask mask;
     LabelType label = 0;
 
@@ -348,6 +359,7 @@ public:
     */
   struct SelectionState
   {
+    // The object, the number of its steps in effect, and its undo handle
     ObjectIdType id = 0;
     unsigned int k = 0;
     std::shared_ptr<int> handle;
@@ -371,6 +383,9 @@ protected:
   DLSObjectInteractionModel();
   virtual ~DLSObjectInteractionModel() {}
 
+  /** Decide which object the interaction is for (see Decide), and run its
+      prompt on that object. Edits made to the object with other tools since
+      its last step are added to its history first */
   Outcome DoInteract(const Interaction &it) override;
 
   /**
@@ -466,6 +481,7 @@ protected:
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);
 
+  // Asks the add or new question. If there is none, we just add
   DLSObjectChoiceDelegate *m_ChoiceDelegate = nullptr;
 
   // All the objects, by id, and the one that is selected. Ids are never
@@ -505,6 +521,7 @@ protected:
   unsigned long m_CacheGeneration = 0;
   void CheckCaches();
 
+  // Why the last interaction did what it did (see GetLastReason)
   std::string m_LastReason;
 
   // Where the mouse is (see SetHover)

@@ -88,6 +88,7 @@ public:
   BusyGuard &operator=(const BusyGuard &) = delete;
 
 private:
+  // The delegate that is told, which may be null
   AbstractProgressDelegate *m_Delegate;
 };
 

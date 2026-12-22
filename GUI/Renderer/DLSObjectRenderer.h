@@ -31,10 +31,13 @@ class DLSObjectRenderer : public SliceRendererDelegate
 public:
   irisITKObjectMacro(DLSObjectRenderer, SliceRendererDelegate)
 
+  /** Draw the selected object, the hover and the drawing in progress over
+      the tile of a layer */
   void RenderOverTiledLayer(AbstractRenderContext *context,
                             ImageWrapperBase         *base_layer,
                             const SubViewport        &vp) override;
 
+  /** The slice view we draw in */
   irisGetSetMacro(Model, GenericSliceModel *)
 
   // A mask cut by the slice shown, in slice coordinates
@@ -77,6 +80,8 @@ protected:
   // Draw the drawing the server is working on, in the active label's color
   void DrawDrawingCut(AbstractRenderContext *context, bool foreground);
 
+  // The slice view, and the cuts of the three things we draw, which are
+  // kept from one draw to the next (see UpdateCut)
   GenericSliceModel *m_Model = nullptr;
   SliceCut m_SelectedCut, m_HoverCut, m_DrawingCut;
 };

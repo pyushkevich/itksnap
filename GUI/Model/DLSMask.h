@@ -50,6 +50,8 @@
 class DLSMask
 {
 public:
+  // A region of the segmentation, a mask as a full image (only the tests
+  // use these), and the run-length image the voxels are stored in
   typedef itk::ImageRegion<3> RegionType;
   typedef itk::Image<unsigned char, 3> MaskImage;
   typedef RLEImage<unsigned char> RLEMaskImage;
@@ -58,6 +60,8 @@ public:
       voxels along x */
   typedef std::function<void(const itk::Index<3> &start, size_t length)> RunCallback;
 
+  /** An empty mask. Voxels can only be added to a mask that was given its
+      image region */
   DLSMask() {}
   explicit DLSMask(const RegionType &image_region) : m_ImageRegion(image_region) {}
 
@@ -84,6 +88,8 @@ public:
   template <class TPixel>
   static DLSMask FromRLE(const RLEImage<TPixel> *image);
 
+  /** Whether there are no voxels, how many there are, and whether a voxel
+      is one of them */
   bool IsEmpty() const { return m_Count == 0; }
   size_t GetCount() const { return m_Count; }
   bool Contains(const itk::Index<3> &index) const;
@@ -128,6 +134,8 @@ public:
       image; for the tests */
   SmartPtr<MaskImage> ToImage(const itk::ImageBase<3> *reference) const;
 
+  /** Masks are equal if they have the same voxels (the image regions are
+      not compared) */
   bool operator==(const DLSMask &other) const;
   bool operator!=(const DLSMask &other) const { return !(*this == other); }
 
@@ -142,6 +150,7 @@ private:
   // Make the run-length image from the runs added so far
   void Finish() const;
 
+  // The image region, the bounding box, and the number of voxels
   RegionType m_ImageRegion, m_BoundingBox;
   size_t m_Count = 0;
 

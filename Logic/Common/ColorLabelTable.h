@@ -151,6 +151,7 @@ public:
   // The table may be null, in which case only the clear label is hidden
   PaintOverRule(const DrawOverFilter &filter, const ColorLabelTable *table);
 
+  // Whether painting may change a voxel that has this label
   bool CanPaintOver(LabelType label) const
   {
     bool visible = m_Hidden.empty() ? label != 0 : !m_Hidden[label];
@@ -158,6 +159,7 @@ public:
   }
 
 private:
+  // The paint over setting the rule was made from
   DrawOverFilter m_Filter;
 
   // Whether each label is hidden, only for painting over visible labels

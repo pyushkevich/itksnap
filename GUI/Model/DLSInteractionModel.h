@@ -29,8 +29,12 @@ class DLSInteractionModel : public AbstractModel
 public:
   irisITKAbstractObjectMacro(DLSInteractionModel, AbstractModel)
 
+  /** The parent model, through which we get to the segmentation, the active
+      label and the paint over rule */
   virtual void SetParentModel(GlobalUIModel *parent) { m_Parent = parent; }
 
+  /** The server that the prompts are sent to. This is the deep learning
+      segmentation model, or a fake server in the tests */
   irisGetSetMacro(Backend, AbstractDLSBackend *)
 
   /**
@@ -56,6 +60,9 @@ public:
     bool add = false;
   };
 
+  /** What an interaction did: nothing, selected an object without running
+      the model, applied a result to the segmentation, or was cancelled by
+      the user */
   enum Outcome { NOTHING, SELECTED, APPLIED, CANCELLED };
 
   /**
@@ -113,6 +120,8 @@ protected:
   DLSInteractionModel() {}
   virtual ~DLSInteractionModel() {}
 
+  /** What each kind of model does with an interaction. This is called by
+      Interact(), which makes sure only one interaction runs at a time */
   virtual Outcome DoInteract(const Interaction &it) = 0;
 
   /**
@@ -125,6 +134,7 @@ protected:
   /** The name of the undo point of an interaction, by the kind of its prompt */
   static const char *UndoName(AbstractDLSBackend::Prompt::Type type);
 
+  // The parent model and the server (see SetParentModel and SetBackend)
   GlobalUIModel *m_Parent = nullptr;
   AbstractDLSBackend *m_Backend = nullptr;
 

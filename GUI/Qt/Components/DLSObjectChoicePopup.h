@@ -28,6 +28,8 @@ public:
   DLSObjectChoicePopup(QWidget *parent, bool lasso);
   ~DLSObjectChoicePopup();
 
+  /** What the user chose. It is cancel until one of the buttons is pressed,
+      so closing the popup with Esc cancels */
   DLSObjectChoiceDelegate::Choice GetChoice() const { return m_Choice; }
 
   /**
@@ -38,14 +40,17 @@ public:
   void PlaceNear(const QPoint &where, const std::vector<QRect> &avoid, const QRect &bounds);
 
 private slots:
+  // Show or hide the explanation of the two choices (the "?" button)
   void ShowDetails(bool show);
 
 private:
   // Make the popup exactly as tall as its contents at its width
   void FitHeight();
 
+  // The user's choice (see GetChoice)
   DLSObjectChoiceDelegate::Choice m_Choice = DLSObjectChoiceDelegate::CANCEL;
 
+  // The widgets of the popup
   Ui::DLSObjectChoicePopup *ui;
 
   // Whether the explanation was last shown (by the "?" button)
@@ -65,14 +70,17 @@ private:
 class QtDLSObjectChoiceDelegate : public DLSObjectChoiceDelegate
 {
 public:
+  // The main window has the slice views, and the popup is kept inside it
   QtDLSObjectChoiceDelegate(MainImageWindow *window)
     : m_Window(window)
   {}
 
+  /** Show the popup and wait for the user to choose */
   Choice AskAddOrNew(DLSObjectInteractionModel                 *model,
                      const DLSInteractionModel::Interaction &it) override;
 
 private:
+  // The main window (see the constructor)
   MainImageWindow *m_Window;
 };
 
