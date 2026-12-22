@@ -86,18 +86,29 @@ UndoDelta<typename TImage::PixelType> *SetRegion(TImage *image, const RegionType
 class RecordingPayload : public UndoCommitPayload
 {
 public:
-  RecordingPayload(LabelImageWrapper *seg, itk::Index<3> voxel, std::vector<std::string> *log)
-    : m_Seg(seg), m_Voxel(voxel), m_Log(log) {}
+  irisITKObjectMacro(RecordingPayload, UndoCommitPayload)
+
+  static Pointer Make(LabelImageWrapper *seg, itk::Index<3> voxel, std::vector<std::string> *log)
+  {
+    Pointer p = New();
+    p->m_Seg = seg;
+    p->m_Voxel = voxel;
+    p->m_Log = log;
+    return p;
+  }
 
   void OnUndo() override
     { m_Log->push_back("undo:" + std::to_string(m_Seg->GetImage()->GetPixel(m_Voxel))); }
   void OnRedo() override
     { m_Log->push_back("redo:" + std::to_string(m_Seg->GetImage()->GetPixel(m_Voxel))); }
 
-private:
-  LabelImageWrapper *m_Seg;
+protected:
+  RecordingPayload() {}
+  virtual ~RecordingPayload() {}
+
+  LabelImageWrapper *m_Seg = nullptr;
   itk::Index<3> m_Voxel;
-  std::vector<std::string> *m_Log;
+  std::vector<std::string> *m_Log = nullptr;
 };
 
 static bool LastCommitHasPayload(LabelImageWrapper *seg)
@@ -151,7 +162,7 @@ int main(int argc, char *argv[])
     std::cout << "Payloads:" << std::endl;
     std::vector<std::string> log;
     seg->StoreUndoPoint("Paint with a payload", SetRegion(labels, block, (LabelType) 9),
-                        std::make_shared<RecordingPayload>(seg, voxel, &log));
+                        RecordingPayload::Make(seg, voxel, &log));
     Check(LastCommitHasPayload(seg), "the commit has the payload");
     seg->Undo();
     seg->Redo();
@@ -161,7 +172,7 @@ int main(int argc, char *argv[])
     // ── 3. A commit with only a payload ────────────────────────────────────
     log.clear();
     size_t n_commits = seg->GetUndoManager()->GetNumberOfCommits();
-    bool stored = seg->StoreUndoPoint("Payload only", nullptr, std::make_shared<RecordingPayload>(seg, voxel, &log));
+    bool stored = seg->StoreUndoPoint("Payload only", nullptr, RecordingPayload::Make(seg, voxel, &log));
     Check(stored && seg->GetUndoManager()->GetNumberOfCommits() == n_commits + 1,
           "a commit with a payload and no voxel changes is kept");
     seg->Undo();

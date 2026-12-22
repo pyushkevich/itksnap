@@ -3,7 +3,6 @@
 
 #include "ImageWrapperTraits.h"
 #include "ScalarImageWrapper.h"
-#include <memory>
 
 template <typename TPixel> class UndoDataManager;
 template <typename TPixel> class UndoDataManagerCommit;
@@ -61,8 +60,7 @@ public:
    * point is created. An undo point with a payload is created even then; the
    * payload is called after the deltas are undone and redone.
    */
-  bool StoreUndoPoint(const char *text, UndoManagerDelta *delta = NULL,
-                      std::shared_ptr<UndoCommitPayload> payload = nullptr);
+  bool StoreUndoPoint(const char *text, UndoManagerDelta *delta = NULL, UndoCommitPayload *payload = nullptr);
 
   /** Clear all undo points */
   void ClearUndoPoints();

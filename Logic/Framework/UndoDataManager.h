@@ -37,9 +37,10 @@
 
 #include <vector>
 #include <list>
-#include <memory>
 
 #include <RLEImage.h>
+#include <itkObject.h>
+#include "SNAPCommon.h"
 
 /**
  * The Delta class represents a difference between two images used in
@@ -103,16 +104,20 @@ protected:
  * system calls the payload after the commit's deltas have been undone or
  * redone, so that it can put back its own state.
  */
-class UndoCommitPayload
+class UndoCommitPayload : public itk::Object
 {
 public:
-  virtual ~UndoCommitPayload() {}
+  irisITKAbstractObjectMacro(UndoCommitPayload, itk::Object)
 
   /** Called after the commit's deltas have been undone */
   virtual void OnUndo() = 0;
 
   /** Called after the commit's deltas have been redone */
   virtual void OnRedo() = 0;
+
+protected:
+  UndoCommitPayload() {}
+  virtual ~UndoCommitPayload() {}
 };
 
 /**
@@ -129,8 +134,7 @@ public:
   typedef typename DList::iterator DIterator;
   typedef typename DList::const_iterator DConstIterator;
 
-  UndoDataManagerCommit(const DList &list, const char *name,
-                        std::shared_ptr<UndoCommitPayload> payload = nullptr);
+  UndoDataManagerCommit(const DList &list, const char *name, UndoCommitPayload *payload = nullptr);
   void DeleteDeltas();
   size_t GetNumberOfRLEs() const;
   const DList &GetDeltas() const { return m_Deltas; }
@@ -140,14 +144,15 @@ public:
   const std::string &GetName() const { return m_Name; }
 
   /** The payload of the commit, or nullptr */
-  UndoCommitPayload *GetPayload() const { return m_Payload.get(); }
+  UndoCommitPayload *GetPayload() const { return m_Payload; }
 
 protected:
   DList m_Deltas;
   std::string m_Name;
 
-  // Shared, since commits are copied into the commit list
-  std::shared_ptr<UndoCommitPayload> m_Payload;
+  // The commit keeps the payload alive. Commits are copied into the commit
+  // list, and the copies share it
+  SmartPtr<UndoCommitPayload> m_Payload;
 };
 
 
@@ -180,7 +185,7 @@ public:
    * Commit the deltas in the staging list - returns total number of RLEs
    * updated. A commit with no RLEs is dropped, unless it has a payload
    */
-  int CommitStaging(const char *text, std::shared_ptr<UndoCommitPayload> payload = nullptr);
+  int CommitStaging(const char *text, UndoCommitPayload *payload = nullptr);
 
   /** Clear the undo stack (removes all commits) */
   void Clear();

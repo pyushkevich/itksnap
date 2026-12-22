@@ -237,29 +237,21 @@ EncodeMaskRuns(const DLSMask &mask, const itk::ImageRegion<3> &image_region)
     for (unsigned int d = 0; d < 3; d++)
       AppendWord(raw, box.GetSize(d));
 
-    // The mask's runs of each row cover the box along x, and runs next to
-    // each other with the same value are joined
+    // The runs of each row alternate off and on along the box, starting with
+    // an off run, so they are the gaps between the row's pieces and the pieces
+    itk::IndexValueType x_end = box.GetIndex(0) + (itk::IndexValueType) box.GetSize(0);
     for (itk::IndexValueType z = box.GetIndex(2); z <= box.GetUpperIndex()[2]; z++)
       for (itk::IndexValueType y = box.GetIndex(1); y <= box.GetUpperIndex()[1]; y++)
       {
-        bool on = false;
-        uint32_t length = 0;
-        if (const auto *row = mask.GetRow(y, z))
+        itk::IndexValueType x = box.GetIndex(0);
+        for (const auto &p : mask.GetRowPieces(y, z))
         {
-          for (const auto &run : *row)
-          {
-            if ((run.second != 0) != on)
-            {
-              AppendWord(raw, length);
-              length = 0;
-              on = !on;
-            }
-            length += run.first;
-          }
+          AppendWord(raw, p.x0 - x);
+          AppendWord(raw, p.x1 - p.x0);
+          x = p.x1;
         }
-        else
-          length = box.GetSize(0);
-        AppendWord(raw, length);
+        if (x < x_end)
+          AppendWord(raw, x_end - x);
       }
   }
 

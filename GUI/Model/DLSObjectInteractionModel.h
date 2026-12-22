@@ -4,8 +4,8 @@
 #include "DLSInteractionModel.h"
 #include "LabelImageWrapper.h"
 #include "RLEImage.h"
+#include <itkObject.h>
 #include <map>
-#include <memory>
 #include <vector>
 
 class DLSObjectInteractionModel;
@@ -71,9 +71,16 @@ class DLSObjectInteractionModel;
   step 3 and covered again in step 5), and what was under it may be different
   each time. When the voxel is uncovered, what counts is the last of the first
   k steps that covered it.
+
+  Objects are held with smart pointers: by the model, and by the undo history
+  wherever it refers to an object (see SelectionState). So an object that undo
+  or redo may select again is kept, even if it has no voxels.
   */
-struct DLSObject
+class DLSObject : public itk::Object
 {
+public:
+  irisITKObjectMacro(DLSObject, itk::Object)
+
   // Object ids are those of the object id image, and prompts are those sent
   // to the server
   typedef LabelImageWrapper::ObjectIdType ObjectIdType;
@@ -82,6 +89,8 @@ struct DLSObject
   /**
     A run of voxels along x that a step covered, and what was under them. The
     voxels of a run all had the same label and object id before the step.
+    UncoverRow gives its answer in these too: runs of voxels, and the label
+    and object id they go back to.
     */
   struct Covered
   {
@@ -137,11 +146,6 @@ struct DLSObject
   // search the whole image to find the object's voxels
   itk::ImageRegion<3> extent;
 
-  // Copies of this handle are kept by the undo history wherever it refers to
-  // the object (see SelectionState). As long as there are copies, undo or redo
-  // may select the object again, so it is kept even if it has no voxels
-  std::shared_ptr<int> undo_handle = std::make_shared<int>(0);
-
   /**
     The object's voxels after the first k steps, according to its history, or
     the starting voxels if no steps are in effect. These are also its voxels in
@@ -156,24 +160,19 @@ struct DLSObject
     */
   void AddStep(const Step &step);
 
-  /** A stretch of a row, from x0 up to (but not including) x1, that goes back
-      to a label and an object id when it is uncovered */
-  struct Uncovered
-  {
-    itk::IndexValueType x0, x1;
-    LabelType label;
-    ObjectIdType id;
-  };
-
   /**
     What the voxels of a stretch of row (y, z), from x0 up to x1, go back to
     when they are uncovered. The voxels must be the object's voxels after the
     first k steps. For each voxel, this is what was under it when it was last
     covered by one of the first k steps, so steps that were undone don't
-    matter. The answer is in stretches, in order along x.
+    matter. The answer is in runs, in order along x.
     */
-  std::vector<Uncovered> UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
+  std::vector<Covered> UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
                                     itk::IndexValueType x0, itk::IndexValueType x1) const;
+
+protected:
+  DLSObject() {}
+  virtual ~DLSObject() {}
 };
 
 /**
@@ -352,17 +351,14 @@ public:
   const DLSMask *GetHoverMask(unsigned int view);
 
   /**
-    The selection as the undo payloads remember it: the selected object (0 for
-    none) and how many of its steps were in effect. It also holds a copy of
-    the object's undo handle, so that the object isn't dropped while the undo
-    history can still select it
+    The selection as the undo payloads remember it: the selected object (null
+    for none) and how many of its steps were in effect. The smart pointer
+    keeps the object around while the undo history can still select it
     */
   struct SelectionState
   {
-    // The object, the number of its steps in effect, and its undo handle
-    ObjectIdType id = 0;
+    SmartPtr<DLSObject> object;
     unsigned int k = 0;
-    std::shared_ptr<int> handle;
   };
 
   /**
@@ -418,7 +414,8 @@ protected:
   /**
     Drop the objects that are of no more use: objects that have none of their
     steps in effect, aren't selected, and that the undo history doesn't refer
-    to. Most of these come from clicking on regions that were never worked on.
+    to (nobody else holds a pointer to them). Most of these come from clicking
+    on regions that were never worked on.
     Objects with steps in effect are never dropped, since their ids are in the
     object id image
     */
@@ -427,7 +424,7 @@ protected:
   /** The selection now, as the undo payloads keep it, and what it is when an
       object is selected at its current step */
   SelectionState CurrentSelection() const;
-  static SelectionState SelectionOf(const DLSObject *obj);
+  static SelectionState SelectionOf(DLSObject *obj);
 
   /**
     Catch up with changes upstream, which were recorded in the event bucket:
@@ -487,7 +484,7 @@ protected:
   // All the objects, by id, and the one that is selected. Ids are never
   // reused. The object generation changes when the objects are forgotten
   // (see GetObjectGeneration)
-  std::map<ObjectIdType, std::unique_ptr<DLSObject>> m_Objects;
+  std::map<ObjectIdType, SmartPtr<DLSObject>> m_Objects;
   DLSObject *m_Selected = nullptr;
   ObjectIdType m_NextId = 1;
   unsigned long m_ObjectGeneration = 0;

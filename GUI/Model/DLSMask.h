@@ -33,8 +33,9 @@
   runs. Lesions and strokes are small compared to the image, so a mask takes
   little space, and even a large mask takes much less than the image. Masks
   are never made into full images except for the tests: they are read a row
-  (FillRow, GetRow) or a run (ForEachRun) at a time. They are also sent to
-  the server as runs within the bounding box (see
+  at a time, as the pieces of the row that are in the set (GetRowPieces, like
+  the rows of the labels, see RLERowPieces), or a run at a time (ForEachRun).
+  They are also sent to the server as runs within the bounding box (see
   DeepLearningSegmentationModel.cxx).
 
   Voxels are added in the order of the image region (x fastest), a run at a
@@ -108,9 +109,16 @@ public:
       (nullptr if empty) */
   const RLEMaskImage *GetRLEImage() const;
 
-  /** The runs of row (y, z), which cover the bounding box along x, or
-      nullptr if the row is outside the bounding box (it has no voxels) */
-  const RLEMaskImage::RLLine *GetRow(itk::IndexValueType y, itk::IndexValueType z) const;
+  /** The pieces of row (y, z) that are in the set, in order along x (see
+      RLERowPieces). There are none if the row has no voxels */
+  RLERowPieces::Pieces GetRowPieces(itk::IndexValueType y, itk::IndexValueType z) const;
+
+  /** A cursor on row (y, z), for reading it side by side with the rows of
+      other images, a stretch at a time (see RLERowPieces::RunCursor). Its
+      value is 1 for the voxels in the set and 0 for the others. The mask must
+      outlive the cursor */
+  typedef RLERowPieces::RunCursor<RLEMaskImage::RLLine> RowCursor;
+  RowCursor GetRowCursor(itk::IndexValueType y, itk::IndexValueType z) const;
 
   /**
     Fill out[0 .. width-1] with 1 for the voxels (x0 + i, y, z) in the set and
@@ -150,6 +158,10 @@ private:
   // Make the run-length image from the runs added so far
   void Finish() const;
 
+  // The runs of row (y, z), which cover the bounding box along x, or nullptr
+  // if the row is outside the bounding box (it has no voxels)
+  const RLEMaskImage::RLLine *GetRow(itk::IndexValueType y, itk::IndexValueType z) const;
+
   // The image region, the bounding box, and the number of voxels
   RegionType m_ImageRegion, m_BoundingBox;
   size_t m_Count = 0;
@@ -175,8 +187,8 @@ DLSMask DLSMask::FromRLE(const RLEImage<TPixel> *image)
   auto nonzero = [](TPixel v) { return v != 0; };
   for(itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
     for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
-      for(auto it = RLERowPieces::Iterate(image, y, z, nonzero); !it.IsAtEnd(); ++it)
-        mask.AppendRun({{ it.Get().x0, y, z }}, it.Get().x1 - it.Get().x0);
+      for(const auto &p : RLERowPieces::Find(image, y, z, nonzero))
+        mask.AppendRun({{ p.x0, y, z }}, p.x1 - p.x0);
   return mask;
 }
 

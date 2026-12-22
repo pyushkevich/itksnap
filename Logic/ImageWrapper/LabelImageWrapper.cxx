@@ -88,8 +88,7 @@ void LabelImageWrapper::StoreIntermediateUndoDelta(UndoManagerDelta *delta)
   um->AddDeltaToStaging(delta);
 }
 
-bool LabelImageWrapper::StoreUndoPoint(const char *text, UndoManagerDelta *delta,
-                                       std::shared_ptr<UndoCommitPayload> payload)
+bool LabelImageWrapper::StoreUndoPoint(const char *text, UndoManagerDelta *delta, UndoCommitPayload *payload)
 {
   UndoManagerType *um = m_TimePointUndoManagers[m_TimePointIndex];
 

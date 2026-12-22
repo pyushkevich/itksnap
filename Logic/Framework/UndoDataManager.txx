@@ -148,7 +148,7 @@ UndoDataManager<TPixel>
 template<typename TPixel>
 int
 UndoDataManager<TPixel>
-::CommitStaging(const char *text, std::shared_ptr<UndoCommitPayload> payload)
+::CommitStaging(const char *text, UndoCommitPayload *payload)
 {
   // Create a commit that we will be adding
   Commit new_commit(m_StagingList, text, payload);
@@ -259,7 +259,7 @@ UndoDataManager<TPixel>::PeekCommit(unsigned int commit) const
 
 template<typename TPixel>
 UndoDataManagerCommit<TPixel>::UndoDataManagerCommit(const DList &list, const char *name,
-                                                     std::shared_ptr<UndoCommitPayload> payload)
+                                                     UndoCommitPayload *payload)
 {
   m_Deltas = list;
   m_Name = name;

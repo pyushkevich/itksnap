@@ -170,27 +170,30 @@ bool DLSMask::Contains(const itk::Index<3> &index) const
   return m_RLE->GetPixel(index) != 0;
 }
 
+RLERowPieces::Pieces DLSMask::GetRowPieces(itk::IndexValueType y, itk::IndexValueType z) const
+{
+  const auto *row = this->GetRow(y, z);
+  if(!row)
+    return RLERowPieces::Pieces();
+  return RLERowPieces::FindInLine(*row, m_BoundingBox.GetIndex(0), [](unsigned char v) { return v != 0; });
+}
+
+DLSMask::RowCursor DLSMask::GetRowCursor(itk::IndexValueType y, itk::IndexValueType z) const
+{
+  // With no row, the cursor reads 0 everywhere
+  return RowCursor(this->GetRow(y, z), m_BoundingBox.GetIndex(0), m_BoundingBox.GetUpperIndex()[0] + 1);
+}
+
 void DLSMask::FillRow(itk::IndexValueType y, itk::IndexValueType z,
                       itk::IndexValueType x0, size_t width, unsigned char *out) const
 {
   std::fill(out, out + width, 0);
-  const auto &bb = m_BoundingBox;
-  if(m_Count == 0 || y < bb.GetIndex(1) || y > bb.GetUpperIndex()[1] ||
-     z < bb.GetIndex(2) || z > bb.GetUpperIndex()[2])
+  if(width == 0)
     return;
-
-  // Copy the part of each run that falls in [x0, x0 + width)
-  this->Finish();
-  itk::IndexValueType x = bb.GetIndex(0), x_end = x0 + (itk::IndexValueType) width;
-  for(const auto &seg : m_RLE->GetBuffer()->GetPixel({{ y, z }}))
-    {
-    itk::IndexValueType a = std::max(x, x0), b = std::min(x + (itk::IndexValueType) seg.first, x_end);
-    if(seg.second && a < b)
-      std::fill(out + (a - x0), out + (b - x0), 1);
-    x += seg.first;
-    if(x >= x_end)
-      break;
-    }
+  this->ForEachRun(RegionType({{ x0, y, z }}, {{ (itk::SizeValueType) width, 1, 1 }}),
+                   [&](const itk::Index<3> &start, size_t length) {
+                     std::fill(out + (start[0] - x0), out + (start[0] - x0) + length, 1);
+                   });
 }
 
 void DLSMask::ForEachRun(const RunCallback &f) const

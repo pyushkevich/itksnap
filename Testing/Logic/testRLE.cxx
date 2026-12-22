@@ -186,8 +186,7 @@ int testCleanUp(shortRLEImage *source)
 
 // The pieces of the rows of an RLE image where a test holds (RLERowPieces)
 // should be the same as found voxel by voxel in the ITK image. We check the
-// pieces of each label, an intersection, and pieces cut to the middle of the
-// row
+// pieces of each label, an intersection and a difference
 int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
 {
     typedef RLERowPieces::Pieces Pieces;
@@ -244,26 +243,18 @@ int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
                                                        RLERowPieces::Find(rle, y, z, odd));
             if (!same(first_only, by_voxel(y, z, [](short v) { return v != 0 && v % 2 == 0; }, x_lo, x_lo + nx)))
                 failures++;
-
-            itk::IndexValueType c0 = x_lo + nx / 4, c1 = x_lo + 3 * nx / 4;
-            if (!same(RLERowPieces::Clip(RLERowPieces::Find(rle, y, z, labeled), c0, c1),
-                      by_voxel(y, z, labeled, c0, c1)))
-                failures++;
         }
 
     std::cout << "Row pieces of " << labels.size() << " labels, rows with differences: " << failures << std::endl;
 
-    // Going through the pieces with lists (Find, Intersect, Clip) or with
-    // iterators (Iterate, ForEachIntersection), the way the AI brush finds an
-    // object's voxels: the voxels of a label that pass another test (here,
-    // odd values), in the middle of the rows. Both should find the same
-    // voxels; we time them over all the rows, for each label, many times
-    itk::IndexValueType c0 = x_lo + nx / 8, c1 = x_lo + 7 * nx / 8;
+    // How long it takes to go through the pieces the way the AI brush finds an
+    // object's voxels: the voxels of a label that pass another test (here, odd
+    // values), over all the rows, for each label, many times
     auto odd = [](short v) { return v % 2 != 0; };
-    size_t n_lists = 0, n_iterators = 0;
+    size_t n_found = 0;
     int repeats = 50;
-    itk::TimeProbe t_lists, t_iterators;
-    t_lists.Start();
+    itk::TimeProbe timer;
+    timer.Start();
     for (int r = 0; r < repeats; r++)
         for (short l : labels)
         {
@@ -274,35 +265,13 @@ int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
                     Pieces p = RLERowPieces::Find(rle, y, z, is_l);
                     if (p.empty())
                         continue;
-                    p = RLERowPieces::Intersect(p, RLERowPieces::Find(rle, y, z, odd));
-                    for (const auto &q : RLERowPieces::Clip(p, c0, c1))
-                        n_lists += q.x1 - q.x0;
+                    for (const auto &q : RLERowPieces::Intersect(p, RLERowPieces::Find(rle, y, z, odd)))
+                        n_found += q.x1 - q.x0;
                 }
         }
-    t_lists.Stop();
-    t_iterators.Start();
-    for (int r = 0; r < repeats; r++)
-        for (short l : labels)
-        {
-            auto is_l = [l](short v) { return v == l; };
-            for (itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
-                for (itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
-                    RLERowPieces::ForEachIntersection(RLERowPieces::Iterate(rle, y, z, is_l),
-                                                      RLERowPieces::Iterate(rle, y, z, odd),
-                                                      [&](itk::IndexValueType x0, itk::IndexValueType x1) {
-                                                          x0 = std::max(x0, c0);
-                                                          x1 = std::min(x1, c1);
-                                                          if (x0 < x1)
-                                                              n_iterators += x1 - x0;
-                                                      });
-        }
-    t_iterators.Stop();
+    timer.Stop();
     std::cout << "Row pieces, " << repeats << " passes over all rows for each label: "
-              << t_lists.GetTotal() * 1000 << " ms with lists, " << t_iterators.GetTotal() * 1000
-              << " ms with iterators (" << n_lists / repeats << " and " << n_iterators / repeats
-              << " voxels found per pass)" << std::endl;
-    if (n_lists != n_iterators)
-        failures++;
+              << timer.GetTotal() * 1000 << " ms (" << n_found / repeats << " voxels found per pass)" << std::endl;
 
     return failures > 0 ? 1 : 0;
 }

@@ -18,17 +18,16 @@
 
 typedef itk::ImageRegion<3> RegionType;
 
-// A piece of an image row, from x0 up to (but not including) x1 (see
-// RLERowPieces). The flood fill below uses the seen flag to mark the pieces it
-// has already reached
+// The pieces of an image row that could be part of a region (see
+// RLERowPieces), and for each piece, whether the flood fill below has reached
+// it yet
 namespace
 {
-struct RowSegment
+struct FillRow
 {
-  itk::IndexValueType x0, x1;
-  bool seen;
+  RLERowPieces::Pieces pieces;
+  std::vector<char> seen;
 };
-typedef std::vector<RowSegment> RowSegments;
 }
 
 // Find the connected region (6-neighborhood) of a label around a seed voxel,
@@ -60,18 +59,18 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
   // the rows the fill reaches are kept, which for a small region is far fewer
   // than the rows of the image. The map's elements don't move as it grows, so
   // a reference to a row stays good
-  std::unordered_map<size_t, RowSegments> rows;
-  auto get_row = [&](size_t r) -> RowSegments & {
+  std::unordered_map<size_t, FillRow> rows;
+  auto get_row = [&](size_t r) -> FillRow & {
     auto [it, added] = rows.try_emplace(r);
     if(added)
       {
       itk::IndexValueType y = y0 + r % ny, z = z0 + r / ny;
-      auto pieces = RLERowPieces::Find(labels, y, z, [label](LabelType l) { return l == label; });
+      auto &pieces = it->second.pieces;
+      pieces = RLERowPieces::Find(labels, y, z, [label](LabelType l) { return l == label; });
       if(ids && !pieces.empty())
         pieces = RLERowPieces::Intersect(
           pieces, RLERowPieces::Find(ids, y, z, [&](LabelImageWrapper::ObjectIdType id) { return id == 0 || !owned(id); }));
-      for(const auto &p : pieces)
-        it->second.push_back({ p.x0, p.x1, false });
+      it->second.seen.assign(pieces.size(), 0);
       }
     return it->second;
   };
@@ -80,21 +79,22 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
   // doesn't have the label or belongs to an object, and then the region is
   // empty
   size_t r_seed = (seed[1] - y0) + ny * (seed[2] - z0);
-  RowSegments &seed_row = get_row(r_seed);
-  auto it = std::find_if(seed_row.begin(), seed_row.end(),
-                         [&](const RowSegment &s) { return s.x1 > seed[0]; });
-  if(it == seed_row.end() || it->x0 > seed[0])
+  FillRow &seed_row = get_row(r_seed);
+  auto it = std::find_if(seed_row.pieces.begin(), seed_row.pieces.end(),
+                         [&](const RLERowPieces::Piece &s) { return s.x1 > seed[0]; });
+  if(it == seed_row.pieces.end() || it->x0 > seed[0])
     return DLSMask(full);
-  it->seen = true;
+  size_t i_seed = it - seed_row.pieces.begin();
+  seed_row.seen[i_seed] = 1;
 
   // From each piece reached, the fill spreads to the pieces in the rows above,
   // below, in front and behind that overlap it along x
-  std::vector<std::pair<size_t, size_t>> stack = { { r_seed, (size_t) (it - seed_row.begin()) } };
+  std::vector<std::pair<size_t, size_t>> stack = { { r_seed, i_seed } };
   while(!stack.empty())
     {
     auto [r, i] = stack.back();
     stack.pop_back();
-    const RowSegment &s = rows[r][i];
+    const RLERowPieces::Piece &s = rows[r].pieces[i];
     itk::IndexValueType a = s.x0, b = s.x1;
     itk::IndexValueType y = r % ny, z = r / ny;
     for(auto [dy, dz] : { std::pair(-1, 0), std::pair(1, 0), std::pair(0, -1), std::pair(0, 1) })
@@ -102,11 +102,11 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
       if(y + dy < 0 || y + dy >= ny || z + dz < 0 || z + dz >= nz)
         continue;
       size_t rn = (y + dy) + ny * (z + dz);
-      RowSegments &row = get_row(rn);
-      for(size_t j = 0; j < row.size() && row[j].x0 < b; j++)
-        if(row[j].x1 > a && !row[j].seen)
+      FillRow &row = get_row(rn);
+      for(size_t j = 0; j < row.pieces.size() && row.pieces[j].x0 < b; j++)
+        if(row.pieces[j].x1 > a && !row.seen[j])
           {
-          row[j].seen = true;
+          row.seen[j] = 1;
           stack.push_back({ rn, j });
           }
       }
@@ -120,10 +120,13 @@ static DLSMask ConnectedRegion(const LabelImageWrapper::ImageType *labels,
   std::sort(rows_used.begin(), rows_used.end());
   DLSMask mask(full);
   for(size_t r : rows_used)
-    for(const RowSegment &s : rows[r])
-      if(s.seen)
-        mask.AppendRun({{ s.x0, y0 + (itk::IndexValueType) (r % ny), z0 + (itk::IndexValueType) (r / ny) }},
-                       s.x1 - s.x0);
+    {
+    const FillRow &row = rows[r];
+    for(size_t j = 0; j < row.pieces.size(); j++)
+      if(row.seen[j])
+        mask.AppendRun({{ row.pieces[j].x0, y0 + (itk::IndexValueType) (r % ny), z0 + (itk::IndexValueType) (r / ny) }},
+                       row.pieces[j].x1 - row.pieces[j].x0);
+    }
   return mask;
 }
 
@@ -138,8 +141,8 @@ void DLSObject::AddStep(const Step &step)
   extent = DLSMask::Union(extent, step.voxels.GetBoundingBox());
 }
 
-std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
-                                                       itk::IndexValueType x0, itk::IndexValueType x1) const
+std::vector<DLSObject::Covered> DLSObject::UncoverRow(itk::IndexValueType y, itk::IndexValueType z,
+                                                     itk::IndexValueType x0, itk::IndexValueType x1) const
 {
   // For each voxel, we go back through the steps to find the last one that
   // covered it, i.e., the last step where the voxel became one of the object's
@@ -151,15 +154,15 @@ std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, i
   // We do this for the whole stretch at once. At each step, the parts of the
   // stretch that weren't the object's voxels before the step were covered by
   // it, and the rest are looked for in the steps before
-  std::vector<Uncovered> out;
+  std::vector<Covered> out;
+  auto add = [&](itk::IndexValueType a, itk::IndexValueType b, LabelType label, ObjectIdType id) {
+    out.push_back({ {{ a, y, z }}, (size_t) (b - a), label, id });
+  };
   RLERowPieces::Pieces unresolved = { { x0, x1 } };
   for(unsigned int i = k; i > 0 && !unresolved.empty(); i--)
     {
     const DLSMask &before = i > 1 ? steps[i - 2].voxels : start;
-    RLERowPieces::Pieces voxels_before;
-    if(const auto *row = before.GetRow(y, z))
-      voxels_before = RLERowPieces::FindInLine(*row, before.GetBoundingBox().GetIndex(0),
-                                               [](unsigned char v) { return v != 0; });
+    RLERowPieces::Pieces voxels_before = before.GetRowPieces(y, z);
     RLERowPieces::Pieces covered_here = RLERowPieces::Subtract(unresolved, voxels_before);
     unresolved = RLERowPieces::Intersect(unresolved, voxels_before);
 
@@ -180,20 +183,20 @@ std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, i
         itk::IndexValueType a = std::max(x, it->start[0]);
         itk::IndexValueType b = std::min(p.x1, it->start[0] + (itk::IndexValueType) it->length);
         if(x < a)
-          out.push_back({ x, a, 0, 0 });
-        out.push_back({ a, b, it->label, it->id });
+          add(x, a, 0, 0);
+        add(a, b, it->label, it->id);
         x = b;
         }
       if(x < p.x1)
-        out.push_back({ x, p.x1, 0, 0 });
+        add(x, p.x1, 0, 0);
       }
     }
 
   // What is left are starting voxels, which become clear
   for(const auto &p : unresolved)
-    out.push_back({ p.x0, p.x1, 0, 0 });
+    add(p.x0, p.x1, 0, 0);
 
-  std::sort(out.begin(), out.end(), [](const Uncovered &a, const Uncovered &b) { return a.x0 < b.x0; });
+  std::sort(out.begin(), out.end(), [](const Covered &a, const Covered &b) { return a.start[0] < b.start[0]; });
   return out;
 }
 
@@ -214,13 +217,23 @@ std::vector<DLSObject::Uncovered> DLSObject::UncoverRow(itk::IndexValueType y, i
 class DLSObjectPayload : public UndoCommitPayload
 {
 public:
+  irisITKObjectMacro(DLSObjectPayload, UndoCommitPayload)
+
   typedef DLSObjectInteractionModel::SelectionState SelectionState;
 
-  DLSObjectPayload(DLSObjectInteractionModel *model, LabelImageWrapper *seg, unsigned int time_point,
-                   LabelImageWrapper::ObjectIdDelta *delta,
-                   const SelectionState &before, const SelectionState &after)
-    : m_Model(model), m_Generation(model->GetObjectGeneration()), m_Seg(seg), m_TimePoint(time_point),
-      m_Delta(delta), m_Before(before), m_After(after) {}
+  // The payload takes over the delta
+  void Initialize(DLSObjectInteractionModel *model, LabelImageWrapper *seg, unsigned int time_point,
+                  LabelImageWrapper::ObjectIdDelta *delta,
+                  const SelectionState &before, const SelectionState &after)
+  {
+    m_Model = model;
+    m_Generation = model->GetObjectGeneration();
+    m_Seg = seg;
+    m_TimePoint = time_point;
+    m_Delta.reset(delta);
+    m_Before = before;
+    m_After = after;
+  }
 
   void OnUndo() override
   {
@@ -238,11 +251,16 @@ public:
     m_Model->RestoreSelection(m_After);
   }
 
-private:
-  DLSObjectInteractionModel *m_Model;
-  unsigned long m_Generation;
-  LabelImageWrapper *m_Seg;
-  unsigned int m_TimePoint;
+protected:
+  DLSObjectPayload() {}
+  virtual ~DLSObjectPayload() {}
+
+  DLSObjectInteractionModel *m_Model = nullptr;
+  unsigned long m_Generation = 0;
+  LabelImageWrapper *m_Seg = nullptr;
+  unsigned int m_TimePoint = 0;
+
+  // Deltas aren't itk objects, and this one is ours alone
   std::unique_ptr<LabelImageWrapper::ObjectIdDelta> m_Delta;
   SelectionState m_Before, m_After;
 };
@@ -300,6 +318,14 @@ void DLSObjectInteractionModel::ForgetObjects()
         seg->DropObjectIds();
   m_ObjectGeneration++;
 
+  // The undo history may hold on to some of the objects for a while yet, but
+  // it can't use them any more, so we let go of their histories now
+  for(auto &p : m_Objects)
+    {
+    p.second->steps.clear();
+    p.second->start = DLSMask();
+    p.second->k = 0;
+    }
   m_Objects.clear();
   m_Selected = nullptr;
   m_ServerAt.valid = false;
@@ -316,7 +342,7 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
     return;
 
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
-  const DLSObject *any = m_Objects.begin()->second.get();
+  const DLSObject *any = m_Objects.begin()->second;
   bool stale = !seg || seg->GetUniqueId() != any->layer_id || seg->GetTimePointIndex() != any->time_point;
 
   // If no object has any steps in effect, there may be no object id image
@@ -356,19 +382,21 @@ DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::CurrentSele
   return m_Selected ? SelectionOf(m_Selected) : SelectionState();
 }
 
-DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::SelectionOf(const DLSObject *obj)
+DLSObjectInteractionModel::SelectionState DLSObjectInteractionModel::SelectionOf(DLSObject *obj)
 {
   SelectionState state;
-  state.id = obj->id;
+  state.object = obj;
   state.k = obj->k;
-  state.handle = obj->undo_handle;
   return state;
 }
 
 void DLSObjectInteractionModel::RestoreSelection(const SelectionState &state)
 {
-  auto it = m_Objects.find(state.id);
-  DLSObject *obj = it == m_Objects.end() ? nullptr : it->second.get();
+  // The payloads don't call us once the objects are forgotten, but we make
+  // sure the object is still one of ours anyway
+  DLSObject *obj = state.object;
+  if(obj && this->GetObject(obj->id) != obj)
+    obj = nullptr;
   if(obj)
     {
     obj->k = std::min(state.k, (unsigned int) obj->steps.size());
@@ -441,21 +469,23 @@ DLSMask DLSObjectInteractionModel::VoxelsInImage(const DLSObject *obj)
     return mask;
 
   // A large object has millions of voxels but only thousands of runs, so we
-  // read each row of the extent from the runs of the labels and the object ids,
-  // going through the two rows together without making lists of their pieces
+  // read each row of the extent from the runs of the labels and the object ids
   itk::IndexValueType x_lo = region.GetIndex(0), x_hi = region.GetUpperIndex()[0] + 1;
   auto has_label = [obj](LabelType l) { return l == obj->label; };
   auto has_id = [obj](ObjectIdType o) { return o == obj->id; };
   for(itk::IndexValueType z = region.GetIndex(2); z <= region.GetUpperIndex()[2]; z++)
     for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
-      RLERowPieces::ForEachIntersection(RLERowPieces::Iterate(labels, y, z, has_label),
-                                        RLERowPieces::Iterate(ids, y, z, has_id),
-                                        [&](itk::IndexValueType x0, itk::IndexValueType x1) {
-                                          x0 = std::max(x0, x_lo);
-                                          x1 = std::min(x1, x_hi);
-                                          if(x0 < x1)
-                                            mask.AppendRun({{ x0, y, z }}, x1 - x0);
-                                        });
+      {
+      auto with_id = RLERowPieces::Find(ids, y, z, has_id);
+      if(with_id.empty())
+        continue;
+      for(const auto &p : RLERowPieces::Intersect(with_id, RLERowPieces::Find(labels, y, z, has_label)))
+        {
+        itk::IndexValueType x0 = std::max(p.x0, x_lo), x1 = std::min(p.x1, x_hi);
+        if(x0 < x1)
+          mask.AppendRun({{ x0, y, z }}, x1 - x0);
+        }
+      }
   return mask;
 }
 
@@ -523,7 +553,7 @@ DLSObjectInteractionModel::GetSelectableAt(const Vector3i &voxel, bool any_label
   auto it_obj = m_Objects.find(id);
   if(id && it_obj != m_Objects.end() && it_obj->second->label == label)
     {
-    m_HoverCache.mask = this->VoxelsInImage(it_obj->second.get());
+    m_HoverCache.mask = this->VoxelsInImage(it_obj->second);
     m_HoverCache.object_id = id;
     }
   else
@@ -599,17 +629,17 @@ void DLSObjectInteractionModel::CheckHoverChange()
 const DLSObject *DLSObjectInteractionModel::GetObject(ObjectIdType id) const
 {
   auto it = m_Objects.find(id);
-  return it == m_Objects.end() ? nullptr : it->second.get();
+  return it == m_Objects.end() ? nullptr : it->second.GetPointer();
 }
 
 void DLSObjectInteractionModel::DropUnusedObjects()
 {
-  // The undo history holds copies of an object's handle, so an object whose
-  // handle has no other copies can't be selected by undo or redo
+  // The undo history holds smart pointers to the objects it refers to, so an
+  // object that only we point to can't be selected by undo or redo
   for(auto it = m_Objects.begin(); it != m_Objects.end(); )
     {
-    const DLSObject *obj = it->second.get();
-    if(obj != m_Selected && obj->k == 0 && obj->undo_handle.use_count() == 1)
+    const DLSObject *obj = it->second;
+    if(obj != m_Selected && obj->k == 0 && obj->GetReferenceCount() == 1)
       it = m_Objects.erase(it);
     else
       ++it;
@@ -623,16 +653,15 @@ DLSObject *DLSObjectInteractionModel::NewObject(const DLSMask &start)
   this->DropUnusedObjects();
 
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
-  auto obj = std::make_unique<DLSObject>();
+  SmartPtr<DLSObject> obj = DLSObject::New();
   obj->id = m_NextId++;
   obj->label = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
   obj->layer_id = seg->GetUniqueId();
   obj->time_point = seg->GetTimePointIndex();
   obj->start = start;
   obj->extent = start.GetBoundingBox();
-  DLSObject *p = obj.get();
-  m_Objects[p->id] = std::move(obj);
-  return p;
+  m_Objects[obj->id] = obj;
+  return obj;
 }
 
 void DLSObjectInteractionModel::Select(Region region)
@@ -642,7 +671,7 @@ void DLSObjectInteractionModel::Select(Region region)
   // first, so that if it was never worked on, NewObject drops it
   auto it = m_Objects.find(region.object_id);
   if(region.object_id && it != m_Objects.end() && it->second->label == region.label)
-    m_Selected = it->second.get();
+    m_Selected = it->second;
   else
     {
     m_Selected = nullptr;
@@ -944,10 +973,12 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   // at a time
   typedef LabelImageWrapper::ImageType::RLLine LabelLine;
   typedef LabelImageWrapper::ObjectIdImageType::RLLine IdLine;
-  typedef DLSMask::RLEMaskImage::RLLine MaskLine;
   itk::IndexValueType x_full0 = full.GetIndex(0), x_full1 = full.GetUpperIndex()[0] + 1;
   itk::IndexValueType rx0 = region.GetIndex(0), rx1 = region.GetUpperIndex()[0] + 1;
-  const auto &rbb = result.GetBoundingBox(), &sbb = obj->start.GetBoundingBox();
+
+  // The starting voxels only count before the object's first step
+  const DLSMask no_start;
+  const DLSMask &start = obj->k > 0 ? no_start : obj->start;
   for(itk::IndexValueType z = region.GetIndex(2); region.GetNumberOfPixels() > 0 && z <= region.GetUpperIndex()[2]; z++)
     for(itk::IndexValueType y = region.GetIndex(1); y <= region.GetUpperIndex()[1]; y++)
       {
@@ -955,9 +986,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
       const IdLine &old_ids = ids->GetBuffer()->GetPixel({{ y, z }});
       RLERowPieces::RunCursor<LabelLine> cl(&old_labels, x_full0, x_full1);
       RLERowPieces::RunCursor<IdLine> co(&old_ids, x_full0, x_full1);
-      RLERowPieces::RunCursor<MaskLine> cr(result.GetRow(y, z), rbb.GetIndex(0), rbb.GetUpperIndex()[0] + 1);
-      RLERowPieces::RunCursor<MaskLine> cs(obj->k > 0 ? nullptr : obj->start.GetRow(y, z), sbb.GetIndex(0),
-                                           sbb.GetUpperIndex()[0] + 1);
+      DLSMask::RowCursor cr = result.GetRowCursor(y, z), cs = start.GetRowCursor(y, z);
 
       // The new rows: what is left of the region stays as it is
       RLERowPieces::LineBuilder<LabelLine> new_labels;
@@ -1016,7 +1045,7 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
           // uncovered, and go back to what was under them. That can be
           // different along the stretch
           for(const auto &u : obj->UncoverRow(y, z, x, end))
-            put(u.x0, u.x1 - u.x0, l, o, u.label, u.id);
+            put(u.start[0], u.length, l, o, u.label, u.id);
           }
         else
           {
@@ -1045,8 +1074,8 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
 
   // The undo point holds the label changes, and its payload holds the object
   // id changes and the selection before and after the step
-  auto payload = std::make_shared<DLSObjectPayload>(this, seg, seg->GetTimePointIndex(), id_delta, before,
-                                                    SelectionOf(obj));
+  SmartPtr<DLSObjectPayload> payload = DLSObjectPayload::New();
+  payload->Initialize(this, seg, seg->GetTimePointIndex(), id_delta, before, SelectionOf(obj));
 
   // A step that changed no labels still needs its undo point, since the
   // prompt is in the object's history (undoing it takes the server back a
