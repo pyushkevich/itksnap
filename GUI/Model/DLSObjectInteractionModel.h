@@ -286,7 +286,7 @@ public:
     select there, e.g., the voxel is clear or already in the selected object,
     or if an interaction is running.
     */
-  bool Pick(const Vector3i &voxel);
+  bool Pick(const Vector3i &voxel) override;
 
   /**
     The voxels of the selected object, or nullptr if nothing is selected. The

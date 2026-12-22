@@ -104,6 +104,11 @@ public:
   /** Deselect the selected object (Esc) */
   virtual void Deselect() {}
 
+  /** Select the object at a voxel (Ctrl/Cmd+click). Returns false if nothing
+      was selected, which is always so when the brush doesn't work with
+      objects (see DLSObjectInteractionModel::Pick) */
+  virtual bool Pick(const Vector3i &) { return false; }
+
 protected:
   DLSInteractionModel() {}
   virtual ~DLSInteractionModel() {}

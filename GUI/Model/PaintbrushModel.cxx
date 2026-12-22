@@ -7,7 +7,7 @@
 #include "SegmentationUpdateIterator.h"
 #include "BrushWatershedPipeline.hxx"
 #include "DeepLearningSegmentationModel.h"
-#include "DLSObjectInteractionModel.h"
+#include "DLSInteractionModel.h"
 #include "PaintbrushSettingsModel.h"
 #include "IRISException.h"
 
@@ -339,19 +339,6 @@ PaintbrushModel::CommitDrawing()
   // TODO: this is ugly. The code for applying a brush should really be
   // placed in the IRISApplication.
   driver->InvokeEvent(SegmentationChangeEvent());
-}
-
-bool
-PaintbrushModel::PickDLSObject(const Vector3d &xSlice)
-{
-  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
-  if (!dls || !dls->UsesObjects())
-    return false;
-
-  ComputeMousePosition(xSlice);
-  if (m_MouseInside)
-    m_Parent->GetParentUI()->GetDLSObjectInteractionModel()->Pick(m_MousePosition);
-  return true;
 }
 
 void

@@ -96,12 +96,6 @@ public:
   /** Get the current state of the polygon editor */
   irisGetMacro(State, PolygonState)
 
-  /**
-    Pick the AI lasso's object at a point (the pick modifier click), when the
-    lasso works with objects. Returns false if it doesn't, so that the click
-    picks a label instead
-    */
-  bool PickDLSObject(const Vector3d &xSlice);
 
   /** Whether the next AI lasso adds to the selected object without asking
       (Shift held when the polygon is accepted) */

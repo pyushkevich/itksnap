@@ -7,6 +7,8 @@
 #include "LabelPickingModel.h"
 #include "DLSObjectInteractionModel.h"
 #include "IRISApplication.h"
+#include "IRISException.h"
+#include "QtWarningDialog.h"
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include "GenericImageData.h"
@@ -198,6 +200,27 @@ void SliceWindowInteractionDelegateWidget::PickLabelAt(LabelPickKind kind, const
     picker->PickActiveLabel(voxel);
   else if(kind == PICK_PAINT_OVER)
     picker->PickPaintOver(voxel);
+}
+
+void SliceWindowInteractionDelegateWidget::PickObjectOrLabelAt(LabelPickKind kind, const Vector3d &xSlice,
+                                                               bool objects)
+{
+  DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel();
+  if(!objects || kind != PICK_ACTIVE_LABEL || !dls || !dls->UsesObjects())
+    {
+    this->PickLabelAt(kind, xSlice);
+    return;
+    }
+
+  // Outside of the segmentation there is nothing to pick, and Pick() says so
+  try
+    {
+    dls->Pick(to_int(m_ParentModel->MapSliceToImage(xSlice)));
+    }
+  catch(std::exception &exc)
+    {
+    QtWarningDialog::show({ IRISWarning(exc.what()) });
+    }
 }
 
 

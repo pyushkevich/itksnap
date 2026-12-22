@@ -119,6 +119,12 @@ protected:
   // is or was pressed). Clicks outside of the image don't pick anything
   void PickLabelAt(LabelPickKind kind, const Vector3d &xSlice);
 
+  // The same for the AI brush and lasso. When they work with objects,
+  // Ctrl/Cmd+click picks the object under the mouse, and with it its label
+  // (unless objects is false, e.g., while a polygon is being drawn). Other
+  // clicks pick a label as above
+  void PickObjectOrLabelAt(LabelPickKind kind, const Vector3d &xSlice, bool objects = true);
+
   // This is set while the button that picked a label is down, so that moving
   // the mouse and letting go of the button don't paint or draw anything
   bool m_LabelPickInProgress = false;

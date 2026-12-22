@@ -33,18 +33,7 @@ PaintbrushInteractionMode::mousePressEvent(QMouseEvent *ev)
   LabelPickKind pick = this->GetLabelPickKind(ev);
   if(pick != NO_LABEL_PICK)
     {
-    bool picked_object = false;
-    try
-    {
-      picked_object = pick == PICK_ACTIVE_LABEL && m_Model->PickDLSObject(m_XSlice);
-    }
-    catch (std::exception &exc)
-    {
-      QtWarningDialog::show({ IRISWarning(exc.what()) });
-      picked_object = true;
-    }
-    if(!picked_object)
-      this->PickLabelAt(pick, m_XSlice);
+    this->PickObjectOrLabelAt(pick, m_XSlice);
     m_LabelPickInProgress = true;
     ev->accept();
     return;

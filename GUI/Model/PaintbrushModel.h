@@ -47,11 +47,6 @@ public:
       without asking */
   irisSetMacro(AddModifier, bool)
 
-  /** Ctrl/Cmd+click with the AI brush: select the object under the mouse
-      and make its label active. Returns false if the AI brush doesn't work
-      with objects, so that the click picks a label instead */
-  bool PickDLSObject(const Vector3d &xSlice);
-
   bool TestInside(const Vector2d &x, const PaintbrushSettings &ps);
   bool TestInside(const Vector3d &x, const PaintbrushSettings &ps);
 

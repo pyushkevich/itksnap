@@ -1,5 +1,5 @@
 #include "PolygonDrawingModel.h"
-#include "DLSObjectInteractionModel.h"
+#include "DLSInteractionModel.h"
 #include "DeepLearningSegmentationModel.h"
 #include "GenericImageData.h"
 #include "GlobalUIModel.h"
@@ -973,20 +973,4 @@ bool PolygonDrawingModel::CheckState(PolygonDrawingUIState state)
     }
 
   return false;
-}
-
-
-
-
-
-bool PolygonDrawingModel::PickDLSObject(const Vector3d &xSlice)
-{
-  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
-  if (!dls || !dls->UsesObjects())
-    return false;
-
-  // Outside of the segmentation there is nothing to pick, and Pick() says so
-  Vector3i voxel = to_int(m_Parent->MapSliceToImage(xSlice));
-  m_Parent->GetParentUI()->GetDLSObjectInteractionModel()->Pick(voxel);
-  return true;
 }
