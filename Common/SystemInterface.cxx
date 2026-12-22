@@ -565,11 +565,12 @@ SystemInterface
   if(!itksys::SystemTools::MakeDirectory(catdir.c_str()))
      throw IRISException("Unable to create data directory %s", catdir.c_str());
 
-  // Create a save filename
+  // The file name, as written by UpdateSavedObject (this used to say .txt, so
+  // a deleted preset came back the next time ITK-SNAP started)
   IRISOStringStream sfile;
-  sfile << catdir << "/" << EncodeObjectName(name) << ".txt";
+  sfile << catdir << "/" << EncodeObjectName(name) << ".xml";
 
-  // Save the data
+  // Delete the file
   SystemTools::RemoveFile(sfile.str().c_str());
 }
 

@@ -147,6 +147,12 @@ PaintbrushModel ::ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &grid
                          "segmentation image, so this location cannot be painted.");
     }
 
+    // Store the reverse mode and the last apply position before the stamp: if
+    // the stamp throws, the stroke goes on, and it should not go on with the
+    // button and position of the previous stroke
+    m_ReverseMode = reverse_mode;
+    m_LastApplyX = xSlice;
+
     // Remember where the press was: a stroke starting on an object of the AI
     // brush works on that object
     m_PressPosition = m_MousePosition;
@@ -155,12 +161,7 @@ PaintbrushModel ::ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &grid
     // Check if the right button was pressed
     ApplyBrush(reverse_mode, false, false);
 
-    // Store the reverse mode
-    m_ReverseMode = reverse_mode;
     ShowDLSStroke();
-
-    // Store this as the last apply position
-    m_LastApplyX = xSlice;
 
     // Eat the event unless cursor chasing is enabled
     return pbs.chase ? 0 : 1;
@@ -460,6 +461,12 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
 
   // Shift vector (different depending on whether the brush has odd/even diameter
   Vector3d offset = ComputeOffset();
+
+  // ComputeOffset leaves out the slice axis, which is right for a 2D brush. A 3D
+  // brush of even diameter needs the half voxel shift along that axis too, or it
+  // is one voxel thinner there (e.g., 8 x 8 x 7)
+  if (pbs.volumetric && fmod(pbs.radius, 1.0) == 0)
+    offset.fill(0.5);
 
   // The AI brush and its deep learning model, if the brush is in AI mode
   DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();

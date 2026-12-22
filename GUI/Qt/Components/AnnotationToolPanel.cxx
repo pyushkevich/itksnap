@@ -72,7 +72,7 @@ AnnotationToolPanel::on_btnSave_clicked()
   QString file = ShowSimpleSaveDialogWithHistory(this,
                                                  m_Model,
                                                  "Annotations",
-                                                 tr("Open Annotation File"),
+                                                 tr("Save Annotation File"),
                                                  tr("Annotation File"),
                                                  tr("ITK-SNAP Annotation Files (%1)").arg("*.annot"),
                                                  false);

@@ -44,10 +44,9 @@
 #include <string>
 #include <math.h>
 
-// Commented out because zlib is not available through Insight Applications
-#ifdef SNAP_GZIP_SUPPORT
-#include <zlib.h>
-#endif
+// ITK's zlib (this was behind SNAP_GZIP_SUPPORT, which nothing defined, so a
+// .cub.gz file was listed as a format but could not be read or written)
+#include "itk_zlib.h"
 #include "itkSpatialOrientationAdapter.h"
 
 namespace itk {
@@ -97,8 +96,6 @@ public:
 /**
  * A reader for gzip files
  */
-#ifdef SNAP_GZIP_SUPPORT
-
 class CompressedCUBFileAdaptor : public GenericCUBFileAdaptor
 {
 public:
@@ -121,7 +118,7 @@ public:
 
   unsigned char ReadByte()
     {
-    int byte = ::gzgetc(m_GzFile);
+    int byte = gzgetc(m_GzFile); // a macro in zlib, so no ::
     if(byte < 0)
       {
       std::ostringstream oss;
@@ -177,8 +174,6 @@ public:
 private:
   ::gzFile m_GzFile;
 };
-
-#endif // SNAP_GZIP_SUPPORT
 
 /**
  * A reader for non-gzip files
@@ -330,11 +325,7 @@ VoxBoCUBImageIO::CreateReader(const char *filename)
     bool compressed;
     if(CheckExtension(filename, compressed))
       if(compressed)
-#ifdef SNAP_GZIP_SUPPORT
           return new CompressedCUBFileAdaptor(filename, "rb");
-#else
-          return NULL;
-#endif
       else
         return new DirectCUBFileAdaptor(filename, "rb");
     else
@@ -354,11 +345,7 @@ VoxBoCUBImageIO::CreateWriter(const char *filename)
     bool compressed;
     if(CheckExtension(filename, compressed))
       if(compressed)
-#ifdef SNAP_GZIP_SUPPORT
-          return new CompressedCUBFileAdaptor(filename, "rb");
-#else
-          return NULL;
-#endif        
+          return new CompressedCUBFileAdaptor(filename, "wb");
       else
         return new DirectCUBFileAdaptor(filename, "wb");
     else
@@ -693,6 +680,11 @@ VoxBoCUBImageIO
 {
   WriteImageInformation();
   m_Writer->WriteData(buffer, GetImageSizeInBytes());
+
+  // Close the file now, so that it is complete on disk. Before, it stayed open
+  // (and a .gz file unflushed) until this IO object was deleted
+  delete m_Writer;
+  m_Writer = NULL;
 }
 
 /** Print Self Method */

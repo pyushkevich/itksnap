@@ -623,7 +623,7 @@ MeshWrapperBase
 
       ++crnt_poly;
       has_poly = true;
-      key_poly = Registry::Key("TimePoint[%03d]", crnt_poly);
+      key_poly = Registry::Key("PolyData[%03d]", crnt_poly);
       }
     }
 

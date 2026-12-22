@@ -54,11 +54,13 @@ void LabelUseHistory::RecordLabelUse(LabelType fore, DrawOverFilter back)
     }
   else
     {
-    // Search for the oldest element
-    int oldest = 0, pos_oldest = -1;
+    // Search for the oldest element. The first entry has time stamp 0, so we
+    // can't use 0 to mean that nothing has been found yet
+    unsigned long oldest = 0;
+    int pos_oldest = -1;
     for(int i = 0; i < m_History.size(); ++i)
       {
-      if(oldest == 0 || m_History[i].second < oldest)
+      if(pos_oldest < 0 || m_History[i].second < oldest)
         {
         oldest = m_History[i].second;
         pos_oldest = i;

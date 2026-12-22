@@ -1263,9 +1263,18 @@ GuidedNativeImageIO
 
 		origin4d[3] = 0;
 
-		// Flip all image to RAS
-		if (first3dImg->GetDirection()(2,2) == 1)
-			direction4d(2,2) = -1;
+		// The slices of each frame are ordered from the highest z to the lowest
+		// (MFOrderByIPPStrategy), but the series reader takes the slice direction
+		// from the orientation tags. If the slices run against that direction,
+		// flip the whole direction column. We used to only flip it when it was
+		// exactly (0,0,1), so an oblique series came out mirrored.
+		const auto &files1 = m_DicomFilesToFrameMap.begin()->second;
+		double slice_dot = 0.0;
+		for (int i = 0; i < 3; ++i)
+			slice_dot += (files1.back().m_IPP[i] - files1.front().m_IPP[i]) * direction4d(i,2);
+		if (slice_dot < 0)
+			for (int i = 0; i < 3; ++i)
+				direction4d(i,2) = -direction4d(i,2);
 
 		direction4d(0,3) = 0;
 		direction4d(1,3) = 0;

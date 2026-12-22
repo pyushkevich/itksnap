@@ -171,7 +171,16 @@ void ColorMapInspector::on_btnAddPreset_clicked()
 
   if(ok && !input.isEmpty())
     {
-    m_Model->SaveAsPreset(to_utf8(input));
+    // This throws if the name is taken by a system preset
+    try
+      {
+      m_Model->SaveAsPreset(to_utf8(input));
+      }
+    catch(std::exception &exc)
+      {
+      ReportNonLethalException(this, exc, tr("Preset Error"),
+                               tr("Failed to save color map preset %1").arg(input));
+      }
     }
 }
 

@@ -54,33 +54,40 @@ void VoxelChangeReportModel::PopulateReportCache(bool isStartingRun)
       const double *spacing = liw->GetImageBase()->GetSpacing().GetDataPointer();
       const double volVoxel = spacing[0] * spacing[1] * spacing[2];
 
-      // Initialize label voxel count entries
-      LabelVoxelChangeType lvc;
-      for (auto cit = res.cbegin(); cit != res.cend(); ++cit)
+      LabelVoxelChangeType &lvc = m_ReportCache[i];
+      if (isStartingRun)
         {
-
-          if (isStartingRun)
+          // Remember the voxel count of each label before the change
+          for (auto cit = res.cbegin(); cit != res.cend(); ++cit)
             {
-              // Allocate a new VoexlChange
               VoxelChange *ch = new VoxelChange();
               ch->cnt_before = cit->second;
               ch->vol_before_mm3 = ch->cnt_before * volVoxel;
               lvc[cit->first] = ch;
-
-              // Add current frame's counting result to report
-              m_ReportCache[i] = lvc;
             }
-          else
+        }
+      else
+        {
+          // A label that was not there before starts from zero
+          for (auto cit = res.cbegin(); cit != res.cend(); ++cit)
+            if (!lvc.count(cit->first))
+              lvc[cit->first] = new VoxelChange();
+
+          // Update every label, including the ones that are gone now
+          for (auto &lit : lvc)
             {
-              // Get existing VoxelChange
-              VoxelChange *ech = m_ReportCache[i][cit->first];
-              ech->cnt_after = cit->second;
+              VoxelChange *ech = lit.second;
+              auto rit = res.find(lit.first);
+              ech->cnt_after = (rit != res.end()) ? rit->second : 0;
               ech->vol_after_mm3 = ech->cnt_after * volVoxel;
               ech->vol_change_mm3 = ech->vol_after_mm3 - ech->vol_before_mm3;
-              ech->vol_change_pct = ech->vol_change_mm3 / ech->vol_before_mm3;
-              ech->cnt_change = ech->cnt_after - ech->cnt_before;
-            }
+              ech->cnt_change = (long long) ech->cnt_after - (long long) ech->cnt_before;
 
+              // A percentage; there is none for a label that was not there before
+              ech->vol_change_pct = ech->cnt_before > 0
+                                      ? 100.0 * ech->vol_change_mm3 / ech->vol_before_mm3
+                                      : 0.0;
+            }
         }
     }
 

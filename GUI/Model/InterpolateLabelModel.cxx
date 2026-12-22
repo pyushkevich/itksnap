@@ -161,8 +161,10 @@ void InterpolateLabelModel::Interpolate()
     using BinaryWeightedAverageType = itk::CombineBWAandRFFilter<ImageType,VectorImageType,ShortType>;
     typename BinaryWeightedAverageType::Pointer bwa =  BinaryWeightedAverageType::New();
 
-    // Iterate through all of the relevant layers to get the main image
-    for(LayerIterator it = m_CurrentImageData->GetLayers(MAIN_ROLE | OVERLAY_ROLE);
+    // The filter takes a single image, so we give it the main image. We used to
+    // pass the overlays too, but each one replaced the one before, so the last
+    // overlay was used in place of the main image
+    for(LayerIterator it = m_CurrentImageData->GetLayers(MAIN_ROLE);
         !it.IsAtEnd(); ++it)
       {
       if(it.GetLayerAsScalar())

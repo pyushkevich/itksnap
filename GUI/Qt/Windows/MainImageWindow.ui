@@ -1115,7 +1115,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <string>Coronal</string>
    </property>
    <property name="toolTip">
-    <string>Export a screenshot of the axial view as an image</string>
+    <string>Export a screenshot of the coronal view as an image</string>
    </property>
   </action>
   <action name="actionSSSagittal">
@@ -1123,7 +1123,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <string>Sagittal</string>
    </property>
    <property name="toolTip">
-    <string>Export a screenshot of the axial view as an image</string>
+    <string>Export a screenshot of the sagittal view as an image</string>
    </property>
   </action>
   <action name="actionSaveSegmentationAs">

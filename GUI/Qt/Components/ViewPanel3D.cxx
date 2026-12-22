@@ -467,7 +467,7 @@ read_json_bool(QJsonObject &json, const char *field)
   if (!json[field].isBool())
     throw error;
 
-  return json[field].isBool();
+  return json[field].toBool();
 }
 
 

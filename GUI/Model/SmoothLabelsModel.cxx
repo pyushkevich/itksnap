@@ -46,6 +46,12 @@ SmoothLabelsModel
   c3dInputImage->SetRegions(liw->GetImage()->GetLargestPossibleRegion());
   c3dInputImage->Allocate();
 
+  // c3d needs the voxel size to apply a sigma given in mm, otherwise mm and
+  // voxels are the same thing
+  c3dInputImage->SetSpacing(liw->GetImage()->GetSpacing());
+  c3dInputImage->SetOrigin(liw->GetImage()->GetOrigin());
+  c3dInputImage->SetDirection(liw->GetImage()->GetDirection());
+
   itk::ImageRegionIterator<C3DImageType>
       it_c3d(c3dInputImage, c3dInputImage->GetLargestPossibleRegion());
 
