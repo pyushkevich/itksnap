@@ -491,13 +491,18 @@ protected:
   void ServerIsAt(const DLSObject *obj);
 
   // Cached results of GetSelectableAt and GetSelectedMask, which the display
-  // asks for all the time. They are cleared whenever the segmentation or the
-  // object ids change (see CheckCaches)
+  // asks for all the time. Nobody has to clear them: CheckCaches does, when
+  // the labels or the object ids have been modified or the objects forgotten
+  // since they were filled, and the selected mask also remembers which
+  // object and step it is of
   Region m_HoverCache;
   bool m_HoverCacheValid = false;
   DLSMask m_SelectedMaskCache;
   bool m_SelectedMaskCacheValid = false;
+  ObjectIdType m_SelectedMaskCacheId = 0;
+  unsigned int m_SelectedMaskCacheStep = 0;
   itk::ModifiedTimeType m_CacheTime = 0;
+  unsigned long m_CacheGeneration = 0;
   void CheckCaches();
 
   std::string m_LastReason;

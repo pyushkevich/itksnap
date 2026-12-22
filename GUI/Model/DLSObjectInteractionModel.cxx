@@ -283,10 +283,7 @@ void DLSObjectInteractionModel::OnUpdate()
   // to that of the object they select, so the two still match then
   LabelType active = m_Parent->GetDriver()->GetGlobalState()->GetDrawingColorLabel();
   if(m_Selected && m_Selected->label != active)
-    {
     m_Selected = nullptr;
-    m_SelectedMaskCacheValid = false;
-    }
 }
 
 void DLSObjectInteractionModel::ForgetObjects()
@@ -306,7 +303,6 @@ void DLSObjectInteractionModel::ForgetObjects()
   m_Objects.clear();
   m_Selected = nullptr;
   m_ServerAt.valid = false;
-  m_HoverCacheValid = m_SelectedMaskCacheValid = false;
 }
 
 void DLSObjectInteractionModel::CheckObjectsAreCurrent()
@@ -337,7 +333,8 @@ void DLSObjectInteractionModel::CheckObjectsAreCurrent()
 void DLSObjectInteractionModel::CheckCaches()
 {
   // The caches are cleared if the labels or the object ids have been modified
-  // since they were filled
+  // since they were filled, or the objects forgotten (which drops the ids, and
+  // that doesn't always show in the times)
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   itk::ModifiedTimeType t = 0;
   if(seg)
@@ -346,10 +343,11 @@ void DLSObjectInteractionModel::CheckCaches()
     if(seg->GetObjectIdImage())
       t = std::max(t, seg->GetObjectIdImage()->GetMTime());
     }
-  if(t != m_CacheTime)
+  if(t != m_CacheTime || m_ObjectGeneration != m_CacheGeneration)
     {
     m_HoverCacheValid = m_SelectedMaskCacheValid = false;
     m_CacheTime = t;
+    m_CacheGeneration = m_ObjectGeneration;
     }
 }
 
@@ -382,7 +380,6 @@ void DLSObjectInteractionModel::RestoreSelection(const SelectionState &state)
     }
 
   m_Selected = obj;
-  m_HoverCacheValid = m_SelectedMaskCacheValid = false;
 
   // The selected object always has the active label, so if undo goes back to
   // an object of another label, that label becomes active
@@ -398,7 +395,6 @@ void DLSObjectInteractionModel::Deselect()
   if(m_Selected)
     {
     m_Selected = nullptr;
-    m_SelectedMaskCacheValid = false;
     this->InvokeEvent(SelectionChangeEvent());
     }
 }
@@ -475,12 +471,15 @@ const DLSMask *DLSObjectInteractionModel::GetSelectedMask()
   this->CheckCaches();
   if(!m_Selected)
     return nullptr;
-  if(!m_SelectedMaskCacheValid)
+  if(!m_SelectedMaskCacheValid || m_SelectedMaskCacheId != m_Selected->id ||
+     m_SelectedMaskCacheStep != m_Selected->k)
     {
     // Before its first step, an object has no voxels yet, and what we show
     // is its starting voxels
     m_SelectedMaskCache = m_Selected->k > 0 ? this->VoxelsInImage(m_Selected) : m_Selected->start;
     m_SelectedMaskCacheValid = true;
+    m_SelectedMaskCacheId = m_Selected->id;
+    m_SelectedMaskCacheStep = m_Selected->k;
     }
   return &m_SelectedMaskCache;
 }
@@ -650,7 +649,6 @@ void DLSObjectInteractionModel::Select(Region region)
     m_Selected = this->NewObject(region.mask);
     }
 
-  m_SelectedMaskCacheValid = false;
   this->InvokeEvent(SelectionChangeEvent());
 }
 
@@ -855,7 +853,6 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
       }
     before = this->CurrentSelection();
     }
-  m_SelectedMaskCacheValid = false;
 
   size_t changed = this->RunPrompt(obj, it, before);
   m_LastReason += ", " + std::to_string(changed) + " voxels changed";
@@ -1060,7 +1057,6 @@ size_t DLSObjectInteractionModel::ApplyResult(DLSObject *obj, const DLSMask &res
   // Let everyone know the segmentation changed
   seg->PixelsModified();
   ids->Modified();
-  m_HoverCacheValid = m_SelectedMaskCacheValid = false;
   driver->RecordCurrentLabelUse();
   driver->InvokeEvent(SegmentationChangeEvent());
   return changed;
