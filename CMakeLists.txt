@@ -762,6 +762,7 @@ SET(UI_QT_CXX
   GUI/Qt/Components/SNAPQtCommon.cxx
   GUI/Qt/Components/SNAPQtCommonTranslations.cxx
   GUI/Qt/Components/SegmentationAutosave.cxx
+  GUI/Qt/Components/ShortcutKeysWidget.cxx
   GUI/Qt/Components/SliceViewPanel.cxx
   GUI/Qt/Components/SplitToolButton.cxx
   GUI/Qt/Components/SSHTunnelWorkerThread.cxx
@@ -808,6 +809,7 @@ SET(UI_QT_CXX
   GUI/Qt/Windows/ReorientImageDialog.cxx
   GUI/Qt/Windows/ResampleDialog.cxx
   GUI/Qt/Windows/SaveModifiedLayersDialog.cxx
+  GUI/Qt/Windows/ShortcutsWindow.cxx
   GUI/Qt/Windows/SimpleFileDialogWithHistory.cxx
   GUI/Qt/Windows/SmoothLabelsDialog.cxx
   GUI/Qt/Windows/SnakeParameterDialog.cxx
@@ -873,6 +875,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Components/SNAPToolbar.h
   GUI/Qt/Components/SNAPQApplication.h
   GUI/Qt/Components/SegmentationAutosave.h
+  GUI/Qt/Components/ShortcutKeysWidget.h
   GUI/Qt/Components/SliceViewPanel.h
   GUI/Qt/Components/SplitToolButton.h
   GUI/Qt/Components/SNAPQtCommonTranslations.h
@@ -919,6 +922,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Windows/ReorientImageDialog.h
   GUI/Qt/Windows/ResampleDialog.h
   GUI/Qt/Windows/SaveModifiedLayersDialog.h
+  GUI/Qt/Windows/ShortcutsWindow.h
   GUI/Qt/Windows/SimpleFileDialogWithHistory.h
   GUI/Qt/Windows/SmoothLabelsDialog.h
   GUI/Qt/Windows/SnakeParameterDialog.h
@@ -1017,6 +1021,7 @@ SET(UI_FORMS
   GUI/Qt/Windows/ReorientImageDialog.ui
   GUI/Qt/Windows/ResampleDialog.ui
   GUI/Qt/Windows/SaveModifiedLayersDialog.ui
+  GUI/Qt/Windows/ShortcutsWindow.ui
   GUI/Qt/Windows/SimpleFileDialogWithHistory.ui
   GUI/Qt/Windows/SmoothLabelsDialog.ui
   GUI/Qt/Windows/SnakeParameterDialog.ui
@@ -1436,6 +1441,7 @@ SET(GUI_TESTS
   DeformationGrid
   ZoomToFitCycle
   CursorNavigation
+  ShortcutsWindow
   ZoomInOut
   FreeRotationSegmentation
   LabelPickingClicks

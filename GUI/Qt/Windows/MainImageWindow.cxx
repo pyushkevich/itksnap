@@ -59,6 +59,7 @@
 #include "ImageWrapperBase.h"
 #include "IRISImageData.h"
 #include "AboutDialog.h"
+#include "ShortcutsWindow.h"
 #include "HistoryManager.h"
 #include "DefaultBehaviorSettings.h"
 #include "SynchronizationModel.h"
@@ -2727,6 +2728,17 @@ void MainImageWindow::on_actionLanguage_triggered()
   // Show the page of the preferences dialog where the language is chosen
   m_PreferencesDialog->ShowDialog();
   m_PreferencesDialog->set_page_to_general_default_behavior();
+}
+
+void MainImageWindow::on_actionShortcuts_triggered()
+{
+  // The window reads the shortcuts from the actions of this window and its
+  // panels, so it is created the first time it is asked for, when all of
+  // them are there
+  if(!m_ShortcutsWindow)
+    m_ShortcutsWindow = new ShortcutsWindow(this, this);
+
+  RaiseDialog(m_ShortcutsWindow);
 }
 
 void MainImageWindow::on_actionDocumentation_Home_triggered()
