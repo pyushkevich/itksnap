@@ -113,7 +113,7 @@ GuidedMeshIO
 
 void
 GuidedMeshIO
-::SaveMesh(const char *FileName, Registry &folder, vtkPolyData *mesh)
+::SaveMesh(const char *FileName, Registry &folder, vtkPolyData *mesh, bool binary)
 {
   // Read the format specification from the registry folder
   FileFormat format = GetFileFormat(folder);
@@ -125,6 +125,8 @@ GuidedMeshIO
     writer->SetInputData(mesh);
     writer->SetFileName(FileName);
     writer->SetHeader(GetSlicerCoordSysComment().c_str());
+    if(binary)
+      writer->SetFileTypeToBinary();
     writer->Update();
     writer->Delete();
     }

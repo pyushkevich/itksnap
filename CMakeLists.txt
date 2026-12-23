@@ -792,6 +792,7 @@ SET(UI_QT_CXX
   GUI/Qt/Windows/DeepLearningServerEditor.cxx
   GUI/Qt/Windows/DeepLearningServerPanel.cxx
   GUI/Qt/Windows/DropActionDialog.cxx
+  GUI/Qt/Windows/ExportWorkspaceDialog.cxx
   GUI/Qt/Windows/ImageIODialog.cxx
   GUI/Qt/Windows/ImageIOWizard.cxx
   GUI/Qt/Windows/ImageIOWizard/OverlayRolePage.cxx
@@ -904,6 +905,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Windows/DeepLearningServerEditor.h
   GUI/Qt/Windows/DeepLearningServerPanel.h
   GUI/Qt/Windows/DropActionDialog.h
+  GUI/Qt/Windows/ExportWorkspaceDialog.h
   GUI/Qt/Windows/ImageIODialog.h
   GUI/Qt/Windows/ImageIOWizard.h
   GUI/Qt/Windows/ImageIOWizard/OverlayRolePage.h
@@ -1003,6 +1005,7 @@ SET(UI_FORMS
   GUI/Qt/Windows/DeepLearningServerEditor.ui
   GUI/Qt/Windows/DeepLearningServerPanel.ui
   GUI/Qt/Windows/DropActionDialog.ui
+  GUI/Qt/Windows/ExportWorkspaceDialog.ui
   GUI/Qt/Windows/ImageIODialog.ui
   GUI/Qt/Windows/ImageIOWizard/OverlayRolePage.ui
   GUI/Qt/Windows/InterpolateLabelsDialog.ui
@@ -1989,6 +1992,15 @@ TARGET_INCLUDE_DIRECTORIES(TestMovedWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME TestMovedWorkspace
   COMMAND TestMovedWorkspace ${TESTDATA_DIR} ${TEMP})
+
+# Exporting a workspace with copies of its images and meshes (#323)
+ADD_EXECUTABLE(TestExportWorkspace
+    Testing/Logic/TestExportWorkspace.cxx)
+TARGET_LINK_LIBRARIES(TestExportWorkspace ${SNAP_EXTERNAL_LIBS} itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(TestExportWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME TestExportWorkspace
+  COMMAND TestExportWorkspace ${TESTDATA_DIR} ${TEMP})
 
 # Sampling of large 2D images (non-orthogonal slicing), with overlays and segmentations
 ADD_EXECUTABLE(TestLarge2DSlicing

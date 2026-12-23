@@ -688,6 +688,21 @@ public:
   void SaveProject(const std::string &proj_file);
 
   /**
+   * Export the project to a file on this computer: the images and meshes are
+   * copied to the folder of that file (or to data_subdir in it, if given) and
+   * the exported project points to the copies. The files keep their names
+   * and formats where possible. With anonymize, they get names with nothing
+   * from the current names in them and all images are saved as NIFTI. See
+   * WorkspaceAPI::ExportWorkspace.
+   *
+   * The project that is open is not changed. The layers are read from their
+   * files, so they must have been saved first. Progress is reported as a
+   * task of the progress delegate.
+   */
+  void ExportProject(const std::string &proj_file, bool anonymize,
+                     const std::string &data_subdir = std::string());
+
+  /**
    * The local files (not URLs) that the project refers to: image layers and
    * meshes. A project saved to a URL that refers to local files cannot be
    * opened on another computer, so the GUI warns about them.

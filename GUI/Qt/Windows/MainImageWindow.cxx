@@ -52,6 +52,7 @@
 #include "GenericView3D.h"
 #include "SplashPanel.h"
 #include "SimpleFileDialogWithHistory.h"
+#include "ExportWorkspaceDialog.h"
 #include "StatisticsDialog.h"
 #include "MeshExportWizard.h"
 #include "MeshImportWizard.h"
@@ -97,6 +98,7 @@
 #include <QDragEnterEvent>
 #include <QUrl>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QDesktopServices>
 #include <SNAPQtCommon.h>
 #include "FileExistenceCache.h"
@@ -731,6 +733,7 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
   activateOnFlag(ui->actionOpenWorkspace, m_Model, UIF_IRIS_MODE);
   activateOnFlag(ui->actionSaveWorkspace, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
   activateOnFlag(ui->actionSaveWorkspaceAs, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
+  activateOnFlag(ui->actionExportWorkspace, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
 
   // Tool action activations
   activateOnFlag(ui->actionCrosshair, m_Model, UIF_BASEIMG_LOADED);
@@ -2478,6 +2481,44 @@ void MainImageWindow::on_actionSaveWorkspace_triggered()
 void MainImageWindow::on_actionSaveWorkspaceAs_triggered()
 {
   SaveWorkspace(true);
+}
+
+void MainImageWindow::on_actionExportWorkspace_triggered()
+{
+  // The layers are exported from their files, so as when saving a workspace,
+  // every layer must have a file and no unsaved changes
+  if(!SaveModifiedLayersDialog::PromptForUnsavedChanges(
+       m_Model, ALL_ROLES,
+       SaveModifiedLayersDialog::DiscardDisabled
+       | SaveModifiedLayersDialog::ProjectsDisabled))
+    return;
+
+  // Ask where to export to, and how the images and meshes should be stored
+  auto query = ExportWorkspaceDialog::showDialog(this, m_Model);
+  if(query.filename.isNull())
+    return;
+
+  QFileInfo fi(query.filename);
+
+  // Do the export
+  try
+    {
+    QtCursorOverride c(Qt::WaitCursor);
+    m_Model->GetDriver()->ExportProject(
+          to_utf8(fi.absoluteFilePath()), query.anonymous,
+          query.subfolder ? to_utf8(query.subfolderName) : std::string());
+    }
+  catch(std::exception &exc)
+    {
+    ReportNonLethalException(this, exc, tr("Export Workspace Error"),
+                             tr("Failed to export the workspace"));
+    return;
+    }
+
+  // Open the exported workspace in place of the current one. Nothing is lost,
+  // since the layers had no unsaved changes when the export began
+  if(query.open)
+    LoadProject(fi.absoluteFilePath());
 }
 
 
