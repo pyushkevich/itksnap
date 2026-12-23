@@ -287,6 +287,8 @@ private slots:
 
   void on_actionSaveWorkspaceAs_triggered();
 
+  void on_actionExportWorkspace_triggered();
+
   void UpdateMainLayout();
 
   void UpdateCanvasDimensions();
