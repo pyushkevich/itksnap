@@ -568,9 +568,12 @@ jobs:
           rm -rf notarize_key
           cmake -DSNAP_MACOS_NOTARYTOOL_PROFILE=itksnap_notarize -DSNAP_MACOS_KEYCHAIN=/Users/runner/Library/Keychains/build.keychain-db -DSNAP_MACOSX_CODESIGN_CERT=$CODESIGN_CERT .
 
-      # Package ITK-SNAP
+      # Package ITK-SNAP. This normally takes under five minutes, including code signing and
+      # notarization on macOS. The timeout keeps a stalled codesign from hanging the job until
+      # GitHub's 6-hour limit.
       - name: Package ITK-SNAP
         if: ${{ env.SKIP_PACKAGING != 'true' }}
+        timeout-minutes: 30
         continue-on-error: false
         working-directory: ${{github.workspace}}/itksnap/build
         shell: bash
@@ -593,10 +596,13 @@ jobs:
           name: ${{steps.package_itksnap.outputs.package_file}}
           path: ${{github.workspace}}/itksnap/build/${{steps.package_itksnap.outputs.package_file}}
 
+      # Only builds of master are uploaded to the experimental folder on SourceForge, and builds
+      # started by hand, so that a branch can still be uploaded when needed. The package of any
+      # other build is available as the artifact uploaded above.
       # The upload normally takes under a minute. The step timeout and the ssh keepalive
       # settings below keep a stalled connection from hanging the job until GitHub's 6-hour limit.
       - name: Upload to sourceforge
-        if: ${{ env.SKIP_PACKAGING != 'true' }}
+        if: ${{ env.SKIP_PACKAGING != 'true' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch') }}
         timeout-minutes: 15
         working-directory: ${{github.workspace}}/itksnap/build
         shell: bash
