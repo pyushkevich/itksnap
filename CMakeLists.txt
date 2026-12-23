@@ -2206,6 +2206,21 @@ ADD_SNAP_GUI_TEST(WorkspaceActiveSegmentation -w "${WT_ACTIVE_SEG_WORKSPACE}")
 SET_TESTS_PROPERTIES(WorkspaceActiveSegmentation PROPERTIES
   FIXTURES_REQUIRED WorkspaceActiveSegmentationData)
 
+# Test: the DSS commands of itksnap-wt (temporary claims, job parameters, stages)
+# with a real DSS server. It is only added when ITKSNAP_DSS_TEST_URL is set when
+# CMake configures, because the CI counts skipped tests as failures. The server
+# must run on this machine and without authentication, see the script
+FIND_PACKAGE(Python3 COMPONENTS Interpreter QUIET)
+IF(Python3_Interpreter_FOUND AND DEFINED ENV{ITKSNAP_DSS_TEST_URL})
+  ADD_TEST(NAME WorkspaceToolDSS
+    COMMAND ${Python3_EXECUTABLE}
+      ${SNAP_SOURCE_DIR}/Testing/RemoteServer/dss_workspace_tool_test.py
+      $<TARGET_FILE:itksnap-wt> ${TESTDATA_DIR} ${TEMP})
+  SET_TESTS_PROPERTIES(WorkspaceToolDSS PROPERTIES
+    SKIP_RETURN_CODE 77
+    ENVIRONMENT "ITKSNAP_DSS_TEST_URL=$ENV{ITKSNAP_DSS_TEST_URL}")
+ENDIF()
+
 # On Windows, let every test find the Qt and VTK DLLs by prepending their
 # directories to the inherited PATH (this must follow all ADD_TEST calls)
 IF(WIN32 AND NOT CMAKE_VERSION VERSION_LESS 3.22)

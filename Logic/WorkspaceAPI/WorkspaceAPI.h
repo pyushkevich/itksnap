@@ -4,6 +4,7 @@
 #include "Registry.h"
 #include "ImageIORemote.h"
 #include <set>
+#include <map>
 
 namespace itk { class Command; }
 
@@ -266,8 +267,17 @@ public:
   void UploadWorkspace(const char *url, int ticket_id, const char *wsfile_suffix,
                        CommandType *cmd_progress = NULL) const;
 
-  /** Create a ticket from a workspace */
-  int CreateWorkspaceTicket(const std::string &service_desc, CommandType *cmd_progress = NULL) const;
+  /** Job parameters of a ticket (name and value), see CreateWorkspaceTicket */
+  typedef std::map<std::string, std::string> TicketParameterMap;
+
+  /**
+   * Create a ticket from a workspace. The job parameters, if any, are those
+   * that the service lists under 'parameters' in its description. They are
+   * sent as strings and the server converts them to the declared types. This
+   * requires itksnap-dss-server 0.4.0 or later.
+   */
+  int CreateWorkspaceTicket(const std::string &service_desc, CommandType *cmd_progress = NULL,
+                            const TicketParameterMap &params = TicketParameterMap()) const;
 
   /**
    * Download ticket files to a directory. Flag provider_mode switches between
