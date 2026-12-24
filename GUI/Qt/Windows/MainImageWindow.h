@@ -40,6 +40,7 @@ class EventBucket;
 class QModelIndex;
 class QProgressDialog;
 class AboutDialog;
+class ShortcutsWindow;
 class QStackedWidget;
 
 class LabelEditorDialog;
@@ -337,6 +338,7 @@ private slots:
 
   void on_actionLanguage_triggered();
 
+  void on_actionShortcuts_triggered();
   void on_actionDocumentation_Home_triggered();
 
   void on_actionNew_ITK_SNAP_Window_triggered();
@@ -494,6 +496,9 @@ private:
   SplashPanel *m_SplashPanel;
 
   AboutDialog *m_AboutDialog;
+
+  // The shortcuts window is made the first time it is shown
+  ShortcutsWindow *m_ShortcutsWindow = nullptr;
 
   StatisticsDialog *m_StatisticsDialog;
 
