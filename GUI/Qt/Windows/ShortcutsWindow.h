@@ -10,7 +10,7 @@ class ShortcutsWindow;
 }
 
 /**
-  The window shown by Help > Shortcuts (#327). It is a cheat sheet of the
+  The window shown by Help > Keyboard Shortcuts (#327). It is a cheat sheet of the
   keyboard and mouse shortcuts, grouped by task, on three tabs: general
   keyboard shortcuts, shortcuts of the tools, and what the mouse does in
   each tool.
