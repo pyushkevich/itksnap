@@ -1389,6 +1389,36 @@ qt_add_translations(
     -tr-function-alias QT_TRANSLATE_NOOP+=SNAP_TRANSLATE_NOOP,translate+=SNAPTranslate
 )
 
+# Machine translation of the strings that are new or have changed. The target
+# auto_translate brings the .ts files up to date with the code (this is what
+# update_translations does) and then has an OpenAI model translate the strings
+# that are left unfinished. It changes the .ts files in the source tree, costs
+# money and needs an API key, so it is only run by hand:
+#
+#   cmake --build <build> --target auto_translate
+#
+# The Python it runs must have the openai and pydantic packages
+find_package(Python3 COMPONENTS Interpreter QUIET)
+set(SNAP_TRANSLATION_PYTHON "${Python3_EXECUTABLE}" CACHE FILEPATH
+  "Python interpreter with the openai package, used by the auto_translate target")
+set(SNAP_TRANSLATION_API_KEY_FILE "" CACHE FILEPATH
+  "File with the OpenAI API key for the auto_translate target (if empty, OPENAI_API_KEY is used)")
+mark_as_advanced(SNAP_TRANSLATION_PYTHON SNAP_TRANSLATION_API_KEY_FILE)
+if(SNAP_TRANSLATION_PYTHON)
+  set(_translate_args
+    --rootdir ${SNAP_SOURCE_DIR}
+    --locales ${QT_I18N_TRANSLATED_LANGUAGES})
+  if(SNAP_TRANSLATION_API_KEY_FILE)
+    list(APPEND _translate_args --api-key-file ${SNAP_TRANSLATION_API_KEY_FILE})
+  endif()
+  add_custom_target(auto_translate
+    COMMAND ${SNAP_TRANSLATION_PYTHON}
+      ${SNAP_SOURCE_DIR}/Utilities/Translation/translate_itksnap.py ${_translate_args}
+    COMMENT "Translating unfinished strings in the .ts files"
+    USES_TERMINAL VERBATIM)
+  add_dependencies(auto_translate update_translations)
+endif()
+
 #--------------------------------------------------------------------------------
 # Testing-related executables
 #--------------------------------------------------------------------------------
