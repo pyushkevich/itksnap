@@ -35,6 +35,7 @@ SET(GUI_TESTS
   DeformationGrid
   ZoomToFitCycle
   CursorNavigation
+  ShortcutsWindow
   ZoomInOut
   FreeRotationSegmentation
   LabelPickingClicks

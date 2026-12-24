@@ -260,8 +260,30 @@ public:
   /** Cross-platform way of getting a temporary path */
   static std::string GetTempDirName();
 
-  /** Export the workspace */
-  void ExportWorkspace(const char *new_workspace, CommandType *cmd_progress = NULL, bool scramble_filenames = true) const;
+  /**
+   * Export the workspace: the images and meshes are copied to the folder of
+   * the new workspace file (or to data_subdir in that folder, if given), and
+   * the new workspace points to the copies. Layers given by a URL are
+   * downloaded. Images are read and saved as NIFTI, and meshes are read and
+   * saved as binary VTK, so only what ITK-SNAP reads from a file is in its
+   * copy (e.g., not the comments in the header of a mesh file).
+   *
+   * The copies are named "layer_000_<name>.nii.gz" and
+   * "mesh_000_tp001_000_<name>.vtk", with the layer number first. With
+   * scramble_filenames, they have nothing from the original filenames in
+   * them, and <name> is the hash of the image or mesh data.
+   *
+   * With keep_files, the files are kept as they are where possible. A mesh,
+   * or an image that is stored in a single file, is copied in its own format,
+   * and NIFTI is only used for the other images (DICOM series, raw images,
+   * formats with a separate header file). Unless names are scrambled, the
+   * files also keep their names, and only the ones whose names are not unique
+   * in the workspace get the layer number in front.
+   */
+  void ExportWorkspace(const char *new_workspace, CommandType *cmd_progress = NULL,
+                       bool scramble_filenames = true,
+                       const std::string &data_subdir = std::string(),
+                       bool keep_files = false) const;
 
   /** Upload the workspace */
   void UploadWorkspace(const char *url, int ticket_id, const char *wsfile_suffix,
@@ -320,7 +342,7 @@ protected:
   Registry m_Registry;
 
   // Has the workspace moved from its original location
-  bool m_Moved;
+  bool m_Moved = false;
 
   // The full path and containing directory of the workspace file
   std::string m_WorkspaceFilePath, m_WorkspaceFileDir;

@@ -65,6 +65,7 @@
 
 #include <itksys/SystemTools.hxx>
 #include "ImageIORemote.h"
+#include "WorkspaceAPI.h"
 #include "RemoteFileCache.h"
 #include "RemoteResourceSettings.h"
 #include "SSHConnectionPool.h"
@@ -2267,6 +2268,32 @@ IRISApplication::SaveProject(const std::string &proj_file)
 
   // Store the project registry
   m_LastSavedProjectState = preg;
+}
+
+void
+IRISApplication::ExportProject(const std::string &proj_file,
+                               bool               anonymize,
+                               const std::string &data_subdir)
+{
+  // The project as it would be saved now, with the layers where they are
+  WorkspaceAPI ws;
+  SaveProjectToRegistry(ws.GetRegistry(), itksys::SystemTools::CollapseFullPath(proj_file));
+
+  // Layers given by a URL are downloaded the same way as when they are opened
+  ws.SetRemoteIOContext(GetRemoteIOContext());
+
+  // Show the export as a task, and pass the progress of the export on to it
+  ProgressTaskGuard task(m_ProgressDelegate,
+                         SNAP_TRANSLATE_NOOP("ProgressTask", "Exporting workspace"), true);
+  auto progress = itk::CStyleCommand::New();
+  progress->SetClientData(&task);
+  progress->SetCallback([](itk::Object *source, const itk::EventObject &, void *data) {
+    static_cast<ProgressTaskGuard *>(data)->UpdateProgress(
+      static_cast<double>(static_cast<itk::ProcessObject *>(source)->GetProgress()));
+  });
+
+  // Anonymous files have scrambled names and are all saved as NIFTI
+  ws.ExportWorkspace(proj_file.c_str(), progress, anonymize, data_subdir, !anonymize);
 }
 
 std::vector<std::string>

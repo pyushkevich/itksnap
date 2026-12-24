@@ -758,6 +758,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <addaction name="actionCheck_for_Updates"/>
     <addaction name="actionLanguage"/>
     <addaction name="separator"/>
+    <addaction name="actionShortcuts"/>
     <addaction name="actionDocumentation_Home"/>
    </widget>
    <widget class="QMenu" name="menuProject">
@@ -779,6 +780,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <addaction name="separator"/>
     <addaction name="actionSaveWorkspace"/>
     <addaction name="actionSaveWorkspaceAs"/>
+    <addaction name="actionExportWorkspace"/>
    </widget>
    <widget class="QMenu" name="menuWindow">
     <property name="title">
@@ -1450,6 +1452,14 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <string>Save the current workspace, including open image layers and associated settings and parameters</string>
    </property>
   </action>
+  <action name="actionExportWorkspace">
+   <property name="text">
+    <string>Export Workspace ...</string>
+   </property>
+   <property name="toolTip">
+    <string>Save a copy of the workspace together with copies of its images and meshes in one folder</string>
+   </property>
+  </action>
   <action name="actionRecentWorkspace_5">
    <property name="text">
     <string>Recent 5</string>
@@ -1632,6 +1642,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="text">
     <string>Language ...</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionShortcuts">
+   <property name="text">
+    <string>Keyboard Shortcuts ...</string>
+   </property>
+   <property name="toolTip">
+    <string>Show the keyboard and mouse shortcuts</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>

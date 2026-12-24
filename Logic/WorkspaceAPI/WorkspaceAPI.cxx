@@ -11,6 +11,16 @@
 #include "RESTClient.h"
 #include "itkCommand.h"
 #include "GuidedMeshIO.h"
+#include "MeshIODelegates.h"
+#include <vtkPolyData.h>
+#include <vtkPoints.h>
+#include <vtkCellArray.h>
+#include <vtkIdTypeArray.h>
+#include <vtkPointData.h>
+#include <vtkCellData.h>
+#include <vtkSmartPointer.h>
+#include <vtkNew.h>
+#include <memory>
 #include "ImageIORemote.h"
 #include "IRISApplication.h"
 #include "json/json.h"
@@ -1116,9 +1126,73 @@ string WorkspaceAPI::GetTempDirName()
 
 #include "AllPurposeProgressAccumulator.h"
 
+/** Read a mesh of a workspace from a local file, as ITK-SNAP does when it opens it */
+static vtkSmartPointer<vtkPolyData> ReadMeshFile(const string &filename, Registry &folder)
+{
+  // The format is stored with the mesh, or else is told by the extension
+  GuidedMeshIO::FileFormat fmt =
+      folder["Format"].GetEnum(GuidedMeshIO::GetEnumFileFormat(), GuidedMeshIO::FORMAT_COUNT);
+  if(fmt == GuidedMeshIO::FORMAT_COUNT)
+    fmt = GuidedMeshIO::GetFormatByExtension(SystemTools::GetFilenameLastExtension(filename));
+
+  std::unique_ptr<AbstractMeshIODelegate> delegate(AbstractMeshIODelegate::GetDelegate(fmt));
+  vtkSmartPointer<vtkPolyData> mesh;
+  if(delegate)
+    mesh = delegate->ReadPolyData(filename.c_str());
+  if(!mesh || mesh->GetNumberOfPoints() == 0)
+    throw IRISException("Unable to read mesh %s", filename.c_str());
+  return mesh;
+}
+
+/**
+ * The MD5 hash of what makes up a mesh: its points, its cells and the names
+ * and values of its point and cell arrays
+ */
+static string GetMeshMD5Hash(vtkPolyData *mesh)
+{
+  itksysMD5 *md5 = itksysMD5_New();
+  itksysMD5_Initialize(md5);
+  auto append = [md5](vtkDataArray *array)
+    {
+    if(array && array->GetNumberOfValues() > 0)
+      itksysMD5_Append(md5, (const unsigned char *) array->GetVoidPointer(0),
+                       (int) (array->GetNumberOfValues() * array->GetDataTypeSize()));
+    };
+
+  if(mesh->GetPoints())
+    append(mesh->GetPoints()->GetData());
+
+  for(vtkCellArray *cells : { mesh->GetVerts(), mesh->GetLines(), mesh->GetPolys(), mesh->GetStrips() })
+    {
+    // The cells as a list of sizes and point ids, whatever way they are stored
+    vtkNew<vtkIdTypeArray> legacy;
+    if(cells)
+      cells->ExportLegacyFormat(legacy);
+    append(legacy);
+    }
+
+  for(vtkDataSetAttributes *data : { (vtkDataSetAttributes *) mesh->GetPointData(),
+                                     (vtkDataSetAttributes *) mesh->GetCellData() })
+    for(int i = 0; i < data->GetNumberOfArrays(); i++)
+      if(vtkDataArray *array = data->GetArray(i))
+        {
+        string name = array->GetName() ? array->GetName() : "";
+        itksysMD5_Append(md5, (const unsigned char *) name.c_str(), (int) name.size());
+        append(array);
+        }
+
+  char hex_code[33];
+  hex_code[32] = 0;
+  itksysMD5_FinalizeHex(md5, hex_code);
+  itksysMD5_Delete(md5);
+  return hex_code;
+}
+
 void WorkspaceAPI::ExportWorkspace(const char *new_workspace,
                                    CommandType *cmd_progress,
-                                   bool scramble_filenames) const
+                                   bool scramble_filenames,
+                                   const std::string &data_subdir,
+                                   bool keep_files) const
 {
   // Create a progress tracker
   SmartPtr<TrivalProgressSource> progress = TrivalProgressSource::New();
@@ -1135,67 +1209,194 @@ void WorkspaceAPI::ExportWorkspace(const char *new_workspace,
   // Convert to absolute path (because project will use absolute path)
   string ws_file_full = SystemTools::CollapseFullPath(new_workspace);
 
-  // Get the directory in which the project will be saved
+  // Get the directory in which the images and meshes will be saved
   string wsdir = SystemTools::GetParentDirectory(ws_file_full.c_str());
+  if(data_subdir.size())
+    wsdir += "/" + data_subdir;
+  if(!SystemTools::MakeDirectory(wsdir))
+    throw IRISException("Unable to create directory %s", wsdir.c_str());
 
-  // Iterate over all the layers stored in the workspace
-  int n_layers = wsexp.GetNumberOfLayers();
+  // A file to export: an image layer, or one of the files of a mesh layer (a
+  // mesh layer has a file for each time point, or several)
+  struct ExportFile
+  {
+    // The folder that has the file's path
+    Registry *folder;
 
-  // Report progress
-  progress->StartProgress(n_layers);
+    // The (possibly moved) absolute filename or URL
+    string source;
 
-  // Load all of the layers in the current project
-  for(int i = 0; i < n_layers; i++)
+    // The name of the exported file, and the prefix with the layer number,
+    // which it gets if the name alone is not unique or names are scrambled
+    string prefix, name;
+
+    // Whether the file is copied as it is, and not read and saved again
+    bool copy;
+  };
+  std::vector<ExportFile> images, meshes;
+
+  // The file's name without the path, also for a URL
+  auto name_of = [](const string &fn)
+    { return IsRemoteImageURL(fn) ? RemoteFilenameFromURL(fn) : SystemTools::GetFilenameName(fn); };
+
+  // List the image layers
+  for(int i = 0; i < wsexp.GetNumberOfLayers(); i++)
     {
-    // Get the folder corresponding to the layer
-    Registry &f_layer = wsexp.GetLayerFolder(i);
+    ExportFile f;
+    f.folder = &wsexp.GetLayerFolder(i);
+    f.source = wsexp.GetLayerActualPath(*f.folder);
+    f.prefix = Registry::Key("layer_%03d_", i);
+    string fn_name = name_of(f.source);
+    string fn_base = StripFilenameExtension(fn_name), fn_ext = fn_name.substr(fn_base.size());
 
-    // The the (possibly moved) absolute filename
-    string fn_layer = wsexp.GetLayerActualPath(f_layer);
-
-    // Get the current layer base filename
-    string fn_layer_basename = StripFilenameExtension(
-          IsRemoteImageURL(fn_layer) ? RemoteFilenameFromURL(fn_layer) : fn_layer);
-
-    // The IO hints for the file
-    Registry io_hints, *layer_io_hints;
-    if((layer_io_hints = wsexp.GetLayerIOHints(f_layer)))
-      io_hints.Update(*layer_io_hints);
-
-    // Create a native image IO object for this image
-    SmartPtr<GuidedNativeImageIO> io = GuidedNativeImageIO::New();
-
-    // Load the header of the image and the image data
-    ReadLayerImage(io, fn_layer, io_hints);
-
-    // Report progress
-    progress->AddProgress(0.5);
-
-    // Compute the hash of the image data to generate filename
-    if(scramble_filenames)
+    // Can the file be copied as it is? Only if the whole image is in it. The
+    // format is the one in the layer's hints, or else is told by the name
+    f.copy = false;
+    if(keep_files)
       {
-      // Use the hash as the basename
-      fn_layer_basename = io->GetNativeImageMD5Hash();
+      typedef GuidedNativeImageIO IO;
+      Registry *hints = wsexp.GetLayerIOHints(*f.folder);
+      IO::FileFormat fmt = hints ? IO::GetFileFormat(*hints) : IO::FORMAT_COUNT;
+      if(fmt == IO::FORMAT_COUNT)
+        fmt = IO::GuessFormatForFileName(fn_name, false);
+      string ext = SystemTools::LowerCase(fn_ext);
+      f.copy =
+          fmt == IO::FORMAT_NIFTI || fmt == IO::FORMAT_GIPL || fmt == IO::FORMAT_MINC ||
+          fmt == IO::FORMAT_VOXBO_CUB || fmt == IO::FORMAT_VTK || fmt == IO::FORMAT_VTI ||
+          (fmt == IO::FORMAT_MHA && ext == ".mha") ||
+          ((fmt == IO::FORMAT_NRRD || fmt == IO::FORMAT_NRRD_SEQ) && ext.find(".nrrd") != string::npos);
       }
 
-    // Create a filename that combines the layer index with the hash code
-    char fn_layer_new[4096];
-    snprintf(fn_layer_new, 4096, "%s/layer_%03d_%s.nii.gz", wsdir.c_str(), i, fn_layer_basename.c_str());
-
-    // Save the layer there. Since we are saving as a NIFTI, we don't need to
-    // provide any hints
-    Registry dummy_hints;
-    io->SaveNativeImage(fn_layer_new, dummy_hints);
-
-    // Report progress
-    progress->AddProgress(0.5);
-
-    // Update the layer folder with the new path
-    f_layer["AbsolutePath"] << fn_layer_new;
-
-    // There are no hints necessary for NIFTI
-    f_layer.Folder("IOHints").Clear();
+    // A scrambled name is the hash of the image, which is set when it is read
+    f.name = (scramble_filenames ? string() : fn_base) + (f.copy ? fn_ext : string(".nii.gz"));
+    images.push_back(f);
     }
+
+  // List the files of the mesh layers
+  for(int i = 0; i < wsexp.GetNumberOfMeshLayers(); i++)
+    {
+    Registry &f_tps = wsexp.GetMeshLayerFolder(i).Folder("MeshTimePoints");
+    Registry::StringListType tp_keys;
+    f_tps.GetFolderKeys(tp_keys);
+    for(const auto &tp_key : tp_keys)
+      {
+      Registry &f_tp = f_tps.Folder(tp_key);
+      for(int j = 0; f_tp.HasFolder(Registry::Key("PolyData[%03d]", j)); j++)
+        {
+        ExportFile f;
+        f.folder = &f_tp.Folder(Registry::Key("PolyData[%03d]", j));
+        f.source = wsexp.GetLayerActualPath(*f.folder);
+        f.prefix = Registry::Key("mesh_%03d_tp%03d_%03d", i, f_tp["TimePoint"][0], j);
+        f.copy = keep_files;
+
+        // A mesh that is copied keeps its extension, and one that is saved
+        // again is a VTK file. A scrambled name is the prefix and the hash of
+        // the mesh, which is set when it is read
+        string fn_name = name_of(f.source);
+        string fn_ext = f.copy ? SystemTools::GetFilenameLastExtension(fn_name) : string(".vtk");
+        f.name = (scramble_filenames ? string() : "_" + SystemTools::GetFilenameWithoutLastExtension(fn_name))
+                 + fn_ext;
+        meshes.push_back(f);
+        }
+      }
+    }
+
+  // When files are kept as they are, they keep their names where they can.
+  // Only the files whose names are not unique (case does not count on some
+  // filesystems) get the prefix
+  if(keep_files && !scramble_filenames)
+    {
+    std::map<string, int> n_uses;
+    for(auto *list : { &images, &meshes })
+      for(auto &f : *list)
+        n_uses[SystemTools::LowerCase(f.name.substr(list == &meshes ? 1 : 0))]++;
+    for(auto &f : images)
+      if(n_uses[SystemTools::LowerCase(f.name)] == 1)
+        f.prefix.clear();
+    for(auto &f : meshes)
+      if(n_uses[SystemTools::LowerCase(f.name.substr(1))] == 1)
+        {
+        f.prefix.clear();
+        f.name = f.name.substr(1);
+        }
+    }
+
+  // Report progress
+  progress->StartProgress(images.size() + meshes.size());
+
+  // Export the files
+  for(auto *list : { &images, &meshes })
+    for(auto &f : *list)
+      {
+      // A file given by a URL is downloaded (or found in the cache). The local
+      // copy is deleted when we are done with it, unless it is in the cache
+      RemoteDownload download;
+      string fn_local = f.source;
+      if(IsRemoteImageURL(f.source))
+        {
+        download = DownloadRemoteFile(f.source, m_RemoteIOContext);
+        fn_local = download.GetPath();
+        }
+
+      // An image is read if it is saved as NIFTI or its hash is needed
+      bool is_image = (list == &images);
+      SmartPtr<GuidedNativeImageIO> io = GuidedNativeImageIO::New();
+      if(is_image && (!f.copy || scramble_filenames))
+        {
+        Registry io_hints, *layer_io_hints;
+        if((layer_io_hints = wsexp.GetLayerIOHints(*f.folder)))
+          io_hints.Update(*layer_io_hints);
+        ReadLayerImage(io, fn_local, io_hints);
+        }
+
+      // Report progress
+      progress->AddProgress(0.5);
+
+      // A mesh is read if it is saved as VTK
+      vtkSmartPointer<vtkPolyData> mesh;
+      if(!is_image && !f.copy)
+        mesh = ReadMeshFile(fn_local, *f.folder);
+
+      // Use the hash of the image or mesh data as the scrambled name
+      if(is_image && scramble_filenames)
+        f.name = io->GetNativeImageMD5Hash() + f.name;
+      else if(mesh && scramble_filenames)
+        f.name = "_" + GetMeshMD5Hash(mesh) + f.name;
+
+      string fn_new = wsdir + "/" + f.prefix + f.name;
+      if(f.copy)
+        {
+        // Copy the file. For an image, the hints still apply to the copy
+        if(!SystemTools::CopyFileAlways(fn_local, fn_new))
+          throw IRISException("Unable to copy %s to %s", f.source.c_str(), fn_new.c_str());
+        }
+      else if(mesh)
+        {
+        // Save the mesh there as binary VTK, since text does not store NaNs
+        // reliably, and the workspace must say that the format has changed
+        Registry format;
+        GuidedMeshIO::SetFileFormat(format, GuidedMeshIO::FORMAT_VTK);
+        GuidedMeshIO().SaveMesh(fn_new.c_str(), format, mesh, true);
+        GuidedMeshIO::SetFileFormat(*f.folder, GuidedMeshIO::FORMAT_VTK);
+        }
+      else
+        {
+        // Save the layer there. Since we are saving as a NIFTI, we don't need
+        // to provide any hints
+        Registry dummy_hints;
+        io->SaveNativeImage(fn_new.c_str(), dummy_hints);
+        f.folder->Folder("IOHints").Clear();
+        }
+
+      // Update the folder with the new path
+      (*f.folder)["AbsolutePath"] << fn_new;
+
+      // Report progress
+      progress->AddProgress(0.5);
+      }
+
+  // The paths are all in the new place, so they should be written as they are
+  wsexp.m_Moved = false;
 
   // Write the updated project
   wsexp.SaveAsXMLFile(new_workspace);

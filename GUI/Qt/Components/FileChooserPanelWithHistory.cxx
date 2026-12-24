@@ -787,9 +787,13 @@ void FileChooserPanelWithHistory::on_inFilename_textChanged(const QString &text)
       QString saveFile = this->fixExtension();
       QFileInfo fi(saveFile);
 
-      // If the file is a directory, we don't give any errors, as the user is probably just typing
+      // If the file is a directory, we don't give any errors, as the user is probably just typing.
+      // The listeners are still told, since the filename has changed
       if(fi.isDir())
+        {
+        emit absoluteFilenameChanged(absoluteFilename());
         return;
+        }
 
       // For relative paths, inform the user where the file will be saved in
       if(fi.isRelative())

@@ -88,8 +88,12 @@ public:
   /** Get format from extension */
   static FileFormat GetFormatByExtension(std::string extension);
 
-  /** Save an image using the Registry folder to specify parameters */
-  void SaveMesh(const char *FileName, Registry &folder, vtkPolyData *mesh);
+  /**
+   * Save a mesh using the Registry folder to specify parameters. A VTK file
+   * is written as text, unless binary is set (text does not store NaNs
+   * reliably).
+   */
+  void SaveMesh(const char *FileName, Registry &folder, vtkPolyData *mesh, bool binary = false);
 
   /** Load a mesh */
   void LoadMesh(const char *FileName, FileFormat format,

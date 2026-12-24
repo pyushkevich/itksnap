@@ -260,6 +260,15 @@ TARGET_INCLUDE_DIRECTORIES(TestMovedWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
 add_test(NAME TestMovedWorkspace
   COMMAND TestMovedWorkspace ${TESTDATA_DIR} ${TEMP})
 
+# Exporting a workspace with copies of its images and meshes (#323)
+ADD_EXECUTABLE(TestExportWorkspace
+    Testing/Logic/TestExportWorkspace.cxx)
+TARGET_LINK_LIBRARIES(TestExportWorkspace ${SNAP_EXTERNAL_LIBS} itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(TestExportWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME TestExportWorkspace
+  COMMAND TestExportWorkspace ${TESTDATA_DIR} ${TEMP})
+
 # Sampling of large 2D images (non-orthogonal slicing), with overlays and segmentations
 ADD_EXECUTABLE(TestLarge2DSlicing
     Testing/Logic/TestLarge2DSlicing.cxx)

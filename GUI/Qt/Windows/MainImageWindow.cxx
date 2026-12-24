@@ -52,6 +52,7 @@
 #include "GenericView3D.h"
 #include "SplashPanel.h"
 #include "SimpleFileDialogWithHistory.h"
+#include "ExportWorkspaceDialog.h"
 #include "StatisticsDialog.h"
 #include "MeshExportWizard.h"
 #include "MeshImportWizard.h"
@@ -59,6 +60,7 @@
 #include "ImageWrapperBase.h"
 #include "IRISImageData.h"
 #include "AboutDialog.h"
+#include "ShortcutsWindow.h"
 #include "HistoryManager.h"
 #include "DefaultBehaviorSettings.h"
 #include "SynchronizationModel.h"
@@ -97,6 +99,7 @@
 #include <QDragEnterEvent>
 #include <QUrl>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QDesktopServices>
 #include <SNAPQtCommon.h>
 #include "FileExistenceCache.h"
@@ -731,6 +734,7 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
   activateOnFlag(ui->actionOpenWorkspace, m_Model, UIF_IRIS_MODE);
   activateOnFlag(ui->actionSaveWorkspace, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
   activateOnFlag(ui->actionSaveWorkspaceAs, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
+  activateOnFlag(ui->actionExportWorkspace, m_Model, UIF_IRIS_WITH_BASEIMG_LOADED);
 
   // Tool action activations
   activateOnFlag(ui->actionCrosshair, m_Model, UIF_BASEIMG_LOADED);
@@ -2480,6 +2484,44 @@ void MainImageWindow::on_actionSaveWorkspaceAs_triggered()
   SaveWorkspace(true);
 }
 
+void MainImageWindow::on_actionExportWorkspace_triggered()
+{
+  // The layers are exported from their files, so as when saving a workspace,
+  // every layer must have a file and no unsaved changes
+  if(!SaveModifiedLayersDialog::PromptForUnsavedChanges(
+       m_Model, ALL_ROLES,
+       SaveModifiedLayersDialog::DiscardDisabled
+       | SaveModifiedLayersDialog::ProjectsDisabled))
+    return;
+
+  // Ask where to export to, and how the images and meshes should be stored
+  auto query = ExportWorkspaceDialog::showDialog(this, m_Model);
+  if(query.filename.isNull())
+    return;
+
+  QFileInfo fi(query.filename);
+
+  // Do the export
+  try
+    {
+    QtCursorOverride c(Qt::WaitCursor);
+    m_Model->GetDriver()->ExportProject(
+          to_utf8(fi.absoluteFilePath()), query.anonymous,
+          query.subfolder ? to_utf8(query.subfolderName) : std::string());
+    }
+  catch(std::exception &exc)
+    {
+    ReportNonLethalException(this, exc, tr("Export Workspace Error"),
+                             tr("Failed to export the workspace"));
+    return;
+    }
+
+  // Open the exported workspace in place of the current one. Nothing is lost,
+  // since the layers had no unsaved changes when the export began
+  if(query.open)
+    LoadProject(fi.absoluteFilePath());
+}
+
 
 void MainImageWindow::ExportSlice(AnatomicalDirection direction)
 {
@@ -2727,6 +2769,17 @@ void MainImageWindow::on_actionLanguage_triggered()
   // Show the page of the preferences dialog where the language is chosen
   m_PreferencesDialog->ShowDialog();
   m_PreferencesDialog->set_page_to_general_default_behavior();
+}
+
+void MainImageWindow::on_actionShortcuts_triggered()
+{
+  // The window reads the shortcuts from the actions of this window and its
+  // panels, so it is created the first time it is asked for, when all of
+  // them are there
+  if(!m_ShortcutsWindow)
+    m_ShortcutsWindow = new ShortcutsWindow(this, this);
+
+  RaiseDialog(m_ShortcutsWindow);
 }
 
 void MainImageWindow::on_actionDocumentation_Home_triggered()
