@@ -107,6 +107,16 @@ CLI flags for the GUI: `-g` (main image), `-s` (segmentation), `-o` (overlays), 
 
 `--url URL` is the flag used by the Windows URL-scheme registry handler (`shell/open/command`). It triggers single-instance forwarding: image URLs are sent to the first already-running ITK-SNAP instance via IPC and the new process exits immediately; workspace URLs (`.itksnap`) always open a new window. The NSIS installer registers all `itksnap-*` schemes with `ITK-SNAP.exe --url "%1"`.
 
+## Registering New Tests
+
+Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes three files next to it in `Testing/`:
+
+- **`UnitTests.cmake`** — test programs of their own (logic, models, Qt pieces), and programs that are run by hand.
+- **`RemoteTests.cmake`** — images and workspaces at remote URLs, including the tests against `remote_test_server.py`.
+- **`GUITests.cmake`** — the `GUI_TESTS` list and `ADD_SNAP_GUI_TEST` (ITK-SNAP run with a test script), and the `itksnap-wt` tests.
+
+These files are included, not added as subdirectories, so paths in them are relative to the top of the source tree. Anything that must apply to every test (e.g., the Windows `PATH` block) goes at the end of `SnapTesting.cmake`.
+
 ## CMakeLists.txt: Registering New Headers
 
 Whenever a new header file is added to the source tree it must also be added to `CMakeLists.txt` so that QtCreator's file browser and search index include it. There are three lists:

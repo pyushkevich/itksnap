@@ -35,6 +35,7 @@
 #include <fstream>
 #include <string>
 #include <cstdarg>
+#include <ctime>
 
 #include "CSVParser.h"
 #include "WorkspaceAPI.h"
@@ -141,23 +142,23 @@ int usage(int rc)
   cout << "                                      that may be used in future -dss calls" << endl;
   cout << "  -dss-services-list                : List all available segmentation services" << endl;
   cout << "  -dss-services-detail <service_id> : Get detailed description of a service" << endl;
-  cout << "  -dss-tickets-create <service_id>  : Create a new ticket using current workspace. 'service_id' may be" << endl;
+  cout << "                                      (including its job parameters and processing stages, if any)" << endl;
+  cout << "  -dss-tickets-create <service_id> [name=value ...]" << endl;
+  cout << "                                    : Create a new ticket using current workspace. 'service_id' may be" << endl;
   cout << "                                      either the name or git hash returned by -dss-services-list." << endl;
+  cout << "                                      Job parameters of the service may be set as 'name=value'" << endl;
+  cout << "                                      (requires DSS server 0.4.0+)." << endl;
   cout << "  -dss-tickets-list                 : List all of your tickets" << endl;
   cout << "  -dss-tickets-log <id>             : Get the error/warning/info log for ticket 'id'" << endl;
   cout << "  -dss-tickets-progress <id>        : Get the total progress for ticket 'id'" << endl;
   cout << "  -dss-tickets-wait <id> [timeout]  : Wait for the ticket 'id' to complete" << endl;
   cout << "  -dss-tickets-download <id> <dir>  : Download the result for ticket 'id' to directory 'dir'" << endl;
   cout << "  -dss-tickets-delete <id>          : Delete a ticket" << endl;
+  cout << "  -dss-tickets-retry <id>           : Send a failed or timed out ticket back to the queue" << endl;
+  cout << "  -dss-tickets-queue-pos <id>       : Get the position of ticket 'id' in the queue of its service" << endl;
+  cout << "  -dss-tickets-get-params <id>      : Print the job parameters of ticket 'id' as JSON (DSS server 0.4.0+)" << endl;
   cout << "DSS service provider commands: " << endl;
   cout << "  -dssp-services-list               : List all the services you are listed as provider for" << endl;
-  cout << "  -dssp-services-claim <service_hash_list> <provider> <instance_id> [timeout]" << endl;
-  cout << "                                    : Claim the next available ticket for given service or list of services." << endl;
-  cout << "                                      'service_hash_list' is a comma-separated list of service git hashes." << endl;
-  cout << "                                      'provider' is the provider identifier code" << endl;
-  cout << "                                      'instance_id' is a unique identifier within the provider" << endl;
-  cout << "                                      if 'timeout' specified, command will halt until a ticket " << endl;
-  cout << "                                      can be claimed or 'timeout' seconds pass." << endl;
   cout << "  -dssp-services-available <service_hash_list> [timeout]" << endl;
   cout << "                                    : List the services in 'service_hash_list' that have tickets waiting," << endl;
   cout << "                                      without claiming anything (e.g. to acquire a GPU before claiming)." << endl;
@@ -166,7 +167,40 @@ int usage(int rc)
   cout << "                                      a later claim may still find no ticket. Exits with code 1 if no" << endl;
   cout << "                                      tickets are available. If 'timeout' specified, waits until tickets" << endl;
   cout << "                                      are available or 'timeout' seconds pass. Requires DSS server 0.2.0+." << endl;
+  cout << "                                      Entries may be '<hash>:<stage>', and the stage is printed as an" << endl;
+  cout << "                                      extra last column, as in -dssp-services-claim." << endl;
+  cout << "  -dssp-services-claim <service_hash_list> <provider> <instance_id> [timeout]" << endl;
+  cout << "                                    : Claim the next available ticket for given service or list of services." << endl;
+  cout << "                                      'service_hash_list' is a comma-separated list of service git hashes." << endl;
+  cout << "                                      'provider' is the provider identifier code" << endl;
+  cout << "                                      'instance_id' is a unique identifier within the provider" << endl;
+  cout << "                                      if 'timeout' specified, command will halt until a ticket " << endl;
+  cout << "                                      can be claimed or 'timeout' seconds pass." << endl;
+  cout << "                                      An entry of 'service_hash_list' may be '<hash>:<stage>' to claim" << endl;
+  cout << "                                      only tickets in that stage of a multi-stage service. For such" << endl;
+  cout << "                                      services, the stage is printed as an extra last column." << endl;
+  cout << "  -dssp-services-claim-temp <service_hash_list> <provider> <instance_id> <claim_seconds> [timeout]" << endl;
+  cout << "                                    : Like -dssp-services-claim, but the claim is temporary: the ticket" << endl;
+  cout << "                                      returns to the queue after 'claim_seconds' unless it is claimed" << endl;
+  cout << "                                      for good with -dssp-tickets-claim (e.g. by a job that was queued" << endl;
+  cout << "                                      on a cluster). Requires DSS server 0.3.0+; an older server" << endl;
+  cout << "                                      claims the ticket for good." << endl;
+  cout << "  -dssp-tickets-claim <id> <provider> <instance_id> [claim_seconds]" << endl;
+  cout << "                                    : Make a temporary claim on ticket 'id' permanent, typically as the" << endl;
+  cout << "                                      first thing done by a job queued under -dssp-services-claim-temp." << endl;
+  cout << "                                      Works if this provider instance holds a temporary claim that has" << endl;
+  cout << "                                      not expired, or if the ticket is back in the queue. Exits with" << endl;
+  cout << "                                      code 1 if the ticket is not available, and then the job must not" << endl;
+  cout << "                                      process it. With 'claim_seconds' the claim stays temporary and is" << endl;
+  cout << "                                      extended to that many seconds from now. Requires DSS server 0.3.0+." << endl;
   cout << "  -dssp-tickets-download <id> <dir> : Download the files for claimed ticket id to dir" << endl;
+  cout << "  -dssp-tickets-download-stage <id> <stage> <dir>" << endl;
+  cout << "                                    : Download the results of an earlier stage of a multi-stage ticket" << endl;
+  cout << "  -dssp-tickets-get-params <id>     : Print the job parameters of a claimed ticket as JSON, with" << endl;
+  cout << "                                      defaults filled in (DSS server 0.4.0+)" << endl;
+  cout << "  -dssp-tickets-get-param <id> <name>" << endl;
+  cout << "                                    : Print the value of one job parameter of a claimed ticket. Exits" << endl;
+  cout << "                                      with code 1 if the parameter is not set." << endl;
   cout << "  -dssp-tickets-fail <id> <msg>     : Mark the ticket as failed with provided message" << endl;
   cout << "  -dssp-tickets-success <id>        : Mark the ticket as successfully completed " << endl;
   cout << "  -dssp-tickets-status <id>         : Check the status of a ticket" << endl;
@@ -177,6 +211,13 @@ int usage(int rc)
   cout << "  -dssp-tickets-attach ...          : Attach a file to the ticket <id>. The file will be linked to the next" << endl;
   cout << "      <id> <desc> <file> [mimetype]   log command issued for this ticket" << endl;
   cout << "  -dssp-tickets-upload <id>         : Send the current workspace as the result for ticket 'id'" << endl;
+  cout << "  -dssp-tickets-upload-files <id> <file> [file ...]" << endl;
+  cout << "                                    : Send files as they are, under their own names, as results for" << endl;
+  cout << "                                      ticket 'id' (e.g. to pass results on to the next stage)" << endl;
+  cout << "  -dssp-tickets-stage-done <id>     : Finish the current stage of a multi-stage ticket. The results" << endl;
+  cout << "                                      uploaded so far are kept for later stages, the ticket returns to" << endl;
+  cout << "                                      the queue in the next stage, and you lose access to it. In the" << endl;
+  cout << "                                      last stage, use -dssp-tickets-success. Requires DSS server 0.4.0+." << endl;
   cout << "DSS administrative commands: " << endl;
   cout << "  -dssa-providers-list              : List all the registered providers" << endl;
   cout << "  -dssa-providers-add <name>        : Add new provider" << endl;
@@ -360,6 +401,65 @@ int PrintTicketLog(int ticket_id, int id_start = 0)
   return id_start;
 } 
 
+
+/**
+ * Error message for a DSS request that failed. A 404 means that the server
+ * does not know the URL, i.e., that it predates the feature
+ */
+string dss_feature_error(DSSRESTClient &rc, const char *min_version)
+{
+  if(rc.GetHTTPCode() == 404)
+    return string("this DSS server does not support it (requires itksnap-dss-server ")
+        + min_version + " or later)";
+  return rc.GetResponseText();
+}
+
+/**
+ * Print a table of services or tickets that was requested with with_stage=1.
+ * The stage is the last column, and it is only printed if some row has one,
+ * so that the output for single-stage services is what it always was. Servers
+ * older than 0.4.0 do not send the column at all.
+ */
+void print_table_with_stage(const FormattedTable &ft, int n_fixed_columns, const string &prefix)
+{
+  vector<bool> col_filter(ft.Columns(), true);
+  if(ft.Columns() > n_fixed_columns)
+    {
+    bool have_stage = false;
+    for(int i = 0; i < ft.Rows(); i++)
+      if(ft(i, n_fixed_columns).size())
+        have_stage = true;
+    col_filter[n_fixed_columns] = have_stage;
+    }
+  ft.Print(cout, prefix, col_filter);
+}
+
+/**
+ * Print a JSON value the way a shell script would want it: strings without
+ * quotes, numbers and booleans as they are, anything else as JSON
+ */
+string json_value_to_plain_string(const Json::Value &v)
+{
+  if(v.isString())
+    return v.asString();
+  else if(v.isBool())
+    return v.asBool() ? "true" : "false";
+  else if(v.isIntegral())
+    return std::to_string(v.asLargestInt());
+  else if(v.isDouble())
+    {
+    char buffer[64];
+    snprintf(buffer, sizeof(buffer), "%.15g", v.asDouble());
+    return buffer;
+    }
+  else
+    {
+    string s = Json::FastWriter().write(v);
+    while(s.size() && (s.back() == '\n' || s.back() == '\r'))
+      s.pop_back();
+    return s;
+    }
+}
 
 int main(int argc, char *argv[])
 {
@@ -854,7 +954,19 @@ int main(int argc, char *argv[])
       else if(arg == "-dss-tickets-create" || arg == "-dss-ticket-create")
         {
         string service_githash = cl.read_string();
-        int ticket_id = ws.CreateWorkspaceTicket(service_githash.c_str());
+
+        // The rest of the arguments are job parameters, as name=value
+        WorkspaceAPI::TicketParameterMap params;
+        while(cl.command_arg_count() > 0)
+          {
+          string nv = cl.read_string();
+          size_t pos = nv.find('=');
+          if(pos == string::npos || pos == 0)
+            throw IRISException("Job parameter '%s' is not in the form name=value", nv.c_str());
+          params[nv.substr(0, pos)] = nv.substr(pos + 1);
+          }
+
+        int ticket_id = ws.CreateWorkspaceTicket(service_githash.c_str(), NULL, params);
         cout << prefix << ticket_id << endl;
         }
       else if(arg == "-dss-tickets-list" || arg == "-dtl")
@@ -874,6 +986,57 @@ int main(int argc, char *argv[])
         else
           throw IRISException("Error deleting ticket %d: %s", ticket_id, rc.GetResponseText());
 
+        }
+      else if(arg == "-dss-tickets-retry")
+        {
+        int ticket_id = cl.read_integer();
+        DSSRESTClient rc;
+        if(rc.Get("api/tickets/%d/retry", ticket_id))
+          cout << prefix << rc.GetOutput() << endl;
+        else
+          throw IRISException("Error retrying ticket %d: %s", ticket_id, rc.GetResponseText());
+        }
+      else if(arg == "-dss-tickets-queue-pos")
+        {
+        int ticket_id = cl.read_integer();
+        DSSRESTClient rc;
+        if(rc.Get("api/tickets/%d/queuepos", ticket_id))
+          cout << prefix << rc.GetOutput() << endl;
+        else
+          throw IRISException("Error getting queue position for ticket %d: %s", ticket_id, rc.GetResponseText());
+        }
+      else if(arg == "-dss-tickets-get-params" || arg == "-dssp-tickets-get-params")
+        {
+        int ticket_id = cl.read_integer();
+        DSSRESTClient rc;
+        if(rc.Get("%s/tickets/%d/params", arg == "-dss-tickets-get-params" ? "api" : "api/pro", ticket_id))
+          print_string_with_prefix(cout, rc.GetOutput(), prefix);
+        else
+          throw IRISException("Error getting parameters for ticket %d: %s",
+                              ticket_id, dss_feature_error(rc, "0.4.0").c_str());
+        }
+      else if(arg == "-dssp-tickets-get-param")
+        {
+        int ticket_id = cl.read_integer();
+        string name = cl.read_string();
+        DSSRESTClient rc;
+        if(!rc.Get("api/pro/tickets/%d/params", ticket_id))
+          throw IRISException("Error getting parameters for ticket %d: %s",
+                              ticket_id, dss_feature_error(rc, "0.4.0").c_str());
+
+        Json::Reader json_reader;
+        Json::Value root;
+        if(!json_reader.parse(rc.GetOutput(), root, false) || !root.isObject())
+          throw IRISException("Parameters for ticket %d are not a JSON object: %s", ticket_id, rc.GetOutput());
+
+        // A parameter that is optional, has no default and was not set by the
+        // user is not in the list at all
+        if(!root.isMember(name) || root[name].isNull())
+          {
+          cerr << "Parameter '" << name << "' is not set for ticket " << ticket_id << endl;
+          return 1;
+          }
+        cout << prefix << json_value_to_plain_string(root[name]) << endl;
         }
       else if(arg == "-dss-tickets-log" || arg == "-dt-log")
         {
@@ -896,8 +1059,8 @@ int main(int argc, char *argv[])
         int timeout = cl.command_arg_count() > 0 ? cl.read_integer() : 10000;
 
         // Main loop
-        clock_t t_start = clock();
-        clock_t t_end = t_start + timeout * CLOCKS_PER_SEC;
+        // (we use wall time: clock() is CPU time, which hardly moves while we sleep)
+        time_t t_end = time(NULL) + timeout;
 
         // Use a single REST client
         DSSRESTClient rc;
@@ -914,7 +1077,7 @@ int main(int argc, char *argv[])
         int loop_counter = 0;
 
         bool timed_out = true;
-        while(clock() < t_end && n_conseq_fail < 5)
+        while(time(NULL) < t_end && n_conseq_fail < 5)
           {
           // Go to the begin of line - to erase the current progress
           printf("\r");
@@ -922,7 +1085,7 @@ int main(int argc, char *argv[])
           // Count a consecutive failure
           n_conseq_fail++;
 
-          if(rc.Get("api/tickets/%ld/detail?since=%ld", ticket_id, last_log))
+          if(rc.Get("api/tickets/%d/detail?since=%ld", ticket_id, last_log))
             {
             Json::Reader json_reader;
             Json::Value root;
@@ -1003,11 +1166,23 @@ int main(int argc, char *argv[])
         else
           throw IRISException("Error listing services: %s", rc.GetResponseText());
         }
-      else if(arg == "-dssp-services-claim")
+      else if(arg == "-dssp-services-claim" || arg == "-dssp-services-claim-temp")
         {
         string service_githash = cl.read_string();
         string provider_name = cl.read_string();
         string provider_code = cl.read_string();
+
+        // A temporary claim expires after so many seconds. This is not the same
+        // as the timeout below, which is how long we wait for a ticket
+        string claim_spec;
+        if(arg == "-dssp-services-claim-temp")
+          {
+          long claim_seconds = cl.read_integer();
+          if(claim_seconds <= 0)
+            throw IRISException("The duration of a temporary claim must be a positive number of seconds");
+          claim_spec = "&timeout=" + std::to_string(claim_seconds);
+          }
+
         long timeout = cl.command_arg_count() > 0 ? cl.read_integer() : 0L;
         long tnow = 0, twait = 30;
         
@@ -1015,19 +1190,21 @@ int main(int argc, char *argv[])
           {
           // Try claiming the ticket
           DSSRESTClient rc;
-          if(!rc.Post("api/pro/services/claims","services=%s&provider=%s&code=%s",
-                      service_githash.c_str(), provider_name.c_str(), provider_code.c_str()))
+          if(!rc.Post("api/pro/services/claims","services=%s&provider=%s&code=%s&with_stage=1%s",
+                      service_githash.c_str(), provider_name.c_str(), provider_code.c_str(),
+                      claim_spec.c_str()))
             throw IRISException("Error claiming ticket for service %s: %s", 
               service_githash.c_str(), rc.GetResponseText());
 
-          // The output will be a table with ticket id and githash
+          // The output will be a table with ticket id, githash and status, and
+          // the stage of the ticket for a multi-stage service
           FormattedTable ft;
           ft.ParseCSV(rc.GetOutput());
 
           int ticket_id;
           if(ft.Rows() == 1 && (ticket_id = atoi(ft(0, 0).c_str())) > 0)
             {
-            ft.Print(cout, prefix);
+            print_table_with_stage(ft, 3, prefix);
             context_ticket_id = ticket_id;
             break;
             }
@@ -1053,7 +1230,7 @@ int main(int argc, char *argv[])
           {
           // Ask which of the services have ready tickets, without claiming any
           DSSRESTClient rc;
-          if(!rc.Post("api/pro/services/available", "services=%s", service_githash.c_str()))
+          if(!rc.Post("api/pro/services/available", "services=%s&with_stage=1", service_githash.c_str()))
             {
             if(rc.GetHTTPCode() == 404)
               throw IRISException("Error checking for available tickets: this DSS server does not "
@@ -1063,15 +1240,15 @@ int main(int argc, char *argv[])
             }
 
           // The output is a headerless table with one row per service that has
-          // ready tickets (service hash, service name, number of ready tickets),
-          // in the order in which they would be claimed. It is empty if no
-          // service has tickets waiting.
+          // ready tickets (service hash, service name, number of ready tickets,
+          // and the stage for a multi-stage service), in the order in which
+          // they would be claimed. It is empty if no service has tickets waiting.
           FormattedTable ft;
           ft.ParseCSV(rc.GetOutput());
 
           if(ft.Rows() > 0)
             {
-            ft.Print(cout, prefix);
+            print_table_with_stage(ft, 3, prefix);
             break;
             }
           else if(tnow + twait > timeout)
@@ -1099,6 +1276,79 @@ int main(int argc, char *argv[])
         string output_path = cl.read_string();
         string file_list = WorkspaceAPI::DownloadTicketFiles(ticket_id, output_path.c_str(), true, "input");
         print_string_with_prefix(cout, file_list, prefix);
+        }
+      else if(arg == "-dssp-tickets-download-stage")
+        {
+        int ticket_id = cl.read_integer();
+        string area = "stages/" + cl.read_string();
+        string output_path = cl.read_string();
+        string file_list = WorkspaceAPI::DownloadTicketFiles(ticket_id, output_path.c_str(), true, area.c_str());
+        print_string_with_prefix(cout, file_list, prefix);
+        }
+      else if(arg == "-dssp-tickets-claim")
+        {
+        int ticket_id = cl.read_integer();
+        string provider_name = cl.read_string();
+        string provider_code = cl.read_string();
+
+        // Without a duration the claim becomes permanent, with one it is extended
+        string claim_spec;
+        if(cl.command_arg_count() > 0)
+          {
+          long claim_seconds = cl.read_integer();
+          if(claim_seconds <= 0)
+            throw IRISException("The duration of a temporary claim must be a positive number of seconds");
+          claim_spec = "&timeout=" + std::to_string(claim_seconds);
+          }
+
+        DSSRESTClient rc;
+        if(rc.Post("api/pro/tickets/%d/claim", "provider=%s&code=%s%s", ticket_id,
+                   provider_name.c_str(), provider_code.c_str(), claim_spec.c_str()))
+          {
+          cout << prefix << rc.GetOutput() << endl;
+          }
+        else if(rc.GetHTTPCode() == 400)
+          {
+          // The ticket was taken by someone else, or it is finished. This is
+          // not an error, but the caller must leave the ticket alone
+          cerr << "Ticket " << ticket_id << " was not claimed: " << rc.GetOutput() << endl;
+          return 1;
+          }
+        else
+          throw IRISException("Error claiming ticket %d: %s",
+                              ticket_id, dss_feature_error(rc, "0.3.0").c_str());
+        }
+      else if(arg == "-dssp-tickets-stage-done")
+        {
+        int ticket_id = cl.read_integer();
+
+        // Setting the status to 'ready' sends the ticket on to the next stage
+        DSSRESTClient rc;
+        if (rc.Post("api/pro/tickets/%d/status","status=ready", ticket_id))
+          cout << prefix << rc.GetOutput() << endl;
+        else
+          throw IRISException("Error finishing the stage of ticket %d: %s",
+            ticket_id, rc.GetResponseText());
+        }
+      else if(arg == "-dssp-tickets-upload-files")
+        {
+        int ticket_id = cl.read_integer();
+
+        // Check all the files before sending any of them
+        vector<string> files;
+        do
+          files.push_back(cl.read_existing_filename());
+        while(cl.command_arg_count() > 0);
+
+        for(auto &fn : files)
+          {
+          DSSRESTClient rcu;
+          std::map<string, string> no_extra_fields;
+          if(!rcu.UploadFile("api/pro/tickets/%d/files/results", fn.c_str(), no_extra_fields, ticket_id))
+            throw IRISException("Error uploading file %s for ticket %d: %s",
+                                fn.c_str(), ticket_id, rcu.GetResponseText());
+          cout << prefix << "Upload " << fn << " (" << rcu.GetUploadStatistics() << ")" << endl;
+          }
         }
       else if(arg == "-dssp-tickets-fail")
         {

@@ -23,6 +23,7 @@
 #include <memory>
 #include "ImageIORemote.h"
 #include "IRISApplication.h"
+#include "json/json.h"
 
 // The path of a layer as stored in the workspace. Remote URLs are kept as
 // they are, since CollapseFullPath would turn them into bogus local paths.
@@ -1477,7 +1478,8 @@ void WorkspaceAPI::UploadWorkspace(const char *url, int ticket_id,
 }
 
 int WorkspaceAPI::CreateWorkspaceTicket(const string &service_desc,
-                                        CommandType *cmd_progress) const
+                                        CommandType *cmd_progress,
+                                        const TicketParameterMap &params) const
 {
   // What is specified - name or githash?
   std::string which_desc;
@@ -1499,6 +1501,33 @@ int WorkspaceAPI::CreateWorkspaceTicket(const string &service_desc,
   int ticket_id = atoi(rc.GetOutput());
 
   cout << "Created new ticket (" << ticket_id << ")" << endl;
+
+  // Set the job parameters. We do this before uploading, so that a parameter
+  // that the server rejects is reported before the time is spent on the upload
+  if(params.size())
+    {
+    Json::Value root(Json::objectValue);
+    for(auto &kv : params)
+      root[kv.first] = kv.second;
+    std::string body = Json::FastWriter().write(root);
+
+    DSSRESTClient rcp;
+    rcp.SetRequestHeader("Content-Type", "application/json");
+    if(!rcp.Post("api/tickets/%d/params", "%s", ticket_id, body.c_str()))
+      {
+      // Don't leave an empty ticket behind
+      long http_code = rcp.GetHTTPCode();
+      std::string response = rcp.GetResponseText();
+      rc.Get("api/tickets/%d/delete", ticket_id);
+
+      if(http_code == 404)
+        throw IRISException("Failed to set parameters for ticket %d: this DSS server does not "
+                            "support job parameters (requires itksnap-dss-server 0.4.0 or later)",
+                            ticket_id);
+      throw IRISException("Failed to set parameters for ticket %d (%s)",
+                          ticket_id, response.c_str());
+      }
+    }
 
   // Locally export and upload the workspace
   UploadWorkspace("api/tickets/%d/files/input", ticket_id, "", cmd_progress);
