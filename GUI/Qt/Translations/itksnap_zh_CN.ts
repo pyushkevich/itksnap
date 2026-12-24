@@ -70,7 +70,7 @@
         <location filename="../Windows/AnnotationEditDialog.ui" line="94" />
         <location filename="../../../../xc64dbg/ui_AnnotationEditDialog.h" line="137" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more textual tags can be assigned to an annotation. Tags are not used directly by ITK-SNAP but may be used to label objects in the ITK-SNAP workspace for other software. Type in words separated by commas to create tags. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;可以为标注分配一个或多个文本标签。标签不会被ITK-SNAP直接使用，但可用于为ITK-SNAP工作区中的对象标记，以供其他软件使用。请输入用逗号分隔的词语以创建标签。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;可以为标注分配一个或多个文本标签。标签不会被ITK-SNAP直接使用，但可用于为ITK-SNAP工作区中的对象标记，以供其他软件使用。请输入用逗号分隔的词语以创建标签。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -104,7 +104,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="73" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="247" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Line and Ruler Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to measure distances between points and angles between line segments. Click with the left mouse button to begin drawing a line. Click again to place the second point of the line. Right-click to complete the line.&lt;/p&gt;&lt;p&gt;The length of the line and the angle between the line and other lines drawn on the same slice are shown interactively. Hold the Shift key to restrict the angle to a multiple of 5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;线条和标尺模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于测量点与点之间的距离以及线段之间的角度。点击左键开始绘制直线，再次点击确定直线第二点。右键点击完成直线绘制。&lt;/p&gt;&lt;p&gt;实时显示直线长度及其与同层其他线条的夹角。按住 Shift 键，可将角度限制为5的倍数。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;线条和标尺模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于测量点与点之间的距离以及线段之间的角度。点击左键开始绘制直线，再次点击确定直线第二点。右键点击完成直线绘制。&lt;/p&gt;&lt;p&gt;实时显示直线长度及其与同层其他线条的夹角。按住 Shift 键，可将角度限制为5的倍数。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="76" />
@@ -116,7 +116,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="105" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="251" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Text Annotation Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to place text annotations in the 3D image. Annotations are anchored to a single voxel location. Along with line annotations, they can be saved and shared with colleagues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;文本标注模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于在3D图像中添加文本标注。标注固定在单个体素位置，可与线条标注一同保存并与同事共享。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;文本标注模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于在3D图像中添加文本标注。标注固定在单个体素位置，可与线条标注一同保存并与同事共享。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="108" />
@@ -128,7 +128,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="255" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Selection Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to select previously created annotations. Once selected, annotations can be moved or deleted. Shift-click to select multiple annotations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;选择模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于选择已有标注。选中后可移动或删除标注。按住 Shift 点击可多选。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;选择模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此模式用于选择已有标注。选中后可移动或删除标注。按住 Shift 点击可多选。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="140" />
@@ -158,7 +158,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="262" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of all annotations&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;调整所有标注的不透明度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;调整所有标注的不透明度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="303" />
@@ -180,13 +180,13 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="380" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load annotations from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;从文件中导入标注&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;从文件中导入标注&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="394" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="273" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save annotations to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;保存标注到文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;保存标注到文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.cxx" line="47" />
@@ -433,7 +433,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="311" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="428" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the left of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;针对不连续控制点，选择此项以编辑控制点左侧的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;针对不连续控制点，选择此项以编辑控制点左侧的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="314" />
@@ -445,7 +445,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="327" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="432" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the right of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;针对不连续控制点，选择此项以编辑控制点右侧的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;针对不连续控制点，选择此项以编辑控制点右侧的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="330" />
@@ -457,7 +457,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="367" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="436" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point is continuous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;此控制点的颜色和不透明度为连续。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此控制点的颜色和不透明度为连续。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="370" />
@@ -469,7 +469,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="383" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="440" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point are discontinuous. You can set different color and opacity at the left and right side of this control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;此控制点的颜色和不透明度不连续。您可以为控制点的左右侧设置不同的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此控制点的颜色和不透明度不连续。您可以为控制点的左右侧设置不同的颜色和不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="386" />
@@ -509,9 +509,11 @@
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;The opacity of the color map at this control point. Opacity only matters when images are overlaid on top of other images, or for volume rendering. Value of 0 means fully transparent and value of 1 means fully opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;此控制点颜色映射的不透明度。不透明度仅在图像叠加或体积渲染时起作用。0表示完全透明，1表示完全不透明。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;此控制点颜色映射的不透明度。不透明度仅在图像叠加或体积渲染时起作用。0表示完全透明，1表示完全不透明。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="508" />
@@ -541,7 +543,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/ColorMapInspector.ui" line="610" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="463" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The intensity value corresponding to the control point. This intensity value will be mapped to the color you specify.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;对应控制点的灰度值。该灰度值将映射到您指定的颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;对应控制点的灰度值。该灰度值将映射到您指定的颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="648" />
@@ -774,7 +776,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="295" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="305" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor X coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The X coordinate of the 3D cursor, in the image coordinate system (corresponds to columns of voxels). The first column has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 X 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 X 坐标（对应体素的列）。第一列的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 X 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 X 坐标（对应体素的列）。第一列的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="134" />
@@ -782,7 +784,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="298" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="308" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Y coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Y coordinate of the 3D cursor, in the image coordinate system (corresponds to rows of voxels). The first row has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 Y 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 Y 坐标（对应体素的行）。第一行的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 Y 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 Y 坐标（对应体素的行）。第一行的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="156" />
@@ -790,7 +792,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="301" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="311" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Z coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Z coordinate of the 3D cursor, in the image coordinate system (corresponds to slices of voxels). The first slice has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 Z 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 Z 坐标（对应体素的切片）。第一切片的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 Z 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3D 光标在图像坐标系中的 Z 坐标（对应体素的切片）。第一切片的索引为 1（从1开始计数）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="195" />
@@ -802,7 +804,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="291" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="314" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor time (T) coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The selected time point in a four-dimensional image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 时间 (T) 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;四维图像中选择的时间点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标 时间 (T) 坐标&lt;/span&gt;&lt;/p&gt;&lt;p&gt;四维图像中选择的时间点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="331" />
@@ -820,13 +822,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="440" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="319" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Index of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the numerical value of the segmentation label under the cursor. When you save the segmentation as an image, these values are stored in the voxels of the saved image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标下标签的索引&lt;/span&gt;&lt;/p&gt;&lt;p&gt;显示光标下分割标签的数值。保存分割图像时，这些值会存储在图像的体素中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标下标签的索引&lt;/span&gt;&lt;/p&gt;&lt;p&gt;显示光标下分割标签的数值。保存分割图像时，这些值会存储在图像的体素中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="462" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="322" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Name of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the name assigned to the segmentation label under the cursor. Use the label editor to modify label names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标下标签的名称&lt;/span&gt;&lt;/p&gt;&lt;p&gt;显示分配给光标下分割标签的名称。使用标签编辑器修改标签名称。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标下标签的名称&lt;/span&gt;&lt;/p&gt;&lt;p&gt;显示分配给光标下分割标签的名称。使用标签编辑器修改标签名称。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.cxx" line="83" />
@@ -958,7 +960,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/DLSObjectChoicePopup.ui" line="126" />
         <location filename="../../../../xc64dbg/ui_DLSObjectChoicePopup.h" line="145" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Add to the selected object:&lt;/span&gt; the AI model will treat your prompt as additional voxels that should be added to the selected object. This option is best if you are editing a partially segmented structure.&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;New object:&lt;/span&gt; the selected object will not be modified, and the AI model will use your prompt to create a new object. This option is best if you want the AI model to start segmenting a separate lesion or structure. You can resume working on the selected object by clicking on it later.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;添加到所选对象：&lt;/span&gt; AI 模型会将您的提示视为要添加到所选对象的额外体素。若正在编辑部分分割的结构，此选项最佳。&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;新建对象：&lt;/span&gt; 所选对象不会被修改，AI 模型会用您的提示创建新对象。若希望 AI 模型开始分割单独病灶或结构，此选项最佳。之后可点击所选对象继续处理。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;添加到所选对象：&lt;/span&gt; AI 模型会将您的提示视为要添加到所选对象的额外体素。若正在编辑部分分割的结构，此选项最佳。&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;新建对象：&lt;/span&gt; 所选对象不会被修改，AI 模型会用您的提示创建新对象。若希望 AI 模型开始分割单独病灶或结构，此选项最佳。之后可点击所选对象继续处理。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DLSObjectChoicePopup.ui" line="139" />
@@ -985,7 +987,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="23" />
         <location filename="../../../../xc64dbg/ui_DeepLearningInfoDialog.h" line="175" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use AI segmentation model &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; to turn clicks and scribbles into complex 3D segmentations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;使用 AI 分割模型 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; 将点击和涂写转换为复杂的三维分割。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用 AI 分割模型 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; 将点击和涂写转换为复杂的三维分割。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="36" />
@@ -1238,9 +1240,11 @@ p, li { white-space: pre-wrap; }
 Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;online documentation &lt;/a&gt; to set up the deep learning extension.
 &lt;/p&gt;
 &lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP深度学习扩展允许您利用强大的基于AI的交互式分割工具，这些工具由 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; 直接在ITK-SNAP中使用。 &lt;/p&gt;&lt;p&gt;
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP深度学习扩展允许您利用强大的基于AI的交互式分割工具，这些工具由 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; 直接在ITK-SNAP中使用。 &lt;/p&gt;
+&lt;p&gt;
 请参阅 &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;在线文档 &lt;/a&gt; 以设置深度学习扩展。
-&lt;/p&gt;&lt;/html&gt;</translation>
+&lt;/p&gt;
+&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="121" />
@@ -1329,7 +1333,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="83" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show three orthogonal slice views and the 3D view.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;显示三个正交切片视图和3D视图。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;显示三个正交切片视图和3D视图。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="86" />
@@ -1379,7 +1383,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="249" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占用大部分可用屏幕空间，其他加载的图像层以缩略图形式显示。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占用大部分可用屏幕空间，其他加载的图像层以缩略图形式显示。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="281" />
@@ -1391,7 +1395,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="253" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="310" />
@@ -1409,7 +1413,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="363" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="258" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the size of the thumbnails relative to window size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;设置缩略图相对窗口大小的尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置缩略图相对窗口大小的尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1436,7 +1440,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="81" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="571" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use this button to login on the DSS website. After you log in, you will be provided with a one-time login token. Copy and paste that token to the text box on the left.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;使用此按钮登录 DSS 网站。登录后，您将获得一次性登录令牌。将该令牌复制并粘贴到左侧文本框中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用此按钮登录 DSS 网站。登录后，您将获得一次性登录令牌。将该令牌复制并粘贴到左侧文本框中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="84" />
@@ -1454,7 +1458,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="128" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="576" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;To login for the first time, you need to obtain a one-time login token from the DSS website.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;首次登录需从 DSS 网站获取一次性登录令牌。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;首次登录需从 DSS 网站获取一次性登录令牌。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="145" />
@@ -1518,7 +1522,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="590" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;View detailed information about the available services and their status in an external web page.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;在外部网页查看可用服务及其状态的详细信息。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在外部网页查看可用服务及其状态的详细信息。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="310" />
@@ -1560,7 +1564,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="735" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The workspace file that was used to create this ticket. This information is only available for tickets that were created this computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;用于创建此工单的工作区文件。此信息仅对本机创建的工单可用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于创建此工单的工作区文件。此信息仅对本机创建的工单可用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="745" />
@@ -1578,7 +1582,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="759" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="610" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If you have already downloaded this ticket, the location of the downloaded workspace is shown here.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;如果您已下载此工单，此处显示下载的工作区位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果您已下载此工单，此处显示下载的工作区位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="769" />
@@ -2014,7 +2018,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="104" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="652" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the filename from which the image was loaded. This is a read-only field.  However, you can save the image to a different file using this dialog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;这是加载图像的文件名，只读字段。但您可以使用此对话框将图像另存为不同文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;这是加载图像的文件名，只读字段。但您可以使用此对话框将图像另存为不同文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="114" />
@@ -2046,7 +2050,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="148" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="661" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edit this field to assign a short nickname to this image. This information can be saved in the workspace. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;编辑此项为图像指定简短昵称。此信息可保存在工作区。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;编辑此项为图像指定简短昵称。此信息可保存在工作区。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="155" />
@@ -2074,7 +2078,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="669" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="673" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;调整图像作为半透明覆盖时的不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;调整图像作为半透明覆盖时的不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="240" />
@@ -2086,7 +2090,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="275" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="676" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the visibility of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;切换图像作为半透明覆盖时的可见性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换图像作为半透明覆盖时的可见性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="278" />
@@ -2102,7 +2106,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="335" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="680" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image side by side with the main image.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This optoin is best suited for anatomical images, e.g., when displaying T1-weighted and T2-weighted MRI scans of the same subject.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;与主图像并排显示此图像。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;此选项适用于解剖图像，如显示同一受试者的T1加权和T2加权MRI扫描。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;与主图像并排显示此图像。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;此选项适用于解剖图像，如显示同一受试者的T1加权和T2加权MRI扫描。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="338" />
@@ -2114,7 +2118,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="373" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="684" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image as a semi-transparent overlay over other images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This option is best for statistical maps. You can control the overall opacity of the overlay in this window, or customize the color map for partial opacity effects. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像作为半透明覆盖显示在其他图像之上。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;此选项适用于统计图。您可在此窗口控制覆盖图整体不透明度，或自定义颜色映射以实现部分透明效果。 &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像作为半透明覆盖显示在其他图像之上。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;此选项适用于统计图。您可在此窗口控制覆盖图整体不透明度，或自定义颜色映射以实现部分透明效果。 &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="376" />
@@ -2126,7 +2130,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="433" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="688" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer earlier in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像层放置在工作区靠前位置，影响图层布局和渲染顺序。当加载多个半透明覆盖层时，顺序尤为重要。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像层放置在工作区靠前位置，影响图层布局和渲染顺序。当加载多个半透明覆盖层时，顺序尤为重要。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="436" />
@@ -2138,7 +2142,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="456" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="692" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer later in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像层放置在工作区靠后位置，影响图层布局和渲染顺序。当加载多个半透明覆盖层时，顺序尤为重要。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;将此图像层放置在工作区靠后位置，影响图层布局和渲染顺序。当加载多个半透明覆盖层时，顺序尤为重要。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="459" />
@@ -2180,7 +2184,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="562" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="701" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multi-component images have more than one value for each voxel. These values may represent measurements taken at different time points, different chromatic components, etc. ITK-SNAP offers multiple ways to visualize this multi-dimensional information. You can choose to visualize just one component, or a summary function of the components, such as magnitude, average, or maximum. In the special case of three-component images, the components can be rendered as red, green and blue channels (RGB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;多通道图像中每个体素包含多个数值，可能表示不同时间点、不同色彩成分等度量。ITK-SNAP提供多种方式展示此多维信息。您可选择显示单一通道，或通道的汇总函数，如幅值、平均或最大值。三通道图像可渲染为红绿蓝通道（RGB）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;多通道图像中每个体素包含多个数值，可能表示不同时间点、不同色彩成分等度量。ITK-SNAP提供多种方式展示此多维信息。您可选择显示单一通道，或通道的汇总函数，如幅值、平均或最大值。三通道图像可渲染为红绿蓝通道（RGB）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="602" />
@@ -2188,7 +2192,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="704" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="707" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the image component to visualize.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选择要显示的图像分量。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择要显示的图像分量。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="625" />
@@ -2196,7 +2200,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="710" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="717" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle animation mode.&lt;/p&gt;&lt;p&gt;When enabled, the display will automatically loop over the image components at one-second intervals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;切换动画模式。&lt;/p&gt;&lt;p&gt;启用时，显示将自动以每秒一帧循环切换图像通道。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换动画模式。&lt;/p&gt;&lt;p&gt;启用时，显示将自动以每秒一帧循环切换图像通道。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="657" />
@@ -2584,7 +2588,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="156" />
         <location filename="../../../../xc64dbg/ui_InterpolateLabelsDialog.h" line="340" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which label of set of labels will be painted over during interpolation. You can paint over all labels, clear voxels, or a specific label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选择插值时要覆盖的标签。您可以覆盖所有标签、空体素或特定标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择插值时要覆盖的标签。您可以覆盖所有标签、空体素或特定标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="188" />
@@ -2922,7 +2926,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="216" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Opacity (A,S,D keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Change the overall opacity of segmentation labels.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Make labels less/more opaque&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Toggle label visibility on and off&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;标签透明度（A，S，D键）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整分割标签的整体透明度。&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;调整标签不透明度&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;切换标签的显示与隐藏&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;标签透明度（A，S，D键）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整分割标签的整体透明度。&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;调整标签不透明度&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;切换标签的显示与隐藏&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -2936,13 +2940,13 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/LabelInspector.ui" line="131" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="219" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 on a voxel in a slice view to paint over its label. %1 on the background to switch between all labels, all visible labels and the clear label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;“覆盖绘制”掩膜&lt;/span&gt;&lt;/p&gt;&lt;p&gt;确定绘制多边形等分割操作如何影响分割图像中的体素。&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;覆盖绘制掩膜&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;受影响的体素：&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;所有标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;所有体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;所有可见标签     &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;除隐藏标签外的所有体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;清除标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;尚未分配标签的体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;指定标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;具有指定标签的体素 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;在切片视图中对体素%1以覆盖其标签。对背景%1可在所有标签、所有可见标签和清除标签间切换。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;“覆盖绘制”掩膜&lt;/span&gt;&lt;/p&gt;&lt;p&gt;确定绘制多边形等分割操作如何影响分割图像中的体素。&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;覆盖绘制掩膜&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;受影响的体素：&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;所有标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;所有体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;所有可见标签  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;除隐藏标签外的所有体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;清除标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;尚未分配标签的体素&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;指定标签&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;具有指定标签的体素 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;在切片视图中对体素%1以覆盖其标签。对背景%1可在所有标签、所有可见标签和清除标签间切换。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="138" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="225" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Segmentation Label (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Select the label used for segmentation operations, including manual and automatic tools. When segmentations are generated, they will be assigned the active segmentation label. &lt;/p&gt;&lt;p&gt;%1 on a voxel in a slice view to make its label active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;活动分割标签 (&lt;,&gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;选择用于分割操作的标签，包括手动和自动工具。生成分割时，将分配活动分割标签。 &lt;/p&gt;&lt;p&gt;在切片视图中对体素%1以将其标签设为活动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;活动分割标签 (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;选择用于分割操作的标签，包括手动和自动工具。生成分割时，将分配活动分割标签。 &lt;/p&gt;&lt;p&gt;在切片视图中对体素%1以将其标签设为活动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="153" />
@@ -3077,9 +3081,11 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Inverts some segmentation operations, such as polygon drawing, by applying the segmentation to the outside of the drawn region, rather than inside.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;反转某些分割操作，例如多边形绘制，将分割应用于绘制区域的外部，而非内部。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;反转某些分割操作，例如多边形绘制，将分割应用于绘制区域的外部，而非内部。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="145" />
@@ -3111,9 +3117,15 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;设置分割标签的整体不透明度。&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]：变得更透明&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]：变得更不透明&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]：开关切换&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;设置分割标签的整体不透明度。&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]：变得更透明&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]：变得更不透明&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]：开关切换&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="253" />
@@ -3166,7 +3178,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="167" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="202" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which channels to show for multi-channel images (images with multiple components per voxel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选择多通道图像（每体素多个分量）显示的通道&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择多通道图像（每体素多个分量）显示的通道&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="178" />
@@ -3208,7 +3220,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="223" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="191" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;在缩略图和拼贴布局之间切换。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占据大部分可用屏幕空间，其他加载的图像层显示为缩略图。在 &lt;span style=" font-weight:600;"&gt;拼贴&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在缩略图和拼贴布局之间切换。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占据大部分可用屏幕空间，其他加载的图像层显示为缩略图。在 &lt;span style=" font-weight:600;"&gt;拼贴&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="232" />
@@ -3279,7 +3291,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="164" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show a context menu of commands for this image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;显示此图像层的命令上下文菜单。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;显示此图像层的命令上下文菜单。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="170" />
@@ -3295,25 +3307,25 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="218" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="399" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;Pin&amp;quot; or &amp;quot;unpin&amp;quot; the image layer. When an image layer is pinned, it is rendered as an overlay on top of other images. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;“固定”或“取消固定”图层。固定的图层将作为覆盖层显示在其他图像之上。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;“固定”或“取消固定”图层。固定的图层将作为覆盖层显示在其他图像之上。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="273" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between making the image layer visible or invisible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;切换图层的可见性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换图层的可见性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="321" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Change the opacity of the image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;调整图层的不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;调整图层的不透明度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="423" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="410" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicates what aspect of a multi-component image layer is displayed (e.g., a particular component, magnitude of components, etc.).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;指示多组件图层显示的内容（例如，特定组件、组件的幅值等）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;指示多组件图层显示的内容（例如，特定组件、组件的幅值等）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="446" />
@@ -3617,7 +3629,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="47" />
         <source>&lt;html&gt;On the Axial and Coronal views,&amp;nbsp;ITK-SNAP is currently following &lt;b&gt;%1 convention&lt;/b&gt;:&amp;nbsp;the patient’s left side is shown on the %2 of the screen.&amp;nbsp;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;在轴向和冠状面视图中，ITK-SNAP 当前采用 &lt;b&gt;%1 约定&lt;/b&gt;：患者的左侧显示在屏幕的 %2。 &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;在轴向和冠状面视图中，ITK-SNAP 当前采用 &lt;b&gt;%1 约定&lt;/b&gt;：患者的左侧显示在屏幕的 %2。&amp;nbsp;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="53" />
@@ -3741,7 +3753,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="386" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="595" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Quick Label Picker&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Active label:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Draw over:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Press this button to quickly select the active label for all segmentation operations, and the draw over mask, which determines which previously labeled voxels are affected by segmentation operations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;快速标签选择器&lt;/span&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;当前标签：&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;绘制覆盖：&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;按下此按钮可快速选择所有分割操作的当前标签及绘制覆盖蒙版，该蒙版决定哪些已标记的体素会受到分割操作的影响。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;快速标签选择器&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;当前标签：&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;绘制覆盖：&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;按下此按钮可快速选择所有分割操作的当前标签及绘制覆盖蒙版，该蒙版决定哪些已标记的体素会受到分割操作的影响。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="459" />
@@ -3754,49 +3766,49 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="507" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="601" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Examine the voxel under the cursor and enter exact 3D cursor location.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;检查光标下的体素并输入精确的3D光标位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;光标检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;检查光标下的体素并输入精确的3D光标位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="539" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control zoom factor in all slice views. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;缩放检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;控制所有切片视图的缩放比例。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;缩放检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;控制所有切片视图的缩放比例。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="568" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="609" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Display Layout Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control which slice views are shown in the main ITK-SNAP window and how multiple image layers are rendered. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;显示布局检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;控制主 ITK-SNAP 窗口中显示哪些切片视图以及多个图像层的渲染方式。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;显示布局检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;控制主 ITK-SNAP 窗口中显示哪些切片视图以及多个图像层的渲染方式。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="597" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="613" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Synchronization Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust synchronization of cursor, zoom and pan across multiple ITK-SNAP sessions running on one computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同步检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整同一计算机上多个 ITK-SNAP 会话的光标、缩放和平移同步设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同步检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整同一计算机上多个 ITK-SNAP 会话的光标、缩放和平移同步设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="626" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="617" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the polygon tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;多边形工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整多边形工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;多边形工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整多边形工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="655" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="621" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the paintbrush tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="684" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="625" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Snake Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the automatic segmentation (snake) tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;蛇形工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整自动分割（蛇形）工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;蛇形工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整自动分割（蛇形）工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="713" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="629" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the annotation tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注释工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整注释工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注释工具检查器&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整注释工具相关设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="786" />
@@ -3908,13 +3920,25 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D aortic valve ultrasound with segmentation (98 MB)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Download these and other &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;sample datasets&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Connect with the &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAP community&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;浏览 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;在线文档和教程&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;从网络打开示例数据集（参见 &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;许可协议&lt;/span&gt;&lt;/a&gt;）:
-&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;带分割的脑部MRI（裁剪）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;带有FA、轨迹和颜色方向图的脑扩散MRI&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;多模态脑肿瘤MRI及分割（BRATS 2012）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;高分辨率海马MRI及分割&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D主动脉瓣超声及分割（98 MB）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;下载这些和其他 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;示例数据集&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;加入 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAP社区&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;浏览 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;在线文档和教程&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;从网络打开示例数据集（参见 &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;许可协议&lt;/span&gt;&lt;/a&gt;）:
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;带分割的脑部MRI（裁剪）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;带有FA、轨迹和颜色方向图的脑扩散MRI&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;多模态脑肿瘤MRI及分割（BRATS 2012）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;高分辨率海马MRI及分割&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D主动脉瓣超声及分割（98 MB）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;下载这些和其他 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;示例数据集&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;加入 &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAP社区&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="307" />
@@ -4403,7 +4427,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="941" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1243" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load an image to display alongside the main image. The dimensions of this image must match those of the main image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;加载一幅与主图像一起显示的图像。该图像的尺寸必须与主图像匹配。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;加载一幅与主图像一起显示的图像。该图像的尺寸必须与主图像匹配。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="944" />
@@ -4433,7 +4457,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="964" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Editor (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the label editor, where you can edit segmentation labels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;标签编辑器 (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;打开标签编辑器，可编辑分割标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;标签编辑器 (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;打开标签编辑器，可编辑分割标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="967" />
@@ -4571,7 +4595,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1065" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1303" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Undo (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Undo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;撤销 (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;撤销对分割图像的最后更改。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;撤销 (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;撤销对分割图像的最后更改。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1068" />
@@ -4589,7 +4613,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1080" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1310" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Redo (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Redo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;重做 (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;重做对分割图像的最后更改。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;重做 (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;重做对分割图像的最后更改。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1083" />
@@ -4704,7 +4728,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1197" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1352" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Unload the last image layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;卸载最后一个图层&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;卸载最后一个图层&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1200" />
@@ -4736,7 +4760,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1220" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1363" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Layer Inspector (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the layer inspector window, which lists loaded image layers and can be used used to adjust their display properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;图层检查器 (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;打开图层检查器窗口，列出载入的图像层并可用于调整其显示属性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;图层检查器 (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;打开图层检查器窗口，列出载入的图像层并可用于调整其显示属性。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1223" />
@@ -4768,7 +4792,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1259" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom/Pan Mode (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use the mouse to zoom in and out of the image, and to pan around when the image is zoomed in. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan around the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;缩放/平移模式 (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用鼠标缩放图像，并在放大时平移图像。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以平移图像&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;缩放/平移模式 (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用鼠标缩放图像，并在放大时平移图像。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以平移图像&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1262" />
@@ -4786,7 +4810,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1277" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1385" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Drawing Mode (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing and filling polygons in the three orthogonal image slices. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Add points to the polygon and edit completed polygon&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;多边形绘制模式 (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在三个正交图像切片中绘制和填充多边形以进行手动分割。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;添加多边形顶点并编辑完成的多边形&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;多边形绘制模式 (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在三个正交图像切片中绘制和填充多边形以进行手动分割。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;添加多边形顶点并编辑完成的多边形&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1280" />
@@ -4804,7 +4828,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1295" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1393" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Mode (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing with a paintbrush-like tool. Different brush shapes are available, including an adaptive brush that adjusts itself to the image data. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with foreground label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with background label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔模式 (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用类似画笔的工具进行手动分割。提供多种画笔形状，包括根据图像数据自动调整的自适应画笔。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;使用前景标签绘画&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;使用背景标签绘画&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔模式 (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用类似画笔的工具进行手动分割。提供多种画笔形状，包括根据图像数据自动调整的自适应画笔。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;使用前景标签绘画&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;使用背景标签绘画&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1298" />
@@ -4822,7 +4846,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1313" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Contour (aka &amp;quot;Snake&amp;quot;) Segmentation Mode (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to select the region of interest for semi-automatic active contour segmentation and start the semi-automatic segmentation wizard.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Adjust the boundaries of the region of interest&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out of the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;活动轮廓（即“蛇形”）分割模式（5）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于选择半自动活动轮廓分割的感兴趣区域并启动半自动分割向导。&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;调整感兴趣区域边界&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小图像&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;活动轮廓（即“蛇形”）分割模式（5）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于选择半自动活动轮廓分割的感兴趣区域并启动半自动分割向导。&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;调整感兴趣区域边界&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动以放大/缩小图像&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1316" />
@@ -4853,7 +4877,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1339" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1413" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Trackball Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to manipulate the viewpoint in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to rotate the camera&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan the camera.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 轨迹球模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于操控3D窗口中的视点。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动旋转视角&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动平移视角。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 轨迹球模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于操控3D窗口中的视点。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动旋转视角&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动平移视角。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1351" />
@@ -4865,7 +4889,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1354" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Crosshair Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to place the linked 3D cursor on one of the surfaces rendered in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click on a surface to place 3D cursor&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 十字线模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在3D窗口渲染的表面上放置关联的3D光标。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;点击表面以放置3D光标&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 十字线模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在3D窗口渲染的表面上放置关联的3D光标。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;点击表面以放置3D光标&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1366" />
@@ -4877,7 +4901,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1369" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1422" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Scalpel Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to relabel parts of the 3D scene with a cutplane. Voxels on one side of the cutplane will be assigned the current foreground label. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click once to start cutplane drawing. Click again in a different location to finish. Then hold and drag cutplane 3D widget to rotate.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手术刀模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用切割平面重新标记3D场景的部分区域。切割平面一侧的体素将被赋予当前前景标签。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;单击开始绘制切割平面。再次单击另一个位置完成。然后按住并拖动3D切割平面控件旋转。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手术刀模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;使用切割平面重新标记3D场景的部分区域。切割平面一侧的体素将被赋予当前前景标签。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;单击开始绘制切割平面。再次单击另一个位置完成。然后按住并拖动3D切割平面控件旋转。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1381" />
@@ -4889,7 +4913,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1384" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1427" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Spray Paint Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to add voxels to the surfaces of existing segmentations. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Press and hold to apply spray paint. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;喷漆模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于向现有分割表面添加体素。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住以喷涂。 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;喷漆模式&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于向现有分割表面添加体素。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住以喷涂。 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1389" />
@@ -5216,7 +5240,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1707" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1549" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Mode (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to draw annotations (lines, text) on image slices and to measure distance and angles between points in a slice. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Use to draw and manipulate annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注释模式 (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在图像切片上绘制注释（线条、文本）及测量点间距离和角度。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;用于绘制和操作注释&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注释模式 (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;用于在图像切片上绘制注释（线条、文本）及测量点间距离和角度。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;用于绘制和操作注释&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;按住并拖动放大/缩小。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;滚动浏览图像切片。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1710" />
@@ -5234,7 +5258,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1718" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1557" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;切换缩略图和平铺布局。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占据大部分可用屏幕空间，其他加载的图像层显示为缩略图。在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换缩略图和平铺布局。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占据大部分可用屏幕空间，其他加载的图像层显示为缩略图。在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1721" />
@@ -6067,7 +6091,7 @@ Do you want to enable this feature?</source>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3056" />
         <source>&lt;p&gt;ITK-SNAP is packaged with several useful command-line programs. Visit &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; for a listing of these tools. &lt;/p&gt;&lt;p&gt;To create links to these programs in &lt;b&gt;/usr/local/bin&lt;/b&gt;, execute the following command in the Terminal App:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;To create links in another directory 'my_directory', execute &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;To enable the tools for a single session, enter this command into the Terminal window:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</source>
-        <translation>&lt;p&gt;ITK-SNAP 附带多个实用命令行程序。访问 &lt;a href="http://itksnap.org/cmdl"&gt;http://itksnap.org/cmdl&lt;/a&gt; 查看这些工具列表。 &lt;/p&gt;&lt;p&gt;要在以下位置创建这些程序的链接： &lt;b&gt;/usr/local/bin&lt;/b&gt;，请在终端中执行以下命令：&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;要在另一个目录 'my_directory' 中创建链接，请执行 &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;要在单次会话中启用这些工具，请在终端窗口中输入以下命令：&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
+        <translation>&lt;p&gt;ITK-SNAP 附带多个实用命令行程序。访问 &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; 查看这些工具列表。 &lt;/p&gt;&lt;p&gt;要在以下位置创建这些程序的链接： &lt;b&gt;/usr/local/bin&lt;/b&gt;，请在终端中执行以下命令：&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;要在另一个目录 'my_directory' 中创建链接，请执行 &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;要在单次会话中启用这些工具，请在终端窗口中输入以下命令：&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3071" />
@@ -6294,7 +6318,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="92" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="465" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Square brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;方形画笔形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;方形画笔形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="95" />
@@ -6312,7 +6336,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="118" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="469" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Round brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;圆形画笔形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;圆形画笔形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="121" />
@@ -6330,13 +6354,13 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="185" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="474" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Manual drawing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手动绘制&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手动绘制&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="211" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="478" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The brush adjusts itself to follow image boundaries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画笔会自动调整以贴合图像边界。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画笔会自动调整以贴合图像边界。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="214" />
@@ -6352,7 +6376,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="237" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="482" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Clicks and brush strokes are turned into 3D segmentations by a deep learning model, running on an ITK-SNAP deep learning server on this computer or a remote one.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Click or scribble to segment an object; right-click or right-drag to remove from it.&lt;br/&gt;• The AI works on one object at a time, which is outlined. Click another object of the same label to select it and keep working on it; ⌘/Ctrl-click picks an object of any label.&lt;br/&gt;• A prompt that doesn't touch the selected object asks whether to add to it or start a new object; Shift-click adds without asking. Esc deselects.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI 画笔&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;点击和画笔笔划会由深度学习模型转为 3D 分割；模型在本机或远程的 ITK-SNAP 深度学习服务器上运行。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• 点击或涂画以分割对象；右键点击或右键拖动可从中移除。&lt;br&gt;&lt;/br&gt;• AI 一次处理一个对象，并显示轮廓。点击同标签的另一对象可选中并继续处理；⌘/Ctrl-点击可选任意标签对象。&lt;br&gt;&lt;/br&gt;• 未触及所选对象的提示会询问是添加到该对象还是新建对象；Shift-点击直接添加。Esc 取消选择。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI 画笔&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;点击和画笔笔划会由深度学习模型转为 3D 分割；模型在本机或远程的 ITK-SNAP 深度学习服务器上运行。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• 点击或涂画以分割对象；右键点击或右键拖动可从中移除。&lt;br/&gt;• AI 一次处理一个对象，并显示轮廓。点击同标签的另一对象可选中并继续处理；⌘/Ctrl-点击可选任意标签对象。&lt;br/&gt;• 未触及所选对象的提示会询问是添加到该对象还是新建对象；Shift-点击直接添加。Esc 取消选择。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="243" />
@@ -6370,13 +6394,13 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="319" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="487" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush. However, in AI mode, the paintbrush radius is always 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔大小（+，- 键）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔半径。但在AI模式下，画笔半径始终为1。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔大小（+，- 键）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔半径。但在AI模式下，画笔半径始终为1。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="326" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔大小 (+, - 键)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔半径。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;画笔大小 (+, - 键)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;调整画笔半径。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="355" />
@@ -6388,7 +6412,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="385" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="494" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle isotropic brush mode (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option is relevant for images with anisotropic voxels (voxels with different x,y and z dimensions). When checked, the physical dimensions of the brush are kept as close to equal as possible. When not checked, the brush size is K x K voxels, regardless of the dimensions of the voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换各向同性画笔模式 (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此选项适用于体素各向异性的图像（体素在 x、y、z 方向尺寸不同）。勾选时，画笔的物理尺寸尽量保持均等。未勾选时，画笔大小为 K x K 体素，不考虑体素尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换各向同性画笔模式 (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此选项适用于体素各向异性的图像（体素在 x、y、z 方向尺寸不同）。勾选时，画笔的物理尺寸尽量保持均等。未勾选时，画笔大小为 K x K 体素，不考虑体素尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="388" />
@@ -6406,7 +6430,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="398" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="501" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle cursor chasing mode (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, at the end of each paintbrush stroke, the position of the 3D image cursor is reset to the endpoint of the stroke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换光标追踪模式 (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;勾选时，每次绘制结束后，3D 图像光标位置重置到绘制终点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换光标追踪模式 (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;勾选时，每次绘制结束后，3D 图像光标位置重置到绘制终点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="401" />
@@ -6424,7 +6448,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="411" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="508" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle 3D brush mode (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, the brush is applied in all three dimensions: a rectangular brush creates a cube in the segmentation, and a round brush creates a sphere.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换三维画笔模式 (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;勾选时，画笔应用于所有三个维度：矩形画笔生成立方体分割，圆形画笔生成球体分割。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换三维画笔模式 (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;勾选时，画笔应用于所有三个维度：矩形画笔生成立方体分割，圆形画笔生成球体分割。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="414" />
@@ -6454,7 +6478,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="506" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="517" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush granularity (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lower values of this parameter lead to oversegmentation, while higher values lead to undersegmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔粒度 (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此参数值越低，分割越细；值越高，分割越粗。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔粒度 (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此参数值越低，分割越细；值越高，分割越粗。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="513" />
@@ -6466,7 +6490,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="523" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="521" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush smoothness (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Larger values of this parameter produce smoother segments.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔平滑度 (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此参数值越大，分割边界越平滑。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;自适应画笔平滑度 (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;此参数值越大，分割边界越平滑。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="673" />
@@ -6498,7 +6522,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="633" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="529" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深度学习扩展服务器状态。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●：检测状态中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：连接错误&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：已连接&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深度学习扩展服务器状态。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●：检测状态中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：连接错误&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：已连接&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="639" />
@@ -6629,15 +6653,21 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;设置分割标签的整体不透明度。&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]：变得更透明&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]：变得更不透明&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]：切换开关&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;设置分割标签的整体不透明度。&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]：变得更透明&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]：变得更不透明&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]：切换开关&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="183" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="265" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, polygon drawing operations are inverted, i.e., the outside of the polygon is filled with the active label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;启用时，多边形绘制操作反转，即多边形外部填充为活动标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用时，多边形绘制操作反转，即多边形外部填充为活动标签。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="186" />
@@ -6649,7 +6679,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="193" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Lasso&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The polygon is sent to a deep learning model as a lasso, and becomes a 3D segmentation. It works on the selected object like the AI brush: hold Shift when you accept the polygon to add to it without asking, ⌘/Ctrl-click to pick an object, Esc to deselect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI 套索&lt;/span&gt;&lt;/p&gt;&lt;p&gt;将多边形作为套索发送到深度学习模型，并生成 3D 分割。它像 AI 画笔一样作用于所选对象：接受多边形时按住 Shift 可直接添加，⌘/Ctrl-click 选取对象，Esc 取消选择。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI 套索&lt;/span&gt;&lt;/p&gt;&lt;p&gt;将多边形作为套索发送到深度学习模型，并生成 3D 分割。它像 AI 画笔一样作用于所选对象：接受多边形时按住 Shift 可直接添加，⌘/Ctrl-click 选取对象，Esc 取消选择。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="196" />
@@ -6677,7 +6707,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="323" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="277" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深度学习扩展服务器状态。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●：检查状态&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：连接错误&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：已连接&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深度学习扩展服务器状态。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●：检查状态&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：连接错误&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：已连接&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="329" />
@@ -7606,7 +7636,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="100" />
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="168" />
         <source>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</source>
-        <translation>&lt;br&gt;&lt;small style="color:red"&gt;%1&lt;/small&gt;</translation>
+        <translation>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</translation>
     </message>
     <message>
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="53" />
@@ -7782,7 +7812,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="244" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="734" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When this is checked, the current segmentation in ITK-SNAP will be used as a mask  for the registration. This means that the similarity between the main image and the moving image layer will only be computed at the voxels assigned a segmentation label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;勾选后，当前ITK-SNAP分割结果将作为配准掩膜。相似度只在被赋予分割标签的体素计算。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾选后，当前ITK-SNAP分割结果将作为配准掩膜。相似度只在被赋予分割标签的体素计算。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="250" />
@@ -7812,19 +7842,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="329" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="741" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;first&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;设置自动分割首个 &lt;span style=" font-weight:600;"&gt;阶段&lt;/span&gt; 的缩放因子。建议使用 &lt;span style=" font-weight:600;"&gt;8倍&lt;/span&gt; 适用于尺寸为256x256x256的图像。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置自动分割首个 &lt;span style=" font-weight:600;"&gt;阶段&lt;/span&gt; 的缩放因子。建议使用 &lt;span style=" font-weight:600;"&gt;8倍&lt;/span&gt; 适用于尺寸为256x256x256的图像。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="342" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="744" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;last&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;设置自动分割最后 &lt;span style=" font-weight:600;"&gt;阶段&lt;/span&gt; 的缩放因子。建议使用 &lt;span style=" font-weight:600;"&gt;4倍&lt;/span&gt; 适用于尺寸为256x256x256的图像。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置自动分割最后 &lt;span style=" font-weight:600;"&gt;阶段&lt;/span&gt; 的缩放因子。建议使用 &lt;span style=" font-weight:600;"&gt;4倍&lt;/span&gt; 适用于尺寸为256x256x256的图像。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="368" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="747" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Run automatic registration&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;运行自动配准&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;运行自动配准&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="371" />
@@ -7890,7 +7920,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="855" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="764" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across x-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;绕x轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;绕x轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="858" />
@@ -7910,13 +7940,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="876" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="768" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across y-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;绕y轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;绕y轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="897" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="772" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across z-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;绕z轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;绕z轴翻转&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="924" />
@@ -7946,19 +7976,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="993" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="781" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load transformation from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;从文件加载变换&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;从文件加载变换&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1007" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="785" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save transformation to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;保存变换到文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;保存变换到文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1037" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="789" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reslice the moving image into the space of the main image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;将移动图像重切片至主图像空间&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将移动图像重切片至主图像空间&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1074" />
@@ -8092,7 +8122,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="48" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="446" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Here you can quicky set the image orientation by entering a three-letter code (RAI code) that describes how the image rows, columns and slices map to the anatomical coordinates.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For examle, the code &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; signifies that image rows (X) run from &lt;span style=" font-weight:600;"&gt;A&lt;/span&gt;nterior to &lt;span style=" font-weight:600;"&gt;P&lt;/span&gt;osterior, image columns (Y) run from &lt;span style=" font-weight:600;"&gt;S&lt;/span&gt;uperior to &lt;span style=" font-weight:600;"&gt;I&lt;/span&gt;nferior, and image slices (Z) run from &lt;span style=" font-weight:600;"&gt;L&lt;/span&gt;eft to &lt;span style=" font-weight:600;"&gt;R&lt;/span&gt;ight.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can also set the anatomical direction of each image axis separately using the dropdown lists below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;您可以通过输入一个三字母代码（RAI代码）快速设置图像方向，该代码描述图像的行、列和切片如何对应解剖坐标。&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;例如，代码 &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; 表示图像行（X）从 &lt;span style=" font-weight:600;"&gt;前&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;后&lt;/span&gt;，图像列（Y）从 &lt;span style=" font-weight:600;"&gt;上&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;下&lt;/span&gt;，图像切片（Z）从 &lt;span style=" font-weight:600;"&gt;左&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;右&lt;/span&gt;。&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;您也可以使用下方的下拉列表分别设置每个图像轴的解剖方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;您可以通过输入一个三字母代码（RAI代码）快速设置图像方向，该代码描述图像的行、列和切片如何对应解剖坐标。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;例如，代码 &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; 表示图像行（X）从 &lt;span style=" font-weight:600;"&gt;前&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;后&lt;/span&gt;，图像列（Y）从 &lt;span style=" font-weight:600;"&gt;上&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;下&lt;/span&gt;，图像切片（Z）从 &lt;span style=" font-weight:600;"&gt;左&lt;/span&gt;到 &lt;span style=" font-weight:600;"&gt;右&lt;/span&gt;。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;您也可以使用下方的下拉列表分别设置每个图像轴的解剖方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="62" />
@@ -8104,7 +8134,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="100" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="450" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image columns (Y axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;图像列（Y轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像列（Y轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="107" />
@@ -8130,13 +8160,13 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="158" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="457" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image slices (Z axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;图像切片（Z轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像切片（Z轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="216" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="464" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image rows (X axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;图像行（X轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像行（X轴）在解剖空间中的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="246" />
@@ -8206,7 +8236,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="419" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Voxel to World &lt;br/&gt;Matrix (NIFTI):&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;体素到世界 &lt;br&gt;&lt;/br&gt;矩阵（NIFTI）：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;体素到世界 &lt;br/&gt;矩阵（NIFTI）：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="426" />
@@ -9568,13 +9598,13 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="640" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;在缩略图与平铺布局之间切换。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占用大部分可用屏幕空间，其他加载的图像层以缩略图形式显示。在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在缩略图与平铺布局之间切换。&lt;/p&gt;&lt;p&gt;在 &lt;span style=" font-weight:600;"&gt;缩略图&lt;/span&gt; 布局中，一个图像层占用大部分可用屏幕空间，其他加载的图像层以缩略图形式显示。在 &lt;span style=" font-weight:600;"&gt;平铺&lt;/span&gt; 布局中，多个图像层并排显示。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="136" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="644" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Take a screenshot of the current slice view.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;截取当前切片视图的屏幕截图。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;截取当前切片视图的屏幕截图。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="162" />
@@ -9804,7 +9834,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SliceViewPanel.ui" line="851" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="714" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;Pastes the last polygon that you have accepted in this slice view. You can then move the vertices in the pasted polygon to fit image data. This can be more efficient than drawing a new polygon when performing segmentation across multiple slices.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;粘贴您在此切片视图中接受的最后一个多边形。之后可以移动粘贴多边形的顶点以适合图像数据。进行多切片分割时，这比重新绘制新多边形更高效。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;粘贴您在此切片视图中接受的最后一个多边形。之后可以移动粘贴多边形的顶点以适合图像数据。进行多切片分割时，这比重新绘制新多边形更高效。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="854" />
@@ -10024,7 +10054,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SliceViewPanel.ui" line="1069" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="594" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the current line measurement to the annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;将当前线段测量添加到标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将当前线段测量添加到标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1081" />
@@ -10036,7 +10066,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SliceViewPanel.ui" line="1087" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="602" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cancels the current measurement&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;取消当前测量&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;取消当前测量&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="719" />
@@ -10080,7 +10110,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SliceViewPanel.ui" line="1141" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="626" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the next annotation. Use this to cycle through the annotations in this slice view in forward order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选择下一个标注。用于按顺序遍历此切片视图中的标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择下一个标注。用于按顺序遍历此切片视图中的标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1150" />
@@ -10092,7 +10122,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SliceViewPanel.ui" line="1156" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="631" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the previous annotation. Use this to cycle through the annotations in this slice view in reverse order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选择上一个标注。用于逆序遍历此切片视图中的标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择上一个标注。用于逆序遍历此切片视图中的标注。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="759" />
@@ -10384,7 +10414,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/SnakeParameterDialog.ui" line="802" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="756" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="828" />
@@ -10402,13 +10432,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/SnakeParameterDialog.ui" line="845" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="759" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="871" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="760" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="878" />
@@ -10524,7 +10554,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="250" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The position of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;自动分割时三维感兴趣区域（ROI）的位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动分割时三维感兴趣区域（ROI）的位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="115" />
@@ -10546,13 +10576,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="261" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="264" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The size of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;自动分割时三维感兴趣区域（ROI）的大小。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动分割时三维感兴趣区域（ROI）的大小。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="257" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="267" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reset the region of interest to be the whole image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;将感兴趣区域重置为整个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将感兴趣区域重置为整个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="260" />
@@ -10564,7 +10594,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SnakeToolROIPanel.ui" line="295" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="271" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;When checked, you will have an option to change the resolution of the region of interest (i.e., subsample or supersample) before running automatic segmentation.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;勾选时，您可以在运行自动分割前更改感兴趣区域的分辨率（即下采样或上采样）。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;勾选时，您可以在运行自动分割前更改感兴趣区域的分辨率（即下采样或上采样）。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="298" />
@@ -10576,7 +10606,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/SnakeToolROIPanel.ui" line="305" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="275" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the existing segmentation will be carried over to the automatic segmentation mode and used to initialize the active contour. When unchecked, the active contour will be initialized with bubbles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;勾选时，现有分割结果将用于自动分割模式并初始化活动轮廓。未勾选时，活动轮廓将以气泡形式初始化。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾选时，现有分割结果将用于自动分割模式并初始化活动轮廓。未勾选时，活动轮廓将以气泡形式初始化。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="308" />
@@ -10590,7 +10620,7 @@ segmentation</source>
         <location filename="../Components/SnakeToolROIPanel.ui" line="374" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="280" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Press this button to start semi-automatic segmentation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;按下此按钮开始半自动分割&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按下此按钮开始半自动分割&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="377" />
@@ -10622,9 +10652,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;Step 1/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;Presegmentation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;步骤 1/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;预分割&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;步骤 1/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;预分割&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="199" />
@@ -10635,9 +10668,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 2/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Initialization&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;步骤 2/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;初始化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;步骤 2/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;初始化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="239" />
@@ -10648,9 +10684,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 3/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Evolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;步骤 3/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;演化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;步骤 3/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;演化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="267" />
@@ -10681,12 +10720,20 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Classification&lt;/span&gt;: mark examples of different tissue classes and train a random forest classifier that assigns each voxel a probability of belonging to the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Clustering&lt;/span&gt;: detect tissue classes automatically with Gaussian mixture model clustering, then choose the class that is the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Edge Attraction&lt;/span&gt;: the contour expands through regions of uniform intensity and stops at intensity edges. Use this when the object's boundary is clearer than its intensity.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;选择四种预分割模式之一。预分割会创建一个新的图像层，称为 &lt;span style=" font-style:italic;"&gt;速度图像&lt;/span&gt;，用于引导主动轮廓。&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;阈值分割&lt;/span&gt;：使用上下阈值将体素标记为感兴趣对象或背景。&lt;/li&gt;&lt;/ul&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;分类&lt;/span&gt;：标记不同组织类别的示例，训练随机森林分类器，为每个体素分配属于感兴趣对象的概率。&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;聚类&lt;/span&gt;：通过高斯混合模型聚类自动检测组织类别，然后选择感兴趣的类别。&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;边缘吸引&lt;/span&gt;：轮廓在均匀强度区域扩展，并在强度边缘停止。当对象边界比强度更清晰时使用此方法。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;选择四种预分割模式之一。预分割会创建一个新的图像层，称为 &lt;span style=" font-style:italic;"&gt;速度图像&lt;/span&gt;，用于引导主动轮廓。&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;阈值分割&lt;/span&gt;：使用上下阈值将体素标记为感兴趣对象或背景。&lt;/li&gt;&lt;/ul&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;分类&lt;/span&gt;：标记不同组织类别的示例，训练随机森林分类器，为每个体素分配属于感兴趣对象的概率。&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;聚类&lt;/span&gt;：通过高斯混合模型聚类自动检测组织类别，然后选择感兴趣的类别。&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;边缘吸引&lt;/span&gt;：轮廓在均匀强度区域扩展，并在强度边缘停止。当对象边界比强度更清晰时使用此方法。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="373" />
@@ -10748,7 +10795,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="527" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1368" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower threshold only&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;仅下阈值&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;仅下阈值&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="562" />
@@ -10760,7 +10807,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="619" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1375" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upper&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;上限&lt;br&gt;&lt;/br&gt;阈值：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;上限&lt;br/&gt;阈值：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="638" />
@@ -10776,7 +10823,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="645" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;下限&lt;br&gt;&lt;/br&gt;阈值：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下限&lt;br/&gt;阈值：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="681" />
@@ -10788,31 +10835,31 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="707" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1379" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Foreground&lt;br/&gt;cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;前景&lt;br&gt;&lt;/br&gt;簇：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;前景&lt;br/&gt;簇：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="752" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1381" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Number of&lt;br/&gt;clusters:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;数量&lt;br&gt;&lt;/br&gt;簇数：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;数量&lt;br/&gt;簇数：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="796" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1383" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reinitialize the clusters&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;重新初始化聚类&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;重新初始化聚类&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="822" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1387" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform one iteration of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;执行一次聚类计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;执行一次聚类计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="848" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1391" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform ten iterations of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;执行十次聚类计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;执行十次聚类计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="871" />
@@ -10829,7 +10876,8 @@ li.checked::marker { content: "\2612"; }
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1397" />
         <source>	
 &lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Clear all the examples of the tissue classes painted in the image. This is useful if you want to retrain your classifier using new examples. It is also a good idea to clear examples before pressing 'Next'.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;清除图像中绘制的所有组织类别示例。如果要使用新示例重新训练分类器，此操作很有用。按“下一步”前清除示例也是个好主意。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>	
+&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;清除图像中绘制的所有组织类别示例。如果要使用新示例重新训练分类器，此操作很有用。按“下一步”前清除示例也是个好主意。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Next, configure and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -10839,7 +10887,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1143" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Neighboring intensity values around each voxel are included as additional features. Can help you segment images with rich texture or complex patterns, but classification will be slower. Press "More Options" to configure neighborhood size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;每个体素周围的邻近强度值作为附加特征纳入。可帮助分割纹理丰富或复杂的图像，但分类速度较慢。点击“更多选项”配置邻域大小。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;每个体素周围的邻近强度值作为附加特征纳入。可帮助分割纹理丰富或复杂的图像，但分类速度较慢。点击“更多选项”配置邻域大小。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Neighborhood features</source>
@@ -10849,7 +10897,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1153" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Allows you to provide geometrical hints to the segmentation, for example avoiding leaking into a certain region. For this to work, you will likely need to paint more examples that usual.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;允许您为分割提供几何提示，例如避免渗漏到特定区域。为此，通常需要绘制比平常更多的示例。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;允许您为分割提供几何提示，例如避免渗漏到特定区域。为此，通常需要绘制比平常更多的示例。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Coordinate features</source>
@@ -10859,7 +10907,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1212" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1411" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Display additional classification parameters&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;显示额外的分类参数&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;显示额外的分类参数&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1215" />
@@ -10895,7 +10943,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1266" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1415" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button trains the random forest classifier. The classifier assigns a probability value to each voxel of belonging to the 'foreground' class vs. belonging to all other classes. You must train a classifier before proceeding to the next step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;此按钮用于训练随机森林分类器。分类器会为每个体素分配属于“前景”类别与其他类别的概率值。必须先训练分类器才能进行下一步。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此按钮用于训练随机森林分类器。分类器会为每个体素分配属于“前景”类别与其他类别的概率值。必须先训练分类器才能进行下一步。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1269" />
@@ -10911,13 +10959,13 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="948" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Provide examples of at least two tissue classes by selecting the labels below and painting examples on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;1. 通过选择下面的标签并在图像上绘制示例，提供至少两种组织类别的样本。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. 通过选择下面的标签并在图像上绘制示例，提供至少两种组织类别的样本。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1081" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Configure what features other than voxel intensity should be included, and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;2. 配置除体素强度外应包含的特征，并训练分类器。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. 配置除体素强度外应包含的特征，并训练分类器。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1146" />
@@ -10935,19 +10983,19 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1311" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Select one or more tissue classes to include in the active contour segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;3. 选择一个或多个组织类别以包含在活动轮廓分割中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. 选择一个或多个组织类别以包含在活动轮廓分割中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1334" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1421" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Designate one or more classes as the &amp;quot;foreground&amp;quot; class(es). These are the classes that you want to apply segmentation to. The speed image is computed as the sum of probabilities of all the foreground classes, minus the sum of probabilities of the background classes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;将一个或多个类别指定为“前景”类别。这些类别是您希望进行分割的。速度图像是所有前景类别概率之和减去背景类别概率之和计算得到的。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将一个或多个类别指定为“前景”类别。这些类别是您希望进行分割的。速度图像是所有前景类别概率之和减去背景类别概率之和计算得到的。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1388" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1423" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Repeat steps 1-3 as needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;4. 根据需要重复步骤1-3。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. 根据需要重复步骤1-3。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1457" />
@@ -10985,7 +11033,7 @@ competition</source>
         <location filename="../Components/SnakeWizardPanel.ui" line="1570" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1430" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing&lt;br/&gt;factor:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;平滑&lt;br&gt;&lt;/br&gt;因子：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;平滑&lt;br/&gt;因子：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1667" />
@@ -11280,7 +11328,7 @@ competition</source>
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1044" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1048" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The radius of the neighborhood used to produce additional features. When set to 1, the neighborhood size is 3x3x3 voxels. When set to 2, the neighborhood is 5x5x5 voxels, and so on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;用于生成附加特征的邻域半径。设为1时，邻域大小为3x3x3体素；设为2时，邻域为5x5x5体素，依此类推。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于生成附加特征的邻域半径。设为1时，邻域大小为3x3x3体素；设为2时，邻域为5x5x5体素，依此类推。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Patch radius:</source>
@@ -11316,7 +11364,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="663" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1051" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use these controls to set the size of the neighborhood. A neighborhood of radius 1 contains 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;使用这些控件设置邻域的大小。半径为1的邻域包含3x3x3=27个体素。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用这些控件设置邻域的大小。半径为1的邻域包含3x3x3=27个体素。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="682" />
@@ -11466,7 +11514,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1584" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1080" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When selected, the speed image is computed on the fly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;选中时，速度图像实时计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选中时，速度图像实时计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1587" />
@@ -11478,7 +11526,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1615" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1084" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a non-transparent image with negative values in blue and positive values in white.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;以不透明图像显示速度图，负值为蓝色，正值为白色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以不透明图像显示速度图，负值为蓝色，正值为白色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1618" />
@@ -11492,7 +11540,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1638" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1088" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a semi-transparent overlay, with positive values in red, negative values transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;以半透明叠加显示速度图，正值为红色，负值透明。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以半透明叠加显示速度图，正值为红色，负值透明。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1692" />
@@ -11644,7 +11692,7 @@ US National Insitutes of Health
         <location filename="../Components/SynchronizationInspector.ui" line="43" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="165" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle synchronization&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;When enabled, this ITK-SNAP window will synchronize cursor position and other view properties with other ITK-SNAP windows open on the same machine. This is useful for yoking the cursor across two medical images.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换同步&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;启用时，此 ITK-SNAP 窗口将与同一台机器上打开的其他 ITK-SNAP 窗口同步光标位置和其他视图属性，方便在两个医学图像间关联光标。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切换同步&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;启用时，此 ITK-SNAP 窗口将与同一台机器上打开的其他 ITK-SNAP 窗口同步光标位置和其他视图属性，方便在两个医学图像间关联光标。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="49" />
@@ -11670,7 +11718,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="127" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="172" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the position of the 3D cursor between ITK-SNAP windows&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的 3D 光标位置&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的 3D 光标位置&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="130" />
@@ -11682,7 +11730,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="176" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the zoom level between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的缩放级别。 &lt;span style=" font-style:italic;"&gt;缩放检查器中必须启用关联缩放。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的缩放级别。 &lt;span style=" font-style:italic;"&gt;缩放检查器中必须启用关联缩放。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="140" />
@@ -11694,7 +11742,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="147" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="180" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的平移位置。 &lt;span style=" font-style:italic;"&gt;必须在缩放检查器中启用联动缩放。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的平移位置。 &lt;span style=" font-style:italic;"&gt;必须在缩放检查器中启用联动缩放。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position betweenITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -11710,7 +11758,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="157" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="184" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the 3D view camera position between ITK-SNAP windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的 3D 视角位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步 ITK-SNAP 窗口间的 3D 视角位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="160" />
@@ -12094,7 +12142,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="58" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="217" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Linked Zoom&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When enabled, the zoom level in all three orthogonal slice views is kept equal. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;关联缩放&lt;/span&gt;&lt;/p&gt;&lt;p&gt;启用后，三个正交切片视图的缩放级别保持一致。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;关联缩放&lt;/span&gt;&lt;/p&gt;&lt;p&gt;启用后，三个正交切片视图的缩放级别保持一致。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="61" />
@@ -12106,7 +12154,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="221" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom level for slice views&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the zoom level in the three orthogonal slice views. Zoom level is expressed in units of screen pixels per physical mm. For example zoom level of 2 means that there are 2 screen pixels for every mm in the scanner coordinate system. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切片视图缩放级别&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置三个正交切片视图的缩放级别。缩放级别以每毫米物理距离对应的屏幕像素数表示。例如，缩放级别2表示扫描坐标系中每毫米对应2个屏幕像素。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;切片视图缩放级别&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置三个正交切片视图的缩放级别。缩放级别以每毫米物理距离对应的屏幕像素数表示。例如，缩放级别2表示扫描坐标系中每毫米对应2个屏幕像素。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="128" />
@@ -12124,7 +12172,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="189" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that one screen pixel maps onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使一个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使一个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="195" />
@@ -12136,7 +12184,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="226" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that two screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使两个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使两个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="229" />
@@ -12148,7 +12196,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="248" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="236" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that four screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使四个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;设置缩放为4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;设置缩放级别，使四个屏幕像素对应一个图像体素。 &lt;span style=" font-style:italic;"&gt;当图像体素尺寸不同时，使用体素三边中最小的边长。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="251" />
@@ -12160,7 +12208,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="339" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="240" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom level so that the image fully fits into the available screen space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;设置缩放级别，使图像完全适应可用屏幕空间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置缩放级别，使图像完全适应可用屏幕空间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="342" />
@@ -12172,7 +12220,7 @@ ITK-SNAP 窗口共享状态</translation>
         <location filename="../Components/ZoomInspector.ui" line="360" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="244" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pan so that the 3D cursor is positioned at the center of the orthogonal slice views&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;平移使3D光标位于正交切片视图中心&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;平移使3D光标位于正交切片视图中心&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="363" />

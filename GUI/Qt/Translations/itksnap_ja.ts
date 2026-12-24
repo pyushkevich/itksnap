@@ -70,7 +70,7 @@
         <location filename="../Windows/AnnotationEditDialog.ui" line="94" />
         <location filename="../../../../xc64dbg/ui_AnnotationEditDialog.h" line="137" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more textual tags can be assigned to an annotation. Tags are not used directly by ITK-SNAP but may be used to label objects in the ITK-SNAP workspace for other software. Type in words separated by commas to create tags. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;1つ以上のテキストタグを注釈に割り当てることができます。タグはITK-SNAPで直接使われることはありませんが、他のソフトウェア用にITK-SNAPの作業空間内のオブジェクトにラベル付けするために使用される場合があります。カンマで区切って単語を入力し、タグを作成してください。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1つ以上のテキストタグを注釈に割り当てることができます。タグはITK-SNAPで直接使われることはありませんが、他のソフトウェア用にITK-SNAPの作業空間内のオブジェクトにラベル付けするために使用される場合があります。カンマで区切って単語を入力し、タグを作成してください。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -104,7 +104,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="73" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="247" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Line and Ruler Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to measure distances between points and angles between line segments. Click with the left mouse button to begin drawing a line. Click again to place the second point of the line. Right-click to complete the line.&lt;/p&gt;&lt;p&gt;The length of the line and the angle between the line and other lines drawn on the same slice are shown interactively. Hold the Shift key to restrict the angle to a multiple of 5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラインと定規モード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは、点間の距離や線分間の角度を測定できます。左クリックで線の描画を開始し、もう一度クリックして2点目を配置します。右クリックで線を完了します。&lt;/p&gt;&lt;p&gt;線の長さと同じスライス上の他の線との間の角度がインタラクティブに表示されます。Shiftキーを押しながら角度を5度の倍数に制限できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラインと定規モード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは、点間の距離や線分間の角度を測定できます。左クリックで線の描画を開始し、もう一度クリックして2点目を配置します。右クリックで線を完了します。&lt;/p&gt;&lt;p&gt;線の長さと同じスライス上の他の線との間の角度がインタラクティブに表示されます。Shiftキーを押しながら角度を5度の倍数に制限できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="76" />
@@ -116,7 +116,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="105" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="251" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Text Annotation Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to place text annotations in the 3D image. Annotations are anchored to a single voxel location. Along with line annotations, they can be saved and shared with colleagues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;テキストアノテーションモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは3D画像にテキストアノテーションを配置できます。アノテーションは単一ボクセルの位置に固定されます。ラインアノテーションとともに保存・共有が可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;テキストアノテーションモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは3D画像にテキストアノテーションを配置できます。アノテーションは単一ボクセルの位置に固定されます。ラインアノテーションとともに保存・共有が可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="108" />
@@ -128,7 +128,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="255" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Selection Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to select previously created annotations. Once selected, annotations can be moved or deleted. Shift-click to select multiple annotations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;選択モード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは既存のアノテーションを選択できます。選択後、移動や削除が可能です。Shiftクリックで複数選択ができます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;選択モード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このモードでは既存のアノテーションを選択できます。選択後、移動や削除が可能です。Shiftクリックで複数選択ができます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="140" />
@@ -158,7 +158,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="262" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of all annotations&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;すべてのアノテーションの不透明度を調整します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;すべてのアノテーションの不透明度を調整します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="303" />
@@ -180,13 +180,13 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="380" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load annotations from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ファイルからアノテーションを読み込み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ファイルからアノテーションを読み込み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="394" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="273" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save annotations to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;アノテーションをファイルに保存&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アノテーションをファイルに保存&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.cxx" line="47" />
@@ -433,7 +433,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="311" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="428" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the left of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;非連続コントロールポイントの色と不透明度を左側で編集するにはこのオプションを選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;非連続コントロールポイントの色と不透明度を左側で編集するにはこのオプションを選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="314" />
@@ -445,7 +445,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="327" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="432" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the right of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;非連続コントロールポイントの色と不透明度を右側で編集するにはこのオプションを選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;非連続コントロールポイントの色と不透明度を右側で編集するにはこのオプションを選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="330" />
@@ -457,7 +457,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="367" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="436" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point is continuous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このコントロールポイントの色と不透明度は連続しています。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このコントロールポイントの色と不透明度は連続しています。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="370" />
@@ -469,7 +469,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="383" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="440" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point are discontinuous. You can set different color and opacity at the left and right side of this control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このコントロールポイントの色と不透明度は非連続です。左側と右側で異なる色と不透明度を設定できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このコントロールポイントの色と不透明度は非連続です。左側と右側で異なる色と不透明度を設定できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="386" />
@@ -509,9 +509,11 @@
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;The opacity of the color map at this control point. Opacity only matters when images are overlaid on top of other images, or for volume rendering. Value of 0 means fully transparent and value of 1 means fully opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;このコントロールポイントのカラーマップの不透明度。画像が他の画像の上に重ねられている場合やボリュームレンダリング時にのみ影響します。値が0は完全に透明、1は完全に不透明を意味します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;このコントロールポイントのカラーマップの不透明度。画像が他の画像の上に重ねられている場合やボリュームレンダリング時にのみ影響します。値が0は完全に透明、1は完全に不透明を意味します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="508" />
@@ -541,7 +543,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/ColorMapInspector.ui" line="610" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="463" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The intensity value corresponding to the control point. This intensity value will be mapped to the color you specify.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;コントロールポイントに対応する強度値。この強度値は指定した色にマッピングされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;コントロールポイントに対応する強度値。この強度値は指定した色にマッピングされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="648" />
@@ -774,7 +776,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="295" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="305" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor X coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The X coordinate of the 3D cursor, in the image coordinate system (corresponds to columns of voxels). The first column has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルX座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのX座標（ボクセルの列に対応）。最初の列はインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルX座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのX座標（ボクセルの列に対応）。最初の列はインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="134" />
@@ -782,7 +784,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="298" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="308" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Y coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Y coordinate of the 3D cursor, in the image coordinate system (corresponds to rows of voxels). The first row has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルY座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのY座標（ボクセルの行に対応）。最初の行はインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルY座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのY座標（ボクセルの行に対応）。最初の行はインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="156" />
@@ -790,7 +792,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="301" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="311" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Z coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Z coordinate of the 3D cursor, in the image coordinate system (corresponds to slices of voxels). The first slice has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルZ座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのZ座標（ボクセルのスライスに対応）。最初のスライスはインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルZ座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像座標系における3DカーソルのZ座標（ボクセルのスライスに対応）。最初のスライスはインデックス1（1始まり）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="195" />
@@ -802,7 +804,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="291" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="314" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor time (T) coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The selected time point in a four-dimensional image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル時間 (T) 座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;4次元画像で選択された時間点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル時間 (T) 座標&lt;/span&gt;&lt;/p&gt;&lt;p&gt;4次元画像で選択された時間点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="331" />
@@ -820,13 +822,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="440" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="319" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Index of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the numerical value of the segmentation label under the cursor. When you save the segmentation as an image, these values are stored in the voxels of the saved image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル下のラベルのインデックス&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のセグメンテーションラベルの数値を表示します。セグメンテーションを画像として保存すると、これらの値が画像のボクセルに格納されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル下のラベルのインデックス&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のセグメンテーションラベルの数値を表示します。セグメンテーションを画像として保存すると、これらの値が画像のボクセルに格納されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="462" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="322" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Name of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the name assigned to the segmentation label under the cursor. Use the label editor to modify label names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル下のラベル名&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のセグメンテーションラベルに割り当てられた名前を表示します。ラベル名の変更にはラベルエディタを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル下のラベル名&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のセグメンテーションラベルに割り当てられた名前を表示します。ラベル名の変更にはラベルエディタを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.cxx" line="83" />
@@ -958,7 +960,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/DLSObjectChoicePopup.ui" line="126" />
         <location filename="../../../../xc64dbg/ui_DLSObjectChoicePopup.h" line="145" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Add to the selected object:&lt;/span&gt; the AI model will treat your prompt as additional voxels that should be added to the selected object. This option is best if you are editing a partially segmented structure.&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;New object:&lt;/span&gt; the selected object will not be modified, and the AI model will use your prompt to create a new object. This option is best if you want the AI model to start segmenting a separate lesion or structure. You can resume working on the selected object by clicking on it later.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;選択オブジェクトに追加:&lt;/span&gt; AIモデルはプロンプトを、選択オブジェクトに追加すべきボクセルとして扱います。部分的にセグメント化済みの構造を編集する場合に最適です。&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;新規オブジェクト:&lt;/span&gt; 選択オブジェクトは変更されず、AIモデルはプロンプトを使って新規オブジェクトを作成します。別の病変や構造のセグメンテーションをAIモデルに開始させる場合に最適です。後でクリックすると選択オブジェクトの作業を再開できます。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;選択オブジェクトに追加:&lt;/span&gt; AIモデルはプロンプトを、選択オブジェクトに追加すべきボクセルとして扱います。部分的にセグメント化済みの構造を編集する場合に最適です。&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;新規オブジェクト:&lt;/span&gt; 選択オブジェクトは変更されず、AIモデルはプロンプトを使って新規オブジェクトを作成します。別の病変や構造のセグメンテーションをAIモデルに開始させる場合に最適です。後でクリックすると選択オブジェクトの作業を再開できます。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DLSObjectChoicePopup.ui" line="139" />
@@ -985,7 +987,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="23" />
         <location filename="../../../../xc64dbg/ui_DeepLearningInfoDialog.h" line="175" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use AI segmentation model &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; to turn clicks and scribbles into complex 3D segmentations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;AIセグメンテーションモデルを使用 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; クリックやスクリブルを複雑な3Dセグメンテーションに変換します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;AIセグメンテーションモデルを使用 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; クリックやスクリブルを複雑な3Dセグメンテーションに変換します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="36" />
@@ -1238,9 +1240,11 @@ p, li { white-space: pre-wrap; }
 Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;online documentation &lt;/a&gt; to set up the deep learning extension.
 &lt;/p&gt;
 &lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAPのディープラーニング拡張機能により、強力なAIベースのインタラクティブセグメンテーションツールを利用できます。 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; ITK-SNAPから直接利用可能です。 &lt;/p&gt;&lt;p&gt;
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAPのディープラーニング拡張機能により、強力なAIベースのインタラクティブセグメンテーションツールを利用できます。 &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; ITK-SNAPから直接利用可能です。 &lt;/p&gt;
+&lt;p&gt;
 以下に従ってください &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;オンラインドキュメント &lt;/a&gt; ディープラーニング拡張機能の設定を行います。
-&lt;/p&gt;&lt;/html&gt;</translation>
+&lt;/p&gt;
+&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="121" />
@@ -1329,7 +1333,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="83" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show three orthogonal slice views and the 3D view.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;三方向の断面ビューと3Dビューを表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;三方向の断面ビューと3Dビューを表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="86" />
@@ -1379,7 +1383,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="249" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;の &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他のロード済み画像レイヤーはサムネイルとして表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;の &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他のロード済み画像レイヤーはサムネイルとして表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="281" />
@@ -1391,7 +1395,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="253" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;の &lt;span style=" font-weight:600;"&gt;タイル状&lt;/span&gt; レイアウトでは、複数の画像レイヤーが隣り合わせに表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;の &lt;span style=" font-weight:600;"&gt;タイル状&lt;/span&gt; レイアウトでは、複数の画像レイヤーが隣り合わせに表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="310" />
@@ -1409,7 +1413,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/DisplayLayoutInspector.ui" line="363" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="258" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the size of the thumbnails relative to window size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ウィンドウサイズに対するサムネイルの大きさを設定します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ウィンドウサイズに対するサムネイルの大きさを設定します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1436,7 +1440,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="81" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="571" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use this button to login on the DSS website. After you log in, you will be provided with a one-time login token. Copy and paste that token to the text box on the left.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このボタンを使ってDSSのウェブサイトにログインします。ログインすると、一度限りのログイントークンが発行されます。そのトークンを左のテキストボックスにコピー＆ペーストしてください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンを使ってDSSのウェブサイトにログインします。ログインすると、一度限りのログイントークンが発行されます。そのトークンを左のテキストボックスにコピー＆ペーストしてください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="84" />
@@ -1454,7 +1458,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="128" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="576" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;To login for the first time, you need to obtain a one-time login token from the DSS website.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;初回ログイン時は、DSSのウェブサイトから一度限りのログイントークンを取得する必要があります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;初回ログイン時は、DSSのウェブサイトから一度限りのログイントークンを取得する必要があります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="145" />
@@ -1518,7 +1522,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="590" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;View detailed information about the available services and their status in an external web page.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;利用可能なサービスとその状態の詳細情報を外部ウェブページで表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;利用可能なサービスとその状態の詳細情報を外部ウェブページで表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="310" />
@@ -1584,7 +1588,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="735" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The workspace file that was used to create this ticket. This information is only available for tickets that were created this computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このチケット作成に使われたワークスペースファイル。この情報はこのコンピュータで作成されたチケットのみ利用可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このチケット作成に使われたワークスペースファイル。この情報はこのコンピュータで作成されたチケットのみ利用可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="745" />
@@ -1602,7 +1606,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="759" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="610" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If you have already downloaded this ticket, the location of the downloaded workspace is shown here.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このチケットをすでにダウンロードしている場合、ダウンロードしたワークスペースの場所がここに表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このチケットをすでにダウンロードしている場合、ダウンロードしたワークスペースの場所がここに表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="769" />
@@ -2002,7 +2006,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="104" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="652" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the filename from which the image was loaded. This is a read-only field.  However, you can save the image to a different file using this dialog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像が読み込まれたファイル名です。読み取り専用フィールドですが、このダイアログを使って別のファイルに保存できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像が読み込まれたファイル名です。読み取り専用フィールドですが、このダイアログを使って別のファイルに保存できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="114" />
@@ -2034,7 +2038,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="148" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="661" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edit this field to assign a short nickname to this image. This information can be saved in the workspace. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このフィールドを編集して画像に短いニックネームを割り当てます。この情報はワークスペースに保存できます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このフィールドを編集して画像に短いニックネームを割り当てます。この情報はワークスペースに保存できます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="155" />
@@ -2062,7 +2066,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="669" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="673" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;半透明オーバーレイとして表示する際の画像の不透明度を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;半透明オーバーレイとして表示する際の画像の不透明度を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="240" />
@@ -2074,7 +2078,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="275" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="676" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the visibility of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;半透明オーバーレイ表示時の画像の表示/非表示を切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;半透明オーバーレイ表示時の画像の表示/非表示を切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="278" />
@@ -2090,7 +2094,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="335" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="680" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image side by side with the main image.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This optoin is best suited for anatomical images, e.g., when displaying T1-weighted and T2-weighted MRI scans of the same subject.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像をメイン画像と並べて表示します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;このオプションは解剖学的画像に適しており、例えば同一被験者のT1強調およびT2強調MRIを表示する場合に便利です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像をメイン画像と並べて表示します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;このオプションは解剖学的画像に適しており、例えば同一被験者のT1強調およびT2強調MRIを表示する場合に便利です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="338" />
@@ -2102,7 +2106,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="373" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="684" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image as a semi-transparent overlay over other images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This option is best for statistical maps. You can control the overall opacity of the overlay in this window, or customize the color map for partial opacity effects. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像を他の画像の上に半透明オーバーレイで表示します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;このオプションは統計マップに適しています。オーバーレイの全体の不透明度をこのウィンドウで調整可能で、部分的不透明度効果のためにカラーマップをカスタマイズできます。 &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像を他の画像の上に半透明オーバーレイで表示します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;このオプションは統計マップに適しています。オーバーレイの全体の不透明度をこのウィンドウで調整可能で、部分的不透明度効果のためにカラーマップをカスタマイズできます。 &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="376" />
@@ -2114,7 +2118,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="433" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="688" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer earlier in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像レイヤーをワークスペース内で前方に配置します。レイヤーの配置・レンダリング順に影響します。半透明オーバーレイが複数ある場合に順序が重要です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像レイヤーをワークスペース内で前方に配置します。レイヤーの配置・レンダリング順に影響します。半透明オーバーレイが複数ある場合に順序が重要です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="436" />
@@ -2126,7 +2130,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="456" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="692" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer later in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像レイヤーをワークスペース内で後方に配置します。レイヤーの配置・レンダリング順に影響します。半透明オーバーレイが複数ある場合に順序が重要です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;この画像レイヤーをワークスペース内で後方に配置します。レイヤーの配置・レンダリング順に影響します。半透明オーバーレイが複数ある場合に順序が重要です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="459" />
@@ -2168,7 +2172,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/GeneralLayerInspector.ui" line="562" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="701" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multi-component images have more than one value for each voxel. These values may represent measurements taken at different time points, different chromatic components, etc. ITK-SNAP offers multiple ways to visualize this multi-dimensional information. You can choose to visualize just one component, or a summary function of the components, such as magnitude, average, or maximum. In the special case of three-component images, the components can be rendered as red, green and blue channels (RGB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;マルチコンポーネント画像は各ボクセルに複数の値を持ちます。これらは異なる時間点の測定値や異なる色成分などを示します。ITK-SNAPはこの多次元情報を表示するさまざまな方法を提供し、1つの成分のみや大きさ、平均、最大などの集約関数を選択できます。3成分の場合はRGBとして表示可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチコンポーネント画像は各ボクセルに複数の値を持ちます。これらは異なる時間点の測定値や異なる色成分などを示します。ITK-SNAPはこの多次元情報を表示するさまざまな方法を提供し、1つの成分のみや大きさ、平均、最大などの集約関数を選択できます。3成分の場合はRGBとして表示可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="602" />
@@ -2176,7 +2180,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="704" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="707" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the image component to visualize.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;表示する画像成分を選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;表示する画像成分を選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="625" />
@@ -2184,7 +2188,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="710" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="717" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle animation mode.&lt;/p&gt;&lt;p&gt;When enabled, the display will automatically loop over the image components at one-second intervals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;アニメーションモードの切り替え。&lt;/p&gt;&lt;p&gt;有効にすると、1秒間隔で画像成分を自動的にループ表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アニメーションモードの切り替え。&lt;/p&gt;&lt;p&gt;有効にすると、1秒間隔で画像成分を自動的にループ表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="657" />
@@ -2565,7 +2569,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="156" />
         <location filename="../../../../xc64dbg/ui_InterpolateLabelsDialog.h" line="340" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which label of set of labels will be painted over during interpolation. You can paint over all labels, clear voxels, or a specific label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;補間中に上書きするラベルのセットを選択します。全ラベル、空のボクセル、または特定のラベルに上書き可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;補間中に上書きするラベルのセットを選択します。全ラベル、空のボクセル、または特定のラベルに上書き可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="188" />
@@ -2903,7 +2907,7 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="216" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Opacity (A,S,D keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Change the overall opacity of segmentation labels.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Make labels less/more opaque&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Toggle label visibility on and off&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラベルの不透明度 (A,S,Dキー)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーションラベルの全体の不透明度を変更します。&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ラベルの不透明度を下げる／上げる&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ラベルの表示・非表示を切り替える&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラベルの不透明度 (A,S,Dキー)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーションラベルの全体の不透明度を変更します。&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ラベルの不透明度を下げる／上げる&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ラベルの表示・非表示を切り替える&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -2917,13 +2921,13 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
         <location filename="../Components/LabelInspector.ui" line="131" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="219" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 on a voxel in a slice view to paint over its label. %1 on the background to switch between all labels, all visible labels and the clear label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;「上書きペイント」マスク&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴン描画などのセグメンテーション操作が、セグメンテーション画像のボクセルに与える影響を決めます。&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;上書きペイントマスク&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;影響を受けるボクセル:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;すべてのラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;すべてのボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;表示中の全ラベル     &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;非表示ラベル付き以外の全ボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;クリアラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;まだラベルが割り当てられていないボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;指定ラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;指定ラベルを持つボクセル &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;スライス表示内のボクセル上で%1して、そのラベルを上書きペイントします。背景上で%1すると、すべてのラベル、表示中の全ラベル、クリアラベルを切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;「上書きペイント」マスク&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴン描画などのセグメンテーション操作が、セグメンテーション画像のボクセルに与える影響を決めます。&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;上書きペイントマスク&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;影響を受けるボクセル:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;すべてのラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;すべてのボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;表示中の全ラベル  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;非表示ラベル付き以外の全ボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;クリアラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;まだラベルが割り当てられていないボクセル&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;指定ラベル&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;指定ラベルを持つボクセル &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;スライス表示内のボクセル上で%1して、そのラベルを上書きペイントします。背景上で%1すると、すべてのラベル、表示中の全ラベル、クリアラベルを切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="138" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="225" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Segmentation Label (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Select the label used for segmentation operations, including manual and automatic tools. When segmentations are generated, they will be assigned the active segmentation label. &lt;/p&gt;&lt;p&gt;%1 on a voxel in a slice view to make its label active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アクティブセグメンテーションラベル (&lt;,&gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;手動/自動ツールを含むセグメンテーション操作に使うラベルを選択します。生成されたセグメンテーションにはアクティブセグメンテーションラベルが割り当てられます。 &lt;/p&gt;&lt;p&gt;スライス表示内のボクセル上で%1して、そのラベルをアクティブにします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アクティブセグメンテーションラベル (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;手動/自動ツールを含むセグメンテーション操作に使うラベルを選択します。生成されたセグメンテーションにはアクティブセグメンテーションラベルが割り当てられます。 &lt;/p&gt;&lt;p&gt;スライス表示内のボクセル上で%1して、そのラベルをアクティブにします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="153" />
@@ -3058,9 +3062,11 @@ Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;onlin
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Inverts some segmentation operations, such as polygon drawing, by applying the segmentation to the outside of the drawn region, rather than inside.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;多角形描画などの一部のセグメンテーション操作を反転させ、描画領域の内側ではなく外側にセグメンテーションを適用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;多角形描画などの一部のセグメンテーション操作を反転させ、描画領域の内側ではなく外側にセグメンテーションを適用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="145" />
@@ -3092,9 +3098,15 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;セグメンテーションラベルの全体の不透明度を設定します。&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: 透明度を上げる&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: 不透明度を上げる&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: オン/オフ切替&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;セグメンテーションラベルの全体の不透明度を設定します。&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: 透明度を上げる&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: 不透明度を上げる&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: オン/オフ切替&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="253" />
@@ -3143,7 +3155,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="167" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="202" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which channels to show for multi-channel images (images with multiple components per voxel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;マルチチャネル画像（ボクセルごとに複数成分を持つ画像）の表示チャネルを選択してください&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチチャネル画像（ボクセルごとに複数成分を持つ画像）の表示チャネルを選択してください&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="178" />
@@ -3185,7 +3197,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="223" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="191" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;サムネイルと分割レイアウトを切り替えます。&lt;/p&gt;&lt;p&gt;（サムネイル）レイアウトでは、 &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトで1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルで表示されます。（分割）レイアウトでは、 &lt;span style=" font-weight:600;"&gt;分割&lt;/span&gt; レイアウトで複数の画像レイヤーが並べて表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サムネイルと分割レイアウトを切り替えます。&lt;/p&gt;&lt;p&gt;（サムネイル）レイアウトでは、 &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトで1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルで表示されます。（分割）レイアウトでは、 &lt;span style=" font-weight:600;"&gt;分割&lt;/span&gt; レイアウトで複数の画像レイヤーが並べて表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="232" />
@@ -3256,7 +3268,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="164" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show a context menu of commands for this image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;この画像レイヤーのコマンドコンテキストメニューを表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;この画像レイヤーのコマンドコンテキストメニューを表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="170" />
@@ -3272,25 +3284,25 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="218" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="399" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;Pin&amp;quot; or &amp;quot;unpin&amp;quot; the image layer. When an image layer is pinned, it is rendered as an overlay on top of other images. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像レイヤーを「固定」または「解除」します。固定された画像レイヤーは他の画像の上にオーバーレイとして表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像レイヤーを「固定」または「解除」します。固定された画像レイヤーは他の画像の上にオーバーレイとして表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="273" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between making the image layer visible or invisible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像レイヤーの表示/非表示を切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像レイヤーの表示/非表示を切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="321" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Change the opacity of the image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像レイヤーの不透明度を変更します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像レイヤーの不透明度を変更します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="423" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="410" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicates what aspect of a multi-component image layer is displayed (e.g., a particular component, magnitude of components, etc.).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;多成分画像レイヤーのどの側面が表示されているかを示します（例：特定の成分、成分の大きさなど）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;多成分画像レイヤーのどの側面が表示されているかを示します（例：特定の成分、成分の大きさなど）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="446" />
@@ -3590,7 +3602,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="47" />
         <source>&lt;html&gt;On the Axial and Coronal views,&amp;nbsp;ITK-SNAP is currently following &lt;b&gt;%1 convention&lt;/b&gt;:&amp;nbsp;the patient’s left side is shown on the %2 of the screen.&amp;nbsp;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;軸位および冠状断面表示では、現在ITK-SNAPは以下に従っています &lt;b&gt;%1 慣例&lt;/b&gt;：患者の左側が画面の%2に表示されています。 &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;軸位および冠状断面表示では、現在ITK-SNAPは以下に従っています &lt;b&gt;%1 慣例&lt;/b&gt;：患者の左側が画面の%2に表示されています。&amp;nbsp;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="53" />
@@ -3714,7 +3726,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="386" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="595" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Quick Label Picker&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Active label:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Draw over:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Press this button to quickly select the active label for all segmentation operations, and the draw over mask, which determines which previously labeled voxels are affected by segmentation operations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;クイックラベルピッカー&lt;/span&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;アクティブラベル:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;上書き対象:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;このボタンを押すと、すべてのセグメンテーション操作でアクティブラベルと、既にラベル付けされたボクセルに影響を与える描画マスクを素早く選択します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;クイックラベルピッカー&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;アクティブラベル:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;上書き対象:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;このボタンを押すと、すべてのセグメンテーション操作でアクティブラベルと、既にラベル付けされたボクセルに影響を与える描画マスクを素早く選択します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="459" />
@@ -3727,49 +3739,49 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="507" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="601" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Examine the voxel under the cursor and enter exact 3D cursor location.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のボクセルを調べ、正確な3Dカーソル位置を入力します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソルインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;カーソル下のボクセルを調べ、正確な3Dカーソル位置を入力します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="539" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control zoom factor in all slice views. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;すべてのスライスビューのズーム倍率を調整します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;すべてのスライスビューのズーム倍率を調整します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="568" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="609" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Display Layout Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control which slice views are shown in the main ITK-SNAP window and how multiple image layers are rendered. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;表示レイアウトインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;メインITK-SNAPウィンドウに表示するスライスビューと複数の画像レイヤーの表示方法を制御します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;表示レイアウトインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;メインITK-SNAPウィンドウに表示するスライスビューと複数の画像レイヤーの表示方法を制御します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="597" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="613" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Synchronization Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust synchronization of cursor, zoom and pan across multiple ITK-SNAP sessions running on one computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同期インスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;1台のコンピュータ上で動作する複数のITK-SNAPセッション間でカーソル、ズーム、パンの同期を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同期インスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;1台のコンピュータ上で動作する複数のITK-SNAPセッション間でカーソル、ズーム、パンの同期を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="626" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="617" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the polygon tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ポリゴンツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴンツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ポリゴンツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴンツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="655" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="621" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the paintbrush tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ペイントブラシツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ペイントブラシツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="684" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="625" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Snake Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the automatic segmentation (snake) tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スネークツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;自動セグメンテーション（スネーク）ツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スネークツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;自動セグメンテーション（スネーク）ツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="713" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="629" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the annotation tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アノテーションツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;アノテーションツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アノテーションツールインスペクター&lt;/span&gt;&lt;/p&gt;&lt;p&gt;アノテーションツールに関連する設定を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="786" />
@@ -3881,13 +3893,25 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D aortic valve ultrasound with segmentation (98 MB)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Download these and other &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;sample datasets&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Connect with the &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAP community&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;閲覧する &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;オンラインドキュメントとチュートリアル&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ウェブ上のサンプルデータセットを開く（参照： &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ライセンス&lt;/span&gt;&lt;/a&gt;）:
-&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;脳MRIとそのセグメンテーション（切り抜き）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;脳拡散MRI（FA、トレース、方向カラーマップ付き）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;多モーダル脳腫瘍MRIとセグメンテーション（BRATS 2012）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;高解像度海馬MRIとセグメンテーション&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D大動脈弁超音波画像とセグメンテーション（98 MB）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;これらおよびその他のデータセットをダウンロード &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;サンプルデータセット&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;つながる &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAPコミュニティ&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;閲覧する &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;オンラインドキュメントとチュートリアル&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ウェブ上のサンプルデータセットを開く（参照： &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ライセンス&lt;/span&gt;&lt;/a&gt;）:
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;脳MRIとそのセグメンテーション（切り抜き）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;脳拡散MRI（FA、トレース、方向カラーマップ付き）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;多モーダル脳腫瘍MRIとセグメンテーション（BRATS 2012）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;高解像度海馬MRIとセグメンテーション&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D大動脈弁超音波画像とセグメンテーション（98 MB）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;これらおよびその他のデータセットをダウンロード &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;サンプルデータセット&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;つながる &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAPコミュニティ&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="307" />
@@ -4376,7 +4400,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="941" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1243" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load an image to display alongside the main image. The dimensions of this image must match those of the main image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;メイン画像と並べて表示する画像を読み込む。この画像の寸法はメイン画像と一致している必要があります。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メイン画像と並べて表示する画像を読み込む。この画像の寸法はメイン画像と一致している必要があります。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="944" />
@@ -4406,7 +4430,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="964" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Editor (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the label editor, where you can edit segmentation labels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラベルエディタ (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーションラベルを編集できるラベルエディタを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ラベルエディタ (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーションラベルを編集できるラベルエディタを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="967" />
@@ -4544,7 +4568,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1065" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1303" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Undo (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Undo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;元に戻す (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーション画像への最後の変更を元に戻す。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;元に戻す (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーション画像への最後の変更を元に戻す。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1068" />
@@ -4562,7 +4586,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1080" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1310" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Redo (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Redo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;やり直し (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーション画像への最後の変更をやり直す。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;やり直し (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;セグメンテーション画像への最後の変更をやり直す。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1083" />
@@ -4677,7 +4701,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1197" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1352" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Unload the last image layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;最後の画像レイヤーをアンロード&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最後の画像レイヤーをアンロード&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1200" />
@@ -4709,7 +4733,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1220" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1363" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Layer Inspector (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the layer inspector window, which lists loaded image layers and can be used used to adjust their display properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;レイヤーインスペクタ (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;読み込まれた画像レイヤーの一覧を表示し、表示プロパティを調整できるレイヤーインスペクタウィンドウを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;レイヤーインスペクタ (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;読み込まれた画像レイヤーの一覧を表示し、表示プロパティを調整できるレイヤーインスペクタウィンドウを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1223" />
@@ -4741,7 +4765,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1259" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom/Pan Mode (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use the mouse to zoom in and out of the image, and to pan around when the image is zoomed in. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan around the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズーム／パンモード (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;マウスで画像のズームイン・アウトや、ズーム時のパン移動を行います。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグすると画像をパン移動&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグするとズームイン／ズームアウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズーム／パンモード (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;マウスで画像のズームイン・アウトや、ズーム時のパン移動を行います。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグすると画像をパン移動&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグするとズームイン／ズームアウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1262" />
@@ -4759,7 +4783,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1277" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1385" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Drawing Mode (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing and filling polygons in the three orthogonal image slices. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Add points to the polygon and edit completed polygon&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ポリゴン描画モード (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3つの直交する画像スライスにポリゴンを描いて塗りつぶすことで手動セグメンテーションを行います。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ポリゴンに点を追加し、完成したポリゴンを編集&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしてズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ポリゴン描画モード (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3つの直交する画像スライスにポリゴンを描いて塗りつぶすことで手動セグメンテーションを行います。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ポリゴンに点を追加し、完成したポリゴンを編集&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしてズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1280" />
@@ -4777,7 +4801,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1295" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1393" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Mode (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing with a paintbrush-like tool. Different brush shapes are available, including an adaptive brush that adjusts itself to the image data. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with foreground label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with background label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ペイントブラシモード (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシのようなツールで描画し手動セグメンテーションを行います。画像データに応じて調整する適応ブラシも使用可能です。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;前景ラベルで塗る&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;背景ラベルで塗る&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ペイントブラシモード (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシのようなツールで描画し手動セグメンテーションを行います。画像データに応じて調整する適応ブラシも使用可能です。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;前景ラベルで塗る&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;背景ラベルで塗る&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1298" />
@@ -4795,7 +4819,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1313" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Contour (aka &amp;quot;Snake&amp;quot;) Segmentation Mode (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to select the region of interest for semi-automatic active contour segmentation and start the semi-automatic segmentation wizard.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Adjust the boundaries of the region of interest&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out of the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アクティブコントア（別名「スネーク」）セグメンテーションモード (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;半自動アクティブコントアセグメンテーション用の関心領域を選択し、半自動セグメンテーションウィザードを開始します。&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;関心領域の境界を調整&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグし画像のズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;アクティブコントア（別名「スネーク」）セグメンテーションモード (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;半自動アクティブコントアセグメンテーション用の関心領域を選択し、半自動セグメンテーションウィザードを開始します。&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;関心領域の境界を調整&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグし画像のズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1316" />
@@ -4826,7 +4850,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1339" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1413" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Trackball Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to manipulate the viewpoint in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to rotate the camera&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan the camera.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D トラックボールモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3Dウィンドウの視点操作に使用します。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしカメラ回転&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしカメラパン。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D トラックボールモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3Dウィンドウの視点操作に使用します。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしカメラ回転&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしカメラパン。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1351" />
@@ -4838,7 +4862,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1354" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Crosshair Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to place the linked 3D cursor on one of the surfaces rendered in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click on a surface to place 3D cursor&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 十字マークモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3Dウィンドウで描画された表面上にリンクされた3Dカーソルを配置します。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;表面をクリックして3Dカーソル配置&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D 十字マークモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3Dウィンドウで描画された表面上にリンクされた3Dカーソルを配置します。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;表面をクリックして3Dカーソル配置&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1366" />
@@ -4850,7 +4874,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1369" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1422" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Scalpel Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to relabel parts of the 3D scene with a cutplane. Voxels on one side of the cutplane will be assigned the current foreground label. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click once to start cutplane drawing. Click again in a different location to finish. Then hold and drag cutplane 3D widget to rotate.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;メスモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;切断平面で3Dシーンの部分を再ラベル付けします。切断平面の片側のボクセルは現在の前景ラベルが割り当てられます。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;一度クリックで切断平面の描画開始。別の場所で再度クリックし完了。切断平面の3Dウィジェットをホールド＆ドラッグで回転。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;メスモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;切断平面で3Dシーンの部分を再ラベル付けします。切断平面の片側のボクセルは現在の前景ラベルが割り当てられます。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;一度クリックで切断平面の描画開始。別の場所で再度クリックし完了。切断平面の3Dウィジェットをホールド＆ドラッグで回転。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1381" />
@@ -4862,7 +4886,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1384" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1427" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Spray Paint Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to add voxels to the surfaces of existing segmentations. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Press and hold to apply spray paint. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スプレーペイントモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;既存のセグメンテーション表面にボクセルを追加します。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;押し続けてスプレーペイントを適用。 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スプレーペイントモード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;既存のセグメンテーション表面にボクセルを追加します。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;押し続けてスプレーペイントを適用。 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグしズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1389" />
@@ -5189,7 +5213,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1707" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1549" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Mode (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to draw annotations (lines, text) on image slices and to measure distance and angles between points in a slice. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Use to draw and manipulate annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注釈モード (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像スライス上に注釈（線、テキスト）を描き、スライス内の点間距離や角度を測定するために使用します。 &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;注釈を描画および操作するために使用&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグでズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注釈モード (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画像スライス上に注釈（線、テキスト）を描き、スライス内の点間距離や角度を測定するために使用します。 &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;注釈を描画および操作するために使用&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;ホールドしてドラッグでズームイン／アウト。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;画像スライスをスクロール。&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1710" />
@@ -5207,7 +5231,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1718" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1557" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;サムネイルレイアウトとタイルレイアウトの切り替え。&lt;/p&gt;&lt;p&gt;ここでは &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルとして表示されます。ここでは &lt;span style=" font-weight:600;"&gt;タイル&lt;/span&gt; レイアウトでは複数の画像レイヤーが並んで表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サムネイルレイアウトとタイルレイアウトの切り替え。&lt;/p&gt;&lt;p&gt;ここでは &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルとして表示されます。ここでは &lt;span style=" font-weight:600;"&gt;タイル&lt;/span&gt; レイアウトでは複数の画像レイヤーが並んで表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1721" />
@@ -6035,7 +6059,7 @@ Do you want to enable this feature?</source>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3056" />
         <source>&lt;p&gt;ITK-SNAP is packaged with several useful command-line programs. Visit &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; for a listing of these tools. &lt;/p&gt;&lt;p&gt;To create links to these programs in &lt;b&gt;/usr/local/bin&lt;/b&gt;, execute the following command in the Terminal App:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;To create links in another directory 'my_directory', execute &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;To enable the tools for a single session, enter this command into the Terminal window:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</source>
-        <translation>&lt;p&gt;ITK-SNAPには便利なコマンドラインプログラムがいくつか同梱されています。こちらをご覧ください &lt;a href="http://itksnap.org/cmdl"&gt;http://itksnap.org/cmdl&lt;/a&gt; これらのツールの一覧はこちらです。 &lt;/p&gt;&lt;p&gt;これらのプログラムへのリンクを次の場所に作成するには &lt;b&gt;/usr/local/bin&lt;/b&gt;、ターミナルアプリで次のコマンドを実行してください:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;別のディレクトリ 'my_directory' にリンクを作成するには、次を実行します &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;これらのツールを一時的に有効にするには、ターミナルで次のコマンドを入力してください:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
+        <translation>&lt;p&gt;ITK-SNAPには便利なコマンドラインプログラムがいくつか同梱されています。こちらをご覧ください &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; これらのツールの一覧はこちらです。 &lt;/p&gt;&lt;p&gt;これらのプログラムへのリンクを次の場所に作成するには &lt;b&gt;/usr/local/bin&lt;/b&gt;、ターミナルアプリで次のコマンドを実行してください:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;別のディレクトリ 'my_directory' にリンクを作成するには、次を実行します &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;これらのツールを一時的に有効にするには、ターミナルで次のコマンドを入力してください:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3071" />
@@ -6267,7 +6291,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="92" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="465" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Square brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;四角形ブラシ形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;四角形ブラシ形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="95" />
@@ -6285,7 +6309,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="118" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="469" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Round brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;円形ブラシ形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;円形ブラシ形状&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="121" />
@@ -6303,13 +6327,13 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="185" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="474" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Manual drawing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手動描画&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;手動描画&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="211" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="478" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The brush adjusts itself to follow image boundaries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ブラシが画像の境界に合わせて調整されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ブラシが画像の境界に合わせて調整されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="214" />
@@ -6337,13 +6361,13 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="319" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="487" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush. However, in AI mode, the paintbrush radius is always 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ブラシサイズ（+、-キー）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシの半径を調整します。ただしAIモードでは半径は常に1です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ブラシサイズ（+、-キー）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシの半径を調整します。ただしAIモードでは半径は常に1です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="326" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ブラシサイズ（+、-キー）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシの半径を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ブラシサイズ（+、-キー）&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ペイントブラシの半径を調整します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="355" />
@@ -6355,7 +6379,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="385" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="494" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle isotropic brush mode (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option is relevant for images with anisotropic voxels (voxels with different x,y and z dimensions). When checked, the physical dimensions of the brush are kept as close to equal as possible. When not checked, the brush size is K x K voxels, regardless of the dimensions of the voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;等方性ブラシモードの切り替え(⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このオプションは異方性ボクセル（x,y,zの寸法が異なる）画像に関連します。選択するとブラシの物理的寸法をできるだけ均等に保ちます。未選択時はボクセルの寸法に関係なくブラシサイズはK × Kボクセルとなります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;等方性ブラシモードの切り替え(⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このオプションは異方性ボクセル（x,y,zの寸法が異なる）画像に関連します。選択するとブラシの物理的寸法をできるだけ均等に保ちます。未選択時はボクセルの寸法に関係なくブラシサイズはK × Kボクセルとなります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="388" />
@@ -6373,7 +6397,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="398" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="501" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle cursor chasing mode (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, at the end of each paintbrush stroke, the position of the 3D image cursor is reset to the endpoint of the stroke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル追従モードの切り替え(⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択すると各ストローク終了時に3D画像カーソルがストロークの終点にリセットされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;カーソル追従モードの切り替え(⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択すると各ストローク終了時に3D画像カーソルがストロークの終点にリセットされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="401" />
@@ -6391,7 +6415,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="411" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="508" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle 3D brush mode (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, the brush is applied in all three dimensions: a rectangular brush creates a cube in the segmentation, and a round brush creates a sphere.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3Dブラシモードの切り替え(⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択するとブラシが3次元全方向に適用されます：矩形ブラシは立方体、円形ブラシは球をセグメンテーションに作成します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3Dブラシモードの切り替え(⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択するとブラシが3次元全方向に適用されます：矩形ブラシは立方体、円形ブラシは球をセグメンテーションに作成します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="414" />
@@ -6421,7 +6445,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="506" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="517" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush granularity (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lower values of this parameter lead to oversegmentation, while higher values lead to undersegmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ粒度 (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;値が小さいと過剰セグメンテーション、大きいと不足セグメンテーションになります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ粒度 (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;値が小さいと過剰セグメンテーション、大きいと不足セグメンテーションになります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="513" />
@@ -6433,7 +6457,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="523" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="521" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush smoothness (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Larger values of this parameter produce smoother segments.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ滑らかさ (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;数値が大きいほどセグメントが滑らかになります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;適応ブラシ滑らかさ (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;数値が大きいほどセグメントが滑らかになります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="673" />
@@ -6453,7 +6477,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="633" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="529" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深層学習拡張サーバーの状態。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: 状態確認中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：接続エラー&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：接続済み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;深層学習拡張サーバーの状態。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: 状態確認中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;：接続エラー&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;：接続済み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="639" />
@@ -6471,7 +6495,7 @@ Do you want to enable this feature?</source>
         <location filename="../Components/PaintbrushToolPanel.ui" line="237" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="482" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Clicks and brush strokes are turned into 3D segmentations by a deep learning model, running on an ITK-SNAP deep learning server on this computer or a remote one.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Click or scribble to segment an object; right-click or right-drag to remove from it.&lt;br/&gt;• The AI works on one object at a time, which is outlined. Click another object of the same label to select it and keep working on it; ⌘/Ctrl-click picks an object of any label.&lt;br/&gt;• A prompt that doesn't touch the selected object asks whether to add to it or start a new object; Shift-click adds without asking. Esc deselects.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;クリックとブラシストロークを、このPCまたはリモートのITK-SNAP深層学習サーバー上で動く深層学習モデルが3Dセグメンテーションに変換します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• クリックまたはなぞってオブジェクトをセグメント化、右クリックまたは右ドラッグで削除します。&lt;br&gt;&lt;/br&gt;• AIは一度に1つのオブジェクトを処理し、輪郭表示されます。同じラベルの別オブジェクトをクリックして選択し継続、⌘/Ctrlクリックで任意ラベルのオブジェクトを選択します。&lt;br&gt;&lt;/br&gt;• 選択オブジェクトに触れないプロンプトでは、追加か新規開始かを確認します。Shiftクリックで確認なしに追加。Escで選択解除。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;クリックとブラシストロークを、このPCまたはリモートのITK-SNAP深層学習サーバー上で動く深層学習モデルが3Dセグメンテーションに変換します。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• クリックまたはなぞってオブジェクトをセグメント化、右クリックまたは右ドラッグで削除します。&lt;br/&gt;• AIは一度に1つのオブジェクトを処理し、輪郭表示されます。同じラベルの別オブジェクトをクリックして選択し継続、⌘/Ctrlクリックで任意ラベルのオブジェクトを選択します。&lt;br/&gt;• 選択オブジェクトに触れないプロンプトでは、追加か新規開始かを確認します。Shiftクリックで確認なしに追加。Escで選択解除。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="625" />
@@ -6602,15 +6626,21 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;セグメンテーションラベルの全体的不透明度を設定します。&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: 透過度を上げる&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: 不透明度を上げる&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: オン/オフ切り替え&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;セグメンテーションラベルの全体的不透明度を設定します。&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: 透過度を上げる&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: 不透明度を上げる&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: オン/オフ切り替え&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="183" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="265" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, polygon drawing operations are inverted, i.e., the outside of the polygon is filled with the active label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;有効にすると、ポリゴン描画操作が反転し、ポリゴンの外側がアクティブラベルで塗りつぶされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;有効にすると、ポリゴン描画操作が反転し、ポリゴンの外側がアクティブラベルで塗りつぶされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="186" />
@@ -6622,7 +6652,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="193" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Lasso&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The polygon is sent to a deep learning model as a lasso, and becomes a 3D segmentation. It works on the selected object like the AI brush: hold Shift when you accept the polygon to add to it without asking, ⌘/Ctrl-click to pick an object, Esc to deselect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI投げ縄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴンを投げ縄として深層学習モデルに送り、3Dセグメンテーションにします。AIブラシと同様に選択オブジェクトに作用します: Shiftを押しながらポリゴンを確定すると確認なしで追加、⌘/Ctrl-clickでオブジェクト選択、Escで選択解除。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI投げ縄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ポリゴンを投げ縄として深層学習モデルに送り、3Dセグメンテーションにします。AIブラシと同様に選択オブジェクトに作用します: Shiftを押しながらポリゴンを確定すると確認なしで追加、⌘/Ctrl-clickでオブジェクト選択、Escで選択解除。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="196" />
@@ -6646,7 +6676,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="323" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="277" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;ディープラーニング拡張サーバーの状態。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: 状態を確認中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: 接続エラー&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: 接続済み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;ディープラーニング拡張サーバーの状態。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: 状態を確認中&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: 接続エラー&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: 接続済み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="329" />
@@ -7543,7 +7573,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="100" />
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="168" />
         <source>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</source>
-        <translation>&lt;br&gt;&lt;small style="color:red"&gt;%1&lt;/small&gt;</translation>
+        <translation>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</translation>
     </message>
     <message>
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="53" />
@@ -7719,7 +7749,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="244" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="734" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When this is checked, the current segmentation in ITK-SNAP will be used as a mask  for the registration. This means that the similarity between the main image and the moving image layer will only be computed at the voxels assigned a segmentation label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;これをチェックすると、ITK-SNAPの現在のセグメンテーションが登録時のマスクとして使用されます。つまり、メイン画像と移動画像レイヤーの類似度はセグメンテーションラベルが付与されたボクセルのみで計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;これをチェックすると、ITK-SNAPの現在のセグメンテーションが登録時のマスクとして使用されます。つまり、メイン画像と移動画像レイヤーの類似度はセグメンテーションラベルが付与されたボクセルのみで計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="250" />
@@ -7749,19 +7779,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="329" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="741" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;first&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;使用するズーム倍率を設定（ &lt;span style=" font-weight:600;"&gt;最初の&lt;/span&gt; 段階の自動セグメンテーション。推奨は &lt;span style=" font-weight:600;"&gt;8倍&lt;/span&gt; （256x256x256スケールの画像の場合）。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用するズーム倍率を設定（ &lt;span style=" font-weight:600;"&gt;最初の&lt;/span&gt; 段階の自動セグメンテーション。推奨は &lt;span style=" font-weight:600;"&gt;8倍&lt;/span&gt; （256x256x256スケールの画像の場合）。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="342" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="744" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;last&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;使用するズーム倍率を設定（ &lt;span style=" font-weight:600;"&gt;最後の&lt;/span&gt; 段階の自動セグメンテーション。推奨は &lt;span style=" font-weight:600;"&gt;4倍&lt;/span&gt; （256x256x256スケールの画像の場合）。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用するズーム倍率を設定（ &lt;span style=" font-weight:600;"&gt;最後の&lt;/span&gt; 段階の自動セグメンテーション。推奨は &lt;span style=" font-weight:600;"&gt;4倍&lt;/span&gt; （256x256x256スケールの画像の場合）。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="368" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="747" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Run automatic registration&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;自動登録を実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自動登録を実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="371" />
@@ -7827,7 +7857,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="855" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="764" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across x-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;x軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;x軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="858" />
@@ -7847,13 +7877,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="876" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="768" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across y-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;y軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;y軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="897" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="772" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across z-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;z軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;z軸反転&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="924" />
@@ -7883,19 +7913,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="993" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="781" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load transformation from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ファイルから変換を読み込み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ファイルから変換を読み込み&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1007" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="785" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save transformation to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;変換をファイルに保存&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;変換をファイルに保存&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1037" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="789" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reslice the moving image into the space of the main image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;移動画像をメイン画像の空間へリスライス&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;移動画像をメイン画像の空間へリスライス&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1074" />
@@ -8030,7 +8060,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="48" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="446" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Here you can quicky set the image orientation by entering a three-letter code (RAI code) that describes how the image rows, columns and slices map to the anatomical coordinates.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For examle, the code &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; signifies that image rows (X) run from &lt;span style=" font-weight:600;"&gt;A&lt;/span&gt;nterior to &lt;span style=" font-weight:600;"&gt;P&lt;/span&gt;osterior, image columns (Y) run from &lt;span style=" font-weight:600;"&gt;S&lt;/span&gt;uperior to &lt;span style=" font-weight:600;"&gt;I&lt;/span&gt;nferior, and image slices (Z) run from &lt;span style=" font-weight:600;"&gt;L&lt;/span&gt;eft to &lt;span style=" font-weight:600;"&gt;R&lt;/span&gt;ight.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can also set the anatomical direction of each image axis separately using the dropdown lists below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ここでは、三文字コード（RAIコード）を入力して、画像の行・列・スライスが解剖学的座標にどのように対応するかを素早く設定できます。&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;例えば、コード &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; は画像の行（X）が次の方向に並ぶことを示します &lt;span style=" font-weight:600;"&gt;前方&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;後方&lt;/span&gt;まで、画像の列（Y）は次の方向に並びます &lt;span style=" font-weight:600;"&gt;上方&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;下方&lt;/span&gt;まで、画像のスライス（Z）は次の方向に並びます &lt;span style=" font-weight:600;"&gt;左&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;右&lt;/span&gt;までです。&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;下のドロップダウンリストで各画像軸の解剖学的方向を個別に設定することも可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここでは、三文字コード（RAIコード）を入力して、画像の行・列・スライスが解剖学的座標にどのように対応するかを素早く設定できます。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;例えば、コード &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; は画像の行（X）が次の方向に並ぶことを示します &lt;span style=" font-weight:600;"&gt;前方&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;後方&lt;/span&gt;まで、画像の列（Y）は次の方向に並びます &lt;span style=" font-weight:600;"&gt;上方&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;下方&lt;/span&gt;まで、画像のスライス（Z）は次の方向に並びます &lt;span style=" font-weight:600;"&gt;左&lt;/span&gt;から &lt;span style=" font-weight:600;"&gt;右&lt;/span&gt;までです。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;下のドロップダウンリストで各画像軸の解剖学的方向を個別に設定することも可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="62" />
@@ -8042,7 +8072,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="100" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="450" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image columns (Y axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像列（Y軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像列（Y軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="107" />
@@ -8068,13 +8098,13 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="158" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="457" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image slices (Z axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像スライス（Z軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像スライス（Z軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="216" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="464" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image rows (X axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画像行（X軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画像行（X軸）の解剖学的方向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="246" />
@@ -8144,7 +8174,7 @@ the context menu.</source>
         <location filename="../Windows/ReorientImageDialog.ui" line="419" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Voxel to World &lt;br/&gt;Matrix (NIFTI):&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ボクセルからワールドへ &lt;br&gt;&lt;/br&gt;マトリックス（NIFTI）:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ボクセルからワールドへ &lt;br/&gt;マトリックス（NIFTI）:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="426" />
@@ -9506,13 +9536,13 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="640" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;サムネイル表示とタイル表示の切り替え。&lt;/p&gt;&lt;p&gt;〜で &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルとして表示されます。 &lt;span style=" font-weight:600;"&gt;タイル&lt;/span&gt; レイアウトでは、複数の画像レイヤーが横並びに表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サムネイル表示とタイル表示の切り替え。&lt;/p&gt;&lt;p&gt;〜で &lt;span style=" font-weight:600;"&gt;サムネイル&lt;/span&gt; レイアウトでは、1つの画像レイヤーが画面の大部分を占め、他の読み込まれた画像レイヤーはサムネイルとして表示されます。 &lt;span style=" font-weight:600;"&gt;タイル&lt;/span&gt; レイアウトでは、複数の画像レイヤーが横並びに表示されます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="136" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="644" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Take a screenshot of the current slice view.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;現在のスライスビューのスクリーンショットを撮る。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;現在のスライスビューのスクリーンショットを撮る。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="162" />
@@ -9720,7 +9750,7 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="851" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="714" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;Pastes the last polygon that you have accepted in this slice view. You can then move the vertices in the pasted polygon to fit image data. This can be more efficient than drawing a new polygon when performing segmentation across multiple slices.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;このスライスビューで最後に承認した多角形を貼り付けます。貼り付けた多角形の頂点を移動して画像データに合わせることができ、複数スライスのセグメンテーション時に新規描画より効率的です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;このスライスビューで最後に承認した多角形を貼り付けます。貼り付けた多角形の頂点を移動して画像データに合わせることができ、複数スライスのセグメンテーション時に新規描画より効率的です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="854" />
@@ -9916,7 +9946,7 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="1069" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="594" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the current line measurement to the annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;現在の線分計測を注釈に追加。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;現在の線分計測を注釈に追加。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1081" />
@@ -9928,7 +9958,7 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="1087" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="602" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cancels the current measurement&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;現在の計測をキャンセル&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;現在の計測をキャンセル&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1105" />
@@ -9970,7 +10000,7 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="1141" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="626" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the next annotation. Use this to cycle through the annotations in this slice view in forward order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;次の注釈を選択します。このスライスビューで注釈を前方に順に循環します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;次の注釈を選択します。このスライスビューで注釈を前方に順に循環します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1150" />
@@ -9988,7 +10018,7 @@ the context menu.</source>
         <location filename="../Components/SliceViewPanel.ui" line="1156" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="631" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the previous annotation. Use this to cycle through the annotations in this slice view in reverse order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;前の注釈を選択します。このスライスビューで注釈を逆順に循環します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;前の注釈を選択します。このスライスビューで注釈を逆順に循環します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1171" />
@@ -10272,7 +10302,7 @@ the context menu.</source>
         <location filename="../Windows/SnakeParameterDialog.ui" line="802" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="756" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="828" />
@@ -10290,13 +10320,13 @@ the context menu.</source>
         <location filename="../Windows/SnakeParameterDialog.ui" line="845" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="759" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="871" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="760" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="878" />
@@ -10412,7 +10442,7 @@ the context menu.</source>
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="250" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The position of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;自動セグメンテーション用3D関心領域（ROI）の位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自動セグメンテーション用3D関心領域（ROI）の位置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="115" />
@@ -10434,13 +10464,13 @@ the context menu.</source>
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="261" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="264" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The size of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;自動セグメンテーション用3D関心領域（ROI）のサイズ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自動セグメンテーション用3D関心領域（ROI）のサイズ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="257" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="267" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reset the region of interest to be the whole image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;関心領域を画像全体にリセットします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;関心領域を画像全体にリセットします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="260" />
@@ -10452,7 +10482,7 @@ the context menu.</source>
         <location filename="../Components/SnakeToolROIPanel.ui" line="295" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="271" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;When checked, you will have an option to change the resolution of the region of interest (i.e., subsample or supersample) before running automatic segmentation.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;チェックすると、自動セグメンテーション実行前にROIの解像度（サブサンプルまたはスーパサンプル）を変更できます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;チェックすると、自動セグメンテーション実行前にROIの解像度（サブサンプルまたはスーパサンプル）を変更できます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="298" />
@@ -10464,7 +10494,7 @@ the context menu.</source>
         <location filename="../Components/SnakeToolROIPanel.ui" line="305" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="275" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the existing segmentation will be carried over to the automatic segmentation mode and used to initialize the active contour. When unchecked, the active contour will be initialized with bubbles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;チェックすると、既存のセグメンテーションを自動モードに引き継ぎ、アクティブコンターの初期化に使用します。未チェック時はバブルで初期化します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、既存のセグメンテーションを自動モードに引き継ぎ、アクティブコンターの初期化に使用します。未チェック時はバブルで初期化します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="308" />
@@ -10478,7 +10508,7 @@ segmentation</source>
         <location filename="../Components/SnakeToolROIPanel.ui" line="374" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="280" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Press this button to start semi-automatic segmentation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このボタンを押して半自動セグメンテーションを開始します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンを押して半自動セグメンテーションを開始します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="377" />
@@ -10510,9 +10540,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;Step 1/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;Presegmentation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;ステップ 1/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;事前セグメンテーション&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;ステップ 1/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;事前セグメンテーション&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="199" />
@@ -10523,9 +10556,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 2/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Initialization&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;ステップ 2/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;初期化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;ステップ 2/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;初期化&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="239" />
@@ -10536,9 +10572,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 3/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Evolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;ステップ 3/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;進展&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;ステップ 3/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;進展&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="267" />
@@ -10569,12 +10608,20 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Classification&lt;/span&gt;: mark examples of different tissue classes and train a random forest classifier that assigns each voxel a probability of belonging to the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Clustering&lt;/span&gt;: detect tissue classes automatically with Gaussian mixture model clustering, then choose the class that is the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Edge Attraction&lt;/span&gt;: the contour expands through regions of uniform intensity and stops at intensity edges. Use this when the object's boundary is clearer than its intensity.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;4つの事前セグメンテーションモードのいずれかを選択してください。事前セグメンテーションは、「 &lt;span style=" font-style:italic;"&gt;スピード画像&lt;/span&gt;」という新しい画像レイヤーを作成し、アクティブ輪郭を誘導します。&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;しきい値処理&lt;/span&gt;：下限および上限のしきい値を用いて、ボクセルを対象物または背景としてラベル付けします。&lt;/li&gt;&lt;/ul&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;分類&lt;/span&gt;：異なる組織クラスの例をマークし、ランダムフォレスト分類器を訓練して各ボクセルに対象物である確率を割り当てます。&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;クラスタリング&lt;/span&gt;：ガウス混合モデルクラスタリングで組織クラスを自動検出し、対象物のクラスを選択します。&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;エッジアトラクション&lt;/span&gt;：輪郭は均一な強度の領域を広がり、強度エッジで停止します。対象の境界が強度より明確な場合に使用してください。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;4つの事前セグメンテーションモードのいずれかを選択してください。事前セグメンテーションは、「 &lt;span style=" font-style:italic;"&gt;スピード画像&lt;/span&gt;」という新しい画像レイヤーを作成し、アクティブ輪郭を誘導します。&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;しきい値処理&lt;/span&gt;：下限および上限のしきい値を用いて、ボクセルを対象物または背景としてラベル付けします。&lt;/li&gt;&lt;/ul&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;分類&lt;/span&gt;：異なる組織クラスの例をマークし、ランダムフォレスト分類器を訓練して各ボクセルに対象物である確率を割り当てます。&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;クラスタリング&lt;/span&gt;：ガウス混合モデルクラスタリングで組織クラスを自動検出し、対象物のクラスを選択します。&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;エッジアトラクション&lt;/span&gt;：輪郭は均一な強度の領域を広がり、強度エッジで停止します。対象の境界が強度より明確な場合に使用してください。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="373" />
@@ -10636,7 +10683,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="527" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1368" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower threshold only&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;下限閾値のみ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下限閾値のみ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="562" />
@@ -10648,7 +10695,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="619" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1375" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upper&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;上限&lt;br&gt;&lt;/br&gt;閾値:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;上限&lt;br/&gt;閾値:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="638" />
@@ -10664,7 +10711,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="645" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;下限&lt;br&gt;&lt;/br&gt;閾値:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下限&lt;br/&gt;閾値:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="681" />
@@ -10676,31 +10723,31 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="707" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1379" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Foreground&lt;br/&gt;cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;前景&lt;br&gt;&lt;/br&gt;クラスタ:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;前景&lt;br/&gt;クラスタ:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="752" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1381" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Number of&lt;br/&gt;clusters:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;数:&lt;br&gt;&lt;/br&gt;クラスタ:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;数:&lt;br/&gt;クラスタ:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="796" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1383" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reinitialize the clusters&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;クラスタを再初期化&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスタを再初期化&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="822" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1387" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform one iteration of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;クラスタ計算を1回実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスタ計算を1回実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="848" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1391" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform ten iterations of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;クラスタ計算を10回実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスタ計算を10回実行&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="871" />
@@ -10717,7 +10764,8 @@ li.checked::marker { content: "\2612"; }
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1397" />
         <source>	
 &lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Clear all the examples of the tissue classes painted in the image. This is useful if you want to retrain your classifier using new examples. It is also a good idea to clear examples before pressing 'Next'.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;画像に描画された組織クラスの例をすべてクリアします。新しい例で分類器を再訓練したい場合に便利です。'次へ'を押す前にクリアすることも推奨されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>	
+&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;画像に描画された組織クラスの例をすべてクリアします。新しい例で分類器を再訓練したい場合に便利です。'次へ'を押す前にクリアすることも推奨されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Next, configure and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -10727,7 +10775,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1143" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Neighboring intensity values around each voxel are included as additional features. Can help you segment images with rich texture or complex patterns, but classification will be slower. Press "More Options" to configure neighborhood size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;各ボクセル周囲の隣接強度値を追加特徴として含めます。豊かなテクスチャや複雑なパターンの画像のセグメンテーションに役立ちますが、分類は遅くなります。"詳細設定"を押して近傍サイズを設定してください。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;各ボクセル周囲の隣接強度値を追加特徴として含めます。豊かなテクスチャや複雑なパターンの画像のセグメンテーションに役立ちますが、分類は遅くなります。&amp;quot;詳細設定&amp;quot;を押して近傍サイズを設定してください。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Neighborhood features</source>
@@ -10737,7 +10785,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1153" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Allows you to provide geometrical hints to the segmentation, for example avoiding leaking into a certain region. For this to work, you will likely need to paint more examples that usual.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;セグメンテーションに幾何学的なヒントを提供できます。たとえば、特定の領域へのリークを防ぎます。これを有効にするには、通常より多くの例を描画する必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;セグメンテーションに幾何学的なヒントを提供できます。たとえば、特定の領域へのリークを防ぎます。これを有効にするには、通常より多くの例を描画する必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Coordinate features</source>
@@ -10747,7 +10795,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1212" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1411" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Display additional classification parameters&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;追加分類パラメータを表示&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;追加分類パラメータを表示&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1215" />
@@ -10783,7 +10831,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1266" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1415" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button trains the random forest classifier. The classifier assigns a probability value to each voxel of belonging to the 'foreground' class vs. belonging to all other classes. You must train a classifier before proceeding to the next step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;このボタンはランダムフォレスト分類器を訓練します。分類器は各ボクセルに対し「前景」クラスに属する確率を割り当て、次のステップに進む前に必ず訓練してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンはランダムフォレスト分類器を訓練します。分類器は各ボクセルに対し「前景」クラスに属する確率を割り当て、次のステップに進む前に必ず訓練してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1269" />
@@ -10799,13 +10847,13 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="948" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Provide examples of at least two tissue classes by selecting the labels below and painting examples on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;1. 以下のラベルを選択し、画像上に例を描画して、少なくとも2つの組織クラスの例を提供してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. 以下のラベルを選択し、画像上に例を描画して、少なくとも2つの組織クラスの例を提供してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1081" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Configure what features other than voxel intensity should be included, and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;2. ボクセル強度以外に含める特徴を設定し、分類器を学習させます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. ボクセル強度以外に含める特徴を設定し、分類器を学習させます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1146" />
@@ -10823,19 +10871,19 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1311" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Select one or more tissue classes to include in the active contour segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;3. アクティブ輪郭セグメンテーションに含める組織クラスを1つ以上選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. アクティブ輪郭セグメンテーションに含める組織クラスを1つ以上選択してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1334" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1421" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Designate one or more classes as the &amp;quot;foreground&amp;quot; class(es). These are the classes that you want to apply segmentation to. The speed image is computed as the sum of probabilities of all the foreground classes, minus the sum of probabilities of the background classes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;1つ以上のクラスを「前景」クラスとして指定します。これらがセグメンテーション対象のクラスです。速度画像は前景クラスの確率和から背景クラスの確率和を引いたものとして計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1つ以上のクラスを「前景」クラスとして指定します。これらがセグメンテーション対象のクラスです。速度画像は前景クラスの確率和から背景クラスの確率和を引いたものとして計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1388" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1423" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Repeat steps 1-3 as needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;4. 必要に応じてステップ1～3を繰り返してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. 必要に応じてステップ1～3を繰り返してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1457" />
@@ -10872,7 +10920,7 @@ competition</source>
         <location filename="../Components/SnakeWizardPanel.ui" line="1570" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1430" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing&lt;br/&gt;factor:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;平滑化&lt;br&gt;&lt;/br&gt;係数:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;平滑化&lt;br/&gt;係数:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1667" />
@@ -11167,7 +11215,7 @@ competition</source>
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1044" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1048" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The radius of the neighborhood used to produce additional features. When set to 1, the neighborhood size is 3x3x3 voxels. When set to 2, the neighborhood is 5x5x5 voxels, and so on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;追加特徴量生成に用いる近傍の半径。1の場合、近傍サイズは3x3x3ボクセル。2の場合は5x5x5ボクセルなど。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;追加特徴量生成に用いる近傍の半径。1の場合、近傍サイズは3x3x3ボクセル。2の場合は5x5x5ボクセルなど。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Patch radius:</source>
@@ -11203,7 +11251,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="663" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1051" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use these controls to set the size of the neighborhood. A neighborhood of radius 1 contains 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;これらの設定で近傍の大きさを指定します。半径1の近傍には3×3×3=27個のボクセルが含まれます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;これらの設定で近傍の大きさを指定します。半径1の近傍には3×3×3=27個のボクセルが含まれます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="682" />
@@ -11353,7 +11401,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1584" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1080" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When selected, the speed image is computed on the fly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;選択時、速度画像がリアルタイムで計算されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選択時、速度画像がリアルタイムで計算されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1587" />
@@ -11365,7 +11413,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1615" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1084" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a non-transparent image with negative values in blue and positive values in white.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;速度画像を不透明に表示し、負の値は青、正の値は白で表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;速度画像を不透明に表示し、負の値は青、正の値は白で表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1618" />
@@ -11379,7 +11427,7 @@ competition</source>
         <location filename="../Windows/SpeedImageDialog.ui" line="1638" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1088" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a semi-transparent overlay, with positive values in red, negative values transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;速度画像を半透明のオーバーレイで表示し、正の値は赤、負の値は透明で表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;速度画像を半透明のオーバーレイで表示し、正の値は赤、負の値は透明で表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1692" />
@@ -11532,7 +11580,7 @@ US National Insitutes of Health
         <location filename="../Components/SynchronizationInspector.ui" line="43" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="165" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle synchronization&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;When enabled, this ITK-SNAP window will synchronize cursor position and other view properties with other ITK-SNAP windows open on the same machine. This is useful for yoking the cursor across two medical images.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同期の切り替え&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;有効にすると、この ITK-SNAP ウィンドウは同じマシン上で開いている他の ITK-SNAP ウィンドウとカーソル位置や表示プロパティを同期します。これは2つの医用画像間でカーソルを連動させるのに便利です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;同期の切り替え&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;有効にすると、この ITK-SNAP ウィンドウは同じマシン上で開いている他の ITK-SNAP ウィンドウとカーソル位置や表示プロパティを同期します。これは2つの医用画像間でカーソルを連動させるのに便利です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="49" />
@@ -11558,7 +11606,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="127" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="172" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the position of the 3D cursor between ITK-SNAP windows&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間で3Dカーソルの位置を同期&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間で3Dカーソルの位置を同期&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="130" />
@@ -11570,7 +11618,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="176" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the zoom level between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間でズームレベルを同期します。 &lt;span style=" font-style:italic;"&gt;ズームインスペクタで「連動ズーム」を有効にする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間でズームレベルを同期します。 &lt;span style=" font-style:italic;"&gt;ズームインスペクタで「連動ズーム」を有効にする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="140" />
@@ -11582,7 +11630,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="147" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="180" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAPウィンドウ間でパン位置を同期します。 &lt;span style=" font-style:italic;"&gt;ズームインスペクタで連動ズームを有効にする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAPウィンドウ間でパン位置を同期します。 &lt;span style=" font-style:italic;"&gt;ズームインスペクタで連動ズームを有効にする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position betweenITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -11598,7 +11646,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="157" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="184" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the 3D view camera position between ITK-SNAP windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間で3Dビューカメラ位置を同期します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ITK-SNAP ウィンドウ間で3Dビューカメラ位置を同期します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="160" />
@@ -11974,7 +12022,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="58" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="217" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Linked Zoom&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When enabled, the zoom level in all three orthogonal slice views is kept equal. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;連動ズーム&lt;/span&gt;&lt;/p&gt;&lt;p&gt;有効にすると、3つの直交スライスビューすべてのズームレベルが同じに保たれます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;連動ズーム&lt;/span&gt;&lt;/p&gt;&lt;p&gt;有効にすると、3つの直交スライスビューすべてのズームレベルが同じに保たれます。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="61" />
@@ -11986,7 +12034,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="221" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom level for slice views&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the zoom level in the three orthogonal slice views. Zoom level is expressed in units of screen pixels per physical mm. For example zoom level of 2 means that there are 2 screen pixels for every mm in the scanner coordinate system. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スライスビューのズームレベル&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3つの直交スライスビューのズームレベルを設定します。ズームレベルは物理的なmmあたりの画面ピクセル数で表されます。例えば、ズームレベル2はスキャナ座標系の1mmに対して画面ピクセルが2つあることを意味します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;スライスビューのズームレベル&lt;/span&gt;&lt;/p&gt;&lt;p&gt;3つの直交スライスビューのズームレベルを設定します。ズームレベルは物理的なmmあたりの画面ピクセル数で表されます。例えば、ズームレベル2はスキャナ座標系の1mmに対して画面ピクセルが2つあることを意味します。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="128" />
@@ -12004,7 +12052,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="189" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that one screen pixel maps onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを1:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の1ピクセルが画像の1ボクセルに対応するようズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルのサイズが異なる場合は、3辺のうち最小の辺長が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを1:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の1ピクセルが画像の1ボクセルに対応するようズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルのサイズが異なる場合は、3辺のうち最小の辺長が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="195" />
@@ -12016,7 +12064,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="226" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that two screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを2:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の2ピクセルが画像の1ボクセルに対応するようにズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルの寸法が異なる場合、ボクセルの3辺のうち最も短い辺が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを2:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の2ピクセルが画像の1ボクセルに対応するようにズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルの寸法が異なる場合、ボクセルの3辺のうち最も短い辺が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="229" />
@@ -12028,7 +12076,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="248" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="236" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that four screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを4:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の4ピクセルが画像の1ボクセルに対応するようにズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルの寸法が異なる場合、ボクセルの3辺のうち最も短い辺が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ズームを4:1に設定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;画面の4ピクセルが画像の1ボクセルに対応するようにズームレベルを設定します。 &lt;span style=" font-style:italic;"&gt;画像ボクセルの寸法が異なる場合、ボクセルの3辺のうち最も短い辺が使用されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="251" />
@@ -12040,7 +12088,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="339" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="240" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom level so that the image fully fits into the available screen space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;画面に画像全体が収まるようにズームレベルを設定します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;画面に画像全体が収まるようにズームレベルを設定します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="342" />
@@ -12052,7 +12100,7 @@ ITK-SNAP ウィンドウと状態を共有</translation>
         <location filename="../Components/ZoomInspector.ui" line="360" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="244" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pan so that the 3D cursor is positioned at the center of the orthogonal slice views&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;3Dカーソルが直交断面の中心に来るようパン動作を行う&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3Dカーソルが直交断面の中心に来るようパン動作を行う&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="363" />

@@ -70,7 +70,7 @@
         <location filename="../Windows/AnnotationEditDialog.ui" line="94" />
         <location filename="../../../../xc64dbg/ui_AnnotationEditDialog.h" line="137" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more textual tags can be assigned to an annotation. Tags are not used directly by ITK-SNAP but may be used to label objects in the ITK-SNAP workspace for other software. Type in words separated by commas to create tags. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Une ou plusieurs étiquettes textuelles peuvent être attribuées à une annotation. Les étiquettes ne sont pas utilisées directement par ITK-SNAP mais peuvent servir à identifier des objets dans l'espace de travail ITK-SNAP pour d'autres logiciels. Saisissez des mots séparés par des virgules pour créer des étiquettes. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une ou plusieurs étiquettes textuelles peuvent être attribuées à une annotation. Les étiquettes ne sont pas utilisées directement par ITK-SNAP mais peuvent servir à identifier des objets dans l'espace de travail ITK-SNAP pour d'autres logiciels. Saisissez des mots séparés par des virgules pour créer des étiquettes. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -104,7 +104,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="73" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="247" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Line and Ruler Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to measure distances between points and angles between line segments. Click with the left mouse button to begin drawing a line. Click again to place the second point of the line. Right-click to complete the line.&lt;/p&gt;&lt;p&gt;The length of the line and the angle between the line and other lines drawn on the same slice are shown interactively. Hold the Shift key to restrict the angle to a multiple of 5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Ligne et Règle&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisez ce mode pour mesurer les distances entre points et les angles entre segments de ligne. Cliquez avec le bouton gauche pour commencer à tracer une ligne. Cliquez de nouveau pour placer le deuxième point. Cliquez avec le bouton droit pour terminer la ligne.&lt;/p&gt;&lt;p&gt;La longueur de la ligne et l'angle entre cette ligne et d'autres lignes tracées sur la même coupe sont affichés en temps réel. Maintenez la touche Shift pour limiter l'angle à un multiple de 5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Ligne et Règle&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisez ce mode pour mesurer les distances entre points et les angles entre segments de ligne. Cliquez avec le bouton gauche pour commencer à tracer une ligne. Cliquez de nouveau pour placer le deuxième point. Cliquez avec le bouton droit pour terminer la ligne.&lt;/p&gt;&lt;p&gt;La longueur de la ligne et l'angle entre cette ligne et d'autres lignes tracées sur la même coupe sont affichés en temps réel. Maintenez la touche Shift pour limiter l'angle à un multiple de 5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="76" />
@@ -116,7 +116,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="105" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="251" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Text Annotation Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to place text annotations in the 3D image. Annotations are anchored to a single voxel location. Along with line annotations, they can be saved and shared with colleagues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode annotation texte&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ce mode permet de placer des annotations textuelles dans l'image 3D. Les annotations sont ancrées à un seul voxel. Elles peuvent être sauvegardées et partagées avec vos collègues, tout comme les annotations de lignes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode annotation texte&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ce mode permet de placer des annotations textuelles dans l'image 3D. Les annotations sont ancrées à un seul voxel. Elles peuvent être sauvegardées et partagées avec vos collègues, tout comme les annotations de lignes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="108" />
@@ -128,7 +128,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="255" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Selection Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use this mode to select previously created annotations. Once selected, annotations can be moved or deleted. Shift-click to select multiple annotations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode sélection&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ce mode permet de sélectionner des annotations existantes. Une fois sélectionnées, elles peuvent être déplacées ou supprimées. Maintenez Shift et cliquez pour sélectionner plusieurs annotations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode sélection&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ce mode permet de sélectionner des annotations existantes. Une fois sélectionnées, elles peuvent être déplacées ou supprimées. Maintenez Shift et cliquez pour sélectionner plusieurs annotations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="140" />
@@ -158,7 +158,7 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="262" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of all annotations&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ajuster l'opacité de toutes les annotations&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajuster l'opacité de toutes les annotations&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="303" />
@@ -180,13 +180,13 @@
         <location filename="../Components/AnnotationToolPanel.ui" line="380" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load annotations from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Charger les annotations depuis un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Charger les annotations depuis un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="394" />
         <location filename="../../../../xc64dbg/ui_AnnotationToolPanel.h" line="273" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save annotations to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Enregistrer les annotations dans un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enregistrer les annotations dans un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/AnnotationToolPanel.cxx" line="47" />
@@ -433,7 +433,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="311" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="428" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the left of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Pour les points de contrôle non continus, sélectionnez cette option pour modifier la couleur et l’opacité du côté gauche du point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pour les points de contrôle non continus, sélectionnez cette option pour modifier la couleur et l’opacité du côté gauche du point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="314" />
@@ -445,7 +445,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="327" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="432" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the right of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Pour les points de contrôle non continus, sélectionnez cette option pour modifier la couleur et l’opacité du côté droit du point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pour les points de contrôle non continus, sélectionnez cette option pour modifier la couleur et l’opacité du côté droit du point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="330" />
@@ -457,7 +457,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="367" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="436" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point is continuous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;La couleur et l’opacité à ce point de contrôle sont continues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La couleur et l’opacité à ce point de contrôle sont continues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="370" />
@@ -469,7 +469,7 @@
         <location filename="../Components/ColorMapInspector.ui" line="383" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="440" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point are discontinuous. You can set different color and opacity at the left and right side of this control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;La couleur et l’opacité à ce point de contrôle sont discontinues. Vous pouvez définir des couleurs et opacités différentes à gauche et à droite.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La couleur et l’opacité à ce point de contrôle sont discontinues. Vous pouvez définir des couleurs et opacités différentes à gauche et à droite.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="386" />
@@ -509,9 +509,11 @@
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;The opacity of the color map at this control point. Opacity only matters when images are overlaid on top of other images, or for volume rendering. Value of 0 means fully transparent and value of 1 means fully opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;L’opacité de la palette à ce point de contrôle. L’opacité compte uniquement lorsque des images sont superposées ou en rendu volumique. 0 = transparent, 1 = opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;L’opacité de la palette à ce point de contrôle. L’opacité compte uniquement lorsque des images sont superposées ou en rendu volumique. 0 = transparent, 1 = opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="508" />
@@ -541,7 +543,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/ColorMapInspector.ui" line="610" />
         <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="463" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The intensity value corresponding to the control point. This intensity value will be mapped to the color you specify.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;La valeur d’intensité correspondant au point de contrôle, mappée à la couleur définie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La valeur d’intensité correspondant au point de contrôle, mappée à la couleur définie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="648" />
@@ -774,7 +776,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="295" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="305" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor X coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The X coordinate of the 3D cursor, in the image coordinate system (corresponds to columns of voxels). The first column has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée X du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée X du curseur 3D dans le système de coordonnées de l'image (correspond aux colonnes de voxels). La première colonne a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée X du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée X du curseur 3D dans le système de coordonnées de l'image (correspond aux colonnes de voxels). La première colonne a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="134" />
@@ -782,7 +784,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="298" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="308" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Y coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Y coordinate of the 3D cursor, in the image coordinate system (corresponds to rows of voxels). The first row has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée Y du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée Y du curseur 3D dans le système de coordonnées de l'image (correspond aux lignes de voxels). La première ligne a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée Y du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée Y du curseur 3D dans le système de coordonnées de l'image (correspond aux lignes de voxels). La première ligne a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="156" />
@@ -790,7 +792,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="301" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="311" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Z coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The Z coordinate of the 3D cursor, in the image coordinate system (corresponds to slices of voxels). The first slice has index 1 (one-based indexing).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée Z du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée Z du curseur 3D dans le système de coordonnées de l'image (correspond aux coupes de voxels). La première coupe a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée Z du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Coordonnée Z du curseur 3D dans le système de coordonnées de l'image (correspond aux coupes de voxels). La première coupe a l'indice 1 (indexation débutant à un).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="195" />
@@ -802,7 +804,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="291" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="314" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor time (T) coordinate&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The selected time point in a four-dimensional image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée temps (T) du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Point temporel sélectionné dans une image à quatre dimensions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Coordonnée temps (T) du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Point temporel sélectionné dans une image à quatre dimensions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="331" />
@@ -820,13 +822,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/CursorInspector.ui" line="440" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="319" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Index of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the numerical value of the segmentation label under the cursor. When you save the segmentation as an image, these values are stored in the voxels of the saved image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Indice du label sous le curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Cela montre la valeur numérique du label de segmentation sous le curseur. Lors de l'enregistrement de la segmentation en tant qu'image, ces valeurs sont stockées dans les voxels de l'image sauvegardée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Indice du label sous le curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Cela montre la valeur numérique du label de segmentation sous le curseur. Lors de l'enregistrement de la segmentation en tant qu'image, ces valeurs sont stockées dans les voxels de l'image sauvegardée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.ui" line="462" />
         <location filename="../../../../xc64dbg/ui_CursorInspector.h" line="322" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Name of label under cursor&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This shows the name assigned to the segmentation label under the cursor. Use the label editor to modify label names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Nom du label sous le curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Cela affiche le nom assigné au label de segmentation sous le curseur. Utilisez l'éditeur de labels pour modifier les noms.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Nom du label sous le curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Cela affiche le nom assigné au label de segmentation sous le curseur. Utilisez l'éditeur de labels pour modifier les noms.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/CursorInspector.cxx" line="83" />
@@ -958,7 +960,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/DLSObjectChoicePopup.ui" line="126" />
         <location filename="../../../../xc64dbg/ui_DLSObjectChoicePopup.h" line="145" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Add to the selected object:&lt;/span&gt; the AI model will treat your prompt as additional voxels that should be added to the selected object. This option is best if you are editing a partially segmented structure.&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;New object:&lt;/span&gt; the selected object will not be modified, and the AI model will use your prompt to create a new object. This option is best if you want the AI model to start segmenting a separate lesion or structure. You can resume working on the selected object by clicking on it later.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Ajouter à l’objet sélectionné :&lt;/span&gt; le modèle IA traitera votre prompt comme des voxels supplémentaires à ajouter à l’objet sélectionné. Option préférable si vous modifiez une structure partiellement segmentée.&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Nouvel objet :&lt;/span&gt; l’objet sélectionné ne sera pas modifié et le modèle IA utilisera votre prompt pour créer un nouvel objet. Option préférable si vous voulez que le modèle IA commence à segmenter une lésion ou structure distincte. Vous pourrez reprendre l’objet sélectionné en cliquant dessus plus tard.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Ajouter à l’objet sélectionné :&lt;/span&gt; le modèle IA traitera votre prompt comme des voxels supplémentaires à ajouter à l’objet sélectionné. Option préférable si vous modifiez une structure partiellement segmentée.&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:-24px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Nouvel objet :&lt;/span&gt; l’objet sélectionné ne sera pas modifié et le modèle IA utilisera votre prompt pour créer un nouvel objet. Option préférable si vous voulez que le modèle IA commence à segmenter une lésion ou structure distincte. Vous pourrez reprendre l’objet sélectionné en cliquant dessus plus tard.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DLSObjectChoicePopup.ui" line="139" />
@@ -985,7 +987,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="23" />
         <location filename="../../../../xc64dbg/ui_DeepLearningInfoDialog.h" line="175" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use AI segmentation model &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; to turn clicks and scribbles into complex 3D segmentations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Utiliser le modèle de segmentation IA &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; pour transformer des clics et gribouillis en segmentations 3D complexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utiliser le modèle de segmentation IA &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;nnInteractive&lt;/span&gt;&lt;/a&gt; pour transformer des clics et gribouillis en segmentations 3D complexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningInfoDialog.ui" line="36" />
@@ -1238,9 +1240,11 @@ p, li { white-space: pre-wrap; }
 Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;online documentation &lt;/a&gt; to set up the deep learning extension.
 &lt;/p&gt;
 &lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;L’extension d’apprentissage profond d’ITK-SNAP vous permet de profiter d’outils puissants de segmentation interactive basés sur l’IA fournis par &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; directement depuis ITK-SNAP. &lt;/p&gt;&lt;p&gt;
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L’extension d’apprentissage profond d’ITK-SNAP vous permet de profiter d’outils puissants de segmentation interactive basés sur l’IA fournis par &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; directement depuis ITK-SNAP. &lt;/p&gt;
+&lt;p&gt;
 Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la documentation en ligne &lt;/a&gt; pour configurer l’extension d’apprentissage profond.
-&lt;/p&gt;&lt;/html&gt;</translation>
+&lt;/p&gt;
+&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="121" />
@@ -1329,7 +1333,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/DisplayLayoutInspector.ui" line="83" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show three orthogonal slice views and the 3D view.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Afficher trois vues en coupes orthogonales et la vue 3D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afficher trois vues en coupes orthogonales et la vue 3D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="86" />
@@ -1379,7 +1383,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/DisplayLayoutInspector.ui" line="278" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="249" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;vignettes&lt;/span&gt; l’agencement, une couche d’image occupe la majeure partie de l’espace disponible, les autres couches chargées sont affichées en vignettes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;vignettes&lt;/span&gt; l’agencement, une couche d’image occupe la majeure partie de l’espace disponible, les autres couches chargées sont affichées en vignettes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="281" />
@@ -1391,7 +1395,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/DisplayLayoutInspector.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="253" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; l’agencement, plusieurs couches d’image sont affichées côte à côte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; l’agencement, plusieurs couches d’image sont affichées côte à côte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/DisplayLayoutInspector.ui" line="310" />
@@ -1409,7 +1413,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/DisplayLayoutInspector.ui" line="363" />
         <location filename="../../../../xc64dbg/ui_DisplayLayoutInspector.h" line="258" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the size of the thumbnails relative to window size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Définir la taille des vignettes relative à celle de la fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définir la taille des vignettes relative à celle de la fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1436,7 +1440,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="81" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="571" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use this button to login on the DSS website. After you log in, you will be provided with a one-time login token. Copy and paste that token to the text box on the left.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Utilisez ce bouton pour vous connecter au site DSS. Après la connexion, un jeton de connexion unique vous sera fourni. Copiez-collez ce jeton dans la zone de texte à gauche.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilisez ce bouton pour vous connecter au site DSS. Après la connexion, un jeton de connexion unique vous sera fourni. Copiez-collez ce jeton dans la zone de texte à gauche.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="84" />
@@ -1454,7 +1458,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="128" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="576" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;To login for the first time, you need to obtain a one-time login token from the DSS website.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Pour vous connecter la première fois, vous devez obtenir un jeton de connexion unique sur le site DSS.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pour vous connecter la première fois, vous devez obtenir un jeton de connexion unique sur le site DSS.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="145" />
@@ -1518,7 +1522,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="307" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="590" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;View detailed information about the available services and their status in an external web page.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Afficher les informations détaillées sur les services disponibles et leur état dans une page web externe.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afficher les informations détaillées sur les services disponibles et leur état dans une page web externe.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="310" />
@@ -1584,7 +1588,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="735" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The workspace file that was used to create this ticket. This information is only available for tickets that were created this computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Le fichier d’espace de travail utilisé pour créer ce ticket. Cette information n’est disponible que pour les tickets créés sur cet ordinateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le fichier d’espace de travail utilisé pour créer ce ticket. Cette information n’est disponible que pour les tickets créés sur cet ordinateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="745" />
@@ -1602,7 +1606,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="759" />
         <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="610" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If you have already downloaded this ticket, the location of the downloaded workspace is shown here.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Si vous avez déjà téléchargé ce ticket, l’emplacement de l’espace de travail téléchargé est indiqué ici.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si vous avez déjà téléchargé ce ticket, l’emplacement de l’espace de travail téléchargé est indiqué ici.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="769" />
@@ -2002,7 +2006,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="104" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="652" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the filename from which the image was loaded. This is a read-only field.  However, you can save the image to a different file using this dialog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ceci est le nom de fichier à partir duquel l'image a été chargée. Ce champ est en lecture seule. Cependant, vous pouvez enregistrer l'image dans un fichier différent via cette fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ceci est le nom de fichier à partir duquel l'image a été chargée. Ce champ est en lecture seule. Cependant, vous pouvez enregistrer l'image dans un fichier différent via cette fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="114" />
@@ -2034,7 +2038,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="148" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="661" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edit this field to assign a short nickname to this image. This information can be saved in the workspace. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Modifiez ce champ pour attribuer un surnom court à cette image. Cette information peut être enregistrée dans l'espace de travail. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modifiez ce champ pour attribuer un surnom court à cette image. Cette information peut être enregistrée dans l'espace de travail. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="155" />
@@ -2062,7 +2066,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="669" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="673" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ajustez l'opacité de l'image lorsqu'elle est affichée en mode superposition semi-transparente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajustez l'opacité de l'image lorsqu'elle est affichée en mode superposition semi-transparente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="240" />
@@ -2074,7 +2078,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="275" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="676" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the visibility of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Activez ou désactivez la visibilité de l'image en superposition semi-transparente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activez ou désactivez la visibilité de l'image en superposition semi-transparente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="278" />
@@ -2090,7 +2094,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="335" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="680" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image side by side with the main image.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This optoin is best suited for anatomical images, e.g., when displaying T1-weighted and T2-weighted MRI scans of the same subject.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Afficher cette image côte à côte avec l'image principale.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Cette option convient mieux aux images anatomiques, par exemple lors de l'affichage de scans IRM pondérés T1 et T2 du même sujet.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Afficher cette image côte à côte avec l'image principale.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Cette option convient mieux aux images anatomiques, par exemple lors de l'affichage de scans IRM pondérés T1 et T2 du même sujet.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="338" />
@@ -2102,7 +2106,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="373" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="684" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image as a semi-transparent overlay over other images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This option is best for statistical maps. You can control the overall opacity of the overlay in this window, or customize the color map for partial opacity effects. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Afficher cette image en superposition semi-transparente sur d'autres images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Cette option est idéale pour les cartes statistiques. Vous pouvez contrôler l'opacité globale de la superposition dans cette fenêtre ou personnaliser la carte des couleurs pour des effets d'opacité partielle. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Afficher cette image en superposition semi-transparente sur d'autres images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Cette option est idéale pour les cartes statistiques. Vous pouvez contrôler l'opacité globale de la superposition dans cette fenêtre ou personnaliser la carte des couleurs pour des effets d'opacité partielle. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="376" />
@@ -2114,7 +2118,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="433" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="688" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer earlier in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Placez cette couche d'image plus haut dans l'espace de travail. Cela influence l'ordre d'affichage et de rendu des couches. L'ordre est crucial lorsque plusieurs superpositions semi-transparentes sont chargées.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Placez cette couche d'image plus haut dans l'espace de travail. Cela influence l'ordre d'affichage et de rendu des couches. L'ordre est crucial lorsque plusieurs superpositions semi-transparentes sont chargées.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="436" />
@@ -2126,7 +2130,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="456" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="692" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer later in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Placez cette couche d'image plus bas dans l'espace de travail. Cela influence l'ordre d'affichage et de rendu des couches. L'ordre est crucial lorsque plusieurs superpositions semi-transparentes sont chargées.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Placez cette couche d'image plus bas dans l'espace de travail. Cela influence l'ordre d'affichage et de rendu des couches. L'ordre est crucial lorsque plusieurs superpositions semi-transparentes sont chargées.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="459" />
@@ -2168,7 +2172,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/GeneralLayerInspector.ui" line="562" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="701" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multi-component images have more than one value for each voxel. These values may represent measurements taken at different time points, different chromatic components, etc. ITK-SNAP offers multiple ways to visualize this multi-dimensional information. You can choose to visualize just one component, or a summary function of the components, such as magnitude, average, or maximum. In the special case of three-component images, the components can be rendered as red, green and blue channels (RGB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Les images à composants multiples ont plusieurs valeurs par voxel. Ces valeurs peuvent représenter des mesures prises à différents instants, des composantes chromatiques, etc. ITK-SNAP offre plusieurs façons de visualiser ces informations multidimensionnelles. Vous pouvez visualiser un seul composant ou une fonction résumée des composants, telle que la magnitude, la moyenne ou le maximum. Dans le cas particulier des images à trois composants, ceux-ci peuvent être rendus comme les canaux rouge, vert et bleu (RVB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Les images à composants multiples ont plusieurs valeurs par voxel. Ces valeurs peuvent représenter des mesures prises à différents instants, des composantes chromatiques, etc. ITK-SNAP offre plusieurs façons de visualiser ces informations multidimensionnelles. Vous pouvez visualiser un seul composant ou une fonction résumée des composants, telle que la magnitude, la moyenne ou le maximum. Dans le cas particulier des images à trois composants, ceux-ci peuvent être rendus comme les canaux rouge, vert et bleu (RVB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="602" />
@@ -2176,7 +2180,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="704" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="707" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the image component to visualize.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Sélectionnez le composant d'image à visualiser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélectionnez le composant d'image à visualiser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="625" />
@@ -2184,7 +2188,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="710" />
         <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="717" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle animation mode.&lt;/p&gt;&lt;p&gt;When enabled, the display will automatically loop over the image components at one-second intervals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Activer/désactiver le mode animation.&lt;/p&gt;&lt;p&gt;Lorsqu'activé, l'affichage passera automatiquement en boucle sur les composants d'image à intervalles d'une seconde.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activer/désactiver le mode animation.&lt;/p&gt;&lt;p&gt;Lorsqu'activé, l'affichage passera automatiquement en boucle sur les composants d'image à intervalles d'une seconde.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="657" />
@@ -2565,7 +2569,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="156" />
         <location filename="../../../../xc64dbg/ui_InterpolateLabelsDialog.h" line="340" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which label of set of labels will be painted over during interpolation. You can paint over all labels, clear voxels, or a specific label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Choisissez l’étiquette (ou le groupe d’étiquettes) qui sera peinte par-dessus lors de l’interpolation. Vous pouvez peindre par-dessus toutes les étiquettes, les voxels vides ou une étiquette spécifique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choisissez l’étiquette (ou le groupe d’étiquettes) qui sera peinte par-dessus lors de l’interpolation. Vous pouvez peindre par-dessus toutes les étiquettes, les voxels vides ou une étiquette spécifique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/InterpolateLabelsDialog.ui" line="188" />
@@ -2903,7 +2907,7 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="216" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Opacity (A,S,D keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Change the overall opacity of segmentation labels.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Make labels less/more opaque&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Toggle label visibility on and off&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Opacité de l'étiquette (touches A, S, D)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Modifier l'opacité globale des étiquettes de segmentation.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Rendre les étiquettes moins/plus opaques&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Basculer la visibilité des étiquettes&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Opacité de l'étiquette (touches A, S, D)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Modifier l'opacité globale des étiquettes de segmentation.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Rendre les étiquettes moins/plus opaques&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Basculer la visibilité des étiquettes&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -2917,13 +2921,13 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
         <location filename="../Components/LabelInspector.ui" line="131" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="219" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 on a voxel in a slice view to paint over its label. %1 on the background to switch between all labels, all visible labels and the clear label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Masque « Écraser »&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Détermine comment les opérations de segmentation, comme le tracé de polygones, affectent les voxels de l’image de segmentation.&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Masque d’écrasement&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Voxels affectés :&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Toutes étiquettes&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Tous voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquettes visibles     &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Tous les voxels sauf ceux avec une étiquette masquée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette vide&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels sans étiquette attribuée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette précise&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels ayant l’étiquette précise &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 sur un voxel dans une vue en coupe pour écraser son étiquette. %1 sur l’arrière-plan pour basculer entre toutes les étiquettes, les étiquettes visibles et l’étiquette vide.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Masque « Écraser »&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Détermine comment les opérations de segmentation, comme le tracé de polygones, affectent les voxels de l’image de segmentation.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Masque d’écrasement&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Voxels affectés :&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Toutes étiquettes&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Tous voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquettes visibles  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Tous les voxels sauf ceux avec une étiquette masquée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette vide&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels sans étiquette attribuée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette précise&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels ayant l’étiquette précise &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 sur un voxel dans une vue en coupe pour écraser son étiquette. %1 sur l’arrière-plan pour basculer entre toutes les étiquettes, les étiquettes visibles et l’étiquette vide.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="138" />
         <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="225" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Segmentation Label (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Select the label used for segmentation operations, including manual and automatic tools. When segmentations are generated, they will be assigned the active segmentation label. &lt;/p&gt;&lt;p&gt;%1 on a voxel in a slice view to make its label active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Étiquette de segmentation active (&lt;,&gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sélectionne l’étiquette utilisée pour les opérations de segmentation, y compris les outils manuels et automatiques. Les segmentations générées recevront l’étiquette de segmentation active. &lt;/p&gt;&lt;p&gt;%1 sur un voxel dans une vue en coupe pour rendre son étiquette active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Étiquette de segmentation active (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sélectionne l’étiquette utilisée pour les opérations de segmentation, y compris les outils manuels et automatiques. Les segmentations générées recevront l’étiquette de segmentation active. &lt;/p&gt;&lt;p&gt;%1 sur un voxel dans une vue en coupe pour rendre son étiquette active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="153" />
@@ -3058,9 +3062,11 @@ Veuillez suivre &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;la 
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Inverts some segmentation operations, such as polygon drawing, by applying the segmentation to the outside of the drawn region, rather than inside.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Inverse certaines opérations de segmentation, comme le dessin de polygones, en appliquant la segmentation à l'extérieur de la région dessinée, plutôt qu'à l'intérieur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Inverse certaines opérations de segmentation, comme le dessin de polygones, en appliquant la segmentation à l'extérieur de la région dessinée, plutôt qu'à l'intérieur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="145" />
@@ -3092,9 +3098,15 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Définir l'opacité globale des étiquettes de segmentation.&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A] : Rendre plus transparent&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D] : Rendre plus opaque&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S] : Activer/désactiver&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Définir l'opacité globale des étiquettes de segmentation.&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A] : Rendre plus transparent&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D] : Rendre plus opaque&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S] : Activer/désactiver&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelMiniInspector.ui" line="253" />
@@ -3143,7 +3155,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="167" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="202" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select which channels to show for multi-channel images (images with multiple components per voxel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Sélectionnez les canaux à afficher pour les images multi-canaux (images avec plusieurs composants par voxel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélectionnez les canaux à afficher pour les images multi-canaux (images avec plusieurs composants par voxel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="178" />
@@ -3185,7 +3197,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/LayerInspectorDialog.ui" line="223" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorDialog.h" line="191" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Basculer entre les vues vignette et mosaïque.&lt;/p&gt;&lt;p&gt;En mode &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; la disposition, une couche d'image occupe la majeure partie de l'espace à l'écran, et les autres couches chargées sont affichées en vignettes. En mode &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; la disposition, plusieurs couches d'image sont affichées côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Basculer entre les vues vignette et mosaïque.&lt;/p&gt;&lt;p&gt;En mode &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; la disposition, une couche d'image occupe la majeure partie de l'espace à l'écran, et les autres couches chargées sont affichées en vignettes. En mode &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; la disposition, plusieurs couches d'image sont affichées côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayerInspectorDialog.ui" line="232" />
@@ -3256,7 +3268,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="164" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show a context menu of commands for this image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Afficher un menu contextuel de commandes pour ce calque d'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afficher un menu contextuel de commandes pour ce calque d'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="170" />
@@ -3272,25 +3284,25 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="218" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="399" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;Pin&amp;quot; or &amp;quot;unpin&amp;quot; the image layer. When an image layer is pinned, it is rendered as an overlay on top of other images. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;« Épingler » ou « désépingler » le calque d'image. Lorsqu'un calque est épinglé, il est affiché en superposition sur d'autres images. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;« Épingler » ou « désépingler » le calque d'image. Lorsqu'un calque est épinglé, il est affiché en superposition sur d'autres images. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="273" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between making the image layer visible or invisible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Basculer entre rendre le calque d'image visible ou invisible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Basculer entre rendre le calque d'image visible ou invisible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="321" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Change the opacity of the image layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Modifier l'opacité du calque d'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modifier l'opacité du calque d'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="423" />
         <location filename="../../../../xc64dbg/ui_LayerInspectorRowDelegate.h" line="410" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicates what aspect of a multi-component image layer is displayed (e.g., a particular component, magnitude of components, etc.).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Indique quel aspect d'un calque d'image multicomposant est affiché (par ex., un composant particulier, la magnitude des composants, etc.).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indique quel aspect d'un calque d'image multicomposant est affiché (par ex., un composant particulier, la magnitude des composants, etc.).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LayerInspectorRowDelegate.ui" line="446" />
@@ -3590,7 +3602,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="47" />
         <source>&lt;html&gt;On the Axial and Coronal views,&amp;nbsp;ITK-SNAP is currently following &lt;b&gt;%1 convention&lt;/b&gt;:&amp;nbsp;the patient’s left side is shown on the %2 of the screen.&amp;nbsp;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;Dans les vues Axiale et Coronale, ITK-SNAP suit actuellement &lt;b&gt;la convention %1&lt;/b&gt;: le côté gauche du patient est affiché sur la %2 de l'écran. &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;Dans les vues Axiale et Coronale, ITK-SNAP suit actuellement &lt;b&gt;la convention %1&lt;/b&gt;: le côté gauche du patient est affiché sur la %2 de l'écran.&amp;nbsp;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.cxx" line="53" />
@@ -3714,7 +3726,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="386" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="595" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Quick Label Picker&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Active label:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Draw over:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Press this button to quickly select the active label for all segmentation operations, and the draw over mask, which determines which previously labeled voxels are affected by segmentation operations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Sélecteur rapide d'étiquette&lt;/span&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette active :&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Dessiner par-dessus :&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;FFFF&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Appuyez sur ce bouton pour sélectionner rapidement l'étiquette active pour toutes les opérations de segmentation, ainsi que le masque de dessin, qui détermine quels voxels étiquetés précédemment sont affectés par les opérations de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Sélecteur rapide d'étiquette&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Étiquette active&amp;nbsp;:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--FgStart--&gt;FFFF&lt;!--FgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Dessiner par-dessus&amp;nbsp;:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&lt;!--BgStart--&gt;FFFF&lt;!--BgEnd--&gt;&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Appuyez sur ce bouton pour sélectionner rapidement l'étiquette active pour toutes les opérations de segmentation, ainsi que le masque de dessin, qui détermine quels voxels étiquetés précédemment sont affectés par les opérations de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="459" />
@@ -3727,49 +3739,49 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/MainControlPanel.ui" line="507" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="601" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Examine the voxel under the cursor and enter exact 3D cursor location.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Examinez le voxel sous le curseur et saisissez la position exacte du curseur 3D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur du curseur&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Examinez le voxel sous le curseur et saisissez la position exacte du curseur 3D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="539" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="605" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control zoom factor in all slice views. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de zoom&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Contrôlez le facteur de zoom dans toutes les vues en coupe. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de zoom&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Contrôlez le facteur de zoom dans toutes les vues en coupe. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="568" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="609" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Display Layout Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Control which slice views are shown in the main ITK-SNAP window and how multiple image layers are rendered. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de disposition d'affichage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Contrôlez quelles vues en coupe sont affichées dans la fenêtre principale d'ITK-SNAP et comment les multiples couches d'images sont rendues. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de disposition d'affichage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Contrôlez quelles vues en coupe sont affichées dans la fenêtre principale d'ITK-SNAP et comment les multiples couches d'images sont rendues. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="597" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="613" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Synchronization Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust synchronization of cursor, zoom and pan across multiple ITK-SNAP sessions running on one computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de synchronisation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez la synchronisation du curseur, du zoom et du panoramique entre plusieurs sessions ITK-SNAP exécutées sur un même ordinateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de synchronisation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez la synchronisation du curseur, du zoom et du panoramique entre plusieurs sessions ITK-SNAP exécutées sur un même ordinateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="626" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="617" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the polygon tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil polygone&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil polygone.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil polygone&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil polygone.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="655" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="621" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the paintbrush tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil pinceau&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil pinceau.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil pinceau&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil pinceau.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="684" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="625" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Snake Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the automatic segmentation (snake) tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil snake&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil de segmentation automatique (snake).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil snake&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil de segmentation automatique (snake).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="713" />
         <location filename="../../../../xc64dbg/ui_MainControlPanel.h" line="629" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Tool Inspector&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust settings associated with the annotation tool.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil annotation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de l'outil annotation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajustez les paramètres associés à l'outil annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainControlPanel.ui" line="786" />
@@ -3881,13 +3893,25 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;4D aortic valve ultrasound with segmentation (98 MB)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Download these and other &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;sample datasets&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
 &lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Connect with the &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;ITK-SNAP community&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Parcourir la &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;documentation et tutoriels en ligne&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Ouvrir un jeu de données exemple depuis le web (voir les &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;licences&lt;/span&gt;&lt;/a&gt;) :
-&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM cérébrale avec segmentation (recadrée)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM de diffusion cérébrale avec cartes FA, trace et direction colorée&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM multimodale de tumeur cérébrale avec segmentation (BRATS 2012)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM hippocampe haute résolution avec segmentation&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;Échographie 4D de la valve aortique avec segmentation (98 Mo)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Télécharger ces jeux et d'autres &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;jeux de données exemples&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Connectez-vous avec la &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;communauté ITK-SNAP&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13px; font-weight:400; font-style:normal;"&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:14px;"&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:12px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Parcourir la &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Documentation.SNAP4"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;documentation et tutoriels en ligne&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Ouvrir un jeu de données exemple depuis le web (voir les &lt;a href="https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;licences&lt;/span&gt;&lt;/a&gt;)&amp;nbsp;:
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 2;"&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/mri_tutorial/mri_tutorial.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM cérébrale avec segmentation (recadrée)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_diffusion_mri/diffusion.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM de diffusion cérébrale avec cartes FA, trace et direction colorée&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/brain_tumor_mri/BRATS_HG0015.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM multimodale de tumeur cérébrale avec segmentation (BRATS 2012)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/dss_ashs_test/ashs_test.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;IRM hippocampe haute résolution avec segmentation&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="itksnap-https://huggingface.co/datasets/upennpatchlab/itksnap_sample_data/resolve/main/govalve_root/govalve_root.itksnap"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;Échographie 4D de la valve aortique avec segmentation (98 Mo)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:10px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Télécharger ces jeux et d'autres &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.Data"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;jeux de données exemples&lt;/span&gt;&lt;/a&gt; &lt;/li&gt;
+&lt;li style=" font-size:14px;" style=" margin-top:10px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Connectez-vous avec la &lt;a href="http://www.itksnap.org/pmwiki/pmwiki.php?n=MailingLists.MailingLists"&gt;&lt;span style=" text-decoration: underline; color:#094fd1;"&gt;communauté ITK-SNAP&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="307" />
@@ -4376,7 +4400,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="941" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1243" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load an image to display alongside the main image. The dimensions of this image must match those of the main image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Charger une image à afficher avec l’image principale. Ses dimensions doivent correspondre à celles de l’image principale. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Charger une image à afficher avec l’image principale. Ses dimensions doivent correspondre à celles de l’image principale. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="944" />
@@ -4406,7 +4430,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="964" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Editor (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the label editor, where you can edit segmentation labels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Éditeur d’Étiquettes (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ouvre l’éditeur d’étiquettes pour modifier les étiquettes de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Éditeur d’Étiquettes (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ouvre l’éditeur d’étiquettes pour modifier les étiquettes de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="967" />
@@ -4544,7 +4568,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1065" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1303" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Undo (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Undo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annuler (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Annuler la dernière modification de l’image de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annuler (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Annuler la dernière modification de l’image de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1068" />
@@ -4562,7 +4586,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1080" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1310" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Redo (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Redo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Rétablir (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Rétablir la dernière modification de l’image de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Rétablir (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Rétablir la dernière modification de l’image de segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1083" />
@@ -4677,7 +4701,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1197" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1352" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Unload the last image layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Décharger le dernier calque d’image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Décharger le dernier calque d’image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1200" />
@@ -4709,7 +4733,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1220" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1363" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Layer Inspector (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the layer inspector window, which lists loaded image layers and can be used used to adjust their display properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de Calques (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ouvre la fenêtre de l'inspecteur de calques, qui liste les calques d’image chargés et permet d’ajuster leurs propriétés d’affichage.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Inspecteur de Calques (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ouvre la fenêtre de l'inspecteur de calques, qui liste les calques d’image chargés et permet d’ajuster leurs propriétés d’affichage.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1223" />
@@ -4741,7 +4765,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1259" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom/Pan Mode (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use the mouse to zoom in and out of the image, and to pan around when the image is zoomed in. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan around the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Zoom/Déplacement (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisez la souris pour zoomer/dézoomer et pour déplacer l’image zoomée. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenez et déplacez pour naviguer dans l’image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenez et déplacez pour zoomer/dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faites défiler les coupes de l'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Zoom/Déplacement (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisez la souris pour zoomer/dézoomer et pour déplacer l’image zoomée. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenez et déplacez pour naviguer dans l’image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenez et déplacez pour zoomer/dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faites défiler les coupes de l'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1262" />
@@ -4759,7 +4783,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1277" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1385" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Drawing Mode (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing and filling polygons in the three orthogonal image slices. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Add points to the polygon and edit completed polygon&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode de dessin de polygone (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour réaliser une segmentation manuelle en dessinant et remplissant des polygones dans les trois coupes orthogonales de l'image. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Ajouter des points au polygone et modifier le polygone terminé&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode de dessin de polygone (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour réaliser une segmentation manuelle en dessinant et remplissant des polygones dans les trois coupes orthogonales de l'image. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Ajouter des points au polygone et modifier le polygone terminé&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1280" />
@@ -4777,7 +4801,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1295" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1393" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Mode (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing with a paintbrush-like tool. Different brush shapes are available, including an adaptive brush that adjusts itself to the image data. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with foreground label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with background label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Pinceau (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour effectuer une segmentation manuelle en dessinant avec un outil de type pinceau. Différentes formes de pinceau sont disponibles, y compris un pinceau adaptatif qui s'ajuste aux données d'image. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Peindre avec l'étiquette de premier plan&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Peindre avec l'étiquette d'arrière-plan&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Pinceau (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour effectuer une segmentation manuelle en dessinant avec un outil de type pinceau. Différentes formes de pinceau sont disponibles, y compris un pinceau adaptatif qui s'ajuste aux données d'image. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Peindre avec l'étiquette de premier plan&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Peindre avec l'étiquette d'arrière-plan&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1298" />
@@ -4795,7 +4819,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1313" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Contour (aka &amp;quot;Snake&amp;quot;) Segmentation Mode (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to select the region of interest for semi-automatic active contour segmentation and start the semi-automatic segmentation wizard.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Adjust the boundaries of the region of interest&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out of the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode de segmentation par contour actif (aka "Serpent") (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour sélectionner la région d'intérêt pour la segmentation semi-automatique par contour actif et lancer l’assistant de segmentation semi-automatique.&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Ajuster les limites de la région d'intérêt&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer l'image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode de segmentation par contour actif (aka &amp;quot;Serpent&amp;quot;) (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour sélectionner la région d'intérêt pour la segmentation semi-automatique par contour actif et lancer l’assistant de segmentation semi-automatique.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Ajuster les limites de la région d'intérêt&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer l'image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1316" />
@@ -4826,7 +4850,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1339" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1413" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Trackball Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to manipulate the viewpoint in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to rotate the camera&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan the camera.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Trackball 3D&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de manipuler le point de vue dans la fenêtre 3D. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour faire pivoter la caméra&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour déplacer la caméra.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Trackball 3D&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de manipuler le point de vue dans la fenêtre 3D. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour faire pivoter la caméra&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour déplacer la caméra.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1351" />
@@ -4838,7 +4862,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1354" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Crosshair Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to place the linked 3D cursor on one of the surfaces rendered in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click on a surface to place 3D cursor&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Réticule 3D&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de placer le curseur 3D lié sur l'une des surfaces affichées dans la fenêtre 3D. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Cliquez sur une surface pour placer le curseur 3D&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Réticule 3D&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de placer le curseur 3D lié sur l'une des surfaces affichées dans la fenêtre 3D. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Cliquez sur une surface pour placer le curseur 3D&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1366" />
@@ -4850,7 +4874,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1369" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1422" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Scalpel Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to relabel parts of the 3D scene with a cutplane. Voxels on one side of the cutplane will be assigned the current foreground label. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click once to start cutplane drawing. Click again in a different location to finish. Then hold and drag cutplane 3D widget to rotate.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Scalpel&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de reclassifier des parties de la scène 3D avec un plan de coupe. Les voxels d'un côté du plan prendront l'étiquette de premier plan actuelle. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Cliquez une fois pour commencer le dessin du plan de coupe. Cliquez à nouveau ailleurs pour terminer. Ensuite, maintenez et glissez le widget 3D du plan de coupe pour faire pivoter.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Scalpel&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet de reclassifier des parties de la scène 3D avec un plan de coupe. Les voxels d'un côté du plan prendront l'étiquette de premier plan actuelle. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Cliquez une fois pour commencer le dessin du plan de coupe. Cliquez à nouveau ailleurs pour terminer. Ensuite, maintenez et glissez le widget 3D du plan de coupe pour faire pivoter.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1381" />
@@ -4862,7 +4886,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1384" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1427" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Spray Paint Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to add voxels to the surfaces of existing segmentations. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Press and hold to apply spray paint. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Bombage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet d'ajouter des voxels aux surfaces des segmentations existantes. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Appuyez et maintenez pour appliquer le bombage. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Bombage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Permet d'ajouter des voxels aux surfaces des segmentations existantes. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Appuyez et maintenez pour appliquer le bombage. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1389" />
@@ -5189,7 +5213,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1707" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1549" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Mode (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to draw annotations (lines, text) on image slices and to measure distance and angles between points in a slice. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Use to draw and manipulate annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Annotation (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour dessiner des annotations (lignes, texte) sur les coupes d'image et mesurer distances et angles entre points dans une coupe. &lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Utiliser pour dessiner et manipuler des annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"&gt;&lt;/img&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Mode Annotation (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Utilisé pour dessiner des annotations (lignes, texte) sur les coupes d'image et mesurer distances et angles entre points dans une coupe. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Utiliser pour dessiner et manipuler des annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Maintenir et glisser pour zoomer / dézoomer.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Faire défiler les coupes d'image.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1710" />
@@ -5207,7 +5231,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Windows/MainImageWindow.ui" line="1718" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1557" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Basculer entre les dispositions en vignettes et en tuiles.&lt;/p&gt;&lt;p&gt;En &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; , un calque d'image occupe la majeure partie de l'écran disponible, et les autres calques chargés sont affichés en vignettes. En &lt;span style=" font-weight:600;"&gt;tuile&lt;/span&gt; , plusieurs calques d'image sont affichés côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Basculer entre les dispositions en vignettes et en tuiles.&lt;/p&gt;&lt;p&gt;En &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; , un calque d'image occupe la majeure partie de l'écran disponible, et les autres calques chargés sont affichés en vignettes. En &lt;span style=" font-weight:600;"&gt;tuile&lt;/span&gt; , plusieurs calques d'image sont affichés côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="1721" />
@@ -5638,12 +5662,12 @@ li.checked::marker { content: "\2612"; }
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="406" />
         <source>&lt;b&gt;Pan (hold &amp; drag)&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Déplacer (maintenir &amp; glisser)&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Déplacer (maintenir &amp;amp; glisser)&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="407" />
         <source>&lt;b&gt;Zoom in and out (hold &amp; drag)&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Zoomer/dézoomer (maintenir &amp; glisser)&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Zoomer/dézoomer (maintenir &amp;amp; glisser)&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="408" />
@@ -6035,7 +6059,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3056" />
         <source>&lt;p&gt;ITK-SNAP is packaged with several useful command-line programs. Visit &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; for a listing of these tools. &lt;/p&gt;&lt;p&gt;To create links to these programs in &lt;b&gt;/usr/local/bin&lt;/b&gt;, execute the following command in the Terminal App:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;To create links in another directory 'my_directory', execute &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;To enable the tools for a single session, enter this command into the Terminal window:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</source>
-        <translation>&lt;p&gt;ITK-SNAP est livré avec plusieurs programmes utiles en ligne de commande. Visitez &lt;a href="http://itksnap.org/cmdl"&gt;http://itksnap.org/cmdl&lt;/a&gt; pour la liste de ces outils. &lt;/p&gt;&lt;p&gt;Pour créer des liens vers ces programmes dans &lt;b&gt;/usr/local/bin&lt;/b&gt;, exécutez la commande suivante dans le terminal :&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;Pour créer des liens dans un autre répertoire 'my_directory', exécutez &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;Pour activer les outils pour une session unique, saisissez cette commande dans la fenêtre du terminal :&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
+        <translation>&lt;p&gt;ITK-SNAP est livré avec plusieurs programmes utiles en ligne de commande. Visitez &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; pour la liste de ces outils. &lt;/p&gt;&lt;p&gt;Pour créer des liens vers ces programmes dans &lt;b&gt;/usr/local/bin&lt;/b&gt;, exécutez la commande suivante dans le terminal :&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;Pour créer des liens dans un autre répertoire 'my_directory', exécutez &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;Pour activer les outils pour une session unique, saisissez cette commande dans la fenêtre du terminal :&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.cxx" line="3071" />
@@ -6267,7 +6291,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="92" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="465" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Square brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Forme carrée&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Forme carrée&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="95" />
@@ -6285,7 +6309,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="118" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="469" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Round brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Forme ronde&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Forme ronde&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="121" />
@@ -6303,13 +6327,13 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="185" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="474" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Manual drawing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Dessin manuel&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Dessin manuel&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="211" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="478" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The brush adjusts itself to follow image boundaries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinceau adaptatif&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Le pinceau s’adapte pour suivre les contours de l’image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinceau adaptatif&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Le pinceau s’adapte pour suivre les contours de l’image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="214" />
@@ -6337,13 +6361,13 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="319" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="487" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush. However, in AI mode, the paintbrush radius is always 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Taille du pinceau (+, -)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajuste le rayon du pinceau. En mode IA, le rayon du pinceau est toujours 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Taille du pinceau (+, -)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajuste le rayon du pinceau. En mode IA, le rayon du pinceau est toujours 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="326" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Taille du pinceau (+, -)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajuste le rayon du pinceau.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Taille du pinceau (+, -)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ajuste le rayon du pinceau.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="355" />
@@ -6355,7 +6379,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="385" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="494" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle isotropic brush mode (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option is relevant for images with anisotropic voxels (voxels with different x,y and z dimensions). When checked, the physical dimensions of the brush are kept as close to equal as possible. When not checked, the brush size is K x K voxels, regardless of the dimensions of the voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode pinceau isotrope (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Option utile pour les images avec voxels anisotropes (dimensions x, y, z différentes). Si activée, les dimensions physiques du pinceau sont maintenues aussi égales que possible. Sinon, la taille du pinceau est K x K voxels, quelle que soit la dimension du voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode pinceau isotrope (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Option utile pour les images avec voxels anisotropes (dimensions x, y, z différentes). Si activée, les dimensions physiques du pinceau sont maintenues aussi égales que possible. Sinon, la taille du pinceau est K x K voxels, quelle que soit la dimension du voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="388" />
@@ -6373,7 +6397,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="398" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="501" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle cursor chasing mode (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, at the end of each paintbrush stroke, the position of the 3D image cursor is reset to the endpoint of the stroke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode suivi du curseur (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Si activé, à la fin de chaque coup de pinceau, le curseur 3D revient au point d’arrivée du trait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode suivi du curseur (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Si activé, à la fin de chaque coup de pinceau, le curseur 3D revient au point d’arrivée du trait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="401" />
@@ -6391,7 +6415,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="411" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="508" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle 3D brush mode (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, the brush is applied in all three dimensions: a rectangular brush creates a cube in the segmentation, and a round brush creates a sphere.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode pinceau 3D (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Si activé, le pinceau agit dans les trois dimensions : un pinceau rectangulaire crée un cube, un rond crée une sphère dans la segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer le mode pinceau 3D (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Si activé, le pinceau agit dans les trois dimensions : un pinceau rectangulaire crée un cube, un rond crée une sphère dans la segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="414" />
@@ -6421,7 +6445,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="506" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="517" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush granularity (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lower values of this parameter lead to oversegmentation, while higher values lead to undersegmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Granularité du pinceau adaptatif (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Des valeurs plus basses entraînent une sursegmentation, des valeurs plus hautes une sous-segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Granularité du pinceau adaptatif (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Des valeurs plus basses entraînent une sursegmentation, des valeurs plus hautes une sous-segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="513" />
@@ -6433,7 +6457,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="523" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="521" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush smoothness (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Larger values of this parameter produce smoother segments.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Lissage du pinceau adaptatif (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Des valeurs plus élevées produisent des segments plus lisses.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Lissage du pinceau adaptatif (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Des valeurs plus élevées produisent des segments plus lisses.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="673" />
@@ -6453,7 +6477,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="633" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="529" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Statut du serveur des extensions d’apprentissage profond.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;● : Vérification du statut&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Erreur de connexion&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connecté&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Statut du serveur des extensions d’apprentissage profond.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;● : Vérification du statut&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Erreur de connexion&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connecté&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="639" />
@@ -6471,7 +6495,7 @@ Voulez-vous activer cette fonctionnalité ?</translation>
         <location filename="../Components/PaintbrushToolPanel.ui" line="237" />
         <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="482" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Clicks and brush strokes are turned into 3D segmentations by a deep learning model, running on an ITK-SNAP deep learning server on this computer or a remote one.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Click or scribble to segment an object; right-click or right-drag to remove from it.&lt;br/&gt;• The AI works on one object at a time, which is outlined. Click another object of the same label to select it and keep working on it; ⌘/Ctrl-click picks an object of any label.&lt;br/&gt;• A prompt that doesn't touch the selected object asks whether to add to it or start a new object; Shift-click adds without asking. Esc deselects.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinceau IA&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Les clics et traits de pinceau sont transformés en segmentations 3D par un modèle de deep learning, exécuté sur un serveur ITK-SNAP local ou distant.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Cliquez ou griffonnez pour segmenter un objet ; clic droit ou glisser droit pour en retirer.&lt;br&gt;&lt;/br&gt;• L’IA travaille sur un objet à la fois, dont le contour est affiché. Cliquez sur un autre objet du même label pour le sélectionner et continuer ; ⌘/Ctrl-clic choisit un objet de tout label.&lt;br&gt;&lt;/br&gt;• Un prompt qui ne touche pas l’objet sélectionné demande s’il faut l’ajouter ou créer un objet ; Shift-clic ajoute sans demander. Esc désélectionne.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinceau IA&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Les clics et traits de pinceau sont transformés en segmentations 3D par un modèle de deep learning, exécuté sur un serveur ITK-SNAP local ou distant.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Cliquez ou griffonnez pour segmenter un objet ; clic droit ou glisser droit pour en retirer.&lt;br/&gt;• L’IA travaille sur un objet à la fois, dont le contour est affiché. Cliquez sur un autre objet du même label pour le sélectionner et continuer ; ⌘/Ctrl-clic choisit un objet de tout label.&lt;br/&gt;• Un prompt qui ne touche pas l’objet sélectionné demande s’il faut l’ajouter ou créer un objet ; Shift-clic ajoute sans demander. Esc désélectionne.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="625" />
@@ -6602,15 +6626,21 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]: Make more transparent&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]: Make more opaque&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]: Toggle on/off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Définir l'opacité globale des étiquettes de segmentation.&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A] : Rendre plus transparent&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D] : Rendre plus opaque&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S] : Activer/désactiver&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Définir l'opacité globale des étiquettes de segmentation.&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[A]&amp;nbsp;: Rendre plus transparent&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[D]&amp;nbsp;: Rendre plus opaque&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;[S]&amp;nbsp;: Activer/désactiver&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="183" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="265" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, polygon drawing operations are inverted, i.e., the outside of the polygon is filled with the active label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Une fois activé, les opérations de dessin de polygone sont inversées, c’est-à-dire que l’extérieur du polygone est rempli avec l’étiquette active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une fois activé, les opérations de dessin de polygone sont inversées, c’est-à-dire que l’extérieur du polygone est rempli avec l’étiquette active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="186" />
@@ -6622,7 +6652,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="193" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="269" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Lasso&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The polygon is sent to a deep learning model as a lasso, and becomes a 3D segmentation. It works on the selected object like the AI brush: hold Shift when you accept the polygon to add to it without asking, ⌘/Ctrl-click to pick an object, Esc to deselect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Lasso IA&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Le polygone est envoyé à un modèle de deep learning comme lasso et devient une segmentation 3D. Il agit sur l’objet sélectionné comme le pinceau IA : maintenez Shift à l’acceptation du polygone pour l’ajouter sans demande, ⌘/Ctrl-clic pour choisir un objet, Esc pour désélectionner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Lasso IA&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Le polygone est envoyé à un modèle de deep learning comme lasso et devient une segmentation 3D. Il agit sur l’objet sélectionné comme le pinceau IA : maintenez Shift à l’acceptation du polygone pour l’ajouter sans demande, ⌘/Ctrl-clic pour choisir un objet, Esc pour désélectionner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="196" />
@@ -6646,7 +6676,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/PolygonToolPanel.ui" line="323" />
         <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="277" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;État du serveur des extensions d’apprentissage profond.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;● : Vérification du statut&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Erreur de connexion&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connecté&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;État du serveur des extensions d’apprentissage profond.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●&amp;nbsp;: Vérification du statut&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Erreur de connexion&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connecté&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="329" />
@@ -7543,7 +7573,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="100" />
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="168" />
         <source>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</source>
-        <translation>&lt;br&gt;&lt;small style="color:red"&gt;%1&lt;/small&gt;</translation>
+        <translation>&lt;br&gt;&lt;small style='color:red'&gt;%1&lt;/small&gt;</translation>
     </message>
     <message>
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="53" />
@@ -7585,7 +7615,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="145" />
         <source>The %1 key fingerprint is:&lt;br&gt;&lt;tt&gt;%2&lt;/tt&gt;&lt;br&gt;&lt;br&gt;If you are not sure that this is the right server, contact its administrator before connecting. Do you want to trust this host and continue?</source>
-        <translation>L’empreinte clé %1 est :&lt;br&gt;&lt;tt&gt;%2&lt;/tt&gt;&lt;br&gt;&lt;br&gt;Si vous n’êtes pas sûr qu’il s’agisse du bon serveur, contactez son administrateur avant de vous connecter. Voulez-vous faire confiance à cet hôte et continuer ?</translation>
+        <translation>L’empreinte clé %1 est&amp;nbsp;:&lt;br&gt;&lt;tt&gt;%2&lt;/tt&gt;&lt;br&gt;&lt;br&gt;Si vous n’êtes pas sûr qu’il s’agisse du bon serveur, contactez son administrateur avant de vous connecter. Voulez-vous faire confiance à cet hôte et continuer&amp;nbsp;?</translation>
     </message>
     <message>
         <location filename="../Components/QtSSHAuthDelegate.cxx" line="165" />
@@ -7719,7 +7749,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="244" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="734" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When this is checked, the current segmentation in ITK-SNAP will be used as a mask  for the registration. This means that the similarity between the main image and the moving image layer will only be computed at the voxels assigned a segmentation label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Si cette option est cochée, la segmentation actuelle dans ITK-SNAP sera utilisée comme masque pour le recalage. Cela signifie que la similarité entre l'image principale et la couche d'image mobile sera calculée uniquement sur les voxels étiquetés par la segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si cette option est cochée, la segmentation actuelle dans ITK-SNAP sera utilisée comme masque pour le recalage. Cela signifie que la similarité entre l'image principale et la couche d'image mobile sera calculée uniquement sur les voxels étiquetés par la segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="250" />
@@ -7749,19 +7779,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="329" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="741" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;first&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Définir le facteur de zoom utilisé pour la &lt;span style=" font-weight:600;"&gt;première&lt;/span&gt; étape de segmentation automatique. Nous recommandons &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; pour des images de taille 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définir le facteur de zoom utilisé pour la &lt;span style=" font-weight:600;"&gt;première&lt;/span&gt; étape de segmentation automatique. Nous recommandons &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; pour des images de taille 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="342" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="744" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;last&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Définir le facteur de zoom utilisé pour la &lt;span style=" font-weight:600;"&gt;dernière&lt;/span&gt; étape de segmentation automatique. Nous recommandons &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; pour des images de taille 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définir le facteur de zoom utilisé pour la &lt;span style=" font-weight:600;"&gt;dernière&lt;/span&gt; étape de segmentation automatique. Nous recommandons &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; pour des images de taille 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="368" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="747" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Run automatic registration&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Lancer le recalage automatique&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lancer le recalage automatique&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="371" />
@@ -7827,7 +7857,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="855" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="764" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across x-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe x&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe x&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="858" />
@@ -7847,13 +7877,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="876" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="768" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across y-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe y&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe y&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="897" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="772" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across z-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe z&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Symétrie selon l'axe z&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="924" />
@@ -7883,19 +7913,19 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="993" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="781" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load transformation from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Charger la transformation depuis un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Charger la transformation depuis un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1007" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="785" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save transformation to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Enregistrer la transformation dans un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enregistrer la transformation dans un fichier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1037" />
         <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="789" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reslice the moving image into the space of the main image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Reslicer l'image mobile dans l'espace de l'image principale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reslicer l'image mobile dans l'espace de l'image principale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1074" />
@@ -8031,7 +8061,7 @@ le menu contextuel.</translation>
         <location filename="../Windows/ReorientImageDialog.ui" line="48" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="446" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Here you can quicky set the image orientation by entering a three-letter code (RAI code) that describes how the image rows, columns and slices map to the anatomical coordinates.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For examle, the code &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; signifies that image rows (X) run from &lt;span style=" font-weight:600;"&gt;A&lt;/span&gt;nterior to &lt;span style=" font-weight:600;"&gt;P&lt;/span&gt;osterior, image columns (Y) run from &lt;span style=" font-weight:600;"&gt;S&lt;/span&gt;uperior to &lt;span style=" font-weight:600;"&gt;I&lt;/span&gt;nferior, and image slices (Z) run from &lt;span style=" font-weight:600;"&gt;L&lt;/span&gt;eft to &lt;span style=" font-weight:600;"&gt;R&lt;/span&gt;ight.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can also set the anatomical direction of each image axis separately using the dropdown lists below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ici, vous pouvez rapidement définir l'orientation de l'image en saisissant un code à trois lettres (code RAI) décrivant comment les lignes, colonnes et tranches de l'image correspondent aux coordonnées anatomiques.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;Par exemple, le code &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; indique que les lignes de l'image (X) vont de &lt;span style=" font-weight:600;"&gt;Antérieur&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Postérieur&lt;/span&gt;, les colonnes de l'image (Y) vont de &lt;span style=" font-weight:600;"&gt;Supérieur&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Inférieur&lt;/span&gt;, et les tranches de l'image (Z) vont de &lt;span style=" font-weight:600;"&gt;Gauche&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Droite&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;Vous pouvez également définir la direction anatomique de chaque axe de l'image séparément à l'aide des listes déroulantes ci-dessous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ici, vous pouvez rapidement définir l'orientation de l'image en saisissant un code à trois lettres (code RAI) décrivant comment les lignes, colonnes et tranches de l'image correspondent aux coordonnées anatomiques.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Par exemple, le code &lt;span style=" font-weight:600;"&gt;ASL&lt;/span&gt; indique que les lignes de l'image (X) vont de &lt;span style=" font-weight:600;"&gt;Antérieur&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Postérieur&lt;/span&gt;, les colonnes de l'image (Y) vont de &lt;span style=" font-weight:600;"&gt;Supérieur&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Inférieur&lt;/span&gt;, et les tranches de l'image (Z) vont de &lt;span style=" font-weight:600;"&gt;Gauche&lt;/span&gt;à &lt;span style=" font-weight:600;"&gt;Droite&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Vous pouvez également définir la direction anatomique de chaque axe de l'image séparément à l'aide des listes déroulantes ci-dessous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="62" />
@@ -8043,7 +8073,7 @@ le menu contextuel.</translation>
         <location filename="../Windows/ReorientImageDialog.ui" line="100" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="450" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image columns (Y axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Direction des colonnes de l'image (axe Y) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction des colonnes de l'image (axe Y) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="107" />
@@ -8069,13 +8099,13 @@ le menu contextuel.</translation>
         <location filename="../Windows/ReorientImageDialog.ui" line="158" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="457" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image slices (Z axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Direction des tranches de l'image (axe Z) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction des tranches de l'image (axe Z) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="216" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="464" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The direction of the image rows (X axis) in anatomical space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Direction des lignes de l'image (axe X) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction des lignes de l'image (axe X) dans l'espace anatomique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="246" />
@@ -8145,7 +8175,7 @@ le menu contextuel.</translation>
         <location filename="../Windows/ReorientImageDialog.ui" line="419" />
         <location filename="../../../../xc64dbg/ui_ReorientImageDialog.h" line="490" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Voxel to World &lt;br/&gt;Matrix (NIFTI):&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Voxel vers Monde &lt;br&gt;&lt;/br&gt;Matrice (NIFTI) :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Voxel vers Monde &lt;br/&gt;Matrice (NIFTI) :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/ReorientImageDialog.ui" line="426" />
@@ -9507,13 +9537,13 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="640" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Basculer entre les affichages vignettes et mosaïque.&lt;/p&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; , une couche d'image occupe la majeure partie de l'écran disponible, et les autres couches chargées sont affichées en vignettes. En &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; , plusieurs couches d'image sont affichées côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Basculer entre les affichages vignettes et mosaïque.&lt;/p&gt;&lt;p&gt;Dans &lt;span style=" font-weight:600;"&gt;vignette&lt;/span&gt; , une couche d'image occupe la majeure partie de l'écran disponible, et les autres couches chargées sont affichées en vignettes. En &lt;span style=" font-weight:600;"&gt;mosaïque&lt;/span&gt; , plusieurs couches d'image sont affichées côte à côte. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="136" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="644" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Take a screenshot of the current slice view.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Capturer une image de la vue de coupe actuelle.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Capturer une image de la vue de coupe actuelle.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="162" />
@@ -9721,7 +9751,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="851" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="714" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;Pastes the last polygon that you have accepted in this slice view. You can then move the vertices in the pasted polygon to fit image data. This can be more efficient than drawing a new polygon when performing segmentation across multiple slices.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;Colle le dernier polygone validé dans cette vue de coupe. Vous pouvez déplacer ses sommets pour l’ajuster à l’image. Plus rapide que de dessiner un nouveau polygone pour plusieurs coupes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-family:'Helvetica'; font-size:11px;"&gt;Colle le dernier polygone validé dans cette vue de coupe. Vous pouvez déplacer ses sommets pour l’ajuster à l’image. Plus rapide que de dessiner un nouveau polygone pour plusieurs coupes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="854" />
@@ -9917,7 +9947,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="1069" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="594" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the current line measurement to the annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ajouter la mesure de ligne courante à l'annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajouter la mesure de ligne courante à l'annotation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1081" />
@@ -9929,7 +9959,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="1087" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="602" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cancels the current measurement&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Annuler la mesure en cours&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Annuler la mesure en cours&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1105" />
@@ -9971,7 +10001,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="1141" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="626" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the next annotation. Use this to cycle through the annotations in this slice view in forward order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Sélectionner annotation suivante. Parcours les annotations dans cette vue en avant.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélectionner annotation suivante. Parcours les annotations dans cette vue en avant.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1150" />
@@ -9989,7 +10019,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SliceViewPanel.ui" line="1156" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="631" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the previous annotation. Use this to cycle through the annotations in this slice view in reverse order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Sélectionner annotation précédente. Parcours les annotations dans cette vue en arrière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélectionner annotation précédente. Parcours les annotations dans cette vue en arrière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="1171" />
@@ -10273,7 +10303,7 @@ le menu contextuel.</translation>
         <location filename="../Windows/SnakeParameterDialog.ui" line="802" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="756" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;β&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="828" />
@@ -10291,13 +10321,13 @@ le menu contextuel.</translation>
         <location filename="../Windows/SnakeParameterDialog.ui" line="845" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="759" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;α&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="871" />
         <location filename="../../../../xc64dbg/ui_SnakeParameterDialog.h" line="760" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;r&lt;span style=" vertical-align:sub;"&gt;γ&lt;/span&gt;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SnakeParameterDialog.ui" line="878" />
@@ -10413,7 +10443,7 @@ le menu contextuel.</translation>
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="250" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="254" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The position of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;La position de la région d'intérêt 3D (ROI) pour la segmentation automatique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La position de la région d'intérêt 3D (ROI) pour la segmentation automatique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="115" />
@@ -10435,13 +10465,13 @@ le menu contextuel.</translation>
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="261" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="264" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The size of the 3D region of interest (ROI) for automatic segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;La taille de la région d'intérêt 3D (ROI) pour la segmentation automatique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La taille de la région d'intérêt 3D (ROI) pour la segmentation automatique.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="257" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="267" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reset the region of interest to be the whole image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Réinitialiser la région d'intérêt à l'image entière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Réinitialiser la région d'intérêt à l'image entière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="260" />
@@ -10453,7 +10483,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SnakeToolROIPanel.ui" line="295" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="271" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;When checked, you will have an option to change the resolution of the region of interest (i.e., subsample or supersample) before running automatic segmentation.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Si coché, vous pourrez modifier la résolution de la région d’intérêt (sous-échantillonnage ou sur-échantillonnage) avant la segmentation automatique.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Si coché, vous pourrez modifier la résolution de la région d’intérêt (sous-échantillonnage ou sur-échantillonnage) avant la segmentation automatique.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="298" />
@@ -10465,7 +10495,7 @@ le menu contextuel.</translation>
         <location filename="../Components/SnakeToolROIPanel.ui" line="305" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="275" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the existing segmentation will be carried over to the automatic segmentation mode and used to initialize the active contour. When unchecked, the active contour will be initialized with bubbles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Si coché, la segmentation existante sera utilisée dans le mode de segmentation automatique pour initialiser le contour actif. Sinon, le contour actif sera initialisé avec des bulles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si coché, la segmentation existante sera utilisée dans le mode de segmentation automatique pour initialiser le contour actif. Sinon, le contour actif sera initialisé avec des bulles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="308" />
@@ -10479,7 +10509,7 @@ segmentation actuelle</translation>
         <location filename="../Components/SnakeToolROIPanel.ui" line="374" />
         <location filename="../../../../xc64dbg/ui_SnakeToolROIPanel.h" line="280" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Press this button to start semi-automatic segmentation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Appuyez sur ce bouton pour démarrer la segmentation semi-automatique&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Appuyez sur ce bouton pour démarrer la segmentation semi-automatique&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeToolROIPanel.ui" line="377" />
@@ -10511,9 +10541,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;Step 1/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;Presegmentation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;Étape 1/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;Pré-segmentation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px;"&gt;Étape 1/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style="font-size:12px; font-weight:600;"&gt;Pré-segmentation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="199" />
@@ -10524,9 +10557,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 2/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Initialization&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Étape 2/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Initialisation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Étape 2/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Initialisation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="239" />
@@ -10537,9 +10573,12 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Step 3/3&lt;/span&gt;&lt;/p&gt;
 &lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Evolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Étape 3/3&lt;/span&gt;&lt;/p&gt;&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Évolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style="font-size:10px; font-weight:400; font-style:normal;"&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px;"&gt;Étape 3/3&lt;/span&gt;&lt;/p&gt;
+&lt;p align="center" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12px; font-weight:600;"&gt;Évolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="267" />
@@ -10570,12 +10609,20 @@ li.checked::marker { content: "\2612"; }
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Classification&lt;/span&gt;: mark examples of different tissue classes and train a random forest classifier that assigns each voxel a probability of belonging to the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Clustering&lt;/span&gt;: detect tissue classes automatically with Gaussian mixture model clustering, then choose the class that is the object of interest.&lt;/li&gt;
 &lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Edge Attraction&lt;/span&gt;: the contour expands through regions of uniform intensity and stops at intensity edges. Use this when the object's boundary is clearer than its intensity.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1"&gt;&lt;/meta&gt;&lt;meta charset="utf-8"&gt;&lt;/meta&gt;&lt;style type="text/css"&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Choisissez l'un des quatre modes de pré-segmentation. La pré-segmentation crée un nouveau calque d'image, appelé &lt;span style=" font-style:italic;"&gt;image de vitesse&lt;/span&gt;, qui guide le contour actif.&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Seuillage&lt;/span&gt;: utilisez des seuils inférieur et supérieur pour étiqueter les voxels comme objet d'intérêt ou arrière-plan.&lt;/li&gt;&lt;/ul&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Classification&lt;/span&gt;: marquez des exemples de différentes classes tissulaires et entraînez un classificateur forêt aléatoire qui attribue à chaque voxel une probabilité d'appartenir à l'objet d'intérêt.&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Clustering&lt;/span&gt;: détectez automatiquement les classes tissulaires par clustering de modèles de mélanges gaussiens, puis choisissez la classe correspondant à l'objet d'intérêt.&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Attraction des bords&lt;/span&gt;: le contour s'étend dans les régions d'intensité uniforme et s'arrête aux bords d'intensité. Utilisez ceci lorsque la frontière de l'objet est plus nette que son intensité.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:12px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Choisissez l'un des quatre modes de pré-segmentation. La pré-segmentation crée un nouveau calque d'image, appelé &lt;span style=" font-style:italic;"&gt;image de vitesse&lt;/span&gt;, qui guide le contour actif.&lt;/p&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Seuillage&lt;/span&gt;: utilisez des seuils inférieur et supérieur pour étiqueter les voxels comme objet d'intérêt ou arrière-plan.&lt;/li&gt;&lt;/ul&gt;
+&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Classification&lt;/span&gt;: marquez des exemples de différentes classes tissulaires et entraînez un classificateur forêt aléatoire qui attribue à chaque voxel une probabilité d'appartenir à l'objet d'intérêt.&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Clustering&lt;/span&gt;: détectez automatiquement les classes tissulaires par clustering de modèles de mélanges gaussiens, puis choisissez la classe correspondant à l'objet d'intérêt.&lt;/li&gt;
+&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Attraction des bords&lt;/span&gt;: le contour s'étend dans les régions d'intensité uniforme et s'arrête aux bords d'intensité. Utilisez ceci lorsque la frontière de l'objet est plus nette que son intensité.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="373" />
@@ -10637,7 +10684,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="527" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1368" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower threshold only&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Seulement seuil inférieur&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seulement seuil inférieur&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="562" />
@@ -10649,7 +10696,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="619" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1375" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upper&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Supérieur&lt;br&gt;&lt;/br&gt;seuil :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Supérieur&lt;br/&gt;seuil&amp;nbsp;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="638" />
@@ -10665,7 +10712,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="645" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1377" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Inférieur&lt;br&gt;&lt;/br&gt;seuil :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inférieur&lt;br/&gt;seuil&amp;nbsp;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="681" />
@@ -10677,31 +10724,31 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="707" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1379" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Foreground&lt;br/&gt;cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;Premier plan&lt;br&gt;&lt;/br&gt;groupe :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Premier plan&lt;br/&gt;groupe&amp;nbsp;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="752" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1381" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Number of&lt;br/&gt;clusters:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p align="right"&gt;Nombre de&lt;br&gt;&lt;/br&gt;groupes :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Nombre de&lt;br/&gt;groupes&amp;nbsp;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="796" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1383" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reinitialize the clusters&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Réinitialiser les groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Réinitialiser les groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="822" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1387" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform one iteration of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Effectuer une itération de calcul des groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effectuer une itération de calcul des groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="848" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1391" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform ten iterations of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Effectuer dix itérations de calcul des groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effectuer dix itérations de calcul des groupes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="871" />
@@ -10718,7 +10765,8 @@ li.checked::marker { content: "\2612"; }
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1397" />
         <source>	
 &lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Clear all the examples of the tissue classes painted in the image. This is useful if you want to retrain your classifier using new examples. It is also a good idea to clear examples before pressing 'Next'.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Effacez tous les exemples de classes tissulaires peints sur l’image. Utile si vous souhaitez réentraîner le classificateur avec de nouveaux exemples. Il est aussi recommandé d’effacer avant de cliquer sur « Suivant ».&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>	
+&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Effacez tous les exemples de classes tissulaires peints sur l’image. Utile si vous souhaitez réentraîner le classificateur avec de nouveaux exemples. Il est aussi recommandé d’effacer avant de cliquer sur «&amp;nbsp;Suivant&amp;nbsp;».&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Next, configure and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -10728,7 +10776,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1143" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1403" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Neighboring intensity values around each voxel are included as additional features. Can help you segment images with rich texture or complex patterns, but classification will be slower. Press "More Options" to configure neighborhood size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Les intensités voisines autour de chaque voxel sont incluses comme caractéristiques supplémentaires. Utile pour segmenter des images à texture riche ou motifs complexes, mais la classification sera plus lente. Appuyez sur « Plus d’options » pour configurer la taille du voisinage.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Les intensités voisines autour de chaque voxel sont incluses comme caractéristiques supplémentaires. Utile pour segmenter des images à texture riche ou motifs complexes, mais la classification sera plus lente. Appuyez sur «&amp;nbsp;Plus d’options&amp;nbsp;» pour configurer la taille du voisinage.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Neighborhood features</source>
@@ -10738,7 +10786,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1153" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1407" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Allows you to provide geometrical hints to the segmentation, for example avoiding leaking into a certain region. For this to work, you will likely need to paint more examples that usual.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Permet de donner des indications géométriques à la segmentation, par exemple pour éviter qu’elle déborde dans une certaine zone. Pour cela, vous devrez probablement peindre plus d’exemples que d’habitude.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Permet de donner des indications géométriques à la segmentation, par exemple pour éviter qu’elle déborde dans une certaine zone. Pour cela, vous devrez probablement peindre plus d’exemples que d’habitude.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Coordinate features</source>
@@ -10748,7 +10796,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1212" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1411" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Display additional classification parameters&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Afficher paramètres de classification supplémentaires&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Afficher paramètres de classification supplémentaires&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1215" />
@@ -10784,7 +10832,7 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1266" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1415" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button trains the random forest classifier. The classifier assigns a probability value to each voxel of belonging to the 'foreground' class vs. belonging to all other classes. You must train a classifier before proceeding to the next step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ce bouton entraîne le classifieur forêt aléatoire. Le classifieur attribue à chaque voxel une probabilité d’appartenance à la classe « premier plan » par rapport aux autres classes. Vous devez entraîner le classifieur avant de passer à l’étape suivante.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ce bouton entraîne le classifieur forêt aléatoire. Le classifieur attribue à chaque voxel une probabilité d’appartenance à la classe «&amp;nbsp;premier plan&amp;nbsp;» par rapport aux autres classes. Vous devez entraîner le classifieur avant de passer à l’étape suivante.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1269" />
@@ -10800,13 +10848,13 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="948" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1395" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Provide examples of at least two tissue classes by selecting the labels below and painting examples on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;1. Fournissez des exemples d'au moins deux classes de tissus en sélectionnant les étiquettes ci-dessous et en peignant des exemples sur l'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Fournissez des exemples d'au moins deux classes de tissus en sélectionnant les étiquettes ci-dessous et en peignant des exemples sur l'image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1081" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1401" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Configure what features other than voxel intensity should be included, and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;2. Configurez les caractéristiques autres que l'intensité du voxel à inclure, puis entraînez le classificateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Configurez les caractéristiques autres que l'intensité du voxel à inclure, puis entraînez le classificateur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1146" />
@@ -10824,19 +10872,19 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="1311" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Select one or more tissue classes to include in the active contour segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;3. Sélectionnez une ou plusieurs classes de tissus à inclure dans la segmentation par contours actifs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Sélectionnez une ou plusieurs classes de tissus à inclure dans la segmentation par contours actifs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1334" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1421" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Designate one or more classes as the &amp;quot;foreground&amp;quot; class(es). These are the classes that you want to apply segmentation to. The speed image is computed as the sum of probabilities of all the foreground classes, minus the sum of probabilities of the background classes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Désignez une ou plusieurs classes comme « premier plan ». Ce sont celles que vous souhaitez segmenter. L’image de vitesse est calculée comme la somme des probabilités des classes de premier plan moins celles des classes d’arrière-plan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Désignez une ou plusieurs classes comme «&amp;nbsp;premier plan&amp;nbsp;». Ce sont celles que vous souhaitez segmenter. L’image de vitesse est calculée comme la somme des probabilités des classes de premier plan moins celles des classes d’arrière-plan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1388" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1423" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Repeat steps 1-3 as needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;4. Répétez les étapes 1 à 3 selon les besoins.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Répétez les étapes 1 à 3 selon les besoins.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1457" />
@@ -10874,7 +10922,7 @@ régionale</translation>
         <location filename="../Components/SnakeWizardPanel.ui" line="1570" />
         <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1430" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing&lt;br/&gt;factor:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Lissage&lt;br&gt;&lt;/br&gt;facteur :&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lissage&lt;br/&gt;facteur&amp;nbsp;:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1667" />
@@ -11169,7 +11217,7 @@ régionale</translation>
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1044" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1048" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The radius of the neighborhood used to produce additional features. When set to 1, the neighborhood size is 3x3x3 voxels. When set to 2, the neighborhood is 5x5x5 voxels, and so on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Le rayon du voisinage utilisé pour produire des caractéristiques supplémentaires. À 1, la taille est de 3x3x3 voxels, à 2, 5x5x5, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le rayon du voisinage utilisé pour produire des caractéristiques supplémentaires. À 1, la taille est de 3x3x3 voxels, à 2, 5x5x5, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Patch radius:</source>
@@ -11205,7 +11253,7 @@ régionale</translation>
         <location filename="../Windows/SpeedImageDialog.ui" line="663" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1051" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use these controls to set the size of the neighborhood. A neighborhood of radius 1 contains 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Utilisez ces commandes pour définir la taille du voisinage. Un voisinage de rayon 1 contient 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilisez ces commandes pour définir la taille du voisinage. Un voisinage de rayon 1 contient 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="682" />
@@ -11355,7 +11403,7 @@ régionale</translation>
         <location filename="../Windows/SpeedImageDialog.ui" line="1584" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1080" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When selected, the speed image is computed on the fly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Si activé, l’image de vitesse est calculée à la volée&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si activé, l’image de vitesse est calculée à la volée&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1587" />
@@ -11367,7 +11415,7 @@ régionale</translation>
         <location filename="../Windows/SpeedImageDialog.ui" line="1615" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1084" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a non-transparent image with negative values in blue and positive values in white.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Afficher l’image de vitesse opaque avec valeurs négatives en bleu et positives en blanc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afficher l’image de vitesse opaque avec valeurs négatives en bleu et positives en blanc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1618" />
@@ -11381,7 +11429,7 @@ régionale</translation>
         <location filename="../Windows/SpeedImageDialog.ui" line="1638" />
         <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1088" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a semi-transparent overlay, with positive values in red, negative values transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Afficher l’image de vitesse en superposition semi-transparente, valeurs positives en rouge, négatives transparentes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afficher l’image de vitesse en superposition semi-transparente, valeurs positives en rouge, négatives transparentes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1692" />
@@ -11534,7 +11582,7 @@ Instituts nationaux de la santé des États-Unis
         <location filename="../Components/SynchronizationInspector.ui" line="43" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="165" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle synchronization&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;When enabled, this ITK-SNAP window will synchronize cursor position and other view properties with other ITK-SNAP windows open on the same machine. This is useful for yoking the cursor across two medical images.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer la synchronisation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;p&gt;Si activé, cette fenêtre ITK-SNAP synchronisera la position du curseur et d'autres propriétés d'affichage avec les autres fenêtres ITK-SNAP ouvertes sur la même machine. Utile pour relier le curseur entre deux images médicales.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Basculer la synchronisation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Si activé, cette fenêtre ITK-SNAP synchronisera la position du curseur et d'autres propriétés d'affichage avec les autres fenêtres ITK-SNAP ouvertes sur la même machine. Utile pour relier le curseur entre deux images médicales.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="49" />
@@ -11560,7 +11608,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="127" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="172" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the position of the 3D cursor between ITK-SNAP windows&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Synchroniser la position du curseur 3D entre fenêtres ITK-SNAP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchroniser la position du curseur 3D entre fenêtres ITK-SNAP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="130" />
@@ -11572,7 +11620,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="137" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="176" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the zoom level between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Synchroniser le niveau de zoom entre fenêtres ITK-SNAP. &lt;span style=" font-style:italic;"&gt;Le zoom lié doit être activé dans l’inspecteur de zoom.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchroniser le niveau de zoom entre fenêtres ITK-SNAP. &lt;span style=" font-style:italic;"&gt;Le zoom lié doit être activé dans l’inspecteur de zoom.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="140" />
@@ -11584,7 +11632,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="147" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="180" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position between ITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Synchronise la position panoramique entre les fenêtres ITK-SNAP. &lt;span style=" font-style:italic;"&gt;Le zoom lié doit être activé dans l’inspecteur de zoom.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronise la position panoramique entre les fenêtres ITK-SNAP. &lt;span style=" font-style:italic;"&gt;Le zoom lié doit être activé dans l’inspecteur de zoom.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the panning position betweenITK-SNAP windows. &lt;span style=" font-style:italic;"&gt;Linked zoom must be enabled in the zoom inspector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -11600,7 +11648,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/SynchronizationInspector.ui" line="157" />
         <location filename="../../../../xc64dbg/ui_SynchronizationInspector.h" line="184" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sync the 3D view camera position between ITK-SNAP windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Synchroniser la position de la caméra de la vue 3D entre fenêtres ITK-SNAP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchroniser la position de la caméra de la vue 3D entre fenêtres ITK-SNAP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SynchronizationInspector.ui" line="160" />
@@ -11976,7 +12024,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="58" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="217" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Linked Zoom&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When enabled, the zoom level in all three orthogonal slice views is kept equal. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom synchronisé&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lorsqu'activé, le niveau de zoom des trois vues de coupes orthogonales est identique. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom synchronisé&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lorsqu'activé, le niveau de zoom des trois vues de coupes orthogonales est identique. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="61" />
@@ -11988,7 +12036,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="106" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="221" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom level for slice views&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the zoom level in the three orthogonal slice views. Zoom level is expressed in units of screen pixels per physical mm. For example zoom level of 2 means that there are 2 screen pixels for every mm in the scanner coordinate system. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Niveau de zoom des vues en coupe&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom des trois vues de coupes orthogonales. Le zoom est exprimé en pixels écran par mm physique. Par exemple, un zoom de 2 signifie 2 pixels écran par mm dans le système de coordonnées du scanner. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Niveau de zoom des vues en coupe&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom des trois vues de coupes orthogonales. Le zoom est exprimé en pixels écran par mm physique. Par exemple, un zoom de 2 signifie 2 pixels écran par mm dans le système de coordonnées du scanner. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="128" />
@@ -12006,7 +12054,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="189" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="228" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that one screen pixel maps onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom 1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le zoom pour qu'un pixel écran corresponde à un voxel image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels ont des dimensions différentes, la plus petite des trois tailles est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom 1:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le zoom pour qu'un pixel écran corresponde à un voxel image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels ont des dimensions différentes, la plus petite des trois tailles est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="195" />
@@ -12018,7 +12066,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="226" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="232" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that two screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Définir le zoom à 2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom pour que deux pixels d'écran correspondent à un voxel d'image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels d'image ont des dimensions différentes, la plus petite des trois longueurs du voxel est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Définir le zoom à 2:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom pour que deux pixels d'écran correspondent à un voxel d'image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels d'image ont des dimensions différentes, la plus petite des trois longueurs du voxel est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="229" />
@@ -12030,7 +12078,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="248" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="236" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Set zoom to 4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set zoom level such that four screen pixels map onto one image voxel. &lt;span style=" font-style:italic;"&gt;When image voxels have different dimensions, the smallest of the three side lengths of the voxel is used.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Définir le zoom à 4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom pour que quatre pixels d'écran correspondent à un voxel d'image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels d'image ont des dimensions différentes, la plus petite des trois longueurs du voxel est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Définir le zoom à 4:1&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Définir le niveau de zoom pour que quatre pixels d'écran correspondent à un voxel d'image. &lt;span style=" font-style:italic;"&gt;Lorsque les voxels d'image ont des dimensions différentes, la plus petite des trois longueurs du voxel est utilisée.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="251" />
@@ -12042,7 +12090,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="339" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="240" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom level so that the image fully fits into the available screen space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Ajuster le niveau de zoom pour que l'image tienne entièrement dans l'espace écran disponible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajuster le niveau de zoom pour que l'image tienne entièrement dans l'espace écran disponible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="342" />
@@ -12054,7 +12102,7 @@ fenêtres ITK-SNAP</translation>
         <location filename="../Components/ZoomInspector.ui" line="360" />
         <location filename="../../../../xc64dbg/ui_ZoomInspector.h" line="244" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pan so that the 3D cursor is positioned at the center of the orthogonal slice views&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Déplacer pour centrer le curseur 3D dans les vues orthogonales&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Déplacer pour centrer le curseur 3D dans les vues orthogonales&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ZoomInspector.ui" line="363" />

@@ -25,6 +25,7 @@ Requires the openai and pydantic packages (not needed for --dry-run).
 import argparse
 import json
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -160,20 +161,43 @@ def translate_strings(client, model, locale, strings):
     return [Translation(t.original, t.translated) for t in response.output_parsed.translations]
 
 
+def is_rich_text(text):
+    """Whether a string is rich text (has HTML tags), as opposed to plain text"""
+    return re.search(r'<[a-zA-Z!/][^<>]*>', text) is not None
+
+
+def escape_html_text(text):
+    """
+    Put the characters that the HTML parser has decoded back the way Qt Designer
+    writes them in rich text
+    """
+    text = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return text.replace('"', '&quot;').replace('\xa0', '&nbsp;')
+
+
 class HTMLDataExtractor(HTMLParser):
     """
     Extractor for HTML strings, which only retains the stuff that's not tags.
     Many strings in the .ui files are rich text, and we only want the model
-    to see (and change) the text
+    to see (and change) the text. What is inside of <style> is not text
     """
 
     def __init__(self):
         HTMLParser.__init__(self)
         self.all_data = []
+        self.verbatim = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('style', 'script'):
+            self.verbatim += 1
+
+    def handle_endtag(self, tag):
+        if tag in ('style', 'script') and self.verbatim > 0:
+            self.verbatim -= 1
 
     def handle_data(self, data):
         string = data.strip()
-        if len(string):
+        if len(string) and not self.verbatim:
             self.all_data.append(string)
 
 
@@ -182,41 +206,68 @@ class HTMLDataTranslator(HTMLParser):
     Translator for HTML strings. It puts the string back together with the
     text replaced by the translations, which are taken from the list starting
     at token_index. If the translations don't match the text, success is set
-    to False and the text is left as it was
+    to False and the text is left as it was.
+
+    Everything that is not text is written the way it is in the source (tags,
+    with <br/> staying <br/>, the document type, comments), and in rich text
+    the characters that have to be escaped (&lt; &gt; &amp; &quot; &nbsp;) are
+    escaped again. Plain text is not escaped, because there an ampersand is a
+    keyboard accelerator
     """
 
-    def __init__(self, token_list, token_index):
+    def __init__(self, token_list, token_index, rich_text=True):
         HTMLParser.__init__(self)
         self.token_list = token_list
         self.token_index = token_index
+        self.rich_text = rich_text
+        self.verbatim = 0
         self.result = ''
         self.success = True
 
     def handle_starttag(self, tag, attrs):
-        attr_str = ''.join(f' {k}="{v}"' for k, v in attrs)
-        self.result += f'<{tag}{attr_str}>'
+        self.result += self.get_starttag_text()
+        if tag in ('style', 'script'):
+            self.verbatim += 1
+
+    def handle_startendtag(self, tag, attrs):
+        self.result += self.get_starttag_text()
 
     def handle_endtag(self, tag):
         self.result += f'</{tag}>'
+        if tag in ('style', 'script') and self.verbatim > 0:
+            self.verbatim -= 1
+
+    def handle_decl(self, decl):
+        self.result += f'<!{decl}>'
+
+    def handle_comment(self, data):
+        self.result += f'<!--{data}-->'
+
+    def emit(self, data):
+        self.result += escape_html_text(data) if self.rich_text else data
 
     def handle_data(self, data):
+        if self.verbatim:
+            self.result += data
+            return
+
         string = data.strip()
         if len(string):
             if self.token_index >= len(self.token_list):
                 print('  Replacement list size mismatch')
                 self.success = False
-                self.result += data
+                self.emit(data)
             else:
                 t = self.token_list[self.token_index]
                 if t.original != string:
                     print(f'  Mismatch, original "{t.original}" != "{string}"')
                     self.success = False
-                    self.result += data
+                    self.emit(data)
                 else:
-                    self.result += data.replace(t.original, t.translated)
+                    self.emit(data.replace(t.original, t.translated))
                 self.token_index += 1
         else:
-            self.result += data
+            self.emit(data)
 
 
 class Translator:
@@ -283,7 +334,7 @@ class Translator:
             gpt_index = 0
             for tran in con['tran']:
                 translation = tran['message'].find('translation')
-                htmltran = HTMLDataTranslator(gpt, gpt_index)
+                htmltran = HTMLDataTranslator(gpt, gpt_index, is_rich_text(tran['text']))
                 htmltran.feed(tran['text'])
                 htmltran.close()
                 gpt_index = htmltran.token_index
