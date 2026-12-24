@@ -38,6 +38,7 @@
   - Models that work on 2D slices work as before
 - Synchronized ITK-SNAP sessions: opening an image no longer moves the other sessions, and an image opened in a new session starts at their cursor position (#157). This can be turned off in Preferences
 - `--color-scheme dark|light` command line option, to run ITK-SNAP in dark or light mode regardless of the system setting
+- The 3D meshes of a segmentation are built several times faster (#333). The surface is the same as before: it is found with flying edges, which gives the same triangles as marching cubes, and on several CPU cores. `--threads` limits these cores too
 
 ### Bug Fixes
 

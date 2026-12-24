@@ -53,9 +53,8 @@
 #include <vtkPointData.h>
 #include <vtkPolyData.h>
 #include <vtkSmoothPolyDataFilter.h>
-#include <vtkStripper.h>
 #include <vtkCallbackCommand.h>
-#include <vtkMarchingCubes.h>
+#include <vtkFlyingEdges3D.h>
 #include <vtkDecimatePro.h>
 #include <vtkTransformPolyDataFilter.h>
 #include <vtkTransform.h>
@@ -130,11 +129,9 @@ protected:
   // The polygon smoothing filter
   vtkSmartPointer<vtkSmoothPolyDataFilter> m_PolygonSmoothingFilter;
 
-  // Triangle stripper
-  vtkSmartPointer<vtkStripper> m_StripperFilter;
-
-  // Marching cubes filter
-  vtkSmartPointer<vtkMarchingCubes> m_MarchingCubesFilter;
+  // Contour filter. Flying edges gives the same triangles as marching cubes,
+  // several times faster, and uses threads when VTK's SMP backend has them
+  vtkSmartPointer<vtkFlyingEdges3D> m_ContourFilter;
 
   // Transform filter used to map to RAS space
   vtkSmartPointer<vtkTransformPolyDataFilter> m_TransformFilter;

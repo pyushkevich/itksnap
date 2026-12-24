@@ -166,17 +166,15 @@ VTKMeshPipeline
   m_PolygonSmoothingFilter = vtkSmartPointer<vtkSmoothPolyDataFilter>::New();
   m_PolygonSmoothingFilter->ReleaseDataFlagOn();
 
-  // Create and configure a filter for triangle strip generation
-  m_StripperFilter = vtkSmartPointer<vtkStripper>::New();
-  m_StripperFilter->ReleaseDataFlagOn();
-
-  // Create and configure the marching cubes filter
-  m_MarchingCubesFilter = vtkSmartPointer<vtkMarchingCubes>::New();
-  m_MarchingCubesFilter->ReleaseDataFlagOn();
-  m_MarchingCubesFilter->ComputeScalarsOff();
-  m_MarchingCubesFilter->ComputeGradientsOff();
-  m_MarchingCubesFilter->SetNumberOfContours(1);
-  m_MarchingCubesFilter->SetValue(0,0.0f);
+  // Create and configure the contour filter. The normals at the points are
+  // computed from the image gradient, and are used to shade the mesh
+  m_ContourFilter = vtkSmartPointer<vtkFlyingEdges3D>::New();
+  m_ContourFilter->ReleaseDataFlagOn();
+  m_ContourFilter->ComputeScalarsOff();
+  m_ContourFilter->ComputeGradientsOff();
+  m_ContourFilter->ComputeNormalsOn();
+  m_ContourFilter->SetNumberOfContours(1);
+  m_ContourFilter->SetValue(0,0.0f);
 
   // Face flip filter - much faster than vtkPolyDataNormals
   m_FlipPolyFaces = vtkSmartPointer<vtkFlipPolyFaces>::New();
@@ -234,12 +232,12 @@ VTKMeshPipeline
 
   // 2. Set input to the appropriate contour filter
 
-  // Marching cubes gets the tail
-  m_MarchingCubesFilter->SetInputConnection(m_Pipeline.back()->GetOutputPort());
-  m_Progress->RegisterSource(m_MarchingCubesFilter, 10.0f);
-  m_Pipeline.push_back(m_MarchingCubesFilter);
+  // The contour filter gets the tail
+  m_ContourFilter->SetInputConnection(m_Pipeline.back()->GetOutputPort());
+  m_Progress->RegisterSource(m_ContourFilter, 10.0f);
+  m_Pipeline.push_back(m_ContourFilter);
 
-  // 2.5 Pipe marching cubes output to the transform
+  // 2.5 Pipe the contour filter output to the transform
   m_TransformFilter->SetInputConnection(m_Pipeline.back()->GetOutputPort());
   m_Progress->RegisterSource(m_TransformFilter, 1.0f);
   m_Pipeline.push_back(m_TransformFilter);
@@ -303,10 +301,9 @@ VTKMeshPipeline
       options->GetMeshSmoothingConvergence());
     }
 
-  // 6. Pipe in the final output into the stripper
-  m_StripperFilter->SetInputConnection(m_Pipeline.back()->GetOutputPort());
-  m_Progress->RegisterSource(m_StripperFilter, 2.0);
-  m_Pipeline.push_back(m_StripperFilter);
+  // The mesh is left as triangles. Triangle strips took about a quarter of the
+  // time to make, and the mapper and the mesh export only turned them back
+  // into triangles.
 }
 
 #include <ctime>
@@ -318,7 +315,8 @@ VTKMeshPipeline ::ComputeMesh(vtkPolyData *outMesh, long mesh_id, std::mutex *mu
   m_Progress->ResetProgress();
 
   // Graft the polydata to the last filter in the pipeline
-  m_StripperFilter->SetOutput(outMesh);
+  auto *last_filter = static_cast<vtkPolyDataAlgorithm *>(m_Pipeline.back());
+  last_filter->SetOutput(outMesh);
 
   // Connect importer and exporter
   m_VTKImporter->SetCallbackUserData(m_VTKExporter->GetCallbackUserData());
@@ -351,12 +349,14 @@ VTKMeshPipeline ::ComputeMesh(vtkPolyData *outMesh, long mesh_id, std::mutex *mu
     //          << " ms." << std::endl;
   }
 
-  // In the case that the jacobian of the transform is negative,
-  // flip the normals around
-  auto *last_filter = static_cast<vtkPolyDataAlgorithm *>(m_Pipeline.back());
-
   // Disconnect pipeline
   last_filter->SetOutput(nullptr);
+
+  // As triangles, the cells are most of the memory that the mesh takes.
+  // Storing the point ids in 32 bits halves that, which is about what the
+  // mesh took as triangle strips. A mesh too large for that is left as it is.
+  if (vtkCellArray *polys = outMesh->GetPolys())
+    polys->ConvertTo32BitStorage();
 }
 
 void
