@@ -35,6 +35,7 @@
 #include <iostream>
 #include <clocale>
 #include <cstdlib>
+#include <cstring>
 
 #include <QApplication>
 #include <QSettings>
@@ -60,6 +61,9 @@
 #include "vtkActor.h"
 #include "vtkTextActor.h"
 #include <vtkLogger.h>
+#include <vtkMultiThreader.h>
+#include <vtkSMP.h>
+#include <vtkSMPTools.h>
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QMessageBox>
@@ -1206,7 +1210,22 @@ main(int argc, char *argv[])
   {
     itk::MultiThreaderBase::SetGlobalDefaultNumberOfThreads(argdata.nThreads);
     itk::MultiThreaderBase::SetGlobalMaximumNumberOfThreads(argdata.nThreads);
+
+    // VTK image filters, like the Gaussian smoothing before the 3D meshes
+    vtkMultiThreader::SetGlobalDefaultNumberOfThreads(argdata.nThreads);
+    vtkMultiThreader::SetGlobalMaximumNumberOfThreads(argdata.nThreads);
   }
+
+  // VTK filters that use vtkSMPTools, like the one that makes the 3D meshes,
+  // only use threads with a backend that has them. Most builds of VTK default
+  // to the sequential backend, so switch to STDThread if VTK was built with
+  // it. A backend chosen with VTK_SMP_BACKEND_IN_USE is left alone.
+#if VTK_SMP_ENABLE_STDTHREAD
+  if (!getenv("VTK_SMP_BACKEND_IN_USE") && !strcmp(vtkSMPTools::GetBackend(), "Sequential"))
+    vtkSMPTools::SetBackend("STDThread");
+#endif
+  if (argdata.nThreads > 0)
+    vtkSMPTools::Initialize(argdata.nThreads);
 
   // Custom SSH config file, used for all SSH connections (remote images, DLS)
   if (argdata.fnSSHConfig.size())

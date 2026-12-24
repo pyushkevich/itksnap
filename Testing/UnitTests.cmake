@@ -278,6 +278,15 @@ TARGET_INCLUDE_DIRECTORIES(TestLarge2DSlicing PUBLIC ${SNAP_INCLUDE_DIRS})
 add_test(NAME TestLarge2DSlicing
   COMMAND TestLarge2DSlicing ${TESTDATA_DIR} ${TEMP})
 
+# The 3D meshes of a segmentation and of a level set, against marching cubes (#333)
+ADD_EXECUTABLE(TestMeshPipeline
+    Testing/Logic/TestMeshPipeline.cxx)
+TARGET_LINK_LIBRARIES(TestMeshPipeline ${SNAP_EXTERNAL_LIBS} itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(TestMeshPipeline PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME TestMeshPipeline
+  COMMAND TestMeshPipeline ${TESTDATA_DIR} ${TEMP})
+
 # Test: the UI language follows the user's preferred languages, not the region (#210)
 ADD_EXECUTABLE(TestTranslationLocale
     Testing/GUI/Qt/TestTranslationLocale.cxx
