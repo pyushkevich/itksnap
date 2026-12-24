@@ -1474,6 +1474,38 @@ QToolButton { font-size: 11px; }</string>
    <container>1</container>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>outDimX</tabstop>
+  <tabstop>outDimY</tabstop>
+  <tabstop>outDimZ</tabstop>
+  <tabstop>outDimT</tabstop>
+  <tabstop>outSpacingX</tabstop>
+  <tabstop>outSpacingY</tabstop>
+  <tabstop>outSpacingZ</tabstop>
+  <tabstop>outSpacingT</tabstop>
+  <tabstop>outOriginX</tabstop>
+  <tabstop>outOriginY</tabstop>
+  <tabstop>outOriginZ</tabstop>
+  <tabstop>outOriginT</tabstop>
+  <tabstop>outRAI</tabstop>
+  <tabstop>btnReorientImage</tabstop>
+  <tabstop>outMin</tabstop>
+  <tabstop>outMax</tabstop>
+  <tabstop>outPixelFormat</tabstop>
+  <tabstop>inVoxX</tabstop>
+  <tabstop>inVoxY</tabstop>
+  <tabstop>inVoxZ</tabstop>
+  <tabstop>inVoxT</tabstop>
+  <tabstop>outVoxelObliqueX</tabstop>
+  <tabstop>outVoxelObliqueY</tabstop>
+  <tabstop>outVoxelObliqueZ</tabstop>
+  <tabstop>outVoxelObliqueT</tabstop>
+  <tabstop>outNiftiX</tabstop>
+  <tabstop>outNiftiY</tabstop>
+  <tabstop>outNiftiZ</tabstop>
+  <tabstop>outNiftiT</tabstop>
+  <tabstop>outIntensityUnderCursor</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

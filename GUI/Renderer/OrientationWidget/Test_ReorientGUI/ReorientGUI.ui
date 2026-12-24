@@ -577,6 +577,19 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>m_pDoubleSpinBoxTX</tabstop>
+  <tabstop>m_pDoubleSpinBoxTY</tabstop>
+  <tabstop>m_pDoubleSpinBoxTZ</tabstop>
+  <tabstop>m_pDoubleSpinBoxSX</tabstop>
+  <tabstop>m_pDoubleSpinBoxSY</tabstop>
+  <tabstop>m_pDoubleSpinBoxSX_2</tabstop>
+  <tabstop>m_pRadioButtonInterpretNegativeOrientation3x3</tabstop>
+  <tabstop>m_pTableWidget</tabstop>
+  <tabstop>m_pDoubleSpinBoxRotPhi</tabstop>
+  <tabstop>m_pDoubleSpinBoxRotTheta</tabstop>
+  <tabstop>m_pDoubleSpinBoxRotPsi</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

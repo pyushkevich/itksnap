@@ -873,6 +873,9 @@ padding: 0px;
   </layout>
  </widget>
  <tabstops>
+  <tabstop>tabWidget</tabstop>
+  <tabstop>inServer</tabstop>
+  <tabstop>btnManageServers</tabstop>
   <tabstop>inToken</tabstop>
   <tabstop>btnGetToken</tabstop>
   <tabstop>inService</tabstop>
@@ -882,11 +885,15 @@ padding: 0px;
   <tabstop>btnResetTags</tabstop>
   <tabstop>tblTickets</tabstop>
   <tabstop>outTicketId</tabstop>
+  <tabstop>outServiceName</tabstop>
+  <tabstop>outQueuePos</tabstop>
   <tabstop>tblLog</tabstop>
   <tabstop>outTicketWorkspace</tabstop>
+  <tabstop>btnOpenSource</tabstop>
+  <tabstop>outTicketDownloadLocation</tabstop>
+  <tabstop>btnOpenDownloaded</tabstop>
   <tabstop>btnDownload</tabstop>
   <tabstop>btnDelete</tabstop>
-  <tabstop>tabWidget</tabstop>
  </tabstops>
  <resources>
   <include location="../../Resources/SNAPResources.qrc"/>

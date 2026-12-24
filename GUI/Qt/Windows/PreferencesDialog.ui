@@ -2091,46 +2091,69 @@ color:white;</string>
   <tabstop>listWidget</tabstop>
   <tabstop>tabWidgetGeneral</tabstop>
   <tabstop>inLanguage</tabstop>
+  <tabstop>chkAutoContrast</tabstop>
+  <tabstop>chkRestoreCursor</tabstop>
+  <tabstop>chkHideFileExtensions</tabstop>
   <tabstop>chkLinkedZoom</tabstop>
   <tabstop>chkContinuousUpdate</tabstop>
   <tabstop>chkSynchronize</tabstop>
   <tabstop>chkSyncCursor</tabstop>
   <tabstop>chkSyncZoom</tabstop>
   <tabstop>chkSyncPan</tabstop>
+  <tabstop>chkFollowSyncOnOpen</tabstop>
+  <tabstop>btnResetDefaultBehavior</tabstop>
   <tabstop>chkCheckForUpdates</tabstop>
   <tabstop>tabWidgetSliceViews</tabstop>
+  <tabstop>inInterpolationMode</tabstop>
+  <tabstop>inDefaultColorMap</tabstop>
+  <tabstop>inOverlayLayout</tabstop>
+  <tabstop>chkShowThumbnail</tabstop>
+  <tabstop>inThumbnailFraction</tabstop>
+  <tabstop>inThumbnailMaxSize</tabstop>
+  <tabstop>btnResetSliceViewsDisplay</tabstop>
   <tabstop>btnASC</tabstop>
   <tabstop>btnSAC</tabstop>
   <tabstop>btnCAS</tabstop>
   <tabstop>btnACS</tabstop>
   <tabstop>btnSCA</tabstop>
   <tabstop>btnCSA</tabstop>
-  <tabstop>chkShowThumbnail</tabstop>
-  <tabstop>inThumbnailFraction</tabstop>
-  <tabstop>inThumbnailMaxSize</tabstop>
-  <tabstop>inInterpolationMode</tabstop>
+  <tabstop>radio_axial_lr</tabstop>
+  <tabstop>radio_axial_rl</tabstop>
+  <tabstop>radio_sagittal_ap</tabstop>
+  <tabstop>radio_sagittal_pa</tabstop>
+  <tabstop>chkRemindLayout</tabstop>
+  <tabstop>btnResetSliceViewsLayout</tabstop>
   <tabstop>tabWidgetAppearance</tabstop>
   <tabstop>treeVisualElements</tabstop>
   <tabstop>chkElementVisible</tabstop>
-  <tabstop>btnElementColor</tabstop>
+  <tabstop>inElementOpacity</tabstop>
   <tabstop>inElementThickness</tabstop>
+  <tabstop>inElementLineType</tabstop>
   <tabstop>inElementFontSize</tabstop>
+  <tabstop>btnElementReset</tabstop>
+  <tabstop>btnElementResetAll</tabstop>
   <tabstop>tabWidgetRendering</tabstop>
   <tabstop>chkGaussianSmooth</tabstop>
   <tabstop>inGaussianSmoothDeviation</tabstop>
   <tabstop>inGaussianSmoothMaxError</tabstop>
   <tabstop>chkMeshSmooth</tabstop>
   <tabstop>inMeshSmoothConvergence</tabstop>
-  <tabstop>inMeshSmoothFeatureAngle</tabstop>
   <tabstop>inMeshSmoothIterations</tabstop>
+  <tabstop>inMeshSmoothFeatureAngle</tabstop>
   <tabstop>inMeshSmoothRelaxation</tabstop>
   <tabstop>chkMeshSmoothFeatureEdgeSmoothing</tabstop>
   <tabstop>chkMeshSmoothBoundarySmoothing</tabstop>
+  <tabstop>btnResetSmoothing</tabstop>
   <tabstop>chkDecimate</tabstop>
   <tabstop>inDecimateTargetReduction</tabstop>
-  <tabstop>inDecimateFeatureAngle</tabstop>
   <tabstop>inDecimateMaxError</tabstop>
+  <tabstop>inDecimateFeatureAngle</tabstop>
   <tabstop>chkDecimatePreserveTopology</tabstop>
+  <tabstop>btnResetDecimation</tabstop>
+  <tabstop>tabWidgetTools</tabstop>
+  <tabstop>inPaintBrushInitSize</tabstop>
+  <tabstop>inPaintBrushMaxSize</tabstop>
+  <tabstop>btnResetTools</tabstop>
   <tabstop>buttonBox</tabstop>
  </tabstops>
  <resources>

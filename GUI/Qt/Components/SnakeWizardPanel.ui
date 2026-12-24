@@ -2439,6 +2439,52 @@ competition</string>
    <container>1</container>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>inPreprocessMode</tabstop>
+  <tabstop>btnThreshUpper</tabstop>
+  <tabstop>btnThreshLower</tabstop>
+  <tabstop>btnThreshTwoSided</tabstop>
+  <tabstop>inThreshLowerSpin</tabstop>
+  <tabstop>inThreshLowerSlider</tabstop>
+  <tabstop>inThreshUpperSpin</tabstop>
+  <tabstop>inThreshUpperSlider</tabstop>
+  <tabstop>btnThreshDetail</tabstop>
+  <tabstop>inClusterCount</tabstop>
+  <tabstop>inClusterActive</tabstop>
+  <tabstop>btnClusterReinitialize</tabstop>
+  <tabstop>btnClusterIterate</tabstop>
+  <tabstop>btnClusterIterateMany</tabstop>
+  <tabstop>btnClusterDetail</tabstop>
+  <tabstop>btnClassifyClearExamples</tabstop>
+  <tabstop>chkClassifyUsePatches</tabstop>
+  <tabstop>chkClassifyUseCoords</tabstop>
+  <tabstop>btnClassifyDetail</tabstop>
+  <tabstop>btnClassifyTrain</tabstop>
+  <tabstop>lstClassifyForeground</tabstop>
+  <tabstop>btnLoadSpeed</tabstop>
+  <tabstop>radioButton</tabstop>
+  <tabstop>radioButton_2</tabstop>
+  <tabstop>inEdgeScale</tabstop>
+  <tabstop>inEdgeScaleSlider</tabstop>
+  <tabstop>btnEdgeDetail</tabstop>
+  <tabstop>pushButton_7</tabstop>
+  <tabstop>btnNextPreproc</tabstop>
+  <tabstop>btnAddBubble</tabstop>
+  <tabstop>inBubbleRadius</tabstop>
+  <tabstop>tableBubbleList</tabstop>
+  <tabstop>btnRemoveBubble</tabstop>
+  <tabstop>btnBubbleBack</tabstop>
+  <tabstop>btnBubbleNext</tabstop>
+  <tabstop>btnEvolutionParameters</tabstop>
+  <tabstop>btnRewind</tabstop>
+  <tabstop>btnPlay</tabstop>
+  <tabstop>btnSingleStep</tabstop>
+  <tabstop>inStepSize</tabstop>
+  <tabstop>outIteration</tabstop>
+  <tabstop>btnEvolutionBack</tabstop>
+  <tabstop>btnEvolutionNext</tabstop>
+  <tabstop>btnCancel</tabstop>
+ </tabstops>
  <resources>
   <include location="../Resources/SNAPResources.qrc"/>
  </resources>

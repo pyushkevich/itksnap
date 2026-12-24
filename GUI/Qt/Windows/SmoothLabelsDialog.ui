@@ -305,6 +305,19 @@ color: gray;</string>
    </property>
   </widget>
  </widget>
+ <tabstops>
+  <tabstop>btnSelectAll</tabstop>
+  <tabstop>btnClearAll</tabstop>
+  <tabstop>lvLabels</tabstop>
+  <tabstop>inLabelFilter</tabstop>
+  <tabstop>sigmaX</tabstop>
+  <tabstop>sigmaY</tabstop>
+  <tabstop>sigmaZ</tabstop>
+  <tabstop>sigmaUnit</tabstop>
+  <tabstop>chkSmoothAllFrames</tabstop>
+  <tabstop>btnApply</tabstop>
+  <tabstop>btnClose</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

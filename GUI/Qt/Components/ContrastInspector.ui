@@ -745,18 +745,20 @@ QGroupBox::title {
  </customwidgets>
  <tabstops>
   <tabstop>inMin</tabstop>
-  <tabstop>inMax</tabstop>
   <tabstop>inLevel</tabstop>
-  <tabstop>inWindow</tabstop>
   <tabstop>btnReset</tabstop>
+  <tabstop>inMax</tabstop>
+  <tabstop>inWindow</tabstop>
   <tabstop>btnAuto</tabstop>
   <tabstop>inControlId</tabstop>
   <tabstop>inControlX</tabstop>
   <tabstop>inControlY</tabstop>
   <tabstop>btnAddControl</tabstop>
+  <tabstop>btnRemoveControl</tabstop>
   <tabstop>inBinSize</tabstop>
   <tabstop>inCutoff</tabstop>
   <tabstop>inLogScale</tabstop>
+  <tabstop>btnContrastActions</tabstop>
  </tabstops>
  <resources/>
  <connections/>

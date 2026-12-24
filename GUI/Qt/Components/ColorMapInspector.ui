@@ -738,6 +738,19 @@ p, li { white-space: pre-wrap; }
    <container>1</container>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>inPreset</tabstop>
+  <tabstop>btnAddPreset</tabstop>
+  <tabstop>btnDelPreset</tabstop>
+  <tabstop>inControlIndex</tabstop>
+  <tabstop>btnDeleteControl</tabstop>
+  <tabstop>btnCont</tabstop>
+  <tabstop>btnDiscont</tabstop>
+  <tabstop>inControlX</tabstop>
+  <tabstop>inControlOpacity</tabstop>
+  <tabstop>btnLeft</tabstop>
+  <tabstop>btnRight</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
