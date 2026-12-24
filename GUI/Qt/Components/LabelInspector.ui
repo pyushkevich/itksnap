@@ -337,6 +337,14 @@ spacing:10;
    </property>
   </action>
  </widget>
+ <tabstops>
+  <tabstop>inForeLabel</tabstop>
+  <tabstop>btnLabelContext</tabstop>
+  <tabstop>inBackLabel</tabstop>
+  <tabstop>bntLabelSwap</tabstop>
+  <tabstop>inOpacityValue</tabstop>
+  <tabstop>inOpacity</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

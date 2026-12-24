@@ -1721,6 +1721,48 @@ color: rgb(108,108,108);</string>
    <header location="global">ElidedTextWidgets.h</header>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>tabMode</tabstop>
+  <tabstop>inThresholdImage</tabstop>
+  <tabstop>inThresholdComponent</tabstop>
+  <tabstop>inLowerThresholdSpinner</tabstop>
+  <tabstop>inLowerThreshold</tabstop>
+  <tabstop>inUpperThresholdSpinner</tabstop>
+  <tabstop>inUpperThreshold</tabstop>
+  <tabstop>inThresholdSmoothnessSpinner</tabstop>
+  <tabstop>inThresholdSmoothness</tabstop>
+  <tabstop>btnTwoSidedThreshold</tabstop>
+  <tabstop>btnLowerThreshold</tabstop>
+  <tabstop>btnUpperThreshold</tabstop>
+  <tabstop>inClassifyUsePatch</tabstop>
+  <tabstop>inClassifierPatchSizeX</tabstop>
+  <tabstop>inClassifierPatchSizeY</tabstop>
+  <tabstop>inClassifierPatchSizeZ</tabstop>
+  <tabstop>inClassifyUseCoordinates</tabstop>
+  <tabstop>inClassifierTreeNumber</tabstop>
+  <tabstop>inClassifierTreeDepth</tabstop>
+  <tabstop>inClassifyBias</tabstop>
+  <tabstop>btnClassifyLoad</tabstop>
+  <tabstop>btnClassifySave</tabstop>
+  <tabstop>inNumClusters</tabstop>
+  <tabstop>inNumSamples</tabstop>
+  <tabstop>tblClusters</tabstop>
+  <tabstop>btnReinitialize</tabstop>
+  <tabstop>btnIterate</tabstop>
+  <tabstop>btnIterateTen</tabstop>
+  <tabstop>inClusterXComponent</tabstop>
+  <tabstop>inClusterYComponent</tabstop>
+  <tabstop>inEdgeSmoothing</tabstop>
+  <tabstop>inEdgeSmoothingSlider</tabstop>
+  <tabstop>inEdgeKappa</tabstop>
+  <tabstop>inEdgeKappaSlider</tabstop>
+  <tabstop>inEdgeExponent</tabstop>
+  <tabstop>inEdgeExponentSlider</tabstop>
+  <tabstop>chkPreview</tabstop>
+  <tabstop>btnSpeedBlue</tabstop>
+  <tabstop>btnSpeedOverlay</tabstop>
+  <tabstop>btnClose</tabstop>
+ </tabstops>
  <resources>
   <include location="../Resources/SNAPResources.qrc"/>
  </resources>

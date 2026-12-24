@@ -1042,6 +1042,7 @@ font-size:11px;
  </customwidgets>
  <tabstops>
   <tabstop>outFilename</tabstop>
+  <tabstop>outRemoteURL</tabstop>
   <tabstop>inNickname</tabstop>
   <tabstop>tagsWidget</tabstop>
   <tabstop>btnUnpin</tabstop>
@@ -1055,6 +1056,14 @@ font-size:11px;
   <tabstop>inComponent</tabstop>
   <tabstop>inComponentSlider</tabstop>
   <tabstop>btnAnimate</tabstop>
+  <tabstop>spinBoxTP</tabstop>
+  <tabstop>sliderTP</tabstop>
+  <tabstop>btn4DReplay</tabstop>
+  <tabstop>in4DReplayInterval</tabstop>
+  <tabstop>inTPNickname</tabstop>
+  <tabstop>boxMeshDataName</tabstop>
+  <tabstop>boxMeshVectorMode</tabstop>
+  <tabstop>inMeshSliceOpacity</tabstop>
  </tabstops>
  <resources>
   <include location="../Resources/SNAPResources.qrc"/>

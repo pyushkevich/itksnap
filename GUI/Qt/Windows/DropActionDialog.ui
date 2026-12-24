@@ -303,6 +303,17 @@
    <header location="global">ElidedTextWidgets.h</header>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>btnLoadMain</tabstop>
+  <tabstop>btnLoadSegmentation</tabstop>
+  <tabstop>btnLoadOverlay</tabstop>
+  <tabstop>btnLoadAdditionalSegmentation</tabstop>
+  <tabstop>btnLoadMeshAsLayer</tabstop>
+  <tabstop>btnLoadMeshToTP</tabstop>
+  <tabstop>btnLoadNew</tabstop>
+  <tabstop>btnSendToWindow</tabstop>
+  <tabstop>pushButton_5</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>

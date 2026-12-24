@@ -711,10 +711,19 @@ color: rgb(64, 64, 64);</string>
   </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>inNickname</tabstop>
+  <tabstop>radioConnLocal</tabstop>
+  <tabstop>radioConnRemote</tabstop>
+  <tabstop>inHostname</tabstop>
+  <tabstop>inPort</tabstop>
+  <tabstop>chkTunnel</tabstop>
   <tabstop>inSSHUsername</tabstop>
   <tabstop>inSSHPrivateKey</tabstop>
   <tabstop>inPythonExe</tabstop>
+  <tabstop>btnFindPythonExe</tabstop>
   <tabstop>inPythonVEnv</tabstop>
+  <tabstop>btnFindVEnvFolder</tabstop>
+  <tabstop>btnResetVEnvFolderToDefault</tabstop>
   <tabstop>chkNoSSLVerify</tabstop>
   <tabstop>btnConfigurePackages</tabstop>
   <tabstop>txtInstallLog</tabstop>

@@ -1106,6 +1106,47 @@ QComboBox {
    <header location="global">ElidedTextWidgets.h</header>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>inRotateAllLayers</tabstop>
+  <tabstop>inMovingLayer</tabstop>
+  <tabstop>tabAutoManual</tabstop>
+  <tabstop>inTransformation</tabstop>
+  <tabstop>inSimilarityMetric</tabstop>
+  <tabstop>inUseMask</tabstop>
+  <tabstop>inCoarseLevel</tabstop>
+  <tabstop>inFineLevel</tabstop>
+  <tabstop>btnRunRegistration</tabstop>
+  <tabstop>scrollPlots</tabstop>
+  <tabstop>inRotX</tabstop>
+  <tabstop>inRotXSlider</tabstop>
+  <tabstop>inRotY</tabstop>
+  <tabstop>inRotYSlider</tabstop>
+  <tabstop>inRotZ</tabstop>
+  <tabstop>inRotZSlider</tabstop>
+  <tabstop>inTranX</tabstop>
+  <tabstop>inTranXSlider</tabstop>
+  <tabstop>inTranY</tabstop>
+  <tabstop>inTranYSlider</tabstop>
+  <tabstop>inTranZ</tabstop>
+  <tabstop>inTranZSlider</tabstop>
+  <tabstop>inScaleX</tabstop>
+  <tabstop>inScaleXSlider</tabstop>
+  <tabstop>btnFlipX</tabstop>
+  <tabstop>inScaleY</tabstop>
+  <tabstop>inScaleYSlider</tabstop>
+  <tabstop>btnFlipY</tabstop>
+  <tabstop>inScaleZ</tabstop>
+  <tabstop>inScaleZSlider</tabstop>
+  <tabstop>btnFlipZ</tabstop>
+  <tabstop>btnInteractiveTool</tabstop>
+  <tabstop>pushButton_2</tabstop>
+  <tabstop>pushButton</tabstop>
+  <tabstop>btnMatchCenters</tabstop>
+  <tabstop>btnLoad</tabstop>
+  <tabstop>btnSave</tabstop>
+  <tabstop>btnReslice</tabstop>
+  <tabstop>buttonBox</tabstop>
+ </tabstops>
  <resources>
   <include location="../../Resources/SNAPResources.qrc"/>
  </resources>

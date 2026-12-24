@@ -666,21 +666,21 @@ font: 11px;</string>
   </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>outCurrentRAI</tabstop>
   <tabstop>inNewRAI</tabstop>
+  <tabstop>outCurrentAxisDirX</tabstop>
   <tabstop>inNewAxisDirX</tabstop>
   <tabstop>btnReverseX</tabstop>
+  <tabstop>outCurrentAxisDirY</tabstop>
   <tabstop>inNewAxisDirY</tabstop>
   <tabstop>btnReverseY</tabstop>
+  <tabstop>outCurrentAxisDirZ</tabstop>
   <tabstop>inNewAxisDirZ</tabstop>
   <tabstop>btnReverseZ</tabstop>
+  <tabstop>outMatrixCurrent</tabstop>
+  <tabstop>outMatrixNew</tabstop>
   <tabstop>btnApply</tabstop>
   <tabstop>btnClose</tabstop>
-  <tabstop>outMatrixNew</tabstop>
-  <tabstop>outCurrentRAI</tabstop>
-  <tabstop>outCurrentAxisDirZ</tabstop>
-  <tabstop>outCurrentAxisDirY</tabstop>
-  <tabstop>outCurrentAxisDirX</tabstop>
-  <tabstop>outMatrixCurrent</tabstop>
  </tabstops>
  <resources>
   <include location="../Resources/SNAPResources.qrc"/>

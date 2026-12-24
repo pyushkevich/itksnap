@@ -134,6 +134,11 @@
    </property>
   </widget>
  </widget>
+ <tabstops>
+  <tabstop>chkNoRemindAgain</tabstop>
+  <tabstop>btnNo</tabstop>
+  <tabstop>btnYes</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

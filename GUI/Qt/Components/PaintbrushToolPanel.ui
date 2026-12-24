@@ -742,6 +742,22 @@ font-size:11px;
    </property>
   </action>
  </widget>
+ <tabstops>
+  <tabstop>btnSquare</tabstop>
+  <tabstop>btnRound</tabstop>
+  <tabstop>btnManual</tabstop>
+  <tabstop>btnWatershed</tabstop>
+  <tabstop>btnDeepLearning</tabstop>
+  <tabstop>inBrushSizeSpinbox</tabstop>
+  <tabstop>inBrushSizeSlider</tabstop>
+  <tabstop>chkVolumetric</tabstop>
+  <tabstop>chkIsotropic</tabstop>
+  <tabstop>chkChase</tabstop>
+  <tabstop>inGranularity</tabstop>
+  <tabstop>inSmoothness</tabstop>
+  <tabstop>inDLPipeline</tabstop>
+  <tabstop>btnConfigDL</tabstop>
+ </tabstops>
  <resources>
   <include location="../Resources/SNAPResources.qrc"/>
  </resources>
