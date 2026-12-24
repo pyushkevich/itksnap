@@ -758,6 +758,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <addaction name="actionCheck_for_Updates"/>
     <addaction name="actionLanguage"/>
     <addaction name="separator"/>
+    <addaction name="actionShortcuts"/>
     <addaction name="actionDocumentation_Home"/>
    </widget>
    <widget class="QMenu" name="menuProject">
@@ -1641,6 +1642,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="text">
     <string>Language ...</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionShortcuts">
+   <property name="text">
+    <string>Keyboard Shortcuts ...</string>
+   </property>
+   <property name="toolTip">
+    <string>Show the keyboard and mouse shortcuts</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
