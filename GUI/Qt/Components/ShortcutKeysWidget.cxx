@@ -9,38 +9,46 @@
 #include <QPainter>
 #include <QPainterPath>
 
+
 namespace
 {
 // Sizes of the things we draw, in pixels
-const int KEY_HEIGHT = 22;
-const int KEY_MIN_WIDTH = 22;
-const int KEY_PADDING = 6;
-const int TOKEN_GAP = 4;
-const int PILL_ICON = 18;
-const int PILL_PAD_LEFT = 5, PILL_PAD_RIGHT = 9, PILL_ICON_GAP = 5;
-const int THEN_PADDING = 2;
+const int ROW_HEIGHT = 20;
+const int PADDING = 6;
+const int MOUSE_ICON = 15;
+const int GAP_ALTERNATIVE = 5, GAP_SEQUENCE = 6, GAP_MOUSE = 3, GAP_SYMBOL = 1;
 } // namespace
 
 ShortcutKeysWidget::ShortcutKeysWidget(QWidget *parent)
   : QWidget(parent)
 {
-  setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+  // The widget fills its cell in the layout, so that the shading of a row
+  // has no gaps in it
+  setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Preferred);
 
   // Colors that will do until the owner sets its own
   QPalette pal = this->palette();
   m_Colors.text = pal.color(QPalette::WindowText);
   m_Colors.faint = pal.color(QPalette::PlaceholderText);
-  m_Colors.accent = pal.color(QPalette::Highlight);
-  m_Colors.keyFill = pal.color(QPalette::Button);
-  m_Colors.keyBorder = pal.color(QPalette::Mid);
-  m_Colors.keyText = pal.color(QPalette::ButtonText);
-  m_Colors.pillBorder = pal.color(QPalette::Mid);
+  m_Colors.shade = pal.color(QPalette::AlternateBase);
 }
+
+void
+ShortcutKeysWidget::setShaded(bool shaded)
+{
+  m_Shaded = shaded;
+  update();
+}
+
 
 void
 ShortcutKeysWidget::setKeys(const QString &keys)
 {
+  if (m_Keys == keys)
+    return;
+
   m_Keys = keys;
+  emit keysChanged();
 
   // Keys without references can be shown right away
   if (!keys.contains('{'))
@@ -130,7 +138,7 @@ ShortcutKeysWidget::FindShortcuts(QWidget *source, const QString &name)
   else if (QAbstractButton *button = qobject_cast<QAbstractButton *>(obj))
     found << button->shortcut();
 
-  for (const QKeySequence &ks : found)
+  for (const QKeySequence &ks : std::as_const(found))
     if (!ks.isEmpty() && !result.contains(ks))
       result << ks;
 
@@ -189,7 +197,7 @@ ShortcutKeysWidget::ParseReference(const QString &body, QWidget *source, TokenLi
   const QKeySequence &first = seqs.first();
   int                 n = first.count();
   bool                merge = true;
-  for (const QKeySequence &ks : seqs)
+  for (const QKeySequence &ks : std::as_const(seqs))
   {
     if (ks.count() != n)
       merge = false;
@@ -219,7 +227,7 @@ ShortcutKeysWidget::ParseReference(const QString &body, QWidget *source, TokenLi
   }
 
   QStringList last;
-  for (const QKeySequence &ks : seqs)
+  for (const QKeySequence &ks : std::as_const(seqs))
     last << KeyToken(ks[n - 1].key()).text;
   AppendCombination(out, first[n - 1].keyboardModifiers(), Token{ KEY, last.join('/') });
   return true;
@@ -267,7 +275,7 @@ ShortcutKeysWidget::ParseLiteral(const QString &alt, TokenList &out) const
     else if (name == "Arrows")
       last.text = QString::fromUtf8("\u2190 \u2192 \u2191 \u2193");
     else if (name == "PgUp/PgDn")
-      last.text = tr("Page Up/Down");
+      last.text = tr("PgUp/PgDn");
 
     AppendCombination(out, mods, last);
   }
@@ -297,9 +305,9 @@ ShortcutKeysWidget::KeyToken(int key)
     case Qt::Key_Escape:
       return Token{ KEY, mac ? QString("esc") : tr("Esc") };
     case Qt::Key_PageUp:
-      return Token{ KEY, tr("Page Up") };
+      return Token{ KEY, tr("PgUp") };
     case Qt::Key_PageDown:
-      return Token{ KEY, tr("Page Down") };
+      return Token{ KEY, tr("PgDn") };
     case Qt::Key_Space:
       return Token{ KEY, tr("Space") };
     case Qt::Key_Left:
@@ -388,7 +396,8 @@ QString
 ShortcutKeysWidget::text() const
 {
   // Keys held together get a plus sign between them, whether one is drawn
-  // (elsewhere) or not (on the Mac)
+  // (elsewhere) or not (on the Mac). Keys pressed in sequence are separated
+  // by a space, as is the convention
   QString result;
   bool    in_combination = false;
   for (const Token &t : m_Tokens)
@@ -402,7 +411,7 @@ ShortcutKeysWidget::text() const
         in_combination = false;
         break;
       case THEN:
-        result += ", ";
+        result += " ";
         in_combination = false;
         break;
       default:
@@ -423,71 +432,60 @@ ShortcutKeysWidget::text() const
   return result;
 }
 
-QString
-ShortcutKeysWidget::ThenWord() const
-{
-  return tr("then").toUpper();
-}
-
 QFont
 ShortcutKeysWidget::TokenFont(TokenKind kind) const
 {
-  QFont base = this->font();
-  QFont mono = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-  switch (kind)
-  {
-    case KEY:
-      mono.setPixelSize(12);
-      mono.setWeight(QFont::DemiBold);
-      return mono;
-    case SYMBOL:
-      base.setPixelSize(14);
-      base.setWeight(QFont::Medium);
-      return base;
-    case MOUSE:
-      base.setPixelSize(12);
-      base.setWeight(QFont::Medium);
-      return base;
-    case PLUS:
-    case OR:
-      mono.setPixelSize(11);
-      return mono;
-    case THEN:
-    default:
-      base.setPixelSize(10);
-      base.setWeight(QFont::DemiBold);
-      base.setLetterSpacing(QFont::PercentageSpacing, 106);
-      return base;
-  }
+  // Keys are a little heavier than the text next to them. The Mac symbols
+  // are small for their point size, so they are drawn a size larger
+  QFont font = this->font();
+  font.setPixelSize(kind == SYMBOL ? 13 : 12);
+  font.setWeight(kind == MOUSE ? QFont::Normal : QFont::Medium);
+  return font;
+}
+
+int
+ShortcutKeysWidget::TokenGap(int index) const
+{
+  // The space left before a token. Keys held together are drawn with no
+  // space between them, like text
+  if (index == 0)
+    return 0;
+
+  TokenKind kind = m_Tokens[index].kind, before = m_Tokens[index - 1].kind;
+  if (kind == OR || before == OR)
+    return GAP_ALTERNATIVE;
+  if (kind == THEN)
+    return 0;
+  if (before == THEN)
+    return GAP_SEQUENCE;
+  if (kind == MOUSE)
+    return GAP_MOUSE;
+  if (kind == SYMBOL && before == SYMBOL)
+    return GAP_SYMBOL;
+  return 0;
 }
 
 int
 ShortcutKeysWidget::TokenWidth(const Token &token) const
 {
+  // Nothing is drawn between keys pressed in sequence, just a space
+  if (token.kind == THEN)
+    return 0;
+
   QFontMetrics fm(TokenFont(token.kind));
-  switch (token.kind)
-  {
-    case KEY:
-    case SYMBOL:
-      return qMax(KEY_MIN_WIDTH, fm.horizontalAdvance(token.text) + 2 * KEY_PADDING);
-    case MOUSE:
-      return PILL_PAD_LEFT + PILL_ICON + PILL_ICON_GAP + fm.horizontalAdvance(token.text) + PILL_PAD_RIGHT;
-    case THEN:
-      return fm.horizontalAdvance(ThenWord()) + 2 * THEN_PADDING;
-    default:
-      return fm.horizontalAdvance(token.text);
-  }
+  int          w = fm.horizontalAdvance(token.text);
+  return token.kind == MOUSE ? MOUSE_ICON + GAP_MOUSE + w : w;
 }
 
 QSize
 ShortcutKeysWidget::sizeHint() const
 {
-  int w = 0;
-  for (const Token &t : m_Tokens)
-    w += TokenWidth(t);
-  if (m_Tokens.size() > 1)
-    w += TOKEN_GAP * (m_Tokens.size() - 1);
-  return QSize(w, KEY_HEIGHT);
+  // The widgets are also given a minimum size in the .ui file. That is so
+  // that they can be seen in Designer, where this function is not called
+  int w = 2 * PADDING;
+  for (int i = 0; i < m_Tokens.size(); i++)
+    w += TokenGap(i) + TokenWidth(m_Tokens[i]);
+  return QSize(w, ROW_HEIGHT);
 }
 
 QSize
@@ -549,53 +547,32 @@ ShortcutKeysWidget::paintEvent(QPaintEvent *)
   QPainter p(this);
   p.setRenderHint(QPainter::Antialiasing);
 
-  qreal x = 0;
-  qreal y = (height() - KEY_HEIGHT) / 2.0;
-  for (const Token &t : m_Tokens)
+  if (m_Shaded)
+    p.fillRect(this->rect(), m_Colors.shade);
+
+  // The keys are drawn as plain text, from the left
+  qreal x = PADDING;
+  for (int i = 0; i < m_Tokens.size(); i++)
   {
-    int    w = TokenWidth(t);
-    QRectF r(x, y, w, KEY_HEIGHT);
+    const Token &t = m_Tokens[i];
+    int          w = TokenWidth(t);
+    x += TokenGap(i);
+    QRectF r(x, 0, w, height());
     p.setFont(TokenFont(t.kind));
 
-    switch (t.kind)
+    if (t.kind == MOUSE)
     {
-      case KEY:
-      case SYMBOL:
-      {
-        // A keycap is a rounded box with a thicker bottom edge
-        p.setPen(Qt::NoPen);
-        p.setBrush(m_Colors.keyBorder);
-        p.drawRoundedRect(r, 5, 5);
-        p.setBrush(m_Colors.keyFill);
-        p.drawRoundedRect(r.adjusted(1, 1, -1, -2), 4, 4);
-        p.setPen(m_Colors.keyText);
-        p.drawText(r.adjusted(0, 0, 0, -1), Qt::AlignCenter, t.text);
-        break;
-      }
-      case MOUSE:
-      {
-        // A mouse action is a pill with an icon and a word
-        p.setPen(QPen(m_Colors.pillBorder, 1));
-        p.setBrush(Qt::NoBrush);
-        p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), KEY_HEIGHT / 2.0 - 0.5, KEY_HEIGHT / 2.0 - 0.5);
-        DrawMouseIcon(p, QRectF(x + PILL_PAD_LEFT, y + (KEY_HEIGHT - PILL_ICON) / 2.0, PILL_ICON, PILL_ICON),
-                      t.icon);
-        p.setPen(m_Colors.text);
-        p.drawText(r.adjusted(PILL_PAD_LEFT + PILL_ICON + PILL_ICON_GAP, 0, -PILL_PAD_RIGHT, 0),
-                   Qt::AlignCenter,
-                   t.text);
-        break;
-      }
-      case THEN:
-        p.setPen(m_Colors.accent);
-        p.drawText(r, Qt::AlignCenter, ThenWord());
-        break;
-      default:
-        p.setPen(m_Colors.faint);
-        p.drawText(r, Qt::AlignCenter, t.text);
-        break;
+      // A mouse action is an icon of the button and a word
+      DrawMouseIcon(p, QRectF(x, (height() - MOUSE_ICON) / 2.0, MOUSE_ICON, MOUSE_ICON), t.icon);
+      r.setLeft(x + MOUSE_ICON + GAP_MOUSE);
     }
 
-    x += w + TOKEN_GAP;
+    if (t.kind != THEN)
+    {
+      p.setPen(t.kind == OR ? m_Colors.faint : m_Colors.text);
+      p.drawText(r, Qt::AlignLeft | Qt::AlignVCenter, t.text);
+    }
+
+    x += w;
   }
 }

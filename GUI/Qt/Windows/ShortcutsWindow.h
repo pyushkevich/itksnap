@@ -38,10 +38,10 @@ class ShortcutsWindow : public QDialog
   Q_OBJECT
 
   /** Keys that refer to actions that could not be found, for the tests */
-  Q_PROPERTY(QStringList unresolvedShortcuts READ unresolvedShortcuts)
+  Q_PROPERTY(QStringList unresolvedShortcuts READ unresolvedShortcuts CONSTANT)
 
   /** All rows of the sheet as "Name: Label = Keys", for the tests */
-  Q_PROPERTY(QStringList shortcutList READ shortcutList)
+  Q_PROPERTY(QStringList shortcutList READ shortcutList CONSTANT)
 
 public:
   explicit ShortcutsWindow(QWidget *source, QWidget *parent = nullptr);

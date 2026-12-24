@@ -39,10 +39,10 @@ engine.validateValue(findShortcut(list, "LabelsSelector"), "LabelsSelector: Open
 
 //=== Keys of several actions drawn as one, and keys from buttons
 var actual = findShortcut(list, "ZoomActual");
-if (actual.indexOf("F, 1/2/4") < 0)
+if (actual.indexOf("F 1/2/4") < 0)
     engine.testFailed("Unexpected keys for actual size: " + actual);
 var chase = findShortcut(list, "BrushChase");
-if (chase.indexOf("B, C") < 0)
+if (chase.indexOf("B C") < 0)
     engine.testFailed("Unexpected keys for cursor chase: " + chase);
 
 //=== Go through the tabs

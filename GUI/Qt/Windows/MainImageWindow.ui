@@ -1640,7 +1640,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
   </action>
   <action name="actionShortcuts">
    <property name="text">
-    <string>Shortcuts</string>
+    <string>Keyboard Shortcuts ...</string>
    </property>
    <property name="toolTip">
     <string>Show the keyboard and mouse shortcuts</string>

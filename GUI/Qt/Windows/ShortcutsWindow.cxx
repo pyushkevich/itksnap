@@ -1,7 +1,6 @@
 #include "ShortcutsWindow.h"
 #include "ui_ShortcutsWindow.h"
 
-#include "SNAPCommon.h"
 #include "ShortcutKeysWidget.h"
 
 #include <QEvent>
@@ -25,19 +24,16 @@ struct ThemeColor
 };
 
 const ThemeColor theme_colors[] = {
-  { "accent", "#094FD1", "#4688E4" },     // section titles, THEN, open tab
-  { "window", "#FFFFFF", "#15181D" },     // window background
-  { "panel", "#F6F7F9", "#1A1D23" },      // mouse cards, footer
-  { "line", "#DCDFE4", "#2A2F37" },       // rules and borders
-  { "text", "#1D2127", "#E8EAED" },       // general text
-  { "strong", "#0B0D10", "#FFFFFF" },     // heading, card titles
-  { "row", "#24292F", "#DFE2E7" },        // row labels
-  { "muted", "#555D68", "#AAB1BC" },      // subtitle, legend, tips, footer
-  { "faint", "#636B77", "#8F97A3" },      // notes, plus and slash
-  { "keyFill", "#F3F4F6", "#262B33" },    // keycaps
-  { "keyBorder", "#C4C9D1", "#3A414C" },
-  { "keyText", "#16191D", "#F4F5F7" },
-  { "pillBorder", "#868E99", "#5D6673" }  // mouse pills
+  { "accent", "#094FD1", "#4688E4" }, // section titles, open tab
+  { "window", "#FFFFFF", "#15181D" }, // window background
+  { "shade", "#F0F2F5", "#1E2229" },  // every other row
+  { "panel", "#F6F7F9", "#1A1D23" },  // footer
+  { "line", "#DCDFE4", "#2A2F37" },   // rules and borders
+  { "text", "#1D2127", "#E8EAED" },   // keys, menu name in the footer
+  { "strong", "#0B0D10", "#FFFFFF" }, // open tab
+  { "row", "#24292F", "#DFE2E7" },    // row labels
+  { "muted", "#555D68", "#AAB1BC" },  // other tabs, tips, footer
+  { "faint", "#636B77", "#8F97A3" }   // notes, slash between alternatives
 };
 
 QColor
@@ -66,20 +62,6 @@ ShortcutsWindow::ShortcutsWindow(QWidget *source, QWidget *parent)
 {
   ui->setupUi(this);
   m_LightStyleSheet = this->styleSheet();
-
-  // The subtitle has a placeholder for the name and version of the program
-  ui->lblSubtitle->setText(ui->lblSubtitle->text().arg(SNAPSoftVersion));
-
-  // The legend goes on the same line as the tabs. Designer has no way of
-  // placing a widget there, so it is moved from the header
-  ui->tabWidget->setCornerWidget(ui->legend, Qt::TopRightCorner);
-
-  // On the Mac the modifiers are symbols placed side by side, so there is
-  // no plus sign to explain
-#ifdef Q_OS_MACOS
-  ui->lblLegendPlusMark->hide();
-  ui->lblLegendPlus->hide();
-#endif
 
   ResolveShortcuts(source);
   ApplyTheme();
@@ -113,6 +95,43 @@ ShortcutsWindow::ResolveShortcuts(QWidget *source)
         label->hide();
     }
   }
+
+  // Every other row of a section is shaded. This is worked out here and not
+  // set in Designer, so that a row can be added or moved without having to
+  // change all the rows below it. The keys widget fills itself, and the
+  // label is given a property that the style sheet looks for
+  QHash<QObject *, int> keys_width;
+  for (QGridLayout *grid : this->findChildren<QGridLayout *>())
+  {
+    int n_rows = 0;
+    for (int r = 0; r < grid->rowCount(); r++)
+    {
+      QLayoutItem        *item_keys = grid->itemAtPosition(r, 0), *item_label = grid->itemAtPosition(r, 1);
+      ShortcutKeysWidget *keys = item_keys ? qobject_cast<ShortcutKeysWidget *>(item_keys->widget()) : nullptr;
+      if (!keys || !item_label || !item_label->widget() || keys->keys().isEmpty())
+        continue;
+
+      // Rows that were hidden above don't count
+      if (keys->isHidden() && keys->testAttribute(Qt::WA_WState_ExplicitShowHide))
+        continue;
+
+      bool shaded = (n_rows++ % 2) == 1;
+      keys->setShaded(shaded);
+      item_label->widget()->setProperty("row", shaded ? "shaded" : "plain");
+
+      // Remember the widest keys in this column of the sheet. The parent
+      // of a section is the layout of its column
+      int &widest = keys_width[grid->parent()];
+      widest = qMax(widest, keys->sizeHint().width());
+    }
+  }
+
+  // The keys take up the same width in all the sections of a column, so
+  // that the labels line up. How wide depends on the platform, so this
+  // can't be set in Designer either
+  for (QGridLayout *grid : this->findChildren<QGridLayout *>())
+    if (keys_width.contains(grid->parent()))
+      grid->setColumnMinimumWidth(0, keys_width[grid->parent()]);
 }
 
 void
@@ -145,15 +164,11 @@ ShortcutsWindow::ApplyTheme()
   }
   this->setStyleSheet(sheet);
 
-  // The keycaps are painted by the keys widgets, which need the colors too
+  // The keys are painted by the keys widgets, which need the colors too
   ShortcutKeysColors kc;
   kc.text = ThemeColorByName("text", dark);
   kc.faint = ThemeColorByName("faint", dark);
-  kc.accent = ThemeColorByName("accent", dark);
-  kc.keyFill = ThemeColorByName("keyFill", dark);
-  kc.keyBorder = ThemeColorByName("keyBorder", dark);
-  kc.keyText = ThemeColorByName("keyText", dark);
-  kc.pillBorder = ThemeColorByName("pillBorder", dark);
+  kc.shade = ThemeColorByName("shade", dark);
   for (ShortcutKeysWidget *keys : this->findChildren<ShortcutKeysWidget *>())
     keys->SetColors(kc);
 }
