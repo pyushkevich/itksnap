@@ -5,7 +5,9 @@
 // vtkMarchingCubes gives for the same label.
 //
 //   1. No smoothing: the same triangles, and the same normals at the points.
-//   2. Gaussian smoothing: the same.
+//   2. Gaussian smoothing: the same, when marching cubes is given the 16-bit
+//      image of the label that the pipeline smooths. The mesh is also close
+//      to that of a float image of the label, which the pipeline used before.
 //   3. Decimation and mesh smoothing: triangles only, of a plausible number.
 //      Switching these options changes the last filter of the pipeline.
 //   4. A level set image (LevelSetMeshPipeline): the same triangles.
@@ -68,6 +70,7 @@
 using LabelImage = itk::Image<LabelType, 3>;
 using RLELabelImage = MultiLabelMeshPipeline::InputImageType;
 using FloatImage = itk::Image<float, 3>;
+using ShortImage = itk::Image<short, 3>;
 
 static int n_failures = 0;
 
@@ -81,22 +84,24 @@ static void Check(bool cond, const std::string &what)
 }
 
 /**
- * The reference mesh: marching cubes on a float image, with or without the
- * Gaussian smoothing. Like the image that the mesh pipeline hands to VTK,
- * the reference image has the spacing of the ITK image but neither its origin
- * nor its direction.
+ * The reference mesh: marching cubes on a float or 16-bit image, with or
+ * without the Gaussian smoothing. Like the image that the mesh pipeline hands
+ * to VTK, the reference image has the spacing of the ITK image but neither
+ * its origin nor its direction.
  */
-static vtkSmartPointer<vtkPolyData> ReferenceMesh(FloatImage *image, double sigma)
+template <class TImage>
+static vtkSmartPointer<vtkPolyData> ReferenceMesh(TImage *image, double sigma)
 {
+  using PixelType = typename TImage::PixelType;
   auto size = image->GetBufferedRegion().GetSize();
   auto spacing = image->GetSpacing();
 
   vtkNew<vtkImageData> vtkimg;
   vtkimg->SetDimensions((int) size[0], (int) size[1], (int) size[2]);
   vtkimg->SetSpacing(spacing[0], spacing[1], spacing[2]);
-  vtkimg->AllocateScalars(VTK_FLOAT, 1);
+  vtkimg->AllocateScalars(sizeof(PixelType) == sizeof(float) ? VTK_FLOAT : VTK_SHORT, 1);
   std::memcpy(vtkimg->GetScalarPointer(), image->GetBufferPointer(),
-              sizeof(float) * image->GetBufferedRegion().GetNumberOfPixels());
+              sizeof(PixelType) * image->GetBufferedRegion().GetNumberOfPixels());
 
   vtkNew<vtkImageGaussianSmooth> gaussian;
   gaussian->SetInputData(vtkimg);
@@ -177,12 +182,13 @@ static double SignedVolume(vtkPolyData *mesh)
 /**
  * Compare a mesh from the pipeline, which is in the RAS physical space of an
  * image, with a reference mesh of that image. Every point must be within tol
- * (in mm) of a point of the reference and have the same normal there, the two
- * must have the same triangles, and the triangles must face the same way.
+ * (in mm) of a point of the reference. If the meshes should be the same, the
+ * points must also have the same normals, the two must have the same
+ * triangles, and the triangles must face the same way.
  */
 static void CompareWithReference(vtkPolyData *mesh, vtkPolyData *ref,
                                  const itk::ImageBase<3> *geometry, double tol,
-                                 const std::string &name)
+                                 const std::string &name, bool same = true)
 {
   // Points of the reference that are in the same place count as one point.
   // That happens when the surface passes through the center of a voxel.
@@ -252,25 +258,30 @@ static void CompareWithReference(vtkPolyData *mesh, vtkPolyData *ref,
          max_dist, max_normal_diff);
 
   Check(only_triangles, name + ": the mesh has cells that are not triangles");
-  Check(mesh->GetNumberOfPolys() == ref->GetNumberOfPolys(),
-        name + ": the number of triangles differs from the reference");
-  Check(mesh->GetNumberOfPoints() == ref->GetNumberOfPoints(),
-        name + ": the number of points differs from the reference");
   Check(n_far == 0, name + ": " + std::to_string(n_far) + " points are not on the reference");
-  Check(tri == ref_tri, name + ": the triangles differ from the reference");
-  Check(max_normal_diff < 1e-3, name + ": the normals differ from the reference");
   Check(vol * ref_vol > 0, name + ": the triangles face the other way");
+  if(same)
+    {
+    Check(mesh->GetNumberOfPolys() == ref->GetNumberOfPolys(),
+          name + ": the number of triangles differs from the reference");
+    Check(mesh->GetNumberOfPoints() == ref->GetNumberOfPoints(),
+          name + ": the number of points differs from the reference");
+    Check(tri == ref_tri, name + ": the triangles differ from the reference");
+    Check(max_normal_diff < 1e-3, name + ": the normals differ from the reference");
+    }
 }
 
-/** The image of a label, 1 inside and -1 outside, as the mesh pipeline makes it */
-static FloatImage::Pointer ThresholdLabel(LabelImage *image, LabelType label)
+/** The image of a label, with a value inside the label and minus that value outside */
+template <class TImage>
+static typename TImage::Pointer ThresholdLabel(LabelImage *image, LabelType label,
+                                               typename TImage::PixelType value)
 {
-  auto threshold = itk::BinaryThresholdImageFilter<LabelImage, FloatImage>::New();
+  auto threshold = itk::BinaryThresholdImageFilter<LabelImage, TImage>::New();
   threshold->SetInput(image);
   threshold->SetLowerThreshold(label);
   threshold->SetUpperThreshold(label);
-  threshold->SetInsideValue(1.0f);
-  threshold->SetOutsideValue(-1.0f);
+  threshold->SetInsideValue(value);
+  threshold->SetOutsideValue(-value);
   threshold->Update();
   return threshold->GetOutput();
 }
@@ -317,7 +328,7 @@ static void TestSegmentation(LabelImage *image, const std::string &temp_dir, boo
   std::map<LabelType, vtkIdType> n_plain;
   for(auto &it : plain)
     {
-    auto ref = ReferenceMesh(ThresholdLabel(image, it.first), 0.0);
+    auto ref = ReferenceMesh(ThresholdLabel<FloatImage>(image, it.first, 1.0f).GetPointer(), 0.0);
     CompareWithReference(it.second, ref, image, 1e-3, "label " + std::to_string(it.first));
     n_plain[it.first] = it.second->GetNumberOfPolys();
     }
@@ -364,15 +375,27 @@ static void TestSegmentation(LabelImage *image, const std::string &temp_dir, boo
       }
     }
 
-  // 2. Gaussian smoothing
+  // 2. Gaussian smoothing. The reference must use the very same sigma, a
+  // float: the smoothed 16-bit image is rounded, so the least difference in
+  // the kernel changes some of its values by one.
+  const float sigma = 0.8f;
   options->SetUseGaussianSmoothing(true);
-  options->SetGaussianStandardDeviation(0.8f);
+  options->SetGaussianStandardDeviation(sigma);
   auto smooth = UpdateMeshes(pipeline, options, "Gaussian smoothing");
   Check(smooth.size() == plain.size(), "Gaussian smoothing: the number of meshes changed");
   for(auto &it : smooth)
     {
-    auto ref = ReferenceMesh(ThresholdLabel(image, it.first), 0.8);
-    CompareWithReference(it.second, ref, image, 1e-3, "label " + std::to_string(it.first));
+    // The same mesh as marching cubes gives for the 16-bit image of the label
+    std::string name = "label " + std::to_string(it.first);
+    short value = MultiLabelMeshPipeline::LabelMaskValue;
+    auto ref = ReferenceMesh(ThresholdLabel<ShortImage>(image, it.first, value).GetPointer(), sigma);
+    CompareWithReference(it.second, ref, image, 1e-3, name);
+
+    // Close to the mesh of the float image of the label. Where the smoothed
+    // image is nearly flat around zero, rounding it moves the surface more
+    // than elsewhere, so the tolerance is loose.
+    auto ref_float = ReferenceMesh(ThresholdLabel<FloatImage>(image, it.first, 1.0f).GetPointer(), sigma);
+    CompareWithReference(it.second, ref_float, image, 0.05, name + ", float image", false);
     }
 
   if(!all_steps)
@@ -448,7 +471,7 @@ static void TestLevelSet(const LabelImage *geometry)
   pipeline->UpdateMesh();
 
   printf("  Level set\n");
-  auto ref = ReferenceMesh(image, 0.0);
+  auto ref = ReferenceMesh(image.GetPointer(), 0.0);
   Check(pipeline->GetMesh()->GetNumberOfPolys() > 1000, "level set: the mesh is missing");
   CompareWithReference(pipeline->GetMesh(), ref, image, 1e-3, "level set");
 }

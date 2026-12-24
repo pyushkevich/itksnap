@@ -83,9 +83,19 @@ public:
   typedef itk::Image<float,3> ImageType;
   typedef itk::SmartPointer<ImageType> ImagePointer;
   typedef itk::SmartPointer<const ImageType> ImageConstPointer;
-  
-  /** Set the input segmentation image */
+
+  /**
+   * 16-bit input image type, used for the mask of a label. It takes half the
+   * memory of a float image. vtkImageGaussianSmooth writes its output in the
+   * type of its input, so the values of such an image should be large
+   * (thousands, not -1 and 1) for the smoothed image to be precise.
+   */
+  typedef itk::Image<short,3> ShortImageType;
+  typedef itk::SmartPointer<const ShortImageType> ShortImageConstPointer;
+
+  /** Set the input image, of which the mesh is the zero level set */
   void SetImage(const ImageType *input);
+  void SetImage(const ShortImageType *input);
 
   /** Set the mesh options for this filter */
   void SetMeshOptions(MeshOptions *options);
@@ -107,15 +117,22 @@ protected:
   // VTK-ITK Connection typedefs
   typedef itk::VTKImageExport<ImageType> VTKExportType;
   typedef itk::SmartPointer<VTKExportType> VTKExportPointer;
+  typedef itk::VTKImageExport<ShortImageType> VTKShortExportType;
+  typedef itk::SmartPointer<VTKShortExportType> VTKShortExportPointer;
 
   // Current set of mesh options
   SmartPtr<MeshOptions> m_MeshOptions;
 
-  // The input image
+  // The input image, which is of one of the two types
   ImageConstPointer m_InputImage;
+  ShortImageConstPointer m_ShortInputImage;
 
-  // The VTK exporter for the data
+  // The VTK exporters for the data, one for each type of input image
   VTKExportPointer m_VTKExporter;
+  VTKShortExportPointer m_VTKShortExporter;
+
+  // Set the transform from the VTK image to the physical space of the input
+  void SetImageGeometry(const itk::ImageBase<3> *image);
 
   // The VTK importer for the data
   vtkSmartPointer<vtkImageImport> m_VTKImporter;

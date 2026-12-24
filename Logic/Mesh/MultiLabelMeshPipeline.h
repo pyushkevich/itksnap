@@ -139,6 +139,19 @@ public:
   /** Get the progress accumulator from the VTK mesh pipeline */
   AllPurposeProgressAccumulator *GetProgressAccumulator();
 
+  /**
+   * The mesh of a label is the zero level set of an image of the label's
+   * bounding box that has this value inside the label and minus this value
+   * outside. The image is 16-bit, which takes half the memory of a float
+   * image. The Gaussian smoothing leaves it 16-bit, and the value is large so
+   * that little is lost when the smoothed image is rounded to whole numbers:
+   * the surface moves by a few hundredths of a voxel at most (under 0.01 mm
+   * in the segmentations tested). Without smoothing nothing is lost. The
+   * value is half of what 16 bits hold, in case a filter that overshoots is
+   * ever put in place of the Gaussian.
+   */
+  static constexpr short LabelMaskValue = 16000;
+
 protected:
 
   /** Constructor, which builds the pipeline */
@@ -149,7 +162,7 @@ protected:
 
 private:
   // Type definitions for the various filters used by this object
-  typedef itk::Image<float,3>                InternalImageType;
+  typedef itk::Image<short,3>                InternalImageType;
   typedef itk::SmartPointer<InternalImageType>       InternalImagePointer;
   
   typedef itk::RegionOfInterestImageFilter<

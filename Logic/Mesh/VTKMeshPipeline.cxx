@@ -145,9 +145,11 @@ VTKMeshPipeline
   // complicated and depends on the set of options that the user wishes to
   // apply
 
-  // Initialize the VTK Exporter
+  // Initialize the VTK Exporters
   m_VTKExporter = VTKExportType::New();
   m_VTKExporter->ReleaseDataFlagOn();
+  m_VTKShortExporter = VTKShortExportType::New();
+  m_VTKShortExporter->ReleaseDataFlagOn();
 
   // Initialize the VTK Importer
   // Use vtkSmartPointer<T>::New() to keep ref count at 1 (avoids double-ref-count
@@ -155,7 +157,9 @@ VTKMeshPipeline
   m_VTKImporter = vtkSmartPointer<vtkImageImport>::New();
   m_VTKImporter->ReleaseDataFlagOn();
 
-  // Pipe the importer into the exporter (that's a lot of code)
+  // Pipe the importer into the exporter (that's a lot of code). The callbacks
+  // are the same for the two exporters, and the exporter that the importer
+  // reads from is chosen when the mesh is computed.
   ConnectITKExporterToVTKImporter(m_VTKExporter.GetPointer(), m_VTKImporter);
 
   // Initialize the Gaussian filter
@@ -318,11 +322,18 @@ VTKMeshPipeline ::ComputeMesh(vtkPolyData *outMesh, long mesh_id, std::mutex *mu
   auto *last_filter = static_cast<vtkPolyDataAlgorithm *>(m_Pipeline.back());
   last_filter->SetOutput(outMesh);
 
-  // Connect importer and exporter
-  m_VTKImporter->SetCallbackUserData(m_VTKExporter->GetCallbackUserData());
-
-  // Update the ITK portion of the pipeline
-  m_VTKExporter->SetInput(m_InputImage);
+  // Connect the importer to the exporter of the input image, and update the
+  // ITK portion of the pipeline
+  if (m_ShortInputImage)
+  {
+    m_VTKImporter->SetCallbackUserData(m_VTKShortExporter->GetCallbackUserData());
+    m_VTKShortExporter->SetInput(m_ShortInputImage);
+  }
+  else
+  {
+    m_VTKImporter->SetCallbackUserData(m_VTKExporter->GetCallbackUserData());
+    m_VTKExporter->SetInput(m_InputImage);
+  }
   m_VTKImporter->Modified();
 
   // Check if the face flipping should be done
@@ -364,7 +375,22 @@ VTKMeshPipeline ::SetImage(const ImageType *image)
 {
   // Store the image
   m_InputImage = image;
+  m_ShortInputImage = nullptr;
+  this->SetImageGeometry(image);
+}
 
+void
+VTKMeshPipeline ::SetImage(const ShortImageType *image)
+{
+  // Store the image
+  m_ShortInputImage = image;
+  m_InputImage = nullptr;
+  this->SetImageGeometry(image);
+}
+
+void
+VTKMeshPipeline ::SetImageGeometry(const itk::ImageBase<3> *image)
+{
   // Compute the transform from VTK coordinates to NIFTI/RAS coordinates
   vnl_matrix_fixed<double, 4, 4> vtk2nii =
     ImageWrapperBase::ConstructVTKtoNiftiTransform(image->GetDirection().GetVnlMatrix().as_ref(),

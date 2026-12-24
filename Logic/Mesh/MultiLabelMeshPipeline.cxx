@@ -58,13 +58,13 @@ MultiLabelMeshPipeline
   m_ROIFilter = ROIFilter::New();
   m_ROIFilter->ReleaseDataFlagOn();
 
-  // Define the binary thresholding filter that will map the image onto the 
-  // range -1 to 1
+  // Define the binary thresholding filter that will map the image onto the
+  // two values LabelMaskValue (in the label) and -LabelMaskValue (outside)
   m_ThrehsoldFilter = ThresholdFilter::New();
   m_ThrehsoldFilter->SetInput(m_ROIFilter->GetOutput());
   m_ThrehsoldFilter->ReleaseDataFlagOn();
-  m_ThrehsoldFilter->SetInsideValue(1.0f);
-  m_ThrehsoldFilter->SetOutsideValue(-1.0f);
+  m_ThrehsoldFilter->SetInsideValue(LabelMaskValue);
+  m_ThrehsoldFilter->SetOutsideValue(-LabelMaskValue);
 
   // Initialize the VTK Processing Pipeline
   m_VTKPipeline = new VTKMeshPipeline();
