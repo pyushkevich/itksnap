@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use ITK-SNAP in your research, please cite the paper below."
+title: "ITK-SNAP"
+type: software
+authors:
+  - given-names: "Paul A."
+    family-names: "Yushkevich"
+abstract: "ITK-SNAP medical image segmentation tool"
+keywords:
+  - medical image segmentation
+  - image segmentation
+license: GPL-3.0
+version: "4.6.0"
+repository-code: "https://github.com/pyushkevich/itksnap"
+url: "http://www.itksnap.org"
+preferred-citation:
+  type: article
+  title: "User-guided 3D active contour segmentation of anatomical structures: Significantly improved efficiency and reliability"
+  authors:
+    - given-names: "Paul A."
+      family-names: "Yushkevich"
+    - given-names: "Joseph"
+      family-names: "Piven"
+    - given-names: "Heather Cody"
+      family-names: "Hazlett"
+    - given-names: "Rachel Gimpel"
+      family-names: "Smith"
+    - given-names: "Sean"
+      family-names: "Ho"
+    - given-names: "James C."
+      family-names: "Gee"
+    - given-names: "Guido"
+      family-names: "Gerig"
+  journal: "Neuroimage"
+  year: 2006
+  volume: "31"
+  issue: 3
+  start: 1116
+  end: 1128
