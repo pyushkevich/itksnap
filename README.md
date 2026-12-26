@@ -29,6 +29,9 @@ If you use ITK-SNAP for a publication, please cite the paper below.
   segmentation of anatomical structures: Significantly improved efficiency and
   reliability. Neuroimage. 2006 Jul 1; 31(3):1116-28. 
 
+A machine-readable citation file is also available: [`CITATION.cff`](CITATION.cff)
+(this is what powers GitHub's "Cite this repository" button).
+
 ### Getting Started 
 
 ITK-SNAP was designed for ease of use. There are several resources to get
