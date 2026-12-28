@@ -4,18 +4,15 @@
 
 ### New Features
 
-- Save images, segmentations and workspaces to remote locations (#309):
-  - Save on a layer or workspace opened from an `scp://`, `sftp://` or `fw://` URL uploads it back to that URL
-  - Save As shows the URL, which can be edited to save under another name or to another folder or Flywheel container
-  - Uploads show their progress and can be cancelled; a failed or cancelled upload leaves the remote file as it was and the layer marked as modified
-  - On Flywheel, saving under an existing file name makes a new version of the file. Flywheel does not allow files in an analysis to be replaced, so files from an analysis (e.g. a gear's output) are saved to the analysis's session instead
-  - A new segmentation or workspace over a main image from such a URL is suggested next to it on the server
-  - Saving a workspace to a server warns if it refers to files that are only on this computer
-  - Layers and workspaces opened from `http(s)://` URLs are still saved to local files
-- Recent files that no longer exist are marked on the startup page, in the Recent menus and in the history lists of file dialogs (#314). The check runs in the background, so a slow network drive does not delay the startup page. Clicking a missing file on the startup page offers to remove it from the list
-
-- Image Free Rotation rotates the additional images together with the main image and segmentations, so they stay aligned (#228). The new "Rotate all layers" checkbox, on by default, turns this off
-- Images and workspaces reopen where you left them: the cursor position and the time point are saved with the image's settings when it is closed, and in workspaces (#157). This can be turned off in Preferences
+- Extensive updates to the nnInteractive integration (AI brush and AI lasso tools). The AI tools now operate on a single object at a time, rather than on all voxels of the current label, which is better aligned with the design of nnInteractive. Multiple lesions/objects with a given anatomical label can now be segmented independently without interfering with each other. This improves on previous behavior, where editing a lesion with AI tools would modify previously segmented or manually edited lesions with the same label (#217). The AI tools can now be used to modify existing segmentations, and undo/redo works as expected.
+  - When using AI tools, the segmentation for each label is broken up into individual objects. When starting with an existing segmentation, objects are initialized from connected components in each label. As interactive AI tools are used, new objects are created. 
+  - The UI outlines the current object. Another object with the same label can be selected by clicking, and ⌘/Ctrl-click selects an object of any label and makes its label active. Esc deselects.
+  - Click, scribble and lasso interactions that touch the selected object are applied to that object. When interactions do not touch the selected object, the user is shown a prompt: add (A) to the selected object or start a new (N) object. Shift-click (or holding Shift when accepting the polygon) adds without asking.
+  - Undo/redo remember not only the segmentation state, but also the state of individual objects, which object was selected, etc. This makes undo/redo seamless when using AI tools in combination with manual editing.
+  - Models that work on 2D slices (SAM) work as before.
+  - Requires server version 0.1.7 or later (`pip install -U itksnap-dls`), which in turn needs nnInteractive 2.7.1 or later. ITK-SNAP says so when it connects to an older server.
+- Generating 3D surface meshes from segmentations is several times faster and less memory-intensive (#333). The code takes advantage of the newer VTK flying edges algorithm that produces identical geometry to the older marching cube algorithm and runs on multiple CPU cores (`--threads` option limits number of cores used). Meshes are represented as triangles rather than triangle strips, allowing additional time savings. And Gaussian smoothing before mesh generation now uses a 16 bit integer representation, giving an additional speedup, with errors on the order of 1/100th of a voxel.
+- The 3D cursor position and time point are remembered across sessions. They are saved with the image's settings when it is closed, and in workspaces (#157). This can be turned off in Preferences.
 - Cursor history (#157):
   - Back and Forward move the cursor between the places it has been, like in a web browser. A drag, or a quick series of moves (scrolling through slices, arrow keys), counts as one place. Playing a 4D image does not fill the history
   - They are in the new Edit > Navigation menu, with the standard shortcuts (⌘[ and ⌘] on the Mac, Alt+← and Alt+→ elsewhere), and next to "zoom to fit" in each slice view
@@ -30,31 +27,69 @@
   - Ctrl+Shift+click (⇧⌘-click on the Mac) makes it the "paint over" label. On background, it goes back to the paint over mode used last (all labels, all visible labels or the clear label), and clicking again goes through the three
   - A label is never left painted over itself: if a pick would do that, the other label is changed instead (e.g., painting over the active label makes the clear label active, so the label gets erased)
   - A short message at the bottom of the window says what was picked. Picking does not move the cursor, paint or add polygon points. In the crosshair mode, Ctrl+drag (⌘-drag) still zooms
-- The AI brush and the AI lasso work on one object at a time, so segmenting a second lesion no longer changes the first one (#217):
-  - The object the AI is working on is outlined. Clicking another object of the active label selects it, to keep working on it, and ⌘/Ctrl-click selects an object of any label and makes its label active. Esc deselects
-  - A click, scribble or lasso that doesn't touch the selected object asks whether to add it to the selected object or start a new object. Shift-click (or holding Shift when accepting the polygon) adds without asking
-  - A scribble or lasso that starts on another object of the active label works on that object
-  - Undo and redo bring back the objects and the selected object, and the AI continues from there
-  - Models that work on 2D slices work as before
+- Help > Keyboard Shortcuts shows the keyboard and mouse shortcuts in one window (#327)
+- Image Free Rotation rotates the additional images together with the main image and segmentations, so they stay aligned (#228). The new "Rotate all layers" checkbox, on by default, turns this off
+- Recent files that no longer exist are marked on the startup page, in the Recent menus and in the history lists of file dialogs (#314). The check runs in the background, so a slow network drive does not delay the startup page. Clicking a missing file on the startup page offers to remove it from the list
+- Workspace > Export Workspace saves a workspace together with copies of all its images and meshes, so it can be moved or shared as one folder (#323):
+  - Layers opened from a URL are downloaded, so this also brings a remote dataset to the local disk
+  - The copies can go in a subfolder named after the workspace file
+  - With "Anonymize filenames", images are saved as NIfTI and meshes as VTK under names that do not come from the original files
+  - `itksnap-wt -a` and `-A` now include the meshes of the workspace too
+- Save images, segmentations and workspaces to remote locations (#309):
+  - Save on a layer or workspace opened from an `scp://`, `sftp://` or `fw://` URL uploads it back to that URL
+  - Save As shows the URL, which can be edited to save under another name or to another folder or Flywheel container
+  - Uploads show their progress and can be cancelled; a failed or cancelled upload leaves the remote file as it was and the layer marked as modified
+  - On Flywheel, saving under an existing file name makes a new version of the file. Flywheel does not allow files in an analysis to be replaced, so files from an analysis (e.g. a gear's output) are saved to the analysis's session instead
+  - A new segmentation or workspace over a main image from such a URL is suggested next to it on the server
+  - Saving a workspace to a server warns if it refers to files that are only on this computer
+  - Layers and workspaces opened from `http(s)://` URLs are still saved to local files
 - Synchronized ITK-SNAP sessions: opening an image no longer moves the other sessions, and an image opened in a new session starts at their cursor position (#157). This can be turned off in Preferences
 - `--color-scheme dark|light` command line option, to run ITK-SNAP in dark or light mode regardless of the system setting
-- The 3D meshes of a segmentation are built several times faster (#333). The surface is found with flying edges, which gives the same triangles as marching cubes, and on several CPU cores (`--threads` limits these cores too). Building a mesh also takes less memory: the image of each label is kept in 16 bits. Without Gaussian smoothing the surface is the same as before, and with smoothing it is within a few hundredths of a voxel of it
 
 ### Bug Fixes
 
+- The AI lasso was applied as a plain polygon, without the AI, since 4.6.0
+- The AI brush and the AI lasso sent the server only the voxels they painted, not the whole shape drawn, so the part of a scribble or lasso over voxels already segmented was left out of the prompt
+- "Paint over visible labels" painted over labels that were hidden in all windows, with every drawing tool. Hidden labels are now left alone
+- Option+click (Alt+click) moves the cursor in the drawing modes, as their tooltips have long said
+- The image segmented with the AI brush stayed in memory after it was closed, until the AI brush was used again
+- After opening an image from the command line or the Recent panel, the arrow keys did nothing until the mouse was moved, even with the mouse over a slice view. That slice view now gets the keyboard focus (#324)
+- Dropping a folder of DICOM files on ITK-SNAP failed with "Unsupported or missing image file format". It now opens the Open Image wizard on the list of DICOM series in the folder, as ITK-SNAP 4.0 did, also when an image is already loaded (#147)
+- A DICOM series whose slice positions hold different numbers of images (e.g., a perfusion series with an extra image) failed to load with "vector too long". It now loads one image per slice, in file name order, with a warning (#202)
+- Bugs found by FlyWheel's web port of ITK-SNAP, which was written by reading our source code (#336):
+  - An oblique 4D CTA DICOM series loaded mirrored
+  - Smooth Labels applied a smoothing given in mm as if it were in voxels
+  - Reload from File only compared the last axis of the image header with the image in memory
+  - Only the first mesh of each time point of a mesh layer was loaded from a workspace
+  - Label interpolation used the last additional image instead of the main image, and weighted the two sides of the binary weighted averaging differently
+  - Ctrl+S did nothing while the paintbrush panel was shown, Ctrl+B got stuck on the adaptive brush, and Complete Polygon and Accept (Ctrl+Return) did nothing
+  - A 3D brush of even size was one voxel thinner along the slice axis
+  - A deleted user color map preset came back, and saving one under the name of a system preset gave an error nobody saw
+  - Import Viewpoint always turned on parallel projection
+  - VoxBo `.cub.gz` images were listed but could not be read or written
+  - Crashes in Previous Annotation with nothing selected, in the voxel change report, and when duplicating a label with a very short description
+- The Tab key now moves through the controls in the order they are laid out, in 18 windows and panels where it jumped around (#340)
+- In Image Free Rotation, and for overlays moved in Registration mode or with a different orientation, the area outside an image was drawn with the color map's color for intensity 0 instead of the background, covering the layers below (#193)
+- In Image Free Rotation, a segmentation loaded while the image was rotated was not rotated with it until the rotation was changed, so it was drawn over the wrong anatomy and then seemed to jump (#176)
+- In Image Free Rotation, "Label under cursor" showed the label of the unrotated voxel, not of the one drawn under the cursor (#176)
+- Opening Image Free Rotation no longer resets the registration of additional images made in Registration mode, and a workspace saved while rotated keeps that registration
+- A workspace saved while a segmentation with a different grid than the main image was active did not restore the settings of the main image (label descriptions, label and bounding box settings) when opened
 - On Windows, opening files over SSH (`scp://`, `sftp://`) failed with "Failed to construct client init buffer" on servers that offer the `mlkem768x25519-sha256` key exchange, which OpenSSH offers by default since version 9.9. ITK-SNAP 4.6.0 for Windows was built with libssh 0.12.0, which has this bug; 4.6.2 uses libssh 0.12.2
 - Flywheel API keys for servers with a port number (e.g. `host:8443:secret`) were sent with the port as part of the key, and rejected
 - Error messages from saving an image no longer show just "std::exception"
-- Dropping a folder of DICOM files on ITK-SNAP failed with "Unsupported or missing image file format". It now opens the Open Image wizard on the list of DICOM series in the folder, as ITK-SNAP 4.0 did, also when an image is already loaded (#147)
+- With intensity statistics computed from a sample of the voxels, the maximum of an image with only negative floating point values was reported as about 0, and the smallest values could be missed (thanks to @kasumikira)
 - The c3d documentation (and `c3d -h`) had errors, e.g. `-lms` for `-landmarks-to-spheres`, which is really `-lts` (#174). Updated to c3d with the documentation checked against the code
-- In Image Free Rotation, and for overlays moved in Registration mode or with a different orientation, the area outside an image was drawn with the color map's color for intensity 0 instead of the background, covering the layers below (#193)
-- A DICOM series whose slice positions hold different numbers of images (e.g., a perfusion series with an extra image) failed to load with "vector too long". It now loads one image per slice, in file name order, with a warning (#202)
-- Opening Image Free Rotation no longer resets the registration of additional images made in Registration mode, and a workspace saved while rotated keeps that registration
-- In Image Free Rotation, a segmentation loaded while the image was rotated was not rotated with it until the rotation was changed, so it was drawn over the wrong anatomy and then seemed to jump (#176)
-- In Image Free Rotation, "Label under cursor" showed the label of the unrotated voxel, not of the one drawn under the cursor (#176)
-- After opening an image from the command line or the Recent panel, the arrow keys did nothing until the mouse was moved, even with the mouse over a slice view. That slice view now gets the keyboard focus (#324)
-- A workspace saved while a segmentation with a different grid than the main image was active did not restore the settings of the main image (label descriptions, label and bounding box settings) when opened
-- The AI lasso was applied as a plain polygon, without the AI, since 4.6.0
+
+### Programmatic Improvements
+
+- New `itksnap-wt` commands for DSS servers 0.3.0 and 0.4.0: temporary claims (`-dssp-services-claim-temp`, `-dssp-tickets-claim`), job parameters (`-dss-tickets-create <service> [name=value ...]`, `-dss-tickets-get-params`), stages (`-dssp-tickets-stage-done`, `-dssp-tickets-download-stage`, `-dssp-tickets-upload-files`), `-dss-tickets-retry` and `-dss-tickets-queue-pos`. The timeout of `-dss-tickets-wait` never fired, and now does
+- The optional OpenCL Gaussian blur (`SNAP_USE_GPU`) is removed, and with it the need for the ITK GPU modules, which ITK 6 drops (thanks to @hjmjohnson)
+- The translations to all six languages are updated for the new features, with a script and the `auto_translate` build target to do this
+- Tests are registered in `Testing/*.cmake` instead of the main `CMakeLists.txt`
+
+### AI Contributions
+
+Claude Code (Opus 5.5, Fable 5.2) was used in developing this version, with close review from principal developers.  
 
 ## Version 4.6.0
 
@@ -165,6 +200,10 @@
 - Many new regression tests, including remote IO, the remote file cache, large 2D images, the snake ROI panel, autosave, and GUI tests for remote saving and segmentation reference spaces; GUI tests can run offscreen (`SNAP_GUI_TEST_QT_PLATFORM`)
 - Developer documentation: contributing guide, governance, code of conduct and developer guide
 - Upgraded dependencies: VTK 9.5.2, Qt 6.9.3
+
+### AI Contributions
+
+Claude Code (Opus 5.5, Fable 5.2) was used in developing this version, with close review from principal developers.  
 
 ## Version 4.4.0
 
