@@ -16,7 +16,6 @@ keywords:
   - medical image segmentation
   - image segmentation
 license: GPL-3.0
-version: "4.6.0"
 repository-code: "https://github.com/pyushkevich/itksnap"
 url: "http://www.itksnap.org"
 preferred-citation:
