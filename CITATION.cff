@@ -5,6 +5,12 @@ type: software
 authors:
   - given-names: "Paul A."
     family-names: "Yushkevich"
+  - given-names: "Guido"
+    family-names: "Gerig"
+  - given-names: "Jilei"
+    family-names: "Hao"
+  - given-names: "Alison"
+    family-names: "Pouch"
 abstract: "ITK-SNAP medical image segmentation tool"
 keywords:
   - medical image segmentation
@@ -31,7 +37,8 @@ preferred-citation:
       family-names: "Gee"
     - given-names: "Guido"
       family-names: "Gerig"
-  journal: "Neuroimage"
+  journal: "NeuroImage"
+  doi: "10.1016/j.neuroimage.2006.01.015"
   year: 2006
   volume: "31"
   issue: 3
