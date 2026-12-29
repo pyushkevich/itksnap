@@ -1,7 +1,7 @@
 // Test: the AI brush's objects with a real deep learning server (#217), through
 // DeepLearningSegmentationModel. It needs a server, so it only runs when
 // ITKSNAP_DLS_TEST_URL is set to host:port (e.g., localhost:8911), and is
-// skipped otherwise. The server must be itksnap-dls 0.1.7 or newer.
+// skipped otherwise. The server must be itksnap-dls 0.1.8 or newer.
 //
 //   1. The server is compatible and its 3D model can restore its state.
 //   2. Clicks and a scribble make objects, through the real requests.

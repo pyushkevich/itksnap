@@ -27,6 +27,15 @@ public:
 
   void SetModel(DeepLearningSegmentationModel *model);
 
+  /** Go to the tab with the server and its status */
+  void ShowServerTab();
+
+  /**
+   * Go to the tab with the models and show the information card of a model.
+   * With an empty id, the model that the tab was showing stays
+   */
+  void ShowModelCard(const std::string &model_id);
+
   // Handle show event - activate
   void showEvent(QShowEvent *event) override;
 
@@ -41,6 +50,9 @@ private slots:
    */
   void resetConnection();
   void checkServerStatus();
+
+  /** Enable the tab with the models when the server has models to show */
+  void updateModelsTab();
   void updateServerStatus();
 
   void onSSHTunnelCreated(int local_port);

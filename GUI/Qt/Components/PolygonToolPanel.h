@@ -23,6 +23,8 @@ public:
 private slots:
   virtual void onModelUpdate(const EventBucket &bucket) override;
   void         on_btnConfigDL_clicked();
+  void         on_btnAboutDL_clicked();
+  void         updateAboutDLButton();
   void         onDLInfoDialogFinished(int result);
 
 private:

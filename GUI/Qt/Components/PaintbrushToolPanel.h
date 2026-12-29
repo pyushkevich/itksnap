@@ -28,6 +28,8 @@ private slots:
   void on_actionBrushStyle_triggered();
 
   void on_btnConfigDL_clicked();
+  void on_btnAboutDL_clicked();
+  void updateAboutDLButton();
 
   void onDLInfoDialogFinished(int result);
 

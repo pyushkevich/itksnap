@@ -20,8 +20,11 @@
 // Minimum server version. Servers before 0.1.6 give every session the same ID,
 // so two clients of one server overwrite each other's sessions, and servers
 // before 0.1.7 can't restore a session's state, which the AI brush's objects
-// need for undo and redo, and don't have the v3 API, which sends masks as runs
-const char *DeepLearningSegmentationModel::MINIMUM_SERVER_VERSION = "0.1.7";
+// need for undo and redo, and don't have the v3 API, which sends masks as runs.
+// 0.1.7 would still work, but 0.1.8 has the nnInteractive v2.0 model and the
+// models' information cards, and most users have to update the server for
+// this version of ITK-SNAP anyway, so we ask for the latest
+const char *DeepLearningSegmentationModel::MINIMUM_SERVER_VERSION = "0.1.8";
 
 typedef std::chrono::high_resolution_clock Clock;
 
@@ -438,6 +441,29 @@ DeepLearningSegmentationModel::DeepLearningSegmentationModel()
   m_ServerStatusModel->Rebroadcast(m_ServerModel, DomainChangedEvent(), ValueChangedEvent());
 
   m_ServerProgressModel = NewRangedConcreteProperty(0., 0., 0., 0.);
+
+  // The model whose information card is shown, and the fields of the card.
+  // The list of models changes with the status of the server, and the fields
+  // also change with the model that is chosen
+  m_ModelCardIdModel = wrapGetterSetterPairAsProperty(
+    this, &Self::GetModelCardIdValueAndRange, &Self::SetModelCardIdValue);
+  m_ModelCardIdModel->Rebroadcast(m_ServerStatusModel, ValueChangedEvent(), ValueChangedEvent());
+  m_ModelCardIdModel->Rebroadcast(m_ServerStatusModel, ValueChangedEvent(), DomainChangedEvent());
+
+  m_ModelCardVersionModel = wrapGetterSetterPairAsProperty(this, &Self::GetModelCardVersionValue);
+  m_ModelCardURLModel = wrapGetterSetterPairAsProperty(this, &Self::GetModelCardURLValue);
+  m_ModelCardPromptsModel = wrapGetterSetterPairAsProperty(this, &Self::GetModelCardPromptsValue);
+  m_ModelCardCitationModel = wrapGetterSetterPairAsProperty(this, &Self::GetModelCardCitationValue);
+  m_ModelCardLicenseModel = wrapGetterSetterPairAsProperty(this, &Self::GetModelCardLicenseValue);
+  for(AbstractSimpleStringProperty *field : { m_ModelCardVersionModel.GetPointer(),
+                                              m_ModelCardURLModel.GetPointer(),
+                                              m_ModelCardPromptsModel.GetPointer(),
+                                              m_ModelCardCitationModel.GetPointer(),
+                                              m_ModelCardLicenseModel.GetPointer() })
+  {
+    field->Rebroadcast(m_ServerStatusModel, ValueChangedEvent(), ValueChangedEvent());
+    field->Rebroadcast(m_ModelCardIdModel, ValueChangedEvent(), ValueChangedEvent());
+  }
 
   // Set up the progress command
   m_ProgressCommand = itk::MemberCommand<Self>::New();
@@ -946,14 +972,20 @@ DeepLearningSegmentationModel::FindRemoteModelMetadata(const std::string &id)
 std::map<std::string, dls_model::RemoteModelMetadata>
 DeepLearningSegmentationModel::FetchRemotePipelines(RESTClientType &cli)
 {
-  std::map<std::string, dls_model::RemoteModelMetadata> pipelines;
   if(!cli.Get("v3/models"))
     throw IRISException("Error requesting list of models from DLS server: %s", cli.GetErrorString());
 
+  return ParseRemotePipelines(cli.GetOutput());
+}
+
+std::map<std::string, dls_model::RemoteModelMetadata>
+DeepLearningSegmentationModel::ParseRemotePipelines(const std::string &json)
+{
+  std::map<std::string, dls_model::RemoteModelMetadata> pipelines;
   Json::Reader json_reader;
   Json::Value root;
-  if(!json_reader.parse(cli.GetOutput(), root, false) || !root.isObject())
-    throw IRISException("Error requesting list of models from DLS server; unexpected return value: '%s'", cli.GetOutput());
+  if(!json_reader.parse(json, root, false) || !root.isObject())
+    throw IRISException("Error requesting list of models from DLS server; unexpected return value: '%s'", json.c_str());
 
   const Json::Value models_list = root["models"];
   int order = 0;
@@ -989,6 +1021,19 @@ DeepLearningSegmentationModel::FetchRemotePipelines(RESTClientType &cli)
       if(itype == "scribble")
         md.supports_scribble = true;
     }
+
+    // The information card. It is not there with servers before itksnap-dls
+    // 0.1.8, and a server leaves out what it doesn't know
+    const Json::Value info = m["info"];
+    auto field = [&info](const char *key) {
+      return info.isObject() && info[key].isString() ? info[key].asString() : std::string();
+    };
+    md.name = field("name");
+    md.version = field("version");
+    md.url = field("url");
+    md.citation = field("citation");
+    md.license = field("license");
+
     pipelines[model_id] = md;
   }
   return pipelines;
@@ -1006,6 +1051,98 @@ DeepLearningSegmentationModel::GetRemotePipelineIdsInServerOrder()
     return pipelines[a].order < pipelines[b].order;
   });
   return ids;
+}
+
+bool
+DeepLearningSegmentationModel::GetModelCardIdValueAndRange(std::string &value, ModelCardDomain *domain)
+{
+  auto ids = this->GetRemotePipelineIdsInServerOrder();
+  if(ids.empty())
+    return false;
+
+  // The model that was chosen, or the first one if the server doesn't have it
+  value = std::find(ids.begin(), ids.end(), m_ModelCardId) != ids.end() ? m_ModelCardId : ids.front();
+
+  // The models are listed under their names. A server that sends no card
+  // (before itksnap-dls 0.1.8) has just the ids
+  if(domain)
+  {
+    ModelCardDomain models;
+    for(auto &id : ids)
+    {
+      auto *md = this->FindRemoteModelMetadata(id);
+      models.push_back(id, md && !md->name.empty() ? md->name : id);
+    }
+    *domain = models;
+  }
+  return true;
+}
+
+void
+DeepLearningSegmentationModel::SetModelCardIdValue(std::string value)
+{
+  m_ModelCardId = value;
+  m_ModelCardIdModel->InvokeEvent(ValueChangedEvent());
+}
+
+const dls_model::RemoteModelMetadata *
+DeepLearningSegmentationModel::GetModelCardMetadata()
+{
+  std::string id;
+  return GetModelCardIdValueAndRange(id, nullptr) ? this->FindRemoteModelMetadata(id) : nullptr;
+}
+
+// A field of the card is not valid when there is nothing to show: no model, or
+// a model whose server didn't send that field
+bool
+DeepLearningSegmentationModel::GetModelCardVersionValue(std::string &value)
+{
+  auto *md = this->GetModelCardMetadata();
+  value = md ? md->version : std::string();
+  return !value.empty();
+}
+
+bool
+DeepLearningSegmentationModel::GetModelCardPromptsValue(std::string &value)
+{
+  // The prompts are not part of the card: they are what the server says the
+  // model can do, so they are there with every server. Boxes are left out,
+  // because there is no box prompt in ITK-SNAP or in the server yet, even
+  // though nnInteractive is listed with them
+  value.clear();
+  if(auto *md = this->GetModelCardMetadata())
+  {
+    for(auto &[name, supported] : { std::make_pair("point", md->supports_point),
+                                    std::make_pair("lasso", md->supports_lasso),
+                                    std::make_pair("scribble", md->supports_scribble) })
+      if(supported)
+        value += (value.empty() ? "" : ",") + std::string(name);
+  }
+  return !value.empty();
+}
+
+bool
+DeepLearningSegmentationModel::GetModelCardURLValue(std::string &value)
+{
+  auto *md = this->GetModelCardMetadata();
+  value = md ? md->url : std::string();
+  return !value.empty();
+}
+
+bool
+DeepLearningSegmentationModel::GetModelCardCitationValue(std::string &value)
+{
+  auto *md = this->GetModelCardMetadata();
+  value = md ? md->citation : std::string();
+  return !value.empty();
+}
+
+bool
+DeepLearningSegmentationModel::GetModelCardLicenseValue(std::string &value)
+{
+  auto *md = this->GetModelCardMetadata();
+  value = md ? md->license : std::string();
+  return !value.empty();
 }
 
 void

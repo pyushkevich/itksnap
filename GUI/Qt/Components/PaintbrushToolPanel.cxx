@@ -118,6 +118,10 @@ void PaintbrushToolPanel::SetModel(PaintbrushSettingsModel *model)
   QtCouplingOptions opts_dl(QtCouplingOptions::DEACTIVATE_WHEN_INVALID);
   makeCoupling(ui->inDLPipeline, model->GetDeepLearningPipelineModel(), opts_dl);
 
+  // There is nothing to tell about a model when there are none
+  connectITK(model->GetDeepLearningPipelineModel(), ValueChangedEvent());
+  updateAboutDLButton();
+
   MainImageWindow *winmain = findParentWidget<MainImageWindow>(this);
 
   auto *del = new QtProgressDelegate(winmain->GetProgressWidget(), winmain);
@@ -125,8 +129,18 @@ void PaintbrushToolPanel::SetModel(PaintbrushSettingsModel *model)
 }
 
 void
+PaintbrushToolPanel::updateAboutDLButton()
+{
+  std::string model_id;
+  ui->btnAboutDL->setEnabled(m_Model->GetDeepLearningPipelineModel()->GetValueAndDomain(model_id, nullptr));
+}
+
+void
 PaintbrushToolPanel::onModelUpdate(const EventBucket &bucket)
 {
+  if(bucket.HasEvent(ValueChangedEvent(), m_Model->GetDeepLearningPipelineModel()))
+    updateAboutDLButton();
+
   if(bucket.HasEvent(ValueChangedEvent(), m_Model->GetPaintbrushSmartModeModel()))
   {
     if(m_Model->GetPaintbrushSmartModeModel()->GetValue() == PAINTBRUSH_DLS)
@@ -198,6 +212,14 @@ PaintbrushToolPanel::on_btnConfigDL_clicked()
   MainImageWindow *winmain = findParentWidget<MainImageWindow>(this);
   winmain->GetPreferencesDialog()->ShowDialog();
   winmain->GetPreferencesDialog()->GoToPage(PreferencesDialog::DeepLearningServer);
+}
+
+void
+PaintbrushToolPanel::on_btnAboutDL_clicked()
+{
+  // Show the information card of the model that the AI brush is using
+  MainImageWindow *winmain = findParentWidget<MainImageWindow>(this);
+  winmain->GetPreferencesDialog()->ShowDeepLearningModelCard(m_Model->GetEffectiveDeepLearningPipeline());
 }
 
 void
