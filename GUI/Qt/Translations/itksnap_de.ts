@@ -371,139 +371,139 @@
     <name>ColorMapInspector</name>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="413" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="423" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="81" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="414" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="424" />
         <source>Presets:</source>
         <translation>Voreinstellungen:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="105" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="415" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="425" />
         <source>Select a colormap: </source>
         <translation>Farbkarte auswählen: </translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="134" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="417" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="427" />
         <source>Save the current color map as a new preset</source>
         <translation>Aktuelle Farbkarte als neue Voreinstellung speichern</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="137" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="419" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="429" />
         <source>+</source>
         <translation>+</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="144" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="421" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="431" />
         <source>Delete the selected preset</source>
         <translation>Ausgewählte Voreinstellung löschen</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="147" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="423" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="433" />
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="179" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="424" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="434" />
         <source>Color Map Editor:</source>
         <translation>Farbkarten-Editor:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="241" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="425" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="435" />
         <source>Selected Control Point Properties:</source>
         <translation>Ausgewählte Kontrollpunkt-Eigenschaften:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="265" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="426" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="436" />
         <source>Side:</source>
         <translation>Seite:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="311" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="428" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="438" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the left of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bei diskontinuierlichen Kontrollpunkten diese Option wählen, um Farbe und Deckkraft links des Punkts zu bearbeiten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="314" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="430" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="440" />
         <source>Left</source>
         <translation>Links</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="327" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="432" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="442" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For discontinuous control points, select this option to edit color and opacity at the right of the control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bei diskontinuierlichen Kontrollpunkten diese Option wählen, um Farbe und Deckkraft rechts des Punkts zu bearbeiten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="330" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="434" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="444" />
         <source>Right</source>
         <translation>Rechts</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="367" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="436" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="446" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point is continuous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Farbe und Deckkraft an diesem Kontrollpunkt sind kontinuierlich.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="370" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="438" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="448" />
         <source>Regular</source>
         <translation>Regulär</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="383" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="440" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="450" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color and opacity at this control point are discontinuous. You can set different color and opacity at the left and right side of this control point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Farbe und Deckkraft an diesem Kontrollpunkt sind diskontinuierlich. Links und rechts können unterschiedliche Werte festgelegt werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="386" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="442" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="452" />
         <source>Two-sided</source>
         <translation>Beidseitig</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="409" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="443" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="453" />
         <source>Style:</source>
         <translation>Stil:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="419" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="445" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="455" />
         <source>Select the control point to edit</source>
         <translation>Kontrollpunkt zur Bearbeitung auswählen</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="438" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="447" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="457" />
         <source>Index:</source>
         <translation>Index:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="454" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="448" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="458" />
         <source>Position:</source>
         <translation>Position:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="482" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="450" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="460" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -517,55 +517,55 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="508" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="456" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="466" />
         <source>Opacity:</source>
         <translation>Deckkraft:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="524" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="457" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="467" />
         <source>Color:</source>
         <translation>Farbe:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="577" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="459" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="469" />
         <source>Delete the selected control point</source>
         <translation>Ausgewählten Kontrollpunkt löschen</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="580" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="461" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="471" />
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="610" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="463" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="473" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The intensity value corresponding to the control point. This intensity value will be mapped to the color you specify.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Der Intensitätswert dieses Kontrollpunkts. Er wird der angegebenen Farbe zugeordnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="648" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="466" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="476" />
         <source>The color at this control point.</source>
         <translation>Die Farbe an diesem Kontrollpunkt.</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="661" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="468" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="478" />
         <source>Advanced Properties:</source>
         <translation>Erweiterte Eigenschaften:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="673" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="469" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="479" />
         <source>NaN Color:</source>
         <translation>NaN-Farbe:</translation>
     </message>
     <message>
         <location filename="../Components/ColorMapInspector.ui" line="689" />
-        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="471" />
+        <location filename="../../../../xc64dbg/ui_ColorMapInspector.h" line="481" />
         <source>The color used to represent the value NaN (not a number), used in some images to represent missing data.</source>
         <translation>Farbe zur Darstellung von NaN (kein Zahlenwert), z.B. für fehlende Daten.</translation>
     </message>
@@ -594,151 +594,151 @@ p, li { white-space: pre-wrap; }
     <name>ContrastInspector</name>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="493" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="495" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="58" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="495" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="497" />
         <source>Linear Image Contrast Adjustment:</source>
         <translation>Lineare Bildkontrastanpassung:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="79" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="496" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="498" />
         <source>Window:</source>
         <translation>Fenster:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="126" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="497" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="499" />
         <source>Auto</source>
         <translation>Automatisch</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="133" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="498" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="500" />
         <source>Minimum:</source>
         <translation>Minimum:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="149" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="499" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="501" />
         <source>Reset</source>
         <translation>Zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="240" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="503" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="505" />
         <source>Maximum:</source>
         <translation>Maximum:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="284" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="504" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="506" />
         <source>Level:</source>
         <translation>Level:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="316" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="505" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="507" />
         <source>Curve-Based Image Contrast Adjustment:</source>
         <translation>Kurvenbasierte Bildkontrastanpassung:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="383" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="506" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="508" />
         <source>x:</source>
         <translation>x:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="408" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="508" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="510" />
         <source>The x-coordinate of the selected control point. The x-coordinate represents input image intensity.</source>
         <translation>Die x-Koordinate des ausgewählten Kontrollpunkts. Die x-Koordinate repräsentiert die Eingangsbildintensität.</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="436" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="510" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="512" />
         <source>y:</source>
         <translation>y:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="461" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="512" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="514" />
         <source>The y-coordinate of the selected control point. The y-coordinate represents the index into the color map used to display the image. Its values are in the range [0 1].</source>
         <translation>Die y-Koordinate des ausgewählten Kontrollpunkts. Die y-Koordinate entspricht dem Index in der Farbkarte zur Bilddarstellung. Die Werte liegen im Bereich [0 1].</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="495" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="514" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="516" />
         <source>Selected control point:</source>
         <translation>Ausgewählter Kontrollpunkt:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="514" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="515" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="517" />
         <source>Id:</source>
         <translation>ID:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="527" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="517" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="519" />
         <source>Index of the selected control point</source>
         <translation>Index des ausgewählten Kontrollpunkts</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="549" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="520" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="522" />
         <source>Increase the number of control points on the curve</source>
         <translation>Anzahl der Kontrollpunkte auf der Kurve erhöhen</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="561" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="523" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="525" />
         <source>Decrease the number of control points on the curve</source>
         <translation>Anzahl der Kontrollpunkte auf der Kurve verringern</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="598" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="525" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="527" />
         <source>Histogram Display Options:</source>
         <translation>Optionen zur Histogrammanzeige:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="610" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="526" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="528" />
         <source>Bin size:</source>
         <translation>Bin-Größe:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="637" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="527" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="529" />
         <source>Cutoff:</source>
         <translation>Grenzwert:</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="656" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="528" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="530" />
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="679" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="529" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="531" />
         <source>Log scale</source>
         <translation>Logarithmische Skalierung</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="708" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="530" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="532" />
         <source>Actions ...</source>
         <translation>Aktionen ...</translation>
     </message>
     <message>
         <location filename="../Components/ContrastInspector.ui" line="731" />
-        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="494" />
+        <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="496" />
         <source>Histogram display preferences ...</source>
         <translation>Histogramm-Anzeigeeinstellungen ...</translation>
     </message>
@@ -1030,85 +1030,85 @@ p, li { white-space: pre-wrap; }
     <name>DeepLearningServerEditor</name>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="20" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="408" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="417" />
         <source>Dialog</source>
         <translation>Dialog</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="75" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="409" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="418" />
         <source>Nickname:</source>
         <translation>Spitzname:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="91" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="410" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="419" />
         <source>Connection Type:</source>
         <translation>Verbindungstyp:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="101" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="411" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="420" />
         <source>Local computer (NVidia GPU required)</source>
         <translation>Lokaler Computer (NVidia GPU erforderlich)</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="108" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="412" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="421" />
         <source>Network connection to GPU server</source>
         <translation>Netzwerkverbindung zum GPU-Server</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="231" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="413" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="422" />
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="272" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="414" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="423" />
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="282" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="415" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="424" />
         <source>Connect using secure shell (SSH) tunnel</source>
         <translation>Verbindung über sicheren Shell-Tunnel (SSH)</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="298" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="416" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="425" />
         <source>Server:</source>
         <translation>Server:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="358" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="417" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="426" />
         <source>SSH Private Key:</source>
         <translation>SSH Privater Schlüssel:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="377" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="418" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="427" />
         <source>SSH Username:</source>
         <translation>SSH Benutzername:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="497" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="420" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="429" />
         <source>This will install (or re-install) the Python packages needed to run the ITK-SNAP deep learning extensions server locally.</source>
         <translation>Dies installiert (oder installiert neu) die Python-Pakete, die zum lokalen Betrieb des ITK-SNAP Deep Learning Extensions Servers benötigt werden.</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="500" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="422" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="431" />
         <source>Setup Python Packages ...</source>
         <translation>Python-Pakete einrichten ...</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="516" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="424" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="433" />
         <source>Use the default location for installing Python packages needed to run the ITK-SNAP deep learning extension server.</source>
         <translation>Standardort für die Installation der Python-Pakete verwenden, die zum Betrieb des ITK-SNAP Deep Learning Extensions Servers benötigt werden.</translation>
     </message>
@@ -1116,63 +1116,63 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/DeepLearningServerEditor.ui" line="519" />
         <location filename="../Windows/DeepLearningServerEditor.ui" line="575" />
         <location filename="../Windows/DeepLearningServerEditor.ui" line="626" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="426" />
         <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="435" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="441" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="444" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="450" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="543" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="427" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="436" />
         <source>Package directory:</source>
         <translation>Paketverzeichnis:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="556" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="429" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="438" />
         <source>This will allow the local ITK-SNAP deep learning extension server to download trained models from huggingface.co without SSL certificate verification. Turn on this option if you encounter errors related to invalid or missing SSL certificates.</source>
         <translation>Dies erlaubt dem lokalen ITK-SNAP Deep Learning Extension Server, trainierte Modelle von huggingface.co ohne SSL-Zertifikatsprüfung herunterzuladen. Aktivieren Sie diese Option, wenn Fehler durch ungültige oder fehlende SSL-Zertifikate auftreten.</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="559" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="431" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="440" />
         <source>Disable SSL certificate verification</source>
         <translation>SSL-Zertifikatsprüfung deaktivieren</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="572" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="433" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="442" />
         <source>Select the location where Python packages needed to run the ITK-SNAP deep learning extension server will be installed.</source>
         <translation>Wählen Sie den Speicherort für die Installation der Python-Pakete, die zum Betrieb des ITK-SNAP Deep Learning Extensions Servers benötigt werden.</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="591" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="436" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="445" />
         <source>No existing virtual environment found in this folder</source>
         <translation>Kein bestehendes virtuelles Umfeld in diesem Ordner gefunden</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="604" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="437" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="446" />
         <source>Python executable:</source>
         <translation>Python ausführbare Datei:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="623" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="439" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="448" />
         <source>Select the Python interpreter from a custom location.</source>
         <translation>Wählen Sie den Python-Interpreter aus einem benutzerdefinierten Speicherort aus.</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="638" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="443" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="452" />
         <source>Select the Python interpreter that will be used to run the local ITK-SNAP deep learning extensions server.</source>
         <translation>Wählen Sie den Python-Interpreter, der zum Ausführen des lokalen ITK-SNAP Deep Learning Extensions Servers verwendet wird.</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerEditor.ui" line="645" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="446" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerEditor.h" line="455" />
         <source>This is the location where Python packages needed to run the ITK-SNAP deep learning extension server will be installed.</source>
         <translation>Dies ist der Ort, an dem die Python-Pakete für den ITK-SNAP Deep Learning Extensions Server installiert werden.</translation>
     </message>
@@ -1186,55 +1186,55 @@ p, li { white-space: pre-wrap; }
     <name>DeepLearningServerPanel</name>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="151" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="274" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="39" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="165" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="288" />
         <source>Deep Learning Server</source>
         <translation>Deep-Learning-Server</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="45" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="152" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="275" />
         <source>ITK-SNAP Deep Learning Segmentation Extensions</source>
         <translation>ITK-SNAP Deep-Learning-Segmentierungserweiterungen</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="60" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="153" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="276" />
         <source>TextLabel</source>
         <translation>Textbeschriftung</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="76" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="154" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="277" />
         <source>New...</source>
         <translation>Neu...</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="83" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="155" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="278" />
         <source>Edit...</source>
         <translation>Bearbeiten...</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="90" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="156" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="279" />
         <source>Server:</source>
         <translation>Server:</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="97" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="157" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="280" />
         <source>Reconnect</source>
         <translation>Wiederverbinden</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="104" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="158" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="281" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The ITK-SNAP deep learning extension allows you to take advantage of powerful AI-based interactive segmentation tools provided by &lt;a href="https://github.com/MIC-DKFZ/nnInteractive"&gt;nnInteractive&lt;/a&gt; directly from ITK-SNAP. &lt;/p&gt;
 &lt;p&gt;
 Please follow &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&gt;online documentation &lt;/a&gt; to set up the deep learning extension.
@@ -1248,18 +1248,95 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="121" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="163" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="286" />
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
         <location filename="../Windows/DeepLearningServerPanel.ui" line="128" />
-        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="164" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="287" />
         <source>Status:</source>
         <translation>Status:</translation>
     </message>
     <message>
-        <location filename="../Windows/DeepLearningServerPanel.cxx" line="334" />
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="158" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="308" />
+        <source>Interactive Models</source>
+        <translation>Interaktive Modelle</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="164" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="289" />
+        <source>Interactive Segmentation Models</source>
+        <translation>Interaktive Segmentierungsmodelle</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="173" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="290" />
+        <source>These are the interactive segmentation models offered by the deep learning server that ITK-SNAP is connected to. If you use a model for published work, please cite it.</source>
+        <translation>Dies sind die interaktiven Segmentierungsmodelle des Deep-Learning-Servers, mit dem ITK-SNAP verbunden ist. Wenn Sie ein Modell für publizierte Arbeiten verwenden, zitieren Sie es bitte.</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="183" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="291" />
+        <source>Model:</source>
+        <translation>Modell:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="193" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="292" />
+        <source>Version:</source>
+        <translation>Version:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="219" />
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="232" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="295" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="299" />
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;The kinds of prompts supported by the AI model.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Point&lt;/span&gt;: A single-click interaction using the paintbrush tool. Left-click inside of a structure to segment it or to extend it; right click to remove parts of the segmentation.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Scribble&lt;/span&gt;: A stroke drawn with the paintbrush tool. Draw with left mouse button through the center of a structure to segment it. Extend the segmentation by drawing additional strokes with the left button. Remove parts using the right mouse button.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Lasso&lt;/span&gt;: An interaction using the polygon tool. Use the polygon tool to outline the structure in one slice. The AI tool will create a 3D segmentation.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Die vom KI-Modell unterstützten Prompt-Arten.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Punkt&lt;/span&gt;: Interaktion per Einzelklick mit dem Pinselwerkzeug. Linksklick in eine Struktur segmentiert oder erweitert sie; Rechtsklick entfernt Teile der Segmentierung.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Scribble&lt;/span&gt;: Ein mit dem Pinselwerkzeug gezeichneter Strich. Mit der linken Maustaste durch die Mitte einer Struktur zeichnen, um sie zu segmentieren. Erweitern Sie die Segmentierung durch weitere Striche mit der linken Taste. Teile mit der rechten Maustaste entfernen.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Lasso&lt;/span&gt;: Interaktion mit dem Polygonwerkzeug. Umfahren Sie die Struktur in einer Schicht mit dem Polygonwerkzeug. Das KI-Werkzeug erstellt eine 3D-Segmentierung.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="222" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="297" />
+        <source>Prompts:</source>
+        <translation>Prompts:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="248" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="302" />
+        <source>Website:</source>
+        <translation>Website:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="277" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="304" />
+        <source>License:</source>
+        <translation>Lizenz:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.ui" line="303" />
+        <location filename="../../../../xc64dbg/ui_DeepLearningServerPanel.h" line="306" />
+        <source>Citation:</source>
+        <translation>Zitat:</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.cxx" line="85" />
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.cxx" line="87" />
+        <source>Scribble</source>
+        <translation>Scribble</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.cxx" line="89" />
+        <source>Lasso</source>
+        <translation>Lasso</translation>
+    </message>
+    <message>
+        <location filename="../Windows/DeepLearningServerPanel.cxx" line="423" />
         <source>Deep Learning Extension Server Configuration</source>
         <translation>Konfiguration des Deep-Learning-Erweiterungsservers</translation>
     </message>
@@ -1420,187 +1497,187 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     <name>DistributedSegmentationDialog</name>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="568" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="575" />
         <source>ITK-SNAP Distributed Segmentation Service</source>
         <translation>ITK-SNAP Verteilter Segmentierungsdienst</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="24" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="586" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="593" />
         <source>Connect</source>
         <translation>Verbinden</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="39" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="569" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="576" />
         <source>Server URL:</source>
         <translation>Server-URL:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="81" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="571" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="578" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use this button to login on the DSS website. After you log in, you will be provided with a one-time login token. Copy and paste that token to the text box on the left.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Verwenden Sie diese Schaltfläche, um sich auf der DSS-Webseite anzumelden. Nach der Anmeldung erhalten Sie einen Einmal-Anmeldetoken. Kopieren Sie diesen Token und fügen Sie ihn in das Textfeld links ein.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="84" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="573" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="580" />
         <source>Get Token</source>
         <translation>Token abrufen</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="99" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="574" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="581" />
         <source>ITK-SNAP Distributed Segmentation Services (DSS)</source>
         <translation>ITK-SNAP Verteilter Segmentierungsdienst (DSS)</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="128" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="576" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="583" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;To login for the first time, you need to obtain a one-time login token from the DSS website.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Um sich zum ersten Mal anzumelden, müssen Sie einen Einmal-Anmeldetoken von der DSS-Webseite erhalten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="145" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="578" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="585" />
         <source>DSS is a web-based framework for connecting developers of medical image analysis algorithms to their users. Users send images to the server, and algorithm providers download these images, process them, and upload the results for users to retrieve.</source>
         <translation>DSS ist ein webbasiertes Framework, das Entwickler medizinischer Bildanalysealgorithmen mit ihren Nutzern verbindet. Nutzer senden Bilder an den Server, Algorithmenanbieter laden diese herunter, verarbeiten sie und laden die Ergebnisse zum Abruf durch die Nutzer hoch.</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="168" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="579" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="586" />
         <source>Server Status:</source>
         <translation>Serverstatus:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="178" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="580" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="587" />
         <source>Login Token:</source>
         <translation>Login-Token:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="191" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="581" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="588" />
         <source>Not connected</source>
         <translation>Nicht verbunden</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="214" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="583" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="590" />
         <source>When you press this button, a browser will open and take you to the login page for the selected server. Once logged in, paste your authentication token into the text box on the left.</source>
         <translation>Wenn Sie diese Schaltfläche drücken, öffnet sich ein Browser und führt Sie zur Anmeldeseite des ausgewählten Servers. Nach dem Login fügen Sie Ihr Authentifizierungstoken in das linke Textfeld ein.</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="217" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="585" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="592" />
         <source>Manage...</source>
         <translation>Verwalten...</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="244" />
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="386" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="594" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="596" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="601" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="603" />
         <source>Submit</source>
         <translation>Senden</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="258" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="587" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="594" />
         <source>Description</source>
         <translation>Beschreibung</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="284" />
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="575" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="588" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="600" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="595" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="607" />
         <source>Service:</source>
         <translation>Dienst:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="307" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="590" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="597" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;View detailed information about the available services and their status in an external web page.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Detaillierte Informationen zu verfügbaren Diensten und deren Status auf einer externen Webseite anzeigen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="310" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="592" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="599" />
         <source>View Services</source>
         <translation>Dienste anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="363" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="593" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="600" />
         <source>Assign tags to images and other objects:</source>
         <translation>Bilder und andere Objekte mit Tags versehen:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="393" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="595" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="602" />
         <source>Reset Form</source>
         <translation>Formular zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="404" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="614" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="621" />
         <source>Results</source>
         <translation>Ergebnisse</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="468" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="597" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="604" />
         <source>Ticket:</source>
         <translation>Ticket:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="582" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="601" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="608" />
         <source>Logs:</source>
         <translation>Protokolle:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="735" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="605" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="612" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The workspace file that was used to create this ticket. This information is only available for tickets that were created this computer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Arbeitsbereichsdatei, die zur Erstellung dieses Tickets verwendet wurde. Diese Information ist nur für Tickets verfügbar, die auf diesem Computer erstellt wurden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="745" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="607" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="614" />
         <source>Source:</source>
         <translation>Quelle:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="752" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="608" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="615" />
         <source>Saved as:</source>
         <translation>Gespeichert als:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="759" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="610" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="617" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If you have already downloaded this ticket, the location of the downloaded workspace is shown here.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn Sie dieses Ticket bereits heruntergeladen haben, wird hier der Speicherort des heruntergeladenen Arbeitsbereichs angezeigt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="769" />
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="783" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="612" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="613" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="619" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="620" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="497" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="598" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="605" />
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="507" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="599" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="606" />
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
@@ -1610,13 +1687,13 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="628" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="602" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="609" />
         <source>Progress:</source>
         <translation>Fortschritt:</translation>
     </message>
     <message>
         <location filename="../Windows/DSS/DistributedSegmentationDialog.ui" line="658" />
-        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="603" />
+        <location filename="../../../../xc64dbg/ui_DistributedSegmentationDialog.h" line="610" />
         <source>Queue Position:</source>
         <translation>Position in der Warteschlange:</translation>
     </message>
@@ -1778,37 +1855,37 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     <name>DropActionDialog</name>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="189" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="197" />
         <source>Open Document - ITK-SNAP</source>
         <translation>Dokument öffnen - ITK-SNAP</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="35" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="190" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="198" />
         <source>TextLabel</source>
         <translation>Textetikett</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="52" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="191" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="199" />
         <source>What should ITK-SNAP do with this image?</source>
         <translation>Was soll ITK-SNAP mit diesem Bild machen?</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="75" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="192" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="200" />
         <source>Open it in the current window</source>
         <translation>Im aktuellen Fenster öffnen</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="93" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="194" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="202" />
         <source>This will load the dropped image alongside the images currently open in this ITK-SNAP window </source>
         <translation>Dies lädt das abgelegte Bild neben den bereits im ITK-SNAP-Fenster geöffneten Bildern </translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="96" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="196" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="204" />
         <source>Load as Additional Image</source>
         <translation>Als zusätzliches Bild laden</translation>
     </message>
@@ -1816,69 +1893,69 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Windows/DropActionDialog.ui" line="115" />
         <location filename="../Windows/DropActionDialog.ui" line="159" />
         <location filename="../Windows/DropActionDialog.cxx" line="103" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="198" />
         <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="206" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="214" />
         <source>This will replace the current segmentation image with the dropped image.</source>
         <translation>Dies ersetzt das aktuelle Segmentierungsbild durch das abgelegte Bild.</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="118" />
         <location filename="../Windows/DropActionDialog.cxx" line="102" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="200" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="208" />
         <source>Load as Segmentation</source>
         <translation>Als Segmentierung laden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="137" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="202" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="210" />
         <source>This will close all images currently open in this ITK-SNAP window and load the new image as the main image.</source>
         <translation>Dies schließt alle derzeit im ITK-SNAP-Fenster geöffneten Bilder und lädt das neue Bild als Hauptbild.</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="140" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="204" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="212" />
         <source>Load as Main Image</source>
         <translation>Als Hauptbild laden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="162" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="208" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="216" />
         <source>Load as Additional Segmentation</source>
         <translation>Als zusätzliche Segmentierung laden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="169" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="209" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="217" />
         <source>Load as a new Mesh Layer</source>
         <translation>Als neue Mesh-Ebene laden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="176" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="210" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="218" />
         <source>Load as Mesh to a Time Point</source>
         <translation>Als Mesh zu einem Zeitpunk laden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="202" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="211" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="219" />
         <source>Open it in another ITK-SNAP window</source>
         <translation>In einem anderen ITK-SNAP-Fenster öffnen</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="223" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="215" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="223" />
         <source>Open in New Window</source>
         <translation>In neuem Fenster öffnen</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="242" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="217" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="225" />
         <source>Send to another running ITK-SNAP window</source>
         <translation>An ein anderes laufendes ITK-SNAP-Fenster senden</translation>
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="245" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="219" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="227" />
         <source>Send to Other Window</source>
         <translation>An anderes Fenster senden</translation>
     </message>
@@ -1888,7 +1965,7 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="220" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="213" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="221" />
         <source>This will open a new ITK-SNAP window and open the dropped image as the main image</source>
         <translation>Dies öffnet ein neues ITK-SNAP-Fenster und lädt das abgelegte Bild als Hauptbild</translation>
     </message>
@@ -1898,7 +1975,7 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Windows/DropActionDialog.ui" line="290" />
-        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="220" />
+        <location filename="../../../../xc64dbg/ui_DropActionDialog.h" line="228" />
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
@@ -1922,6 +1999,72 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Windows/DropActionDialog.cxx" line="436" />
         <source>Failed to load image %1</source>
         <translation>Fehler beim Laden des Bildes %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExportWorkspaceDialog</name>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="14" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="99" />
+        <source>Export Workspace - ITK-SNAP</source>
+        <translation>Workspace exportieren - ITK-SNAP</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="44" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="100" />
+        <source>Copies of the images and meshes are saved with the workspace file.</source>
+        <translation>Kopien der Bilder und Meshes werden mit der Workspace-Datei gespeichert.</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="54" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="102" />
+        <source>Save the images and meshes in a subfolder named after the workspace file (e.g., "study_data" for "study.itksnap"). Otherwise they are saved next to the workspace file.</source>
+        <translation>Bilder und Meshes in einem Unterordner mit Namen der Workspace-Datei speichern (z. B. „study_data“ für „study.itksnap“). Sonst werden sie neben der Workspace-Datei gespeichert.</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="57" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="104" />
+        <source>Put the images and meshes in a subfolder</source>
+        <translation>Bilder und Meshes in Unterordner legen</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="64" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="106" />
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name the copies by layer number and a code computed from the data, so that nothing from the current filenames is kept. Images are exported in NiFTI format, removing identifiable metadata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kopien nach Ebenennummer und einem aus den Daten berechneten Code benennen, sodass nichts der aktuellen Dateinamen erhalten bleibt. Bilder werden im NiFTI-Format exportiert; identifizierende Metadaten werden entfernt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="67" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="108" />
+        <source>Anonymize filenames and export images as NiFTI</source>
+        <translation>Dateinamen anonymisieren und Bilder als NiFTI exportieren</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="74" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="110" />
+        <source>When the export is done, open the exported workspace in this window, in place of the current workspace. Otherwise the current workspace stays open.</source>
+        <translation>Nach dem Export die exportierte Workspace in diesem Fenster anstelle der aktuellen Workspace öffnen. Andernfalls bleibt die aktuelle Workspace geöffnet.</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.ui" line="77" />
+        <location filename="../../../../xc64dbg/ui_ExportWorkspaceDialog.h" line="112" />
+        <source>Open the exported workspace when done</source>
+        <translation>Exportierte Workspace nach Abschluss öffnen</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.cxx" line="53" />
+        <source>A workspace can only be exported to a folder on this computer.</source>
+        <translation>Eine Workspace kann nur in einen Ordner auf diesem Computer exportiert werden.</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.cxx" line="72" />
+        <source>Workspace File</source>
+        <translation>Workspace-Datei</translation>
+    </message>
+    <message>
+        <location filename="../Windows/ExportWorkspaceDialog.cxx" line="73" />
+        <source>ITK-SNAP Workspace Files (*.itksnap)</source>
+        <translation>ITK-SNAP-Workspace-Dateien (*.itksnap)</translation>
     </message>
 </context>
 <context>
@@ -1984,18 +2127,18 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Components/FileChooserPanelWithHistory.cxx" line="771" />
-        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="803" />
+        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="807" />
         <source>The filename contains unsupported characters</source>
         <translation>Der Dateiname enthält nicht unterstützte Zeichen</translation>
     </message>
     <message>
         <location filename="../Components/FileChooserPanelWithHistory.cxx" line="779" />
-        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="798" />
+        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="802" />
         <source>Path: %1</source>
         <translation>Pfad: %1</translation>
     </message>
     <message>
-        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="805" />
+        <location filename="../Components/FileChooserPanelWithHistory.cxx" line="809" />
         <source>Existing file will be overwritten!</source>
         <translation>Vorhandene Datei wird überschrieben!</translation>
     </message>
@@ -2004,91 +2147,91 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     <name>GeneralLayerInspector</name>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="649" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="658" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="77" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="650" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="659" />
         <source>General Image Layer Properties:</source>
         <translation>Allgemeine Bildebenen-Eigenschaften:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="104" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="652" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="661" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the filename from which the image was loaded. This is a read-only field.  However, you can save the image to a different file using this dialog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dies ist der Dateiname, von dem das Bild geladen wurde. Dieses Feld ist schreibgeschützt. Sie können das Bild jedoch über diesen Dialog unter einem anderen Namen speichern.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="114" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="654" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="663" />
         <source>Filename:</source>
         <translation>Dateiname:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="121" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="655" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="664" />
         <source>Remote URL:</source>
         <translation>Remote-URL:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="131" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="657" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="666" />
         <source>The original remote URL from which this layer was loaded.</source>
         <translation>Die ursprüngliche Remote-URL, von der diese Ebene geladen wurde.</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="141" />
         <location filename="../Components/GeneralLayerInspector.ui" line="884" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="659" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="723" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="668" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="732" />
         <source>Nickname:</source>
         <translation>Kurzname:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="148" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="661" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="670" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edit this field to assign a short nickname to this image. This information can be saved in the workspace. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bearbeiten Sie dieses Feld, um dem Bild einen Kurzname zuzuweisen. Diese Information kann im Arbeitsbereich gespeichert werden. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="155" />
         <location filename="../Components/GeneralLayerInspector.ui" line="891" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="663" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="724" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="672" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="733" />
         <source>Tags:</source>
         <translation>Tags:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="165" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="665" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="674" />
         <source>One or more textual tags can be assigned to an image layer. Tags are not used directly by ITK-SNAP but may be used to inform other software of the meaning of different layers. Type in words separated by commas to create tags. </source>
         <translation>Einem Bildebene können ein oder mehrere Text-Tags zugewiesen werden. Tags werden von ITK-SNAP nicht direkt verwendet, können jedoch andere Software über die Bedeutung der Ebenen informieren. Geben Sie Wörter, getrennt durch Kommas, ein, um Tags zu erstellen. </translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="183" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="667" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="676" />
         <source>How to Display this Image Layer:</source>
         <translation>Anzeige der Bildebene:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="234" />
         <location filename="../Components/GeneralLayerInspector.ui" line="250" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="669" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="673" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="678" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="682" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust the opacity of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passen Sie die Deckkraft des Bildes an, wenn es als halbtransparentes Overlay angezeigt wird.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="240" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="671" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="680" />
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="275" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="676" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="685" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the visibility of the image when it is displayed as a semi-transparent overlay.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sichtbarkeit des Bildes als halbtransparentes Overlay umschalten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -2096,175 +2239,175 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Components/GeneralLayerInspector.ui" line="278" />
         <location filename="../Components/GeneralLayerInspector.ui" line="628" />
         <location filename="../Components/GeneralLayerInspector.ui" line="777" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="678" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="712" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="719" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="687" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="721" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="728" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="335" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="680" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="689" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image side by side with the main image.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This optoin is best suited for anatomical images, e.g., when displaying T1-weighted and T2-weighted MRI scans of the same subject.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Dieses Bild neben dem Hauptbild anzeigen.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Diese Option eignet sich am besten für anatomische Bilder, z.B. bei der Anzeige von T1- und T2-gewichteten MRT-Aufnahmen desselben Probanden.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="338" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="682" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="691" />
         <source>Separate image</source>
         <translation>Separates Bild</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="373" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="684" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="693" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Display this image as a semi-transparent overlay over other images.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;This option is best for statistical maps. You can control the overall opacity of the overlay in this window, or customize the color map for partial opacity effects. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Dieses Bild als halbtransparentes Overlay über anderen Bildern anzeigen.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Diese Option ist ideal für statistische Karten. Sie können die Gesamtdeckkraft des Overlays in diesem Fenster steuern oder die Farbskala für partielle Transparenzeffekte anpassen. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="376" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="686" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="695" />
         <source>Semi-transparent overlay</source>
         <translation>Halbtransparentes Overlay</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="433" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="688" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="697" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer earlier in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Diese Bildebene weiter vorne im Arbeitsbereich positionieren. Dies beeinflusst die Reihenfolge der Darstellung und Anordnung der Ebenen. Die Reihenfolge ist besonders wichtig, wenn mehrere halbtransparente Overlays geladen sind.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="436" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="690" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="699" />
         <source>Move up</source>
         <translation>Nach oben</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="456" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="692" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="701" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Place this image layer later in the workspace. This affects the order in which the layers are layed out and rendered. The order is most important when more than one semi-transparent overlay is loaded.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:11pt;"&gt;Diese Bildebene weiter hinten im Arbeitsbereich positionieren. Dies beeinflusst die Reihenfolge der Darstellung und Anordnung. Die Reihenfolge ist besonders wichtig, wenn mehrere halbtransparente Overlays geladen sind.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="459" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="694" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="703" />
         <source>Move down</source>
         <translation>Nach unten</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="482" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="695" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="704" />
         <source>Display as:</source>
         <translation>Anzeigen als:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="505" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="696" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="705" />
         <source>Display order:</source>
         <translation>Anzeigereihenfolge:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="518" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="697" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="706" />
         <source>Overlay opacity:</source>
         <translation>Overlay-Deckkraft:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="531" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="698" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="707" />
         <source>How to Visualize Multiple Image Components:</source>
         <translation>Mehrere Bildkomponenten visualisieren:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="555" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="699" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="708" />
         <source>Display mode:</source>
         <translation>Anzeigemodus:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="562" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="701" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="710" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multi-component images have more than one value for each voxel. These values may represent measurements taken at different time points, different chromatic components, etc. ITK-SNAP offers multiple ways to visualize this multi-dimensional information. You can choose to visualize just one component, or a summary function of the components, such as magnitude, average, or maximum. In the special case of three-component images, the components can be rendered as red, green and blue channels (RGB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mehrkomponentenbilder besitzen für jedes Voxel mehrere Werte. Diese können Messungen zu verschiedenen Zeitpunkten, verschiedene chromatische Komponenten etc. darstellen. ITK-SNAP bietet verschiedene Möglichkeiten, diese multidimensionalen Daten zu visualisieren. Sie können eine einzelne Komponente oder eine Zusammenfassung wie Betrag, Mittelwert oder Maximum anzeigen. Bei Dreikomponentenbildern können die Komponenten als Rot-, Grün- und Blaukanäle (RGB) dargestellt werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="602" />
         <location filename="../Components/GeneralLayerInspector.ui" line="609" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="704" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="707" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="713" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="716" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the image component to visualize.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wählen Sie die Bildkomponente zur Anzeige aus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="625" />
         <location filename="../Components/GeneralLayerInspector.ui" line="774" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="710" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="717" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="719" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="726" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle animation mode.&lt;/p&gt;&lt;p&gt;When enabled, the display will automatically loop over the image components at one-second intervals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Animationsmodus umschalten.&lt;/p&gt;&lt;p&gt;Wenn aktiviert, wird über die Bildkomponenten im Sekundentakt automatisch gewechselt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="657" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="713" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="722" />
         <source>Component:</source>
         <translation>Komponente:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="667" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="714" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="723" />
         <source>4D Image Properties:</source>
         <translation>Eigenschaften des 4D-Bildes:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="720" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="715" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="724" />
         <source>Time Point: </source>
         <translation>Zeitpunkt: </translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="807" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="720" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="729" />
         <source>Frame Time:</source>
         <translation>Bildzeit:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="830" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="721" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="730" />
         <source>ms</source>
         <translation>ms</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="842" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="722" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="731" />
         <source>Properties for Time Point 100:</source>
         <translation>Eigenschaften für Zeitpunkt 100:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="910" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="725" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="734" />
         <source>How to Display Mesh Layer</source>
         <translation>Mesh-Ebene anzeigen</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="944" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="726" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="735" />
         <source>Vector Display Mode:</source>
         <translation>Vektoranzeigemodus:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="951" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="727" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="736" />
         <source>Solid Color:</source>
         <translation>Einfarbig:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="985" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="728" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="737" />
         <source>Active Data Array:</source>
         <translation>Aktives Datenarray:</translation>
     </message>
     <message>
         <location filename="../Components/GeneralLayerInspector.ui" line="992" />
-        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="729" />
+        <location filename="../../../../xc64dbg/ui_GeneralLayerInspector.h" line="738" />
         <source>Opacity in Slice Views:</source>
         <translation>Deckkraft in Schnittansichten:</translation>
     </message>
@@ -2318,13 +2461,13 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     <name>ImageInfoInspector</name>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="26" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="841" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="870" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="77" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="842" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="871" />
         <source>Image Header</source>
         <translation>Bildkopf</translation>
     </message>
@@ -2335,18 +2478,18 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Components/ImageInfoInspector.ui" line="898" />
         <location filename="../Components/ImageInfoInspector.ui" line="1061" />
         <location filename="../Components/ImageInfoInspector.ui" line="1224" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="843" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="852" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="856" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="868" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="873" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="878" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="872" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="881" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="885" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="897" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="902" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="907" />
         <source> z:</source>
         <translation> z:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="132" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="844" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="873" />
         <source>Spacing:</source>
         <translation>Abstand:</translation>
     </message>
@@ -2357,12 +2500,12 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Components/ImageInfoInspector.ui" line="866" />
         <location filename="../Components/ImageInfoInspector.ui" line="1032" />
         <location filename="../Components/ImageInfoInspector.ui" line="1195" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="845" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="851" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="855" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="867" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="872" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="877" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="874" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="880" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="884" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="896" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="901" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="906" />
         <source> y:</source>
         <translation> y:</translation>
     </message>
@@ -2373,24 +2516,24 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Components/ImageInfoInspector.ui" line="930" />
         <location filename="../Components/ImageInfoInspector.ui" line="1096" />
         <location filename="../Components/ImageInfoInspector.ui" line="1259" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="846" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="853" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="857" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="869" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="874" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="879" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="875" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="882" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="886" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="898" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="903" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="908" />
         <source> t:</source>
         <translation> t:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="165" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="847" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="876" />
         <source>Dimensions:</source>
         <translation>Dimensionen:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="220" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="848" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="877" />
         <source>Origin:</source>
         <translation>Ursprung:</translation>
     </message>
@@ -2401,80 +2544,80 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
         <location filename="../Components/ImageInfoInspector.ui" line="834" />
         <location filename="../Components/ImageInfoInspector.ui" line="1003" />
         <location filename="../Components/ImageInfoInspector.ui" line="1166" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="849" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="850" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="854" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="866" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="871" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="876" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="878" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="879" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="883" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="895" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="900" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="905" />
         <source>x:</source>
         <translation>x:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="461" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="858" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="887" />
         <source>Orientation:</source>
         <translation>Orientierung:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="534" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="859" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="888" />
         <source>Reorient...</source>
         <translation>Neuorientieren...</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="568" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="860" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="889" />
         <source>Intensity Range:</source>
         <translation>Intensitätsbereich:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="600" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="861" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="890" />
         <source>min:</source>
         <translation>min:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="663" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="862" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="891" />
         <source>max:</source>
         <translation>max:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="725" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="863" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="892" />
         <source>Pixel Format:</source>
         <translation>Pixel-Format:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="769" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="864" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="893" />
         <source>Cursor Coordinates</source>
         <translation>Cursor-Koordinaten</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="821" />
         <location filename="../Components/ImageInfoInspector.ui" line="990" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="865" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="870" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="894" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="899" />
         <source>Voxel units:</source>
         <translation>Voxel-Einheiten:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="1153" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="875" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="904" />
         <source>World units (NIfTI):</source>
         <translation>Welt-Einheiten (NIfTI):</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="1339" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="880" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="909" />
         <source>Intensity under the cursor:</source>
         <translation>Intensität unter dem Cursor:</translation>
     </message>
     <message>
         <location filename="../Components/ImageInfoInspector.ui" line="1393" />
-        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="881" />
+        <location filename="../../../../xc64dbg/ui_ImageInfoInspector.h" line="910" />
         <source>Intensity Under the Cursor</source>
         <translation>Intensität unter dem Cursor</translation>
     </message>
@@ -2903,21 +3046,21 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     <name>LabelInspector</name>
     <message>
         <location filename="../Components/LabelInspector.ui" line="26" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="197" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="202" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="93" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="214" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="219" />
         <source>Active label:</source>
         <translation>Aktives Label:</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="100" />
         <location filename="../Components/LabelInspector.ui" line="265" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="216" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="232" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="221" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="237" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Opacity (A,S,D keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Change the overall opacity of segmentation labels.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Make labels less/more opaque&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Toggle label visibility on and off&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label-Deckkraft (T,S,D Tasten)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Gesamte Deckkraft der Segmentierungslabels ändern.&lt;br&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;A,D&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Labels weniger/mehr undurchsichtig machen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;S&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Label-Sichtbarkeit ein-/ausschalten&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -2931,87 +3074,87 @@ Bitte folgen Sie der &lt;a href="https://itksnap-dls.readthedocs.io/en/latest"&g
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="131" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="219" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="224" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;&amp;quot;Paint Over&amp;quot; Mask&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Determines how segmentation operations such as drawing polygons affect voxels in the segmentation image.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Paint over mask&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Which voxels are affected:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;All visible labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;All voxels except those labeled with a hidden label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Clear label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have not been assigned a label already&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Specific label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxels that have the specific label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 on a voxel in a slice view to paint over its label. %1 on the background to switch between all labels, all visible labels and the clear label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;„Übermalen“-Maske&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Legt fest, wie Segmentierungsoperationen wie das Zeichnen von Polygonen Voxel im Segmentierungsbild beeinflussen.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Übermalen-Maske&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=" text-decoration: underline;"&gt;Betroffene Voxel:&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Alle Labels&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Alle Voxel&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Alle sichtbaren Labels  &amp;nbsp;&amp;nbsp; &lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Alle Voxel außer denen mit verborgenem Label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Leeres Label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxel, denen noch kein Label zugewiesen wurde&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Bestimmtes Label&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Voxel mit dem bestimmten Label &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;%1 auf ein Voxel in einer Schichtansicht, um dessen Label zu übermalen. %1 auf den Hintergrund, um zwischen allen Labels, allen sichtbaren Labels und dem leeren Label zu wechseln.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="138" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="225" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="230" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Segmentation Label (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Select the label used for segmentation operations, including manual and automatic tools. When segmentations are generated, they will be assigned the active segmentation label. &lt;/p&gt;&lt;p&gt;%1 on a voxel in a slice view to make its label active.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Aktives Segmentierungslabel (&amp;lt;,&amp;gt;)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Wählt das Label für Segmentierungsoperationen, einschließlich manueller und automatischer Werkzeuge. Erzeugte Segmentierungen erhalten das aktive Segmentierungslabel. &lt;/p&gt;&lt;p&gt;%1 auf ein Voxel in einer Schichtansicht, um dessen Label zu aktivieren.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="153" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="222" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="227" />
         <source>Hello</source>
         <translation>Hallo</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="169" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="227" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="232" />
         <source>Paint over:</source>
         <translation>Übermalen:</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="198" />
         <location filename="../Components/LabelInspector.ui" line="238" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="228" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="230" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="233" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="235" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="225" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="229" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="234" />
         <source>Overall label opacity:</source>
         <translation>Gesamte Label-Deckkraft:</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="297" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="198" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="203" />
         <source>Edit Label ...</source>
         <translation>Label bearbeiten ...</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="300" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="200" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="205" />
         <source>Edit the selected label in Label Editor dialog</source>
         <translation>Ausgewähltes Label im Label-Editor bearbeiten</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="308" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="202" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="207" />
         <source>Locate Center of Mass</source>
         <translation>Schwerpunkt lokalisieren</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="311" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="204" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="209" />
         <source>Place the 3D cursor at the center of mass of voxels assigned this label</source>
         <translation>3D-Kursor auf Schwerpunkt der diesem Label zugewiesenen Voxel setzen</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="319" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="206" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="211" />
         <source>New Label</source>
         <translation>Neues Label</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="322" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="208" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="213" />
         <source>Create and select new segmentation label</source>
         <translation>Neues Segmentierungslabel erstellen und auswählen</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="330" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="210" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="215" />
         <source>Duplicate Label</source>
         <translation>Label duplizieren</translation>
     </message>
     <message>
         <location filename="../Components/LabelInspector.ui" line="333" />
-        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="212" />
+        <location filename="../../../../xc64dbg/ui_LabelInspector.h" line="217" />
         <source>Create a new label with the same properties as the selected label</source>
         <translation>Neues Label mit gleichen Eigenschaften wie das ausgewählte erstellen</translation>
     </message>
@@ -3557,43 +3700,43 @@ p, li { white-space: pre-wrap; }
     <name>LayoutReminderDialog</name>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="38" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="78" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="80" />
         <source>Layout Preference Reminder</source>
         <translation>Hinweis zu Layout-Einstellungen</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="50" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="79" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="81" />
         <source>On the Axial and Coronal views, ITK-SNAP is currently following neurological convention: patient's left side is shown on the right side of the screen. This might not be ideal for non-brain images.</source>
         <translation>In den axialen und koronaren Ansichten folgt ITK-SNAP derzeit der neurologischen Konvention: Die linke Seite des Patienten wird rechts auf dem Bildschirm angezeigt. Dies ist möglicherweise nicht ideal für Nicht-Hirnbilder.</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="69" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="80" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="82" />
         <source>Do you want to change these preferences?</source>
         <translation>Möchten Sie diese Einstellungen ändern?</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="82" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="81" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="83" />
         <source>Don't remind me again</source>
         <translation>Nicht mehr anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="95" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="82" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="84" />
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="111" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="83" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="85" />
         <source>No</source>
         <translation>Nein</translation>
     </message>
     <message>
         <location filename="../Windows/LayoutReminderDialog.ui" line="127" />
-        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="84" />
+        <location filename="../../../../xc64dbg/ui_LayoutReminderDialog.h" line="86" />
         <source>On the Saggital view, the patient's anterior is shown on the left of the screen.</source>
         <translation>In der sagitalen Ansicht wird die Vorderseite des Patienten links auf dem Bildschirm angezeigt.</translation>
     </message>
@@ -3855,19 +3998,19 @@ p, li { white-space: pre-wrap; }
     <name>MainImageWindow</name>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1169" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1173" />
         <source>MainWindow</source>
         <translation>Hauptfenster</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="162" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1699" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1707" />
         <source>Getting Started</source>
         <translation>Erste Schritte</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="229" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1675" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1683" />
         <source>Getting started with ITK-SNAP Version 4</source>
         <translation>Erste Schritte mit ITK-SNAP Version 4</translation>
     </message>
@@ -3893,7 +4036,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="272" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1676" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1684" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -3935,2164 +4078,2186 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="307" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1700" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1708" />
         <source>Recent Images</source>
         <translation>Aktuelle Bilder</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="332" />
         <location filename="../Windows/MainImageWindow.ui" line="770" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1701" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1736" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1709" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1744" />
         <source>Recent Workspaces</source>
         <translation>Letzte Arbeitsbereiche</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="382" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1702" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1710" />
         <source>Open Image ...</source>
         <translation>Bild öffnen ...</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="389" />
-        <location filename="../Windows/MainImageWindow.ui" line="1440" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1452" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1703" />
+        <location filename="../Windows/MainImageWindow.ui" line="1441" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1456" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1711" />
         <source>Open Workspace ...</source>
         <translation>Arbeitsbereich öffnen ...</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="413" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1704" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1712" />
         <source>File</source>
         <translation>Datei</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="417" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1705" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1713" />
         <source>Recent Main Images</source>
         <translation>Letzte Hauptbilder</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="427" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1706" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1714" />
         <source>Recent Added Images</source>
         <translation>Zuletzt hinzugefügte Bilder</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="437" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1707" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1715" />
         <source>Save Image</source>
         <translation>Bild speichern</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="447" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1708" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1716" />
         <source>Export</source>
         <translation>Exportieren</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="451" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1709" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1717" />
         <source>Image Slice</source>
         <translation>Bildabschnitt</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="459" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1710" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1718" />
         <source>Screenshot</source>
         <translation>Screenshot</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="467" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1711" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1719" />
         <source>Screenshot Series</source>
         <translation>Screenshot-Serie</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="479" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1712" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1720" />
         <source>Add Another DICOM Series</source>
         <translation>Weitere DICOM-Serie hinzufügen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="508" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1713" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1721" />
         <source>Segmentation</source>
         <translation>Segmentierung</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="512" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1714" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1722" />
         <source>Appearance</source>
         <translation>Darstellung</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="521" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1715" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1723" />
         <source>Recent Segmentations</source>
         <translation>Letzte Segmentierungen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="531" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1716" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1724" />
         <source>Add Another Segmentation</source>
         <translation>Weitere Segmentierung hinzufügen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="535" />
         <location filename="../Windows/MainImageWindow.ui" line="554" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1717" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1719" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1725" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1727" />
         <source>Recent</source>
         <translation>Neueste</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="550" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1718" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1726" />
         <source>Label Definitions</source>
         <translation>Bezeichnungsdefinitionen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="595" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1720" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1728" />
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="599" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1721" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1729" />
         <source>Active Main Tool</source>
         <translation>Aktives Hauptwerkzeug</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="610" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1722" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1730" />
         <source>Active 3D Tool</source>
         <translation>Aktives 3D-Werkzeug</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="619" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1723" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1731" />
         <source>Image Contrast</source>
         <translation>Bildkontrast</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="649" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1724" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1732" />
         <source>Edit</source>
         <translation>Bearbeiten</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="653" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1725" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1733" />
         <source>Foreground Label</source>
         <translation>Vordergrundlabel</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="660" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1726" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1734" />
         <source>Background Label</source>
         <translation>Hintergrundlabel</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="667" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1727" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1735" />
         <source>Slice Annotations</source>
         <translation>Scheibenanmerkungen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="676" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1728" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1736" />
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="686" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1729" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1737" />
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="700" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1730" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1738" />
         <source>Layers</source>
         <translation>Ebenen</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="716" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1731" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1739" />
         <source>Views</source>
         <translation>Ansichten</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="724" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1732" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1740" />
         <source>3D Panel</source>
         <translation>3D-Panel</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="730" />
-        <location filename="../Windows/MainImageWindow.ui" line="1927" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1640" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1733" />
+        <location filename="../Windows/MainImageWindow.ui" line="1936" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1648" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1741" />
         <source>4D Display</source>
         <translation>4D-Anzeige</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="753" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1734" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1742" />
         <source>Help</source>
         <translation>Hilfe</translation>
     </message>
     <message>
         <location filename="../Windows/MainImageWindow.ui" line="766" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1735" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1743" />
         <source>Workspace</source>
         <translation>Arbeitsbereich</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="786" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1737" />
+        <location filename="../Windows/MainImageWindow.ui" line="787" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1745" />
         <source>Window</source>
         <translation>Fenster</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="799" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1170" />
+        <location filename="../Windows/MainImageWindow.ui" line="800" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1174" />
         <source>Open Main Image ...</source>
         <translation>Hauptbild öffnen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="802" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1172" />
+        <location filename="../Windows/MainImageWindow.ui" line="803" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1176" />
         <source>Open the main anatomy image that you wish to display or segment</source>
         <translation>Hauptanatomiebild zum Anzeigen oder Segmentieren öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="805" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1175" />
+        <location filename="../Windows/MainImageWindow.ui" line="806" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1179" />
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="810" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1177" />
+        <location filename="../Windows/MainImageWindow.ui" line="811" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1181" />
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="813" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1179" />
+        <location filename="../Windows/MainImageWindow.ui" line="814" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1183" />
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="818" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1181" />
+        <location filename="../Windows/MainImageWindow.ui" line="819" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1185" />
         <source>Open Segmentation ...</source>
         <translation>Segmentierung öffnen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="821" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1183" />
+        <location filename="../Windows/MainImageWindow.ui" line="822" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1187" />
         <source>Load the segmentation image from disk</source>
         <translation>Segmentierungsbild von der Festplatte laden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="824" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1186" />
+        <location filename="../Windows/MainImageWindow.ui" line="825" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1190" />
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="829" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1188" />
+        <location filename="../Windows/MainImageWindow.ui" line="830" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1192" />
         <source>Main Image ...</source>
         <translation>Hauptbild ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="832" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1190" />
+        <location filename="../Windows/MainImageWindow.ui" line="833" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1194" />
         <source>Main Image</source>
         <translation>Hauptbild</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="837" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1192" />
+        <location filename="../Windows/MainImageWindow.ui" line="838" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1196" />
         <source>Speed Image ...</source>
         <translation>Geschwindigkeitsbild ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="840" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1194" />
+        <location filename="../Windows/MainImageWindow.ui" line="841" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1198" />
         <source>Save the Speed Image in Active Contour Mode</source>
         <translation>Geschwindigkeitsbild im Active-Contour-Modus speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="845" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1196" />
+        <location filename="../Windows/MainImageWindow.ui" line="846" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1200" />
         <source>Level Set Image ...</source>
         <translation>Level-Set-Bild ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="848" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1198" />
+        <location filename="../Windows/MainImageWindow.ui" line="849" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1202" />
         <source>Save level set image in active snake mode</source>
         <translation>Level-Set-Bild im Active-Snake-Modus speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="853" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1200" />
+        <location filename="../Windows/MainImageWindow.ui" line="854" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1204" />
         <source>Main Image (Region of Interest) ...</source>
         <translation>Hauptbild (Interessensgebiet) ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="856" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1202" />
+        <location filename="../Windows/MainImageWindow.ui" line="857" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1206" />
         <source>Save the region of interest selected for active contour segmentation</source>
         <translation>Ausgewähltes Interessensgebiet für Active-Contour-Segmentierung speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="861" />
-        <location filename="../Windows/MainImageWindow.ui" line="1088" />
-        <location filename="../Windows/MainImageWindow.ui" line="1461" />
-        <location filename="../Windows/MainImageWindow.ui" line="1672" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1204" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1315" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1461" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1542" />
+        <location filename="../Windows/MainImageWindow.ui" line="862" />
+        <location filename="../Windows/MainImageWindow.ui" line="1089" />
+        <location filename="../Windows/MainImageWindow.ui" line="1470" />
+        <location filename="../Windows/MainImageWindow.ui" line="1681" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1208" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1319" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1469" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1550" />
         <source>Recent 1</source>
         <translation>Kürzlich 1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="864" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1206" />
+        <location filename="../Windows/MainImageWindow.ui" line="865" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1210" />
         <source>Ctrl+1</source>
         <translation>Ctrl+1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="869" />
-        <location filename="../Windows/MainImageWindow.ui" line="1093" />
-        <location filename="../Windows/MainImageWindow.ui" line="1466" />
-        <location filename="../Windows/MainImageWindow.ui" line="1677" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1208" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1316" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1462" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1543" />
+        <location filename="../Windows/MainImageWindow.ui" line="870" />
+        <location filename="../Windows/MainImageWindow.ui" line="1094" />
+        <location filename="../Windows/MainImageWindow.ui" line="1475" />
+        <location filename="../Windows/MainImageWindow.ui" line="1686" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1212" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1320" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1470" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1551" />
         <source>Recent 2</source>
         <translation>Kürzlich 2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="872" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1210" />
+        <location filename="../Windows/MainImageWindow.ui" line="873" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1214" />
         <source>Ctrl+2</source>
         <translation>Ctrl+2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="877" />
-        <location filename="../Windows/MainImageWindow.ui" line="1098" />
-        <location filename="../Windows/MainImageWindow.ui" line="1471" />
-        <location filename="../Windows/MainImageWindow.ui" line="1682" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1212" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1317" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1463" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1544" />
+        <location filename="../Windows/MainImageWindow.ui" line="878" />
+        <location filename="../Windows/MainImageWindow.ui" line="1099" />
+        <location filename="../Windows/MainImageWindow.ui" line="1480" />
+        <location filename="../Windows/MainImageWindow.ui" line="1691" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1216" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1321" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1471" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1552" />
         <source>Recent 3</source>
         <translation>Kürzlich 3</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="880" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1214" />
+        <location filename="../Windows/MainImageWindow.ui" line="881" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1218" />
         <source>Ctrl+3</source>
         <translation>Ctrl+3</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="885" />
-        <location filename="../Windows/MainImageWindow.ui" line="1103" />
-        <location filename="../Windows/MainImageWindow.ui" line="1476" />
-        <location filename="../Windows/MainImageWindow.ui" line="1687" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1216" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1318" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1464" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1545" />
+        <location filename="../Windows/MainImageWindow.ui" line="886" />
+        <location filename="../Windows/MainImageWindow.ui" line="1104" />
+        <location filename="../Windows/MainImageWindow.ui" line="1485" />
+        <location filename="../Windows/MainImageWindow.ui" line="1696" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1220" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1322" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1472" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1553" />
         <source>Recent 4</source>
         <translation>Kürzlich 4</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="888" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1218" />
+        <location filename="../Windows/MainImageWindow.ui" line="889" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1222" />
         <source>Ctrl+4</source>
         <translation>Ctrl+4</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="893" />
-        <location filename="../Windows/MainImageWindow.ui" line="1456" />
-        <location filename="../Windows/MainImageWindow.ui" line="1481" />
-        <location filename="../Windows/MainImageWindow.ui" line="1692" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1220" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1460" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1465" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1546" />
+        <location filename="../Windows/MainImageWindow.ui" line="894" />
+        <location filename="../Windows/MainImageWindow.ui" line="1465" />
+        <location filename="../Windows/MainImageWindow.ui" line="1490" />
+        <location filename="../Windows/MainImageWindow.ui" line="1701" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1224" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1468" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1473" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1554" />
         <source>Recent 5</source>
         <translation>Kürzlich 5</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="896" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1222" />
+        <location filename="../Windows/MainImageWindow.ui" line="897" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1226" />
         <source>Ctrl+5</source>
         <translation>Ctrl+5</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="901" />
-        <location filename="../Windows/MainImageWindow.ui" line="1108" />
-        <location filename="../Windows/MainImageWindow.ui" line="1501" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1224" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1319" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1469" />
+        <location filename="../Windows/MainImageWindow.ui" line="902" />
+        <location filename="../Windows/MainImageWindow.ui" line="1109" />
+        <location filename="../Windows/MainImageWindow.ui" line="1510" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1228" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1323" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1477" />
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="904" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1226" />
+        <location filename="../Windows/MainImageWindow.ui" line="905" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1230" />
         <source>Export axial image slice as an image</source>
         <translation>Axialer Bildabschnitt als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="909" />
-        <location filename="../Windows/MainImageWindow.ui" line="1116" />
-        <location filename="../Windows/MainImageWindow.ui" line="1509" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1228" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1323" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1473" />
+        <location filename="../Windows/MainImageWindow.ui" line="910" />
+        <location filename="../Windows/MainImageWindow.ui" line="1117" />
+        <location filename="../Windows/MainImageWindow.ui" line="1518" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1232" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1327" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1481" />
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="912" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1230" />
+        <location filename="../Windows/MainImageWindow.ui" line="913" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1234" />
         <source>Export coronal image slice as an image</source>
         <translation>Koronaler Bildabschnitt als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="917" />
-        <location filename="../Windows/MainImageWindow.ui" line="1124" />
-        <location filename="../Windows/MainImageWindow.ui" line="1517" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1232" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1327" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1477" />
+        <location filename="../Windows/MainImageWindow.ui" line="918" />
+        <location filename="../Windows/MainImageWindow.ui" line="1125" />
+        <location filename="../Windows/MainImageWindow.ui" line="1526" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1236" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1331" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1485" />
         <source>Sagittal</source>
         <translation>Sagittal</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="920" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1234" />
+        <location filename="../Windows/MainImageWindow.ui" line="921" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1238" />
         <source>Export sagittal image slice as an image</source>
         <translation>Sagittaler Bildabschnitt als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="925" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1236" />
+        <location filename="../Windows/MainImageWindow.ui" line="926" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1240" />
         <source>Close All Images</source>
         <translation>Alle Bilder schließen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="928" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1238" />
+        <location filename="../Windows/MainImageWindow.ui" line="929" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1242" />
         <source>Ctrl+Shift+W</source>
         <translation>Ctrl+Shift+W</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="933" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1273" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1240" />
+        <location filename="../Windows/MainImageWindow.ui" line="934" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1276" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1244" />
         <source>Unload All Segmentations</source>
         <translation>Alle Segmentierungen entladen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="938" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1241" />
+        <location filename="../Windows/MainImageWindow.ui" line="939" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1245" />
         <source>Add Another Image ...</source>
         <translation>Weiteres Bild hinzufügen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="941" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1243" />
+        <location filename="../Windows/MainImageWindow.ui" line="942" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1247" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load an image to display alongside the main image. The dimensions of this image must match those of the main image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bild zum Anzeigen neben dem Hauptbild laden. Die Dimensionen müssen mit dem Hauptbild übereinstimmen. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="944" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1246" />
+        <location filename="../Windows/MainImageWindow.ui" line="945" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1250" />
         <source>Ctrl+Shift+G</source>
         <translation>Ctrl+Shift+G</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="949" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1248" />
+        <location filename="../Windows/MainImageWindow.ui" line="950" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1252" />
         <source>Contrast Adjustment...</source>
         <translation>Kontrast anpassen...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="952" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1250" />
+        <location filename="../Windows/MainImageWindow.ui" line="953" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1254" />
         <source>Adjust image contrast</source>
         <translation>Bildkontrast anpassen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="961" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1252" />
+        <location filename="../Windows/MainImageWindow.ui" line="962" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1256" />
         <source>Label Editor...</source>
         <translation>Label-Editor...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="964" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1254" />
+        <location filename="../Windows/MainImageWindow.ui" line="965" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1258" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label Editor (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the label editor, where you can edit segmentation labels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Label-Editor (⌘L)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Öffnet den Label-Editor zum Bearbeiten von Segmentierungsetiketten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="967" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1257" />
+        <location filename="../Windows/MainImageWindow.ui" line="968" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1261" />
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="972" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1259" />
+        <location filename="../Windows/MainImageWindow.ui" line="973" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1263" />
         <source>Reorient Image...</source>
         <translation>Bild neu ausrichten...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="977" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1260" />
+        <location filename="../Windows/MainImageWindow.ui" line="978" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1264" />
         <source>Zoom to Fit in All Views</source>
         <translation>Auf alle Ansichten anpassen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="980" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1262" />
+        <location filename="../Windows/MainImageWindow.ui" line="981" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1266" />
         <source>Reset the zoom factor in all views to fit</source>
         <translation>Zoomfaktor in allen Ansichten zurücksetzen, um anzupassen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="983" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1265" />
+        <location filename="../Windows/MainImageWindow.ui" line="984" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1269" />
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="988" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1267" />
+        <location filename="../Windows/MainImageWindow.ui" line="989" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1271" />
         <source>Zoom In</source>
         <translation>Vergrößern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="991" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1269" />
+        <location filename="../Windows/MainImageWindow.ui" line="992" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1273" />
         <source>Zoom in all views, keeping the cursor in place</source>
         <translation>In allen Ansichten vergrößern, Cursorposition beibehalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="996" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1271" />
+        <location filename="../Windows/MainImageWindow.ui" line="997" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1275" />
         <source>Zoom Out</source>
         <translation>Verkleinern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="999" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1273" />
+        <location filename="../Windows/MainImageWindow.ui" line="1000" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1277" />
         <source>Zoom out in all views, keeping the cursor in place</source>
         <translation>In allen Ansichten verkleinern, Cursorposition beibehalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1008" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1275" />
+        <location filename="../Windows/MainImageWindow.ui" line="1009" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1279" />
         <source>Back</source>
         <translation>Zurück</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1011" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1277" />
+        <location filename="../Windows/MainImageWindow.ui" line="1012" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1281" />
         <source>Move the cursor back to where it was before</source>
         <translation>Cursor an die vorherige Position zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1020" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1279" />
+        <location filename="../Windows/MainImageWindow.ui" line="1021" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1283" />
         <source>Forward</source>
         <translation>Vor</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1023" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1281" />
+        <location filename="../Windows/MainImageWindow.ui" line="1024" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1285" />
         <source>Move the cursor forward again, after going back</source>
         <translation>Cursor nach Zurück wieder vorwärts bewegen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1028" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1283" />
+        <location filename="../Windows/MainImageWindow.ui" line="1029" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1287" />
         <source>Center Cursor in Image</source>
         <translation>Cursor im Bild zentrieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1031" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1285" />
+        <location filename="../Windows/MainImageWindow.ui" line="1032" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1289" />
         <source>Move the cursor to the center of the main image</source>
         <translation>Cursor in die Mitte des Hauptbilds bewegen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1036" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1287" />
+        <location filename="../Windows/MainImageWindow.ui" line="1037" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1291" />
         <source>Reset View</source>
         <translation>Ansicht zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1039" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1289" />
+        <location filename="../Windows/MainImageWindow.ui" line="1040" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1293" />
         <source>Center the cursor in the image and zoom to fit in all views</source>
         <translation>Cursor im Bild zentrieren und in allen Ansichten einpassen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1042" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1292" />
+        <location filename="../Windows/MainImageWindow.ui" line="1043" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1296" />
         <source>Ctrl+0</source>
         <translation>Ctrl+0</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1047" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1294" />
+        <location filename="../Windows/MainImageWindow.ui" line="1048" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1298" />
         <source>Center All Views on Cursor</source>
         <translation>Alle Ansichten auf Cursor zentrieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1050" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1296" />
+        <location filename="../Windows/MainImageWindow.ui" line="1051" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1300" />
         <source>Center each slice view on the cursor position</source>
         <translation>Jede Scheibenansicht auf Cursorposition zentrieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1053" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1299" />
+        <location filename="../Windows/MainImageWindow.ui" line="1054" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1303" />
         <source>C</source>
         <translation>C</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1062" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1301" />
+        <location filename="../Windows/MainImageWindow.ui" line="1063" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1305" />
         <source>Undo</source>
         <translation>Rückgängig</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1065" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1303" />
+        <location filename="../Windows/MainImageWindow.ui" line="1066" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1307" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Undo (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Undo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Rückgängig (⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Letzte Änderung am Segmentierungsbild rückgängig machen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1068" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1306" />
+        <location filename="../Windows/MainImageWindow.ui" line="1069" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1310" />
         <source>Ctrl+Z</source>
         <translation>Ctrl+Z</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1077" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1308" />
+        <location filename="../Windows/MainImageWindow.ui" line="1078" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1312" />
         <source>Redo</source>
         <translation>Wiederholen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1080" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1310" />
+        <location filename="../Windows/MainImageWindow.ui" line="1081" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1314" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Redo (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Redo the last modification to the segmentation image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Wiederholen (⇧⌘Z)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Letzte Änderung am Segmentierungsbild wiederholen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1083" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1313" />
+        <location filename="../Windows/MainImageWindow.ui" line="1084" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1317" />
         <source>Ctrl+Shift+Z</source>
         <translation>Ctrl+Shift+Z</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1111" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1321" />
+        <location filename="../Windows/MainImageWindow.ui" line="1112" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1325" />
         <source>Export a screenshot of the axial view as an image</source>
         <translation>Screenshot der axialen Ansicht als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1119" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1325" />
+        <location filename="../Windows/MainImageWindow.ui" line="1120" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1329" />
         <source>Export a screenshot of the coronal view as an image</source>
         <translation>Screenshot der koronalen Ansicht als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1127" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1329" />
+        <location filename="../Windows/MainImageWindow.ui" line="1128" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1333" />
         <source>Export a screenshot of the sagittal view as an image</source>
         <translation>Screenshot der sagittalen Ansicht als Bild exportieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1132" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1266" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1331" />
+        <location filename="../Windows/MainImageWindow.ui" line="1133" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1269" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1335" />
         <source>Save as...</source>
         <translation>Speichern als...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1137" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1332" />
+        <location filename="../Windows/MainImageWindow.ui" line="1138" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1336" />
         <source>Export as Surface Mesh...</source>
         <translation>Als Oberflächenmesh exportieren...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1142" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1333" />
+        <location filename="../Windows/MainImageWindow.ui" line="1143" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1337" />
         <source>Import Label Descriptions...</source>
         <translation>Label-Beschreibungen importieren...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1147" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1334" />
+        <location filename="../Windows/MainImageWindow.ui" line="1148" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1338" />
         <source>Export Label Descriptions...</source>
         <translation>Label-Beschreibungen exportieren...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1152" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1335" />
+        <location filename="../Windows/MainImageWindow.ui" line="1153" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1339" />
         <source>Volumes and Statistics...</source>
         <translation>Volumen und Statistiken...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1160" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1336" />
+        <location filename="../Windows/MainImageWindow.ui" line="1161" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1340" />
         <source>Toggle Visibility</source>
         <translation>Sichtbarkeit umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1163" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1338" />
+        <location filename="../Windows/MainImageWindow.ui" line="1164" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1342" />
         <source>S</source>
         <translation>S</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1168" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1340" />
+        <location filename="../Windows/MainImageWindow.ui" line="1169" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1344" />
         <source>Increase Opacity</source>
         <translation>Deckkraft erhöhen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1171" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1342" />
+        <location filename="../Windows/MainImageWindow.ui" line="1172" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1346" />
         <source>D</source>
         <translation>D</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1176" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1344" />
+        <location filename="../Windows/MainImageWindow.ui" line="1177" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1348" />
         <source>Decrease Opacity</source>
         <translation>Deckkraft verringern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1179" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1346" />
+        <location filename="../Windows/MainImageWindow.ui" line="1180" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1350" />
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1184" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1348" />
+        <location filename="../Windows/MainImageWindow.ui" line="1185" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1352" />
         <source>Color Map Editor...</source>
         <translation>Farbkarten-Editor...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1189" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1349" />
+        <location filename="../Windows/MainImageWindow.ui" line="1190" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1353" />
         <source>Image Information...</source>
         <translation>Bildinformationen...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1194" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1350" />
+        <location filename="../Windows/MainImageWindow.ui" line="1195" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1354" />
         <source>Close Image XXX</source>
         <translation>Bild XXX schließen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1197" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1352" />
+        <location filename="../Windows/MainImageWindow.ui" line="1198" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1356" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Unload the last image layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Letzte Bildebene entladen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1200" />
-        <location filename="../Windows/MainImageWindow.ui" line="1761" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1355" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1580" />
+        <location filename="../Windows/MainImageWindow.ui" line="1201" />
+        <location filename="../Windows/MainImageWindow.ui" line="1770" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1359" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1588" />
         <source>Ctrl+W</source>
         <translation>Ctrl+W</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1205" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1357" />
+        <location filename="../Windows/MainImageWindow.ui" line="1206" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1361" />
         <source>Unload all additional image layers</source>
         <translation>Alle Zusatzbildebenen entladen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1208" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1359" />
+        <location filename="../Windows/MainImageWindow.ui" line="1209" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1363" />
         <source>Remove all overlays from the current workspace. Only the main image will remain open.</source>
         <translation>Entfernt alle Überlagerungen im aktuellen Arbeitsbereich. Nur das Hauptbild bleibt geöffnet.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1217" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1361" />
+        <location filename="../Windows/MainImageWindow.ui" line="1218" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1365" />
         <source>Layer Inspector...</source>
         <translation>Ebenen-Inspektor...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1220" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1363" />
+        <location filename="../Windows/MainImageWindow.ui" line="1221" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1367" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Layer Inspector (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Opens the layer inspector window, which lists loaded image layers and can be used used to adjust their display properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Ebenen-Inspektor (⌘I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Öffnet das Ebenen-Inspektor-Fenster, das geladene Bildebenen anzeigt und deren Anzeigeeigenschaften anpasst.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1223" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1366" />
+        <location filename="../Windows/MainImageWindow.ui" line="1224" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1370" />
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1238" />
-        <location filename="../Windows/MainImageWindow.ui" line="1241" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1368" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1370" />
+        <location filename="../Windows/MainImageWindow.ui" line="1239" />
+        <location filename="../Windows/MainImageWindow.ui" line="1242" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1372" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1374" />
         <source>Crosshair Tool</source>
         <translation>Fadenkreuz-Werkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1244" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1373" />
+        <location filename="../Windows/MainImageWindow.ui" line="1245" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1377" />
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1256" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1375" />
+        <location filename="../Windows/MainImageWindow.ui" line="1257" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1379" />
         <source>Zoom/Pan Mode</source>
         <translation>Zoom-/Schwenk-Modus</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1259" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1377" />
+        <location filename="../Windows/MainImageWindow.ui" line="1260" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1381" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom/Pan Mode (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Use the mouse to zoom in and out of the image, and to pan around when the image is zoomed in. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan around the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Zoom-/Schwenk-Modus (2)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Verwenden Sie die Maus, um ins Bild rein- und rauszuzoomen und beim Zoom zu schwenken. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um im Bild zu schwenken&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Durch Bildscheiben blättern.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1262" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1381" />
+        <location filename="../Windows/MainImageWindow.ui" line="1263" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1385" />
         <source>2</source>
         <translation>2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1274" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1383" />
+        <location filename="../Windows/MainImageWindow.ui" line="1275" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1387" />
         <source>Polygon Drawing Mode</source>
         <translation>Polygon-Zeichenmodus</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1277" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1385" />
+        <location filename="../Windows/MainImageWindow.ui" line="1278" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1389" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon Drawing Mode (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing and filling polygons in the three orthogonal image slices. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Add points to the polygon and edit completed polygon&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Polygon-Zeichenmodus (3)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Manuelle Segmentierung durch Zeichnen und Füllen von Polygonen in drei orthogonalen Bildscheiben. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Punkte zum Polygon hinzufügen und fertiggestelltes Polygon bearbeiten&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Durch Bildscheiben blättern.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1280" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1389" />
+        <location filename="../Windows/MainImageWindow.ui" line="1281" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1393" />
         <source>3</source>
         <translation>3</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1292" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1391" />
+        <location filename="../Windows/MainImageWindow.ui" line="1293" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1395" />
         <source>Paintbrush Mode</source>
         <translation>Pinsel-Modus</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1295" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1393" />
+        <location filename="../Windows/MainImageWindow.ui" line="1296" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1397" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Paintbrush Mode (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to perform manual segmentation by drawing with a paintbrush-like tool. Different brush shapes are available, including an adaptive brush that adjusts itself to the image data. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with foreground label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Paint with background label&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinsel-Modus (4)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Manuelle Segmentierung durch Zeichnen mit einem pinselähnlichen Werkzeug. Verschiedene Pinselformen verfügbar, inkl. adaptivem Pinsel, der sich an die Bilddaten anpasst. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Mit Vordergrundlabel malen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Mit Hintergrundlabel malen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Durch Bildscheiben blättern.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1298" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1397" />
+        <location filename="../Windows/MainImageWindow.ui" line="1299" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1401" />
         <source>4</source>
         <translation>4</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1310" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1399" />
+        <location filename="../Windows/MainImageWindow.ui" line="1311" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1403" />
         <source>Active Contour Segmentation Mode</source>
         <translation>Active-Contour-Segmentierungsmodus</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1313" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1401" />
+        <location filename="../Windows/MainImageWindow.ui" line="1314" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1405" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active Contour (aka &amp;quot;Snake&amp;quot;) Segmentation Mode (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to select the region of interest for semi-automatic active contour segmentation and start the semi-automatic segmentation wizard.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Adjust the boundaries of the region of interest&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out of the image&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Active-Contour (sog. &amp;quot;Snake&amp;quot;) Segmentierungsmodus (5)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Wird verwendet, um das ROI für die semi-automatische Active-Contour-Segmentierung auszuwählen und den Segmentierungsassistenten zu starten.&lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Grenzen des Interessensgebiets anpassen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um ins Bild rein- oder rauszuzoomen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Durch Bildscheiben blättern.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1316" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1405" />
+        <location filename="../Windows/MainImageWindow.ui" line="1317" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1409" />
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1321" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1265" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1407" />
+        <location filename="../Windows/MainImageWindow.ui" line="1322" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1268" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1411" />
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1324" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1409" />
+        <location filename="../Windows/MainImageWindow.ui" line="1325" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1413" />
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1336" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1411" />
+        <location filename="../Windows/MainImageWindow.ui" line="1337" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1415" />
         <source>3D Trackball Tool</source>
         <translation>3D-Trackball-Werkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1339" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1413" />
+        <location filename="../Windows/MainImageWindow.ui" line="1340" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1417" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Trackball Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to manipulate the viewpoint in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to rotate the camera&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to pan the camera.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D-Trackball-Modus&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Dient zur Ansichtsteuerung im 3D-Fenster. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um Kamera zu drehen&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;⇧&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um Kamera zu verschieben.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1351" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1416" />
+        <location filename="../Windows/MainImageWindow.ui" line="1352" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1420" />
         <source>3D Crosshair Tool</source>
         <translation>3D-Fadenkreuz-Werkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1354" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1418" />
+        <location filename="../Windows/MainImageWindow.ui" line="1355" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1422" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D Crosshair Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to place the linked 3D cursor on one of the surfaces rendered in the 3D window. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click on a surface to place 3D cursor&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D-Fadenkreuz-Modus&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Plaziert den verknüpften 3D-Cursor auf einer der im 3D-Fenster gerenderten Oberflächen. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Klicke auf eine Oberfläche, um den 3D-Cursor zu platzieren&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1366" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1420" />
+        <location filename="../Windows/MainImageWindow.ui" line="1367" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1424" />
         <source>3D Scalpel Tool</source>
         <translation>3D-Skalpell-Werkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1369" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1422" />
+        <location filename="../Windows/MainImageWindow.ui" line="1370" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1426" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Scalpel Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to relabel parts of the 3D scene with a cutplane. Voxels on one side of the cutplane will be assigned the current foreground label. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Click once to start cutplane drawing. Click again in a different location to finish. Then hold and drag cutplane 3D widget to rotate.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Skalpell-Modus&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Dient zum Umbenennen von Teilen der 3D-Szene mit einer Schnitt-Ebene. Voxel auf einer Seite erhalten das aktuelle Vordergrundlabel. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Einmal klicken, um Schnitt-Ebene zu zeichnen. Erneut an anderer Stelle klicken zum Beenden. Dann Widget halten und ziehen, um zu drehen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1381" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1425" />
+        <location filename="../Windows/MainImageWindow.ui" line="1382" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1429" />
         <source>3D Spray Paint Tool</source>
         <translation>3D-Sprühpinsel-Werkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1384" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1427" />
+        <location filename="../Windows/MainImageWindow.ui" line="1385" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1431" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Spray Paint Mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to add voxels to the surfaces of existing segmentations. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Press and hold to apply spray paint. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Sprühpinsel-Modus&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Dient zum Hinzufügen von Voxeln auf Oberflächen bestehender Segmentierungen. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Drücken und halten, um zu sprühen. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1389" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1430" />
+        <location filename="../Windows/MainImageWindow.ui" line="1390" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1434" />
         <source>Toggle Overlay Visibility</source>
         <translation>Überlagerungssichtbarkeit umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1392" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1431" />
+        <location filename="../Windows/MainImageWindow.ui" line="1393" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1435" />
         <source>Toggle Visibility of Sticky Layers</source>
         <translation>Sichtbarkeit klebender Ebenen umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1395" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1433" />
+        <location filename="../Windows/MainImageWindow.ui" line="1396" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1437" />
         <source>Toggle Visibility (All)</source>
         <translation>Sichtbarkeit (Alle) umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1398" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1436" />
+        <location filename="../Windows/MainImageWindow.ui" line="1399" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1440" />
         <source>W</source>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1403" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1438" />
+        <location filename="../Windows/MainImageWindow.ui" line="1404" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1442" />
         <source>Increase Overlay Opacity</source>
         <translation>Überlagerungsdeckkraft erhöhen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1406" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1440" />
+        <location filename="../Windows/MainImageWindow.ui" line="1407" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1444" />
         <source>E</source>
         <translation>E</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1411" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1442" />
+        <location filename="../Windows/MainImageWindow.ui" line="1412" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1446" />
         <source>Decrease Overlay Opacity</source>
         <translation>Überlagerungsdeckkraft verringern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1414" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1444" />
+        <location filename="../Windows/MainImageWindow.ui" line="1415" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1448" />
         <source>Q</source>
         <translation>Q</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1419" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1446" />
+        <location filename="../Windows/MainImageWindow.ui" line="1420" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1450" />
         <source>About ITK-SNAP</source>
         <translation>Über ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1427" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1447" />
+        <location filename="../Windows/MainImageWindow.ui" line="1428" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1451" />
         <source>Preferences ...</source>
         <translation>Einstellungen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1432" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1299" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1448" />
+        <location filename="../Windows/MainImageWindow.ui" line="1433" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1302" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1452" />
         <source>Save Workspace ...</source>
         <translation>Arbeitsbereich speichern ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1435" />
-        <location filename="../Windows/MainImageWindow.ui" line="1451" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1450" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1458" />
+        <location filename="../Windows/MainImageWindow.ui" line="1436" />
+        <location filename="../Windows/MainImageWindow.ui" line="1452" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1454" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1462" />
         <source>Save the current workspace, including open image layers and associated settings and parameters</source>
         <translation>Aktuellen Arbeitsbereich speichern, inklusive geöffneter Bildebenen und zugehöriger Einstellungen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1443" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1454" />
+        <location filename="../Windows/MainImageWindow.ui" line="1444" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1458" />
         <source>Open a workspace containing multiple image layers and associated settings and parameters</source>
         <translation>Arbeitsbereich mit mehreren Bildebenen und Einstellungen öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1448" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1456" />
+        <location filename="../Windows/MainImageWindow.ui" line="1449" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1460" />
         <source>Save Workspace As ...</source>
         <translation>Arbeitsbereich speichern unter ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1486" />
+        <location filename="../Windows/MainImageWindow.ui" line="1457" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1464" />
+        <source>Export Workspace ...</source>
+        <translation>Arbeitsbereich exportieren ...</translation>
+    </message>
+    <message>
+        <location filename="../Windows/MainImageWindow.ui" line="1460" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1466" />
+        <source>Save a copy of the workspace together with copies of its images and meshes in one folder</source>
+        <translation>Speichert eine Kopie des Arbeitsbereichs samt Kopien seiner Bilder und Meshes in einem Ordner</translation>
+    </message>
+    <message>
+        <location filename="../Windows/MainImageWindow.ui" line="1495" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1474" />
         <source>Open ...</source>
         <translation>Öffnen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1491" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1467" />
+        <location filename="../Windows/MainImageWindow.ui" line="1500" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1475" />
         <source>Save ...</source>
         <translation>Speichern ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1496" />
-        <location filename="../Windows/MainImageWindow.ui" line="1983" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1468" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1661" />
+        <location filename="../Windows/MainImageWindow.ui" line="1505" />
+        <location filename="../Windows/MainImageWindow.ui" line="1992" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1476" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1669" />
         <source>Reset to Defaults</source>
         <translation>Auf Standard zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1504" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1471" />
+        <location filename="../Windows/MainImageWindow.ui" line="1513" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1479" />
         <source>Iterate through all the slices in the axial view and save as a series of PNG image files.</source>
         <translation>Alle Scheiben axial durchgehen und als Serie von PNG-Bildern speichern.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1512" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1475" />
+        <location filename="../Windows/MainImageWindow.ui" line="1521" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1483" />
         <source>Iterate through all the slices in the coronal view and save as a series of PNG image files.</source>
         <translation>Alle Scheiben koronal durchgehen und als Serie von PNG-Bildern speichern.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1520" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1479" />
+        <location filename="../Windows/MainImageWindow.ui" line="1529" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1487" />
         <source>Iterate through all the slices in the sagittal view and save as a series of PNG image files.</source>
         <translation>Alle Scheiben sagittal durchgehen und als Serie von PNG-Bildern speichern.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1525" />
-        <location filename="../Windows/MainImageWindow.ui" line="1541" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1481" />
+        <location filename="../Windows/MainImageWindow.ui" line="1534" />
+        <location filename="../Windows/MainImageWindow.ui" line="1550" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1489" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1497" />
         <source>Previous</source>
         <translation>Vorherige</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1528" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1483" />
+        <location filename="../Windows/MainImageWindow.ui" line="1537" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1491" />
         <source>&lt;</source>
         <translation />
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1533" />
-        <location filename="../Windows/MainImageWindow.ui" line="1549" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1485" />
+        <location filename="../Windows/MainImageWindow.ui" line="1542" />
+        <location filename="../Windows/MainImageWindow.ui" line="1558" />
         <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1493" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1501" />
         <source>Next</source>
         <translation>Nächste</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1536" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1487" />
+        <location filename="../Windows/MainImageWindow.ui" line="1545" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1495" />
         <source>&gt;</source>
         <translation>&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1544" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1491" />
+        <location filename="../Windows/MainImageWindow.ui" line="1553" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1499" />
         <source>Ctrl+Shift+,</source>
         <translation>Ctrl+Shift+,</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1552" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1495" />
+        <location filename="../Windows/MainImageWindow.ui" line="1561" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1503" />
         <source>Ctrl+Shift+.</source>
         <translation>Ctrl+Shift+.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1557" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1497" />
+        <location filename="../Windows/MainImageWindow.ui" line="1566" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1505" />
         <source>Toggle All Annotations</source>
         <translation>Alle Anmerkungen umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1560" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1499" />
+        <location filename="../Windows/MainImageWindow.ui" line="1569" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1507" />
         <source>X</source>
         <translation>X</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1565" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1501" />
+        <location filename="../Windows/MainImageWindow.ui" line="1574" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1509" />
         <source>Toggle Crosshair</source>
         <translation>Fadenkreuz umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1568" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1503" />
+        <location filename="../Windows/MainImageWindow.ui" line="1577" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1511" />
         <source>Shift+X</source>
         <translation>Shift+X</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1573" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1505" />
+        <location filename="../Windows/MainImageWindow.ui" line="1582" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1513" />
         <source>Annotation Preferences...</source>
         <translation>Anmerkungseinstellungen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1578" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1506" />
+        <location filename="../Windows/MainImageWindow.ui" line="1587" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1514" />
         <source>Auto-Adjust Contrast (all layers)</source>
         <translation>Kontrast automatisch anpassen (alle Ebenen)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1581" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1508" />
+        <location filename="../Windows/MainImageWindow.ui" line="1590" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1516" />
         <source>Automatically adjust contrast in the main image and all overlays</source>
         <translation>Kontrast im Hauptbild und allen Überlagerungen automatisch anpassen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1584" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1511" />
+        <location filename="../Windows/MainImageWindow.ui" line="1593" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1519" />
         <source>Ctrl+J</source>
         <translation>Ctrl+J</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1589" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1513" />
+        <location filename="../Windows/MainImageWindow.ui" line="1598" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1521" />
         <source>Reset Contrast (all layers)</source>
         <translation>Kontrast zurücksetzen (alle Ebenen)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1592" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1515" />
+        <location filename="../Windows/MainImageWindow.ui" line="1601" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1523" />
         <source>Ctrl+Shift+J</source>
         <translation>Ctrl+Shift+J</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1597" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1517" />
+        <location filename="../Windows/MainImageWindow.ui" line="1606" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1525" />
         <source>Ha</source>
         <translation>Ha</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1602" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1518" />
+        <location filename="../Windows/MainImageWindow.ui" line="1611" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1526" />
         <source>Zoom to Actual Size x1</source>
         <translation>Auf Originalgröße x1 zoomen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1605" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1520" />
+        <location filename="../Windows/MainImageWindow.ui" line="1614" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1528" />
         <source>Ctrl+Shift+F, 1</source>
         <translation>Ctrl+Shift+F, 1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1610" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1522" />
+        <location filename="../Windows/MainImageWindow.ui" line="1619" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1530" />
         <source>Zoom to Actual Size x2</source>
         <translation>Auf Originalgröße x2 zoomen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1613" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1524" />
+        <location filename="../Windows/MainImageWindow.ui" line="1622" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1532" />
         <source>Ctrl+Shift+F, 2</source>
         <translation>Ctrl+Shift+F, 2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1618" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1526" />
+        <location filename="../Windows/MainImageWindow.ui" line="1627" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1534" />
         <source>Zoom to Actual Size x4</source>
         <translation>Auf Originalgröße x4 zoomen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1621" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1528" />
+        <location filename="../Windows/MainImageWindow.ui" line="1630" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1536" />
         <source>Ctrl+Shift+F, 4</source>
         <translation>Ctrl+Shift+F, 4</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1626" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1530" />
+        <location filename="../Windows/MainImageWindow.ui" line="1635" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1538" />
         <source>Check for Software Updates ...</source>
         <translation>Nach Software-Updates suchen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1635" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1531" />
+        <location filename="../Windows/MainImageWindow.ui" line="1644" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1539" />
         <source>Language ...</source>
         <translation>Sprache ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1643" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1532" />
+        <location filename="../Windows/MainImageWindow.ui" line="1652" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1540" />
         <source>Keyboard Shortcuts ...</source>
         <translation>Tastenkürzel ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1646" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1534" />
+        <location filename="../Windows/MainImageWindow.ui" line="1655" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1542" />
         <source>Show the keyboard and mouse shortcuts</source>
         <translation>Tastatur- und Maus-Shortcuts anzeigen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1654" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1536" />
+        <location filename="../Windows/MainImageWindow.ui" line="1663" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1544" />
         <source>Documentation Home ...</source>
         <translation>Dokumentationsstartseite ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1659" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1537" />
+        <location filename="../Windows/MainImageWindow.ui" line="1668" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1545" />
         <source>New ITK-SNAP Window</source>
         <translation>Neues ITK-SNAP-Fenster</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1664" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1538" />
+        <location filename="../Windows/MainImageWindow.ui" line="1673" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1546" />
         <source>Coregister Overlay ...</source>
         <translation>Überlagerung registrieren ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1667" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1540" />
+        <location filename="../Windows/MainImageWindow.ui" line="1676" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1548" />
         <source>Co-register an image with the main image currently loaded into ITK-SNAP</source>
         <translation>Ein Bild mit dem aktuell in ITK-SNAP geladenen Hauptbild registrieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1704" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1547" />
+        <location filename="../Windows/MainImageWindow.ui" line="1713" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1555" />
         <source>Annotation Tool</source>
         <translation>Anmerkungswerkzeug</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1707" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1549" />
+        <location filename="../Windows/MainImageWindow.ui" line="1716" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1557" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Annotation Mode (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Used to draw annotations (lines, text) on image slices and to measure distance and angles between points in a slice. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Use to draw and manipulate annotations&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Hold and drag to zoom in / zoom out.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Scroll through image slices.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Anmerkungsmodus (6)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Dient zum Zeichnen von Anmerkungen (Linien, Text) auf Bildscheiben und zum Messen von Distanzen und Winkeln. &lt;br/&gt;&lt;/p&gt;&lt;table border="0" style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;" cellspacing="2" cellpadding="0"&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_left_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Zum Zeichnen und Bearbeiten von Anmerkungen verwenden&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_right_click_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Halte und ziehe, um rein- oder rauszuzoomen.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;&lt;img src=":/root/icons8_mouse_scrolling_16.png"/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td style=" padding-left:5; padding-right:5; padding-top:0; padding-bottom:0;"&gt;&lt;p&gt;Durch Bildscheiben blättern.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1710" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1553" />
+        <location filename="../Windows/MainImageWindow.ui" line="1719" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1561" />
         <source>6</source>
         <translation>6</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1715" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1555" />
+        <location filename="../Windows/MainImageWindow.ui" line="1724" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1563" />
         <source>Thumbnail Layout</source>
         <translation>Miniaturansicht-Layout</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1718" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1557" />
+        <location filename="../Windows/MainImageWindow.ui" line="1727" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1565" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle between thumbnail and tiled layouts.&lt;/p&gt;&lt;p&gt;In &lt;span style=" font-weight:600;"&gt;thumbnail&lt;/span&gt; layout, one image layer occupies most of the available screen space, and other loaded image layers are shown as thumbnails. In &lt;span style=" font-weight:600;"&gt;tiled&lt;/span&gt; layout, multiple image layers are shown side by side. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zwischen Miniatur- und Kachel-Layouts wechseln.&lt;/p&gt;&lt;p&gt;Im &lt;span style=" font-weight:600;"&gt;Miniaturansichts-&lt;/span&gt; Layout nimmt eine Bildebene den Großteil des Bildschirms ein, andere Bildebenen werden als Miniaturen angezeigt. Im &lt;span style=" font-weight:600;"&gt;Kachel-&lt;/span&gt; Layout werden mehrere Bildebenen nebeneinander dargestellt. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1721" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1560" />
+        <location filename="../Windows/MainImageWindow.ui" line="1730" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1568" />
         <source>\</source>
         <translation>\</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1726" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1562" />
+        <location filename="../Windows/MainImageWindow.ui" line="1735" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1570" />
         <source>Activate Next Layer</source>
         <translation>Nächste Ebene aktivieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1729" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1564" />
+        <location filename="../Windows/MainImageWindow.ui" line="1738" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1572" />
         <source>]</source>
         <translation>]</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1734" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1566" />
+        <location filename="../Windows/MainImageWindow.ui" line="1743" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1574" />
         <source>Activate Previous Layer</source>
         <translation>Vorherige Ebene aktivieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1737" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1568" />
+        <location filename="../Windows/MainImageWindow.ui" line="1746" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1576" />
         <source>[</source>
         <translation>[</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1742" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1570" />
+        <location filename="../Windows/MainImageWindow.ui" line="1751" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1578" />
         <source>Interpolate Labels...</source>
         <translation>Labels interpolieren ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1747" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1571" />
+        <location filename="../Windows/MainImageWindow.ui" line="1756" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1579" />
         <source>Image Registration...</source>
         <translation>Bildregistrierung ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1750" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1573" />
+        <location filename="../Windows/MainImageWindow.ui" line="1759" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1581" />
         <source>Perform image registration</source>
         <translation>Bildregistrierung durchführen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1753" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1576" />
+        <location filename="../Windows/MainImageWindow.ui" line="1762" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1584" />
         <source>Ctrl+R</source>
         <translation>Ctrl+R</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1758" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1578" />
+        <location filename="../Windows/MainImageWindow.ui" line="1767" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1586" />
         <source>Close Window</source>
         <translation>Fenster schließen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1766" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1582" />
+        <location filename="../Windows/MainImageWindow.ui" line="1775" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1590" />
         <source>Dummy</source>
         <translation>Dummy</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1774" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1583" />
+        <location filename="../Windows/MainImageWindow.ui" line="1783" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1591" />
         <source>Main Control Panel</source>
         <translation>Hauptsteuerung</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1779" />
-        <location filename="../Windows/MainImageWindow.ui" line="1836" />
-        <location filename="../Windows/MainImageWindow.ui" line="1839" />
-        <location filename="../Windows/MainImageWindow.ui" line="1998" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1584" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1605" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1607" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1664" />
+        <location filename="../Windows/MainImageWindow.ui" line="1788" />
+        <location filename="../Windows/MainImageWindow.ui" line="1845" />
+        <location filename="../Windows/MainImageWindow.ui" line="1848" />
+        <location filename="../Windows/MainImageWindow.ui" line="2007" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1592" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1613" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1615" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1672" />
         <source>Recent1</source>
         <translation>Kürzlich1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1784" />
-        <location filename="../Windows/MainImageWindow.ui" line="1844" />
-        <location filename="../Windows/MainImageWindow.ui" line="2003" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1585" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1609" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1665" />
+        <location filename="../Windows/MainImageWindow.ui" line="1793" />
+        <location filename="../Windows/MainImageWindow.ui" line="1853" />
+        <location filename="../Windows/MainImageWindow.ui" line="2012" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1593" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1617" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1673" />
         <source>Recent2</source>
         <translation>Kürzlich2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1789" />
-        <location filename="../Windows/MainImageWindow.ui" line="1849" />
-        <location filename="../Windows/MainImageWindow.ui" line="2008" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1586" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1610" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1666" />
+        <location filename="../Windows/MainImageWindow.ui" line="1798" />
+        <location filename="../Windows/MainImageWindow.ui" line="1858" />
+        <location filename="../Windows/MainImageWindow.ui" line="2017" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1594" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1618" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1674" />
         <source>Recent3</source>
         <translation>Kürzlich3</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1794" />
-        <location filename="../Windows/MainImageWindow.ui" line="1854" />
-        <location filename="../Windows/MainImageWindow.ui" line="2013" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1587" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1611" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1667" />
+        <location filename="../Windows/MainImageWindow.ui" line="1803" />
+        <location filename="../Windows/MainImageWindow.ui" line="1863" />
+        <location filename="../Windows/MainImageWindow.ui" line="2022" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1595" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1619" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1675" />
         <source>Recent4</source>
         <translation>Kürzlich4</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1799" />
-        <location filename="../Windows/MainImageWindow.ui" line="1859" />
-        <location filename="../Windows/MainImageWindow.ui" line="2018" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1588" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1612" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1668" />
+        <location filename="../Windows/MainImageWindow.ui" line="1808" />
+        <location filename="../Windows/MainImageWindow.ui" line="1868" />
+        <location filename="../Windows/MainImageWindow.ui" line="2027" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1596" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1620" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1676" />
         <source>Recent5</source>
         <translation>Kürzlich5</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1804" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1589" />
+        <location filename="../Windows/MainImageWindow.ui" line="1813" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1597" />
         <source>Activate Next Segmentation Layer</source>
         <translation>Nächste Segmentierungsebene aktivieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1807" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1591" />
+        <location filename="../Windows/MainImageWindow.ui" line="1816" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1599" />
         <source>}</source>
         <translation>}</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1812" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1593" />
+        <location filename="../Windows/MainImageWindow.ui" line="1821" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1601" />
         <source>Activate Previous Segmentation Layer</source>
         <translation>Vorherige Segmentierungsebene aktivieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1815" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1595" />
+        <location filename="../Windows/MainImageWindow.ui" line="1824" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1603" />
         <source>{</source>
         <translation>{</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1820" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1597" />
+        <location filename="../Windows/MainImageWindow.ui" line="1829" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1605" />
         <source>Open...</source>
         <translation>Öffnen...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1823" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1599" />
+        <location filename="../Windows/MainImageWindow.ui" line="1832" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1607" />
         <source>Add existing segmentation image to the workspace</source>
         <translation>Bestehendes Segmentierungsbild zum Arbeitsbereich hinzufügen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1828" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1601" />
+        <location filename="../Windows/MainImageWindow.ui" line="1837" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1609" />
         <source>New</source>
         <translation>Neu</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1831" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1603" />
+        <location filename="../Windows/MainImageWindow.ui" line="1840" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1611" />
         <source>Add another blank segmentation to the current workspace</source>
         <translation>Weiteres leeres Segment zur aktuellen Arbeitsfläche hinzufügen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1864" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1278" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1613" />
+        <location filename="../Windows/MainImageWindow.ui" line="1873" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1281" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1621" />
         <source>Unload Active Segmentation</source>
         <translation>Aktive Segmentierung entladen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1867" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1615" />
+        <location filename="../Windows/MainImageWindow.ui" line="1876" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1623" />
         <source>Unload the segmentation that is currently being edited</source>
         <translation>Segmentierung entladen, die gerade bearbeitet wird</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1872" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1617" />
+        <location filename="../Windows/MainImageWindow.ui" line="1881" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1625" />
         <source>Install Command-Line Tools ...</source>
         <translation>Kommandozeilen-Tools installieren ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1877" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1618" />
+        <location filename="../Windows/MainImageWindow.ui" line="1886" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1626" />
         <source>Distributed Segmentation Service...</source>
         <translation>Verteilter Segmentierungsdienst...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1880" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1620" />
+        <location filename="../Windows/MainImageWindow.ui" line="1889" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1628" />
         <source>Send images to external server for automated segmentation</source>
         <translation>Bilder an externen Server zur automatisierten Segmentierung senden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1883" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1623" />
+        <location filename="../Windows/MainImageWindow.ui" line="1892" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1631" />
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1888" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1625" />
+        <location filename="../Windows/MainImageWindow.ui" line="1897" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1633" />
         <source>Next Display Layout</source>
         <translation>Nächstes Anzeige-Layout</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1891" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1627" />
+        <location filename="../Windows/MainImageWindow.ui" line="1900" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1635" />
         <source>|</source>
         <translation>|</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1896" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1629" />
+        <location filename="../Windows/MainImageWindow.ui" line="1905" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1637" />
         <source>Smooth Labels...</source>
         <translation>Labels glätten ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1901" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1630" />
+        <location filename="../Windows/MainImageWindow.ui" line="1910" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1638" />
         <source>Add a Mesh ...</source>
         <translation>Mesh hinzufügen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1906" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1631" />
+        <location filename="../Windows/MainImageWindow.ui" line="1915" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1639" />
         <source>Add Mesh Series ...</source>
         <translation>Mesh-Serie hinzufügen ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1911" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1632" />
+        <location filename="../Windows/MainImageWindow.ui" line="1920" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1640" />
         <source>Toggle Volume Rendering</source>
         <translation>Volumendarstellung umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1914" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1634" />
+        <location filename="../Windows/MainImageWindow.ui" line="1923" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1642" />
         <source>V</source>
         <translation>V</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1919" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1636" />
+        <location filename="../Windows/MainImageWindow.ui" line="1928" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1644" />
         <source>Save 3D Segmentation in Current Time Point...</source>
         <translation>3D-Segmentierung im aktuellen Zeitpunkt speichern ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1922" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1638" />
+        <location filename="../Windows/MainImageWindow.ui" line="1931" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1646" />
         <source>Save Time Point as 3D Segmentation</source>
         <translation>Zeitpunkt als 3D-Segmentierung speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1932" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1641" />
+        <location filename="../Windows/MainImageWindow.ui" line="1941" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1649" />
         <source>Toggle 4D Replay</source>
         <translation>4D-Wiedergabe umschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1935" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1643" />
+        <location filename="../Windows/MainImageWindow.ui" line="1944" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1651" />
         <source>Ctrl+Shift+P</source>
         <translation>Ctrl+Shift+P</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1945" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1645" />
+        <location filename="../Windows/MainImageWindow.ui" line="1954" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1653" />
         <source>Swap Foreground/Background</source>
         <translation>Vordergrund/Hintergrund tauschen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1948" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1647" />
+        <location filename="../Windows/MainImageWindow.ui" line="1957" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1655" />
         <source>Swap Foreground/Background Labels</source>
         <translation>Vordergrund-/Hintergrundlabel tauschen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1951" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1650" />
+        <location filename="../Windows/MainImageWindow.ui" line="1960" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1658" />
         <source>Ctrl+Shift+L</source>
         <translation>Ctrl+Shift+L</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1959" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1652" />
+        <location filename="../Windows/MainImageWindow.ui" line="1968" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1660" />
         <source>Continuous Update 3D View</source>
         <translation>Kontinuierliche Aktualisierung der 3D-Ansicht</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1962" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1654" />
+        <location filename="../Windows/MainImageWindow.ui" line="1971" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1662" />
         <source>Toggle on/off continuous update in the 3D View</source>
         <translation>Kontinuierliche Aktualisierung in der 3D-Ansicht an-/ausschalten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1965" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1657" />
+        <location filename="../Windows/MainImageWindow.ui" line="1974" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1665" />
         <source>Ctrl+Shift+U</source>
         <translation>Ctrl+Shift+U</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1973" />
-        <location filename="../Windows/MainImageWindow.ui" line="1988" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1659" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1662" />
+        <location filename="../Windows/MainImageWindow.ui" line="1982" />
+        <location filename="../Windows/MainImageWindow.ui" line="1997" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1667" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1670" />
         <source>Import...</source>
         <translation>Importieren...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="1978" />
-        <location filename="../Windows/MainImageWindow.ui" line="1993" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1660" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1663" />
+        <location filename="../Windows/MainImageWindow.ui" line="1987" />
+        <location filename="../Windows/MainImageWindow.ui" line="2002" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1668" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1671" />
         <source>Export...</source>
         <translation>Exportieren...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="2023" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1669" />
+        <location filename="../Windows/MainImageWindow.ui" line="2032" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1677" />
         <source>Reload Active Segmentation from File</source>
         <translation>Aktive Segmentierung aus Datei neu laden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="2026" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1671" />
+        <location filename="../Windows/MainImageWindow.ui" line="2035" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1679" />
         <source>Ctrl+Shift+R</source>
         <translation>Ctrl+Shift+R</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.ui" line="2031" />
-        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1673" />
+        <location filename="../Windows/MainImageWindow.ui" line="2040" />
+        <location filename="../../../../xc64dbg/ui_MainImageWindow.h" line="1681" />
         <source>Image Free Rotation...</source>
         <translation>Freie Bildrotation ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="149" />
+        <location filename="../Windows/MainImageWindow.cxx" line="151" />
         <source>left_click</source>
         <translation>Linksklick</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="151" />
+        <location filename="../Windows/MainImageWindow.cxx" line="153" />
         <source>right_click</source>
         <translation>Rechtsklick</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="153" />
+        <location filename="../Windows/MainImageWindow.cxx" line="155" />
         <source>scrolling</source>
         <translation>Scrollen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="250" />
+        <location filename="../Windows/MainImageWindow.cxx" line="252" />
         <source>ITK-SNAP Toolbox</source>
         <translation>ITK-SNAP Werkzeugkasten</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="262" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1404" />
+        <location filename="../Windows/MainImageWindow.cxx" line="264" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1407" />
         <source>Segment 3D</source>
         <translation>3D segmentieren</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="348" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1240" />
-        <location filename="../Windows/MainImageWindow.cxx" line="2820" />
+        <location filename="../Windows/MainImageWindow.cxx" line="350" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1243" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2861" />
         <source>ITK-SNAP</source>
         <translation>ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="394" />
+        <location filename="../Windows/MainImageWindow.cxx" line="396" />
         <source>Crosshair Mode (1)</source>
         <translation>Fadenkreuz-Modus (1)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="395" />
+        <location filename="../Windows/MainImageWindow.cxx" line="397" />
         <source>Used to position the 3D cursor in the three orthogonal image slices.</source>
         <translation>Dient zum Positionieren des 3D-Cursors in drei orthogonalen Bildscheiben.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="396" />
+        <location filename="../Windows/MainImageWindow.cxx" line="398" />
         <source>&lt;b&gt;Place and move the 3D cursor&lt;/b&gt;</source>
         <translation>&lt;b&gt;Plaziere und bewege den 3D-Cursor&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="397" />
-        <location filename="../Windows/MainImageWindow.cxx" line="417" />
-        <location filename="../Windows/MainImageWindow.cxx" line="444" />
-        <location filename="../Windows/MainImageWindow.cxx" line="455" />
+        <location filename="../Windows/MainImageWindow.cxx" line="399" />
+        <location filename="../Windows/MainImageWindow.cxx" line="419" />
+        <location filename="../Windows/MainImageWindow.cxx" line="446" />
+        <location filename="../Windows/MainImageWindow.cxx" line="457" />
         <source>Zoom in and out (hold &amp; drag)</source>
         <translation>Rein- und rauszoomen (halten &amp; ziehen)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="398" />
+        <location filename="../Windows/MainImageWindow.cxx" line="400" />
         <source>Pan (hold &amp; drag)</source>
         <translation>Verschieben (halten &amp; ziehen)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="399" />
+        <location filename="../Windows/MainImageWindow.cxx" line="401" />
         <source>Go to next/previous image slice</source>
         <translation>Zur nächsten/vorherigen Bildscheibe wechseln</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="401" />
+        <location filename="../Windows/MainImageWindow.cxx" line="403" />
         <source>Go to next/previous image component</source>
         <translation>Zur nächsten/vorherigen Bildkomponente wechseln</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="404" />
+        <location filename="../Windows/MainImageWindow.cxx" line="406" />
         <source>Zoom/Pan Mode (2)</source>
         <translation>Zoom-/Schwenk-Modus (2)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="405" />
+        <location filename="../Windows/MainImageWindow.cxx" line="407" />
         <source>Used to zoom into the image and to pan around when zoomed in.</source>
         <translation>Dient zum Zoomen und Schwenken im Bild.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="406" />
+        <location filename="../Windows/MainImageWindow.cxx" line="408" />
         <source>&lt;b&gt;Pan (hold &amp; drag)&lt;/b&gt;</source>
         <translation>&lt;b&gt;Verschieben (halten &amp;amp; ziehen)&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="407" />
+        <location filename="../Windows/MainImageWindow.cxx" line="409" />
         <source>&lt;b&gt;Zoom in and out (hold &amp; drag)&lt;/b&gt;</source>
         <translation>&lt;b&gt;Rein- und rauszoomen (halten &amp;amp; ziehen)&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="408" />
-        <location filename="../Windows/MainImageWindow.cxx" line="418" />
-        <location filename="../Windows/MainImageWindow.cxx" line="432" />
-        <location filename="../Windows/MainImageWindow.cxx" line="445" />
-        <location filename="../Windows/MainImageWindow.cxx" line="456" />
+        <location filename="../Windows/MainImageWindow.cxx" line="410" />
+        <location filename="../Windows/MainImageWindow.cxx" line="420" />
+        <location filename="../Windows/MainImageWindow.cxx" line="434" />
+        <location filename="../Windows/MainImageWindow.cxx" line="447" />
+        <location filename="../Windows/MainImageWindow.cxx" line="458" />
         <source>Place and move the 3D cursor</source>
         <translation>3D-Cursor platzieren und bewegen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="409" />
-        <location filename="../Windows/MainImageWindow.cxx" line="419" />
-        <location filename="../Windows/MainImageWindow.cxx" line="433" />
-        <location filename="../Windows/MainImageWindow.cxx" line="446" />
-        <location filename="../Windows/MainImageWindow.cxx" line="457" />
+        <location filename="../Windows/MainImageWindow.cxx" line="411" />
+        <location filename="../Windows/MainImageWindow.cxx" line="421" />
+        <location filename="../Windows/MainImageWindow.cxx" line="435" />
+        <location filename="../Windows/MainImageWindow.cxx" line="448" />
+        <location filename="../Windows/MainImageWindow.cxx" line="459" />
         <source>Scroll through image slices</source>
         <translation>Durch Bildscheiben blättern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="410" />
-        <location filename="../Windows/MainImageWindow.cxx" line="421" />
-        <location filename="../Windows/MainImageWindow.cxx" line="435" />
-        <location filename="../Windows/MainImageWindow.cxx" line="447" />
-        <location filename="../Windows/MainImageWindow.cxx" line="458" />
+        <location filename="../Windows/MainImageWindow.cxx" line="412" />
+        <location filename="../Windows/MainImageWindow.cxx" line="423" />
+        <location filename="../Windows/MainImageWindow.cxx" line="437" />
+        <location filename="../Windows/MainImageWindow.cxx" line="449" />
+        <location filename="../Windows/MainImageWindow.cxx" line="460" />
         <source>Scroll through image components</source>
         <translation>Durch Bildkomponenten blättern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="414" />
+        <location filename="../Windows/MainImageWindow.cxx" line="416" />
         <source>Polygon Mode (3)</source>
         <translation>Polygon-Modus (3)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="414" />
+        <location filename="../Windows/MainImageWindow.cxx" line="416" />
         <source>Used to perform manual segmentation by drawing and filling polygons in the three orthogonal image slices.</source>
         <translation>Manuelle Segmentierung durch Zeichnen und Füllen von Polygonen in drei orthogonalen Scheiben.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="416" />
+        <location filename="../Windows/MainImageWindow.cxx" line="418" />
         <source>&lt;b&gt;Add points to the polygon and edit the completed polygon&lt;/b&gt;</source>
         <translation>&lt;b&gt;Punkte zum Polygon hinzufügen und fertiges Polygon bearbeiten&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="425" />
+        <location filename="../Windows/MainImageWindow.cxx" line="427" />
         <source>Paintbrush Mode (4)</source>
         <translation>Pinsel-Modus (4)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="426" />
+        <location filename="../Windows/MainImageWindow.cxx" line="428" />
         <source>Used to perform manual segmentation by drawing with a paintbrush-like tool. Different brush shapes are available, including an adaptive brush that adjusts itself to the image data.</source>
         <translation>Manuelle Segmentierung mit pinselähnlichem Werkzeug, inklusive anpassungsfähigen Pinseln.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="429" />
+        <location filename="../Windows/MainImageWindow.cxx" line="431" />
         <source>&lt;b&gt;Paint with the active label&lt;/b&gt;</source>
         <translation>&lt;b&gt;Mit aktivem Label malen&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="431" />
+        <location filename="../Windows/MainImageWindow.cxx" line="433" />
         <source>&lt;b&gt;Erase voxels painted with the active label&lt;/b&gt;</source>
         <translation>&lt;b&gt;Voxels mit aktivem Label löschen&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="439" />
+        <location filename="../Windows/MainImageWindow.cxx" line="441" />
         <source>Active Contour (aka "Snake") Segmentation Mode (5)</source>
         <translation>Active Contour ("Snake") Segmentierungsmodus (5)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="440" />
+        <location filename="../Windows/MainImageWindow.cxx" line="442" />
         <source>Used to select the region of interest for semi-automatic active contour segmentation and start the semi-automatic segmentation wizard.</source>
         <translation>Dient zum Auswählen des Interessengebiets für die halbautomatische aktive Kontursegmentierung und zum Starten des halbautomatischen Segmentierungsassistenten.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="443" />
+        <location filename="../Windows/MainImageWindow.cxx" line="445" />
         <source>&lt;b&gt;Adjust the boundaries of the region of interest&lt;/b&gt;</source>
         <translation>&lt;b&gt;Grenzen des Interessengebiets anpassen&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="451" />
+        <location filename="../Windows/MainImageWindow.cxx" line="453" />
         <source>Image Annotation Mode (6)</source>
         <translation>Bild-Anmerkungsmodus (6)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="452" />
+        <location filename="../Windows/MainImageWindow.cxx" line="454" />
         <source>Used to draw annotations (lines, text) on image slices and to measure distances and angles between points in a slice.</source>
         <translation>Dient zum Zeichnen von Anmerkungen (Linien, Text) auf Bildschichten und zum Messen von Abständen und Winkeln zwischen Punkten in einer Schicht.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="454" />
+        <location filename="../Windows/MainImageWindow.cxx" line="456" />
         <source>&lt;b&gt;Draw and edit annotations&lt;/b&gt;</source>
         <translation>&lt;b&gt;Anmerkungen zeichnen und bearbeiten&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="775" />
+        <location filename="../Windows/MainImageWindow.cxx" line="778" />
         <source>(no windows)</source>
         <translation>(keine Fenster)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1035" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1038" />
         <source>Enter Thumbnail Layout</source>
         <translation>Miniaturansicht öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1040" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1043" />
         <source>Enter Tiled Layout</source>
         <translation>Kachelansicht öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1056" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1059" />
         <source>Close image "%1"</source>
         <translation>Bild "%1" schließen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1062" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1065" />
         <source>Close selected image</source>
         <translation>Ausgewähltes Bild schließen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1228" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1231" />
         <source>%1 - ITK-SNAP</source>
         <translation>%1 - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1232" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1235" />
         <source>%1 - %2 - ITK-SNAP</source>
         <translation>%1 - %2 - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1236" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1239" />
         <source>%1 - New Segmentation - ITK-SNAP</source>
         <translation>%1 - Neue Segmentierung - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1250" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1253" />
         <source>Save "%1"</source>
         <translation>"%1" speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1251" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1254" />
         <source>Save "%1" as...</source>
         <translation>"%1" speichern unter...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1253" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1256" />
         <source>Reload "%1" from File</source>
         <translation>"%1" aus Datei erneut laden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1258" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1261" />
         <source>Save 4D Segmentation Image ...</source>
         <translation>4D-Segmentierungsbild speichern ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1258" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1261" />
         <source>Save Segmentation Image ...</source>
         <translation>Segmentierungsbild speichern ...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1276" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1279" />
         <source>Unload "%1"</source>
         <translation>"%1" entladen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1282" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1285" />
         <source>Unload Segmentation</source>
         <translation>Segmentierung entladen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1295" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1298" />
         <source>Save Workspace "%1"</source>
         <translation>Arbeitsbereich "%1" speichern</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1522" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1525" />
         <source>File Dropping Error</source>
         <translation>Fehler beim Ablegen der Datei</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1522" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1525" />
         <source>Failed to load file %1</source>
         <translation>Datei %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1670" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1714" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1750" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1816" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1673" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1717" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1753" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1819" />
         <source>Image IO Error</source>
         <translation>Bild-Ein-/Ausgabe-Fehler</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1671" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1674" />
         <source>Failed to load image %1</source>
         <translation>Bild %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1715" />
-        <location filename="../Windows/MainImageWindow.cxx" line="1817" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1718" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1820" />
         <source>Failed to load overlay image %1</source>
         <translation>Überlagerungsbild %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1751" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1754" />
         <source>Failed to load segmentation image %1</source>
         <translation>Segmentierungsbild %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1781" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1784" />
         <source>Label Definitions IO Error</source>
         <translation>Fehler bei Label-Definitions-Ein-/Ausgabe</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1782" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1785" />
         <source>Failed to load label definitions from file</source>
         <translation>Label-Definitionen konnten nicht aus Datei geladen werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1832" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1835" />
         <source>Opening workspace...</source>
         <translation>Arbeitsbereich wird geöffnet...</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1848" />
-        <location filename="../Windows/MainImageWindow.cxx" line="2452" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1851" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2455" />
         <source>Error Opening Project</source>
         <translation>Fehler beim Öffnen des Projekts</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1849" />
-        <location filename="../Windows/MainImageWindow.cxx" line="2453" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1852" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2456" />
         <source>Failed to open project %1</source>
         <translation>Projekt %1 konnte nicht geöffnet werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="1872" />
+        <location filename="../Windows/MainImageWindow.cxx" line="1875" />
         <source>Failed to open workspace in new ITK-SNAP window</source>
         <translation>Arbeitsbereich konnte nicht in neuem ITK-SNAP-Fenster geöffnet werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2224" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2227" />
         <source>Open Label Descriptions - ITK-SNAP</source>
         <translation>Label-Beschreibungen öffnen - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2225" />
-        <location filename="../Windows/MainImageWindow.cxx" line="2239" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2228" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2242" />
         <source>Label Description File</source>
         <translation>Label-Beschreibungsdatei</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2238" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2241" />
         <source>Save Label Descriptions - ITK-SNAP</source>
         <translation>Label-Beschreibungen speichern - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2253" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2256" />
         <source>Label Description IO Error</source>
         <translation>Fehler bei Label-Beschreibungs-Ein-/Ausgabe</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2254" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2257" />
         <source>Failed to save label descriptions</source>
         <translation>Label-Beschreibungen konnten nicht gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2430" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2433" />
         <source>Open Workspace</source>
         <translation>Arbeitsbereich öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2431" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2434" />
         <source>Workspace File</source>
         <translation>Arbeitsbereichsdatei</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2431" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2434" />
         <source>ITK-SNAP Workspace Files (*.itksnap)</source>
         <translation>ITK-SNAP Arbeitsbereichsdateien (*.itksnap)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2501" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2514" />
+        <source>Export Workspace Error</source>
+        <translation>Fehler beim Export des Arbeitsbereichs</translation>
+    </message>
+    <message>
+        <location filename="../Windows/MainImageWindow.cxx" line="2515" />
+        <source>Failed to export the workspace</source>
+        <translation>Arbeitsbereich konnte nicht exportiert werden</translation>
+    </message>
+    <message>
+        <location filename="../Windows/MainImageWindow.cxx" line="2542" />
         <source>Save Slice - ITK-SNAP</source>
         <translation>Schicht speichern - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2502" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2543" />
         <source>Slice Image File</source>
         <translation>Schichtbilddatei</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2503" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2544" />
         <source>PNG Image (*.png);;TIFF Image (*.tiff *.tif);;JPEG Image (*.jpg *.jpeg)</source>
         <translation>PNG-Bild (*.png);;TIFF-Bild (*.tiff *.tif);;JPEG-Bild (*.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2607" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2648" />
         <source>Open Download Page</source>
         <translation>Download-Seite öffnen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2608" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2649" />
         <source>Not Now</source>
         <translation>Jetzt nicht</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2610" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2651" />
         <source>A newer ITK-SNAP version (%1) is available.</source>
         <translation>Eine neuere ITK-SNAP-Version (%1) ist verfügbar.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2611" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2652" />
         <source>Do you want to download the latest version?</source>
         <translation>Möchten Sie die neueste Version herunterladen?</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2612" />
-        <location filename="../Windows/MainImageWindow.cxx" line="2622" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2653" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2663" />
         <source>ITK-SNAP Update Check</source>
         <translation>ITK-SNAP Update-Prüfung</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2623" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2664" />
         <source>Your version of ITK-SNAP is up to date!</source>
         <translation>Ihre ITK-SNAP-Version ist aktuell!</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2629" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2670" />
         <source>ITK-SNAP Update Check Failed</source>
         <translation>ITK-SNAP Update-Prüfung fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2630" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2671" />
         <source>Could not connect to server. Go to itksnap.org to check if a new version is available.</source>
         <translation>Verbindung zum Server fehlgeschlagen. Besuchen Sie itksnap.org, um zu prüfen, ob eine neue Version verfügbar ist.</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2645" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2686" />
         <source>Allow Automatic Update Checks?</source>
         <translation>Automatische Update-Prüfungen erlauben?</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2646" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2687" />
         <source>ITK-SNAP can check for software updates automatically.
 Do you want to enable this feature?</source>
         <translation>ITK-SNAP kann automatisch nach Software-Updates suchen.
 Möchten Sie diese Funktion aktivieren?</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2680" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2721" />
         <source>Active label: %1, paint over: %2</source>
         <translation>Aktives Label: %1, übermalen: %2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2681" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2722" />
         <source>Active label: %1</source>
         <translation>Aktives Label: %1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2685" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2726" />
         <source>Paint over: %1, active label: %2</source>
         <translation>Übermalen: %1, aktives Label: %2</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2686" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2727" />
         <source>Paint over: %1</source>
         <translation>Übermalen: %1</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2689" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2730" />
         <source>Label %1 is not in the label table</source>
         <translation>Label %1 ist nicht in der Labeltabelle</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2813" />
+        <location filename="../Windows/MainImageWindow.cxx" line="2854" />
         <source>No other windows open</source>
         <translation>Keine weiteren Fenster geöffnet</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2978" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3019" />
         <source>Registration</source>
         <translation>Registrierung</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="2989" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3030" />
         <source>Free Rotation</source>
         <translation>Freie Rotation</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="3056" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3097" />
         <source>&lt;p&gt;ITK-SNAP is packaged with several useful command-line programs. Visit &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; for a listing of these tools. &lt;/p&gt;&lt;p&gt;To create links to these programs in &lt;b&gt;/usr/local/bin&lt;/b&gt;, execute the following command in the Terminal App:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;To create links in another directory 'my_directory', execute &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;To enable the tools for a single session, enter this command into the Terminal window:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</source>
         <translation>&lt;p&gt;ITK-SNAP enthält mehrere nützliche Kommandozeilenprogramme. Besuchen Sie &lt;a href='http://itksnap.org/cmdl'&gt;http://itksnap.org/cmdl&lt;/a&gt; für eine Übersicht dieser Werkzeuge. &lt;/p&gt;&lt;p&gt;Um Verknüpfungen zu diesen Programmen in &lt;b&gt;/usr/local/bin&lt;/b&gt;, führen Sie folgenden Befehl im Terminal aus:&lt;/p&gt;&lt;code&gt; sudo %1 &lt;/code&gt;&lt;p&gt;Um Verknüpfungen in einem anderen Verzeichnis 'my_directory' zu erstellen, führen Sie aus &lt;/p&gt;&lt;code&gt; sudo %1 my_directory &lt;/code&gt;&lt;p&gt;Um die Werkzeuge nur für eine Sitzung zu aktivieren, geben Sie folgenden Befehl im Terminal ein:&lt;/p&gt;&lt;code&gt; export PATH=%2:$PATH &lt;/code&gt;</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="3071" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3112" />
         <source>How to Install ITK-SNAP Command Line Tools</source>
         <translation>Installation der ITK-SNAP Kommandozeilenwerkzeuge</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="3073" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3114" />
         <source>Install Command Line Tools -- ITK-SNAP</source>
         <translation>Kommandozeilenwerkzeuge installieren - ITK-SNAP</translation>
     </message>
     <message>
-        <location filename="../Windows/MainImageWindow.cxx" line="3157" />
+        <location filename="../Windows/MainImageWindow.cxx" line="3198" />
         <source>Error reloading image from file</source>
         <translation>Fehler beim erneuten Laden des Bildes aus der Datei</translation>
     </message>
@@ -6297,27 +6462,27 @@ Möchten Sie diese Funktion aktivieren?</translation>
     <name>PaintbrushToolPanel</name>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="443" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="467" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="61" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="463" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="487" />
         <source>Brush Shape:</source>
         <translation>Pinselshape:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="92" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="465" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="489" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Square brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Quadratischer Pinsel&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="95" />
         <location filename="../Components/PaintbrushToolPanel.ui" line="188" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="467" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="476" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="491" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="500" />
         <source>square</source>
         <translation>quadratisch</translation>
     </message>
@@ -6327,37 +6492,37 @@ Möchten Sie diese Funktion aktivieren?</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="118" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="469" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="493" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Round brush shape&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Runder Pinsel&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="121" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="471" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="495" />
         <source>round</source>
         <translation>rund</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="154" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="472" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="496" />
         <source>Brush Mode:</source>
         <translation>Pinselmodus:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="185" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="474" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="498" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Manual drawing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Manuelle Zeichnung&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="211" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="478" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="502" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The brush adjusts itself to follow image boundaries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive Pinsel&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Der Pinsel passt sich an Bildgrenzen an.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="214" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="480" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="504" />
         <source>adaptive</source>
         <translation>adaptiv</translation>
     </message>
@@ -6367,127 +6532,133 @@ Möchten Sie diese Funktion aktivieren?</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="237" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="482" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="506" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Clicks and brush strokes are turned into 3D segmentations by a deep learning model, running on an ITK-SNAP deep learning server on this computer or a remote one.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Click or scribble to segment an object; right-click or right-drag to remove from it.&lt;br/&gt;• The AI works on one object at a time, which is outlined. Click another object of the same label to select it and keep working on it; ⌘/Ctrl-click picks an object of any label.&lt;br/&gt;• A prompt that doesn't touch the selected object asks whether to add to it or start a new object; Shift-click adds without asking. Esc deselects.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI-Brush&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;Klicks und Pinselstriche werden von einem Deep-Learning-Modell in 3D-Segmentierungen umgesetzt, das auf einem ITK-SNAP-Deep-Learning-Server auf diesem oder einem entfernten Computer läuft.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:400;"&gt;• Klicken oder kritzeln, um ein Objekt zu segmentieren; Rechtsklick oder Rechtsziehen, um davon zu entfernen.&lt;br/&gt;• Die KI bearbeitet jeweils ein Objekt; es ist umrandet. Anderes Objekt mit gleichem Label anklicken, um es auszuwählen und weiterzubearbeiten; ⌘/Ctrl-Klick wählt ein Objekt mit beliebigem Label.&lt;br/&gt;• Ein Prompt, der das ausgewählte Objekt nicht berührt, fragt, ob hinzugefügt oder ein neues Objekt begonnen werden soll; Shift-Klick fügt ohne Nachfrage hinzu. Esc hebt die Auswahl auf.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="243" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="484" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="508" />
         <source>AI</source>
         <translation>KI</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="291" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="485" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="509" />
         <source>Brush Size:</source>
         <translation>Pinselgröße:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="319" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="487" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="511" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush. However, in AI mode, the paintbrush radius is always 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinselgröße (+, - Tasten)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Passen Sie den Radius des Pinsels an. Im KI-Modus ist der Pinselradius jedoch immer 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="326" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="490" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="514" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Brush Size (+, - keys)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Adjust the radius of the paintbrush.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Pinselgröße (+, - Tasten)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Radius des Pinsels einstellen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="355" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="492" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="516" />
         <source>Brush Options:</source>
         <translation>Pinseloptionen:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="385" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="494" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="518" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle isotropic brush mode (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option is relevant for images with anisotropic voxels (voxels with different x,y and z dimensions). When checked, the physical dimensions of the brush are kept as close to equal as possible. When not checked, the brush size is K x K voxels, regardless of the dimensions of the voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Isotropen Pinselmodus umschalten (⇧⌘B, I)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Diese Option ist für Bilder mit anisotropen Voxeln (verschiedene x-, y- und z-Dimensionen) relevant. Ist sie aktiviert, bleiben die physikalischen Maße des Pinsels möglichst gleich. Ist sie deaktiviert, beträgt die Pinselgröße K x K Voxels, unabhängig von den Voxel-Dimensionen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="388" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="496" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="520" />
         <source>Isotropic</source>
         <translation>Isotrop</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="391" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="498" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="522" />
         <source>Ctrl+Shift+B, I</source>
         <translation>Ctrl+Shift+B, I</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="398" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="501" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="525" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle cursor chasing mode (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, at the end of each paintbrush stroke, the position of the 3D image cursor is reset to the endpoint of the stroke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Cursor-Verfolgungsmodus umschalten (⇧⌘B, C)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ist aktiviert, wird die Position des 3D-Bildcursors nach jedem Pinselstrich auf das Ende des Strichs gesetzt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="401" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="503" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="527" />
         <source>Cursor chases brush</source>
         <translation>Cursor folgt Pinsel</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="404" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="505" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="529" />
         <source>Ctrl+Shift+B, C</source>
         <translation>Ctrl+Shift+B, C</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="411" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="508" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="532" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Toggle 3D brush mode (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When checked, the brush is applied in all three dimensions: a rectangular brush creates a cube in the segmentation, and a round brush creates a sphere.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;3D-Pinselmodus umschalten (⇧⌘B, V)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ist aktiviert, wird der Pinsel in allen drei Dimensionen angewendet: Ein rechteckiger Pinsel erzeugt einen Würfel, ein runder Pinsel eine Kugel in der Segmentierung.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="414" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="510" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="534" />
         <source>3D brush</source>
         <translation>3D-Pinsel</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="417" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="512" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="536" />
         <source>Ctrl+Shift+B, V</source>
         <translation>Ctrl+Shift+B, V</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="468" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="514" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="538" />
         <source>Adaptive Algorithm:</source>
         <translation>Adaptiver Algorithmus:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="496" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="515" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="539" />
         <source>Granularity:</source>
         <translation>Granularität:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="506" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="517" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="541" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush granularity (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lower values of this parameter lead to oversegmentation, while higher values lead to undersegmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive Pinselgranularität (^+,^-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Niedrigere Werte führen zu Übersegmentierung, höhere zu Untersegmentierung.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="513" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="519" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="543" />
         <source>Smoothness:</source>
         <translation>Glätte:</translation>
     </message>
     <message>
         <location filename="../Components/PaintbrushToolPanel.ui" line="523" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="521" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="545" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive brush smoothness (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Larger values of this parameter produce smoother segments.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Adaptive Pinseglätte (⌥+,⌥-)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Höhere Werte erzeugen glattere Segmente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="673" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="532" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="606" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="548" />
+        <source>About the selected model: version, website, license and citation</source>
+        <translation>Zum gewählten Modell: Version, Website, Lizenz und Zitation</translation>
+    </message>
+    <message>
+        <location filename="../Components/PaintbrushToolPanel.ui" line="691" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="559" />
         <source>AI Brush Model:</source>
         <translation>AI-Brush-Modell:</translation>
     </message>
@@ -6496,14 +6667,14 @@ Möchten Sie diese Funktion aktivieren?</translation>
         <translation type="vanished">KI-basierter Intelligenter Pinsel:</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="625" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="526" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="643" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="553" />
         <source>nnInteractive</source>
         <translation>nnInteractive</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="606" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="524" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="624" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="551" />
         <source>Configure the deep learning extension</source>
         <translation>Deep-Learning-Erweiterung konfigurieren</translation>
     </message>
@@ -6512,14 +6683,14 @@ Möchten Sie diese Funktion aktivieren?</translation>
         <translation type="vanished">Modell:</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="633" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="529" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="651" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="556" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status des Deep-Learning-Erweiterungsservers.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Status wird geprüft&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Verbindungsfehler&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Verbunden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="639" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="531" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="657" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="558" />
         <source>●</source>
         <translation>●</translation>
     </message>
@@ -6540,42 +6711,42 @@ li.checked::marker { content: "\2612"; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:9pt; font-weight:400; font-style:normal;"&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;br&gt;&lt;/br&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="699" />
-        <location filename="../Components/PaintbrushToolPanel.ui" line="707" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="444" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="448" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="717" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="725" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="468" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="472" />
         <source>Increase Brush Size</source>
         <translation>Pinselgröße erhöhen</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="702" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="446" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="720" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="470" />
         <source>+</source>
         <translation>+</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="710" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="450" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="728" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="474" />
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="715" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="452" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="733" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="476" />
         <source>GranularityIncrease</source>
         <translation>Granularität erhöhen</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="720" />
-        <location filename="../Components/PaintbrushToolPanel.ui" line="723" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="453" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="455" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="738" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="741" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="477" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="479" />
         <source>GranularityDecrease</source>
         <translation>Granularität verringern</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="728" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="457" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="746" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="481" />
         <source>SmoothnessIncrease</source>
         <translation>Glätte erhöhen</translation>
     </message>
@@ -6584,20 +6755,20 @@ li.checked::marker { content: "\2612"; }
         <translation type="vanished">Alt+Tab</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="733" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="458" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="751" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="482" />
         <source>SmoothnessDecrease</source>
         <translation>Glätte verringern</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="738" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="459" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="756" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="483" />
         <source>BrushStyle</source>
         <translation>Pinselstil</translation>
     </message>
     <message>
-        <location filename="../Components/PaintbrushToolPanel.ui" line="741" />
-        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="461" />
+        <location filename="../Components/PaintbrushToolPanel.ui" line="759" />
+        <location filename="../../../../xc64dbg/ui_PaintbrushToolPanel.h" line="485" />
         <source>Ctrl+B</source>
         <translation>Ctrl+B</translation>
     </message>
@@ -6606,37 +6777,37 @@ li.checked::marker { content: "\2612"; }
     <name>PolygonToolPanel</name>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="247" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="257" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="42" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="248" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="258" />
         <source>Freehand drawing style:</source>
         <translation>Freihand-Zeichenstil:</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="72" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="249" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="259" />
         <source>Smooth curve</source>
         <translation>Glatte Kurve</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="82" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="250" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="260" />
         <source>Polygon</source>
         <translation>Polygon</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="110" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="251" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="261" />
         <source>Segment length:</source>
         <translation>Segmentlänge:</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="132" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="253" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="263" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -6658,53 +6829,63 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="183" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="265" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="275" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, polygon drawing operations are inverted, i.e., the outside of the polygon is filled with the active label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn aktiviert, werden Polygon-Zeichenoperationen invertiert, d.h. die Außenseite des Polygons wird mit dem aktiven Label gefüllt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="186" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="267" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="277" />
         <source>Invert polygon</source>
         <translation>Polygon invertieren</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="193" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="269" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="279" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;AI Lasso&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The polygon is sent to a deep learning model as a lasso, and becomes a 3D segmentation. It works on the selected object like the AI brush: hold Shift when you accept the polygon to add to it without asking, ⌘/Ctrl-click to pick an object, Esc to deselect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;KI-Lasso&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Das Polygon wird als Lasso an ein Deep-Learning-Modell gesendet und wird zu einer 3D-Segmentierung. Es arbeitet wie der KI-Pinsel am gewählten Objekt: Shift beim Übernehmen des Polygons halten, um ohne Rückfrage hinzuzufügen; ⌘/Ctrl-Klick zum Wählen eines Objekts; Esc zum Abwählen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/PolygonToolPanel.ui" line="196" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="271" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="281" />
         <source>AI mode</source>
         <translation>KI-Modus</translation>
+    </message>
+    <message>
+        <location filename="../Components/PolygonToolPanel.ui" line="304" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="283" />
+        <source>About the selected model: version, website, license and citation</source>
+        <translation>Zum gewählten Modell: Version, Website, Lizenz und Zitation</translation>
+    </message>
+    <message>
+        <location filename="../Components/PolygonToolPanel.ui" line="337" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="288" />
+        <source>AI Model:</source>
+        <translation>KI-Modell:</translation>
     </message>
     <message>
         <source>nnInteractive</source>
         <translation type="vanished">nnInteractive</translation>
     </message>
     <message>
-        <location filename="../Components/PolygonToolPanel.ui" line="301" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="273" />
+        <location filename="../Components/PolygonToolPanel.ui" line="322" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="286" />
         <source>Configure the deep learning extension</source>
         <translation>Deep-Learning-Erweiterung konfigurieren</translation>
     </message>
     <message>
-        <location filename="../Components/PolygonToolPanel.ui" line="316" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="275" />
         <source>Model:</source>
-        <translation>Modell:</translation>
+        <translation type="vanished">Modell:</translation>
     </message>
     <message>
-        <location filename="../Components/PolygonToolPanel.ui" line="323" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="277" />
+        <location filename="../Components/PolygonToolPanel.ui" line="344" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="290" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Status des Deep-Learning-Erweiterungsservers.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Status wird geprüft&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#941100;"&gt;●&lt;/span&gt;: Verbindungsfehler&lt;/p&gt;&lt;p&gt;&lt;span style=" color:#008f00;"&gt;●&lt;/span&gt;: Verbunden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Components/PolygonToolPanel.ui" line="329" />
-        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="279" />
+        <location filename="../Components/PolygonToolPanel.ui" line="350" />
+        <location filename="../../../../xc64dbg/ui_PolygonToolPanel.h" line="292" />
         <source>●</source>
         <translation>●</translation>
     </message>
@@ -6713,124 +6894,124 @@ p, li { white-space: pre-wrap; }
     <name>PreferencesDialog</name>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1435" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1458" />
         <source>Preferences - ITK-SNAP</source>
         <translation>Einstellungen - ITK-SNAP</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="24" />
         <location filename="../Windows/PreferencesDialog.ui" line="2034" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1436" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1572" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1459" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1595" />
         <source>General</source>
         <translation>Allgemein</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="54" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1468" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1491" />
         <source>Default Behavior</source>
         <translation>Standardverhalten</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="69" />
-        <location filename="../Windows/PreferencesDialog.cxx" line="496" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1437" />
+        <location filename="../Windows/PreferencesDialog.cxx" line="509" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1460" />
         <source>Language:</source>
         <translation>Sprache:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="79" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1439" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1462" />
         <source>Language of the user interface. Takes effect the next time ITK-SNAP starts.</source>
         <translation>Sprache der Benutzeroberfläche. Wird beim nächsten Start von ITK-SNAP wirksam.</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="86" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1441" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1464" />
         <source>Restart ITK-SNAP to use the new language</source>
         <translation>Starten Sie ITK-SNAP neu, um die neue Sprache zu verwenden</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="108" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1443" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1466" />
         <source>When this option is checked, image contrast will be adjusted automatically based on the image histogram whenever a new image is loaded into ITK-SNAP.</source>
         <translation>Wenn diese Option aktiviert ist, wird der Bildkontrast bei jedem Laden eines neuen Bildes in ITK-SNAP automatisch anhand des Bildhistogramms angepasst.</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="111" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1445" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1468" />
         <source>Automatically adjust contrast when loading images</source>
         <translation>Kontrast beim Laden von Bildern automatisch anpassen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="118" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1447" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1470" />
         <source>When this option is checked, an image or workspace that is opened again will show the cursor position and time point where it was last closed or saved.</source>
         <translation>Ist diese Option aktiviert, zeigt ein erneut geöffnetes Bild bzw. ein Workspace die Cursorposition und den Zeitpunkt, an dem es zuletzt geschlossen oder gespeichert wurde.</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="121" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1449" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1472" />
         <source>Restore the cursor position and time point when reopening images</source>
         <translation>Cursorposition und Zeitpunkt beim erneuten Öffnen von Bildern wiederherstellen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="128" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1451" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1474" />
         <source>When this option is checked, extensions will be stripped from image and mesh filenames in most inspectors</source>
         <translation>Wenn diese Option aktiviert ist, werden Erweiterungen in Dateinamen von Bildern und Netzen in den meisten Inspektoren entfernt</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="131" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1453" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1476" />
         <source>Hide image and mesh file extensions</source>
         <translation>Dateiendungen von Bildern und Netzen ausblenden</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="138" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1454" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1477" />
         <source>Maintain same zoom factor in all slices ("linked zoom")</source>
         <translation>Zoom-Faktor in allen Scheiben gleich halten („verlinkter Zoom")</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="145" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1455" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1478" />
         <source>Automatically update 3D mesh in a background process</source>
         <translation>3D-Netz automatisch im Hintergrund aktualisieren</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="152" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1456" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1479" />
         <source>Synchronize view between multiple ITK-SNAP sessions</source>
         <translation>Ansicht zwischen mehreren ITK-SNAP-Sitzungen synchronisieren</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="177" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1457" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1480" />
         <source>Cursor position</source>
         <translation>Cursorposition</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="184" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1458" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1481" />
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="191" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1459" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1482" />
         <source>Pan</source>
         <translation>Verschieben</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="198" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1461" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1484" />
         <source>When this option is checked, an image opened while other ITK-SNAP sessions are synchronized will open at their cursor position (if it falls inside the image). Otherwise it opens where it was last closed, or at its center.</source>
         <translation>Ist diese Option aktiviert, wird ein Bild, das bei synchronisierten ITK-SNAP-Sitzungen geöffnet wird, an deren Cursorposition geöffnet (falls sie im Bild liegt). Andernfalls wird es an der zuletzt geschlossenen Position oder in der Mitte geöffnet.</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="201" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1463" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1486" />
         <source>Open images at the cursor position of the other sessions</source>
         <translation>Bilder an der Cursorposition der anderen Sitzungen öffnen</translation>
     </message>
@@ -6841,12 +7022,12 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/PreferencesDialog.ui" line="1696" />
         <location filename="../Windows/PreferencesDialog.ui" line="1869" />
         <location filename="../Windows/PreferencesDialog.ui" line="1997" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1465" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1482" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1511" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1545" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1556" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1564" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1488" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1505" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1534" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1568" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1579" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1587" />
         <source>Resets the settings on this tab to their defaults</source>
         <translation>Setzt die Einstellungen dieses Tabs auf die Standardwerte zurück</translation>
     </message>
@@ -6857,427 +7038,427 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/PreferencesDialog.ui" line="1699" />
         <location filename="../Windows/PreferencesDialog.ui" line="1872" />
         <location filename="../Windows/PreferencesDialog.ui" line="2000" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1467" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1484" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1513" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1547" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1558" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1566" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1490" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1507" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1536" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1570" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1581" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1589" />
         <source>Reset to Defaults</source>
         <translation>Auf Standard zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="252" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1470" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1493" />
         <source>Permissions</source>
         <translation>Berechtigungen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="258" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1469" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1492" />
         <source>Allow ITK-SNAP to check for updates periodically</source>
         <translation>ITK-SNAP erlauben, regelmäßig nach Updates zu suchen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="302" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1485" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1508" />
         <source>Display</source>
         <translation>Anzeige</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="311" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1471" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1494" />
         <source>Anatomic image display:</source>
         <translation>Anatomische Bildanzeige:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="326" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1472" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1495" />
         <source>Interpolation mode:</source>
         <translation>Interpolationsmodus:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="336" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1473" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1496" />
         <source>Default layout for multiple images:</source>
         <translation>Standardlayout für mehrere Bilder:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="343" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1474" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1497" />
         <source>Default color map for overlayed images:</source>
         <translation>Standard-Farbkarte für überlagerte Bilder:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="359" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1475" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1498" />
         <source>Zoom Thumbnail:</source>
         <translation>Zoom-Vorschaubild:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="365" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1476" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1499" />
         <source>Show thumbnail when the slice does not fit in window</source>
         <translation>Vorschaubild anzeigen, wenn die Schicht nicht in das Fenster passt</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="387" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1477" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1500" />
         <source>Thumbnail size, relative to slice:</source>
         <translation>Vorschaubildgröße relativ zur Schicht:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="400" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1478" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1501" />
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="413" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1479" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1502" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="420" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1480" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1503" />
         <source>Maximum thumbnail size:</source>
         <translation>Maximale Vorschaubildgröße:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="474" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1514" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1537" />
         <source>Layout</source>
         <translation>Layout</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="495" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1486" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1509" />
         <source>Current screen layout:</source>
         <translation>Aktuelles Bildschirm-Layout:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="608" />
         <location filename="../Windows/PreferencesDialog.cxx" line="73" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1489" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1512" />
         <source>3D View</source>
         <translation>3D-Ansicht</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="699" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1491" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1514" />
         <source>Available Layouts:</source>
         <translation>Verfügbare Layouts:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="705" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1492" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1515" />
         <source>ASC</source>
         <translation>ASC</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="712" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1493" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1516" />
         <source>CAS</source>
         <translation>CAS</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="719" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1494" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1517" />
         <source>SAC</source>
         <translation>SAC</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="726" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1495" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1518" />
         <source>ACS</source>
         <translation>ACS</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="733" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1496" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1519" />
         <source>SCA</source>
         <translation>SCA</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="740" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1497" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1520" />
         <source>CSA</source>
         <translation>CSA</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="768" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1498" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1521" />
         <source>On the Axial and Coronal views</source>
         <translation>In den axialen und koronaren Ansichten</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="827" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1500" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1523" />
         <source>Display patient's left on the right</source>
         <translation>Patientenseite links rechts anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="900" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1502" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1525" />
         <source>Display patient's left on the left</source>
         <translation>Patientenseite links links anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="943" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1503" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1526" />
         <source>On the Sagittal view</source>
         <translation>In der sagittalen Ansicht</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="978" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1504" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1527" />
         <source>Display patient's anterior on the right</source>
         <translation>Patientenseite anterior rechts anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1040" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1506" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1529" />
         <source>Display patient's anterior on the left</source>
         <translation>Patientenseite anterior links anzeigen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1088" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1508" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1531" />
         <source>Additional options:</source>
         <translation>Zusätzliche Optionen:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1094" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1509" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1532" />
         <source>Remind me about checked options</source>
         <translation>Mich an aktivierte Optionen erinnern</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1158" />
         <location filename="../Windows/PreferencesDialog.ui" line="2044" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1531" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1576" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1554" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1599" />
         <source>Appearance</source>
         <translation>Erscheinungsbild</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1164" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1515" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1538" />
         <source>Visual elements:</source>
         <translation>Visuelle Elemente:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1183" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1516" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1539" />
         <source>Appearance:</source>
         <translation>Erscheinungsbild:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1210" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1517" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1540" />
         <source>Visible</source>
         <translation>Sichtbar</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1233" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1518" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1541" />
         <source>Color:</source>
         <translation>Farbe:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1246" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1519" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1542" />
         <source>Opacity:</source>
         <translation>Transparenz:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1282" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1520" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1543" />
         <source>Line thickness:</source>
         <translation>Linienstärke:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1302" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1521" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1544" />
         <source>Line type:</source>
         <translation>Linientyp:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1328" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1522" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1545" />
         <source>Font size:</source>
         <translation>Schriftgröße:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1367" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1524" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1547" />
         <source>Resets the appearance of the selected visual elements to its default</source>
         <translation>Setzt das Erscheinungsbild der ausgewählten visuellen Elemente auf den Standard zurück</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1370" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1526" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1549" />
         <source>Reset</source>
         <translation>Zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1377" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1528" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1551" />
         <source>Resets the appearance of all visual elements to their defaults</source>
         <translation>Setzt das Erscheinungsbild aller visuellen Elemente auf Standard zurück</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1380" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1530" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1553" />
         <source>Reset All</source>
         <translation>Alles zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1417" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1548" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1571" />
         <source>Smoothing</source>
         <translation>Glättung</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1426" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1532" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1555" />
         <source>Gaussian image smoothing (slow, improves display quality)</source>
         <translation>Gauss'sche Bildglättung (langsam, verbessert Anzeigequalität)</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1454" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1534" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1557" />
         <source>Standard deviation:</source>
         <translation>Standardabweichung:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1477" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1535" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1558" />
         <source>Approximation error max:</source>
         <translation>Max. Approximationsfehler:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1519" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1536" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1559" />
         <source>Laplacian mesh smoothing (slow, improves mesh quality)</source>
         <translation>Laplace-Netzglättung (langsam, verbessert Netzqualität)</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1550" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1538" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1561" />
         <source>Convergence:</source>
         <translation>Konvergenz:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1577" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1539" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1562" />
         <source>Iterations:</source>
         <translation>Iterationen:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1590" />
         <location filename="../Windows/PreferencesDialog.ui" line="1792" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1540" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1553" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1563" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1576" />
         <source>Feature angle:</source>
         <translation>Merkmalwinkel:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1617" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1541" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1564" />
         <source>Relaxation:</source>
         <translation>Relaxation:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1643" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1542" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1565" />
         <source>Feature edge smoothing</source>
         <translation>Kanten-Glättung von Merkmalen</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1650" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1543" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1566" />
         <source>Boundary smoothing</source>
         <translation>Rand-Glättung</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1709" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1559" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1582" />
         <source>Decimation</source>
         <translation>Reduzierung</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1715" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1549" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1572" />
         <source>Decimate mesh (reduces number of polygons)</source>
         <translation>Netz reduzieren (verringert Polygonanzahl)</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1749" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1551" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1574" />
         <source>Target reduction:</source>
         <translation>Zielreduktion:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1766" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1552" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1575" />
         <source>Maximum error:</source>
         <translation>Maximaler Fehler:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1828" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1554" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1577" />
         <source>Preserve topology</source>
         <translation>Topologie erhalten</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1905" />
         <location filename="../Windows/PreferencesDialog.cxx" line="66" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1567" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1590" />
         <source>Paintbrush</source>
         <translation>Pinsel</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1911" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1560" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1583" />
         <source>Paintbrush size control defaults:</source>
         <translation>Standardwerte für Pinselgröße:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1930" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1561" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1584" />
         <source>Initial size:</source>
         <translation>Anfangsgröße:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="1956" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1562" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1585" />
         <source>Maximum size:</source>
         <translation>Maximale Größe:</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="2039" />
         <location filename="../Windows/PreferencesDialog.cxx" line="57" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1574" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1597" />
         <source>Slice Views</source>
         <translation>Scheibenansichten</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="2049" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1578" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1601" />
         <source>3D Rendering</source>
         <translation>3D-Darstellung</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="2054" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1580" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1603" />
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
     <message>
         <location filename="../Windows/PreferencesDialog.ui" line="2059" />
-        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1582" />
+        <location filename="../../../../xc64dbg/ui_PreferencesDialog.h" line="1605" />
         <source>AI Extensions</source>
         <translation>KI-Erweiterungen</translation>
     </message>
@@ -7460,7 +7641,7 @@ p, li { white-space: pre-wrap; }
         <translation>Strich-Punkt-Punkt Linie</translation>
     </message>
     <message>
-        <location filename="../Windows/PreferencesDialog.cxx" line="503" />
+        <location filename="../Windows/PreferencesDialog.cxx" line="516" />
         <source>System default</source>
         <translation>Systemstandard</translation>
     </message>
@@ -7468,32 +7649,32 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ProgressTask</name>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1032" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1166" />
         <source>Ending prior session</source>
         <translation>Vorherige Sitzung beenden</translation>
     </message>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1041" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1175" />
         <source>Creating DLS session</source>
         <translation>DLS-Sitzung erstellen</translation>
     </message>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1106" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1240" />
         <source>Uploading image to DLS</source>
         <translation>Bild in DLS hochladen</translation>
     </message>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1324" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1458" />
         <source>Performing point interaction</source>
         <translation>Punktinteraktion ausführen</translation>
     </message>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1326" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1460" />
         <source>Performing lasso interaction</source>
         <translation>Lasso-Interaktion wird ausgeführt</translation>
     </message>
     <message>
-        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1327" />
+        <location filename="../../Model/DeepLearningSegmentationModel.cxx" line="1461" />
         <source>Performing scribble interaction</source>
         <translation>Scribble-Interaktion wird ausgeführt</translation>
     </message>
@@ -7506,6 +7687,11 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../Logic/ImageWrapper/ImageIORemote.cxx" line="635" />
         <source>Uploading %1</source>
         <translation>%1 wird hochgeladen</translation>
+    </message>
+    <message>
+        <location filename="../../../Logic/Framework/IRISApplication.cxx" line="2287" />
+        <source>Exporting workspace</source>
+        <translation>Workspace wird exportiert</translation>
     </message>
 </context>
 <context>
@@ -7717,121 +7903,121 @@ p, li { white-space: pre-wrap; }
     <name>RegistrationDialog</name>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="20" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="711" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="749" />
         <source>Dialog</source>
         <translation>Dialog</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="88" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="724" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="762" />
         <source>Perform rigid or affine registration between the main image and one of the additional image layers.</source>
         <translation>Führen Sie eine starre oder affine Registrierung zwischen dem Hauptbild und einem der zusätzlichen Bildebenen durch.</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="131" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="725" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="763" />
         <source>View the main image and perform segmentation from arbitrary oblique viewing angles. Some segmentation functionality is disabled in this mode.</source>
         <translation>Betrachten Sie das Hauptbild und führen Sie Segmentierungen aus beliebigen schrägen Blickwinkeln durch. Einige Segmentierungsfunktionen sind in diesem Modus deaktiviert.</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="141" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="727" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="765" />
         <source>Rotate the additional images together with the main image and segmentations</source>
         <translation>Zusatzbilder mit Hauptbild und Segmentierungen drehen</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="144" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="729" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="767" />
         <source>Rotate all layers</source>
         <translation>Alle Ebenen drehen</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="170" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="730" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="768" />
         <source>Moving image layer:</source>
         <translation>Zu bewegende Bildebene:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="209" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="750" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="788" />
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="224" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="731" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="769" />
         <source>Transformation model:</source>
         <translation>Transformationsmodell:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="234" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="732" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="770" />
         <source>Image similarity metric:</source>
         <translation>Bildähnlichkeitsmaß:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="244" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="734" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="772" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When this is checked, the current segmentation in ITK-SNAP will be used as a mask  for the registration. This means that the similarity between the main image and the moving image layer will only be computed at the voxels assigned a segmentation label.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn aktiviert, wird die aktuelle Segmentierung in ITK-SNAP als Maske für die Registrierung verwendet. Das bedeutet, dass die Ähnlichkeit zwischen Hauptbild und bewegtem Bild nur für Voxels mit einem Segmentierungslabel berechnet wird.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="250" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="736" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="774" />
         <source>Use segmentation as mask</source>
         <translation>Segmentierung als Maske verwenden</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="282" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="737" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="775" />
         <source>Multi-resolution schedule:</source>
         <translation>Mehrstufiger Zeitplan:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="309" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="738" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="776" />
         <source>Coarsest level:</source>
         <translation>Gröbste Ebene:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="316" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="739" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="777" />
         <source>Finest level:</source>
         <translation>Feinste Ebene:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="329" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="741" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="779" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;first&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Legen Sie den Zoomfaktor für die &lt;span style=" font-weight:600;"&gt;erste&lt;/span&gt; Phase der automatischen Segmentierung fest. Wir empfehlen &lt;span style=" font-weight:600;"&gt;8x&lt;/span&gt; für Bilder im Format 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="342" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="744" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="782" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the zoom factor used for the &lt;span style=" font-weight:600;"&gt;last&lt;/span&gt; stage of automatic segmentation. We recommend &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; for images on the scale of 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Legen Sie den Zoomfaktor für die &lt;span style=" font-weight:600;"&gt;letzte&lt;/span&gt; Phase der automatischen Segmentierung fest. Wir empfehlen &lt;span style=" font-weight:600;"&gt;4x&lt;/span&gt; für Bilder im Format 256x256x256. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="368" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="747" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="785" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Run automatic registration&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatische Registrierung starten&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="371" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="749" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="787" />
         <source>Run Registration</source>
         <translation>Registrierung ausführen</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="471" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="779" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="817" />
         <source>Manual</source>
         <translation>Manuell</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="491" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="751" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="789" />
         <source>Rotation (Euler angles):</source>
         <translation>Rotation (Euler-Winkel):</translation>
     </message>
@@ -7839,9 +8025,9 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="533" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="658" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="824" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="752" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="756" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="762" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="790" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="794" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="800" />
         <source>x:</source>
         <translation>x:</translation>
     </message>
@@ -7849,9 +8035,9 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="557" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="682" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="807" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="753" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="757" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="761" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="791" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="795" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="799" />
         <source>y:</source>
         <translation>y:</translation>
     </message>
@@ -7859,27 +8045,27 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="581" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="706" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="783" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="754" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="758" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="760" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="792" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="796" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="798" />
         <source>z:</source>
         <translation>z:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="616" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="755" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="793" />
         <source>Translation (mm):</source>
         <translation>Translation (mm):</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="741" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="759" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="797" />
         <source>Scaling:</source>
         <translation>Skalierung:</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="855" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="764" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="802" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across x-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An der x-Achse spiegeln&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -7889,101 +8075,101 @@ p, li { white-space: pre-wrap; }
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="900" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="996" />
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1010" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="766" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="770" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="774" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="783" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="787" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="804" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="808" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="812" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="821" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="825" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="876" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="768" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="806" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across y-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An der y-Achse spiegeln&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="897" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="772" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="810" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flip across z-axis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An der z-Achse spiegeln&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="924" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="775" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="813" />
         <source>Interactive Tool</source>
         <translation>Interaktives Werkzeug</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="937" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="776" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="814" />
         <source>Reset to Identity</source>
         <translation>Auf Identität zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="944" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="777" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="815" />
         <source>Set Center of Rotation</source>
         <translation>Rotationszentrum festlegen</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="951" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="778" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="816" />
         <source>Match by ...</source>
         <translation>Abgleichen nach ...</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="993" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="781" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="819" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load transformation from file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transformation aus Datei laden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1007" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="785" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="823" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Save transformation to file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transformation in Datei speichern&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1037" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="789" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="827" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reslice the moving image into the space of the main image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Schneidet das bewegte Bild in den Raum des Hauptbildes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1074" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="712" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="750" />
         <source>Image Centers</source>
         <translation>Bildzentren</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1077" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="714" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="752" />
         <source>Aligns the center voxel of the moving image with the center voxel of the fixed image</source>
         <translation>Richtet das Zentrumsvoksel des bewegten Bildes am des fixierten Bildes aus</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1082" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="716" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="754" />
         <source>Centers of Mass</source>
         <translation>Massenmittelpunkte</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1085" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="718" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="756" />
         <source>Aligns the center of mass of the moving image with the center of mass of the fixed image</source>
         <translation>Richtet die Massenmittelpunkte von bewegtem und fixiertem Bild aus</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1090" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="720" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="758" />
         <source>Moments of Inertia</source>
         <translation>Trägheitsmomente</translation>
     </message>
     <message>
         <location filename="../Windows/Registration/RegistrationDialog.ui" line="1093" />
-        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="722" />
+        <location filename="../../../../xc64dbg/ui_RegistrationDialog.h" line="760" />
         <source>Aligns the centers of mass and the second moments of inertia tensors between fixed and moving images. This involves rotation, translation and flipping.</source>
         <translation>Richtet Massenmittelpunkte und Trägheitsmomente zwischen fixiertem und bewegtem Bild aus. Dies beinhaltet Rotation, Translation und Spiegelung.</translation>
     </message>
@@ -10136,91 +10322,91 @@ p, li { white-space: pre-wrap; }
     <name>SmoothLabelsDialog</name>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="35" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="171" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="181" />
         <source>Label Smoothing Tool</source>
         <translation>Werkzeug zur Glättung von Labels</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="55" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="172" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="182" />
         <source>Label Smoothing</source>
         <translation>Label-Glättung</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="72" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="173" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="183" />
         <source>Use this tool to smooth selected segmentation labels using ITK Recursive Gaussian Filter</source>
         <translation>Verwenden Sie dieses Werkzeug, um ausgewählte Segmentierungslabels mit dem ITK Recursive Gaussian Filter zu glätten</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="88" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="174" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="184" />
         <source>Standard Deviation:</source>
         <translation>Standardabweichung:</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="119" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="176" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="186" />
         <source>x</source>
         <translation>x</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="132" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="177" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="187" />
         <source>y</source>
         <translation>y</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="145" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="178" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="188" />
         <source>z</source>
         <translation>z</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="159" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="179" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="189" />
         <source>Available Labels:</source>
         <translation>Verfügbare Labels:</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="179" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="180" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="190" />
         <source>Select All</source>
         <translation>Alle auswählen</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="186" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="181" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="191" />
         <source>Clear All</source>
         <translation>Alle löschen</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="250" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="182" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="192" />
         <source>Filter:</source>
         <translation>Filter:</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="272" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="183" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="193" />
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="285" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="184" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="194" />
         <source>Apply</source>
         <translation>Anwenden</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="301" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="186" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="196" />
         <source>Apply smoothing to all time frames.</source>
         <translation>Glättung auf alle Zeitrahmen anwenden.</translation>
     </message>
     <message>
         <location filename="../Windows/SmoothLabelsDialog.ui" line="304" />
-        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="188" />
+        <location filename="../../../../xc64dbg/ui_SmoothLabelsDialog.h" line="198" />
         <source>Smooth All Frames</source>
         <translation>Alle Frames glätten</translation>
     </message>
@@ -10596,19 +10782,19 @@ Segmentierung starten</translation>
     <name>SnakeWizardPanel</name>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="26" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1307" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1350" />
         <source>Form</source>
         <translation>Formular</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="107" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1319" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1362" />
         <source>Current Stage:</source>
         <translation>Aktueller Schritt:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="159" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1320" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1363" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -10624,7 +10810,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="199" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1326" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1369" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -10640,7 +10826,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="239" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1332" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1375" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -10656,19 +10842,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="267" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1338" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1381" />
         <source>Actions:</source>
         <translation>Aktionen:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="331" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1339" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1382" />
         <source>Presegmentation mode:</source>
         <translation>Modus Vorsegmentierung:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="356" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1346" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1389" />
         <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
@@ -10700,25 +10886,25 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="373" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1340" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1383" />
         <source>Thresholding</source>
         <translation>Schwellwertbildung</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="378" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1341" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1384" />
         <source>Classification</source>
         <translation>Klassifizierung</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="383" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1342" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1385" />
         <source>Clustering</source>
         <translation>Clustering</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="388" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1343" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1386" />
         <source>Edge Attraction</source>
         <translation>Kantenanziehung</translation>
     </message>
@@ -10728,7 +10914,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="495" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1364" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1407" />
         <source>Upper and lower thresholds</source>
         <translation>Obere und untere Schwellen</translation>
     </message>
@@ -10742,33 +10928,33 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="2132" />
         <location filename="../Components/SnakeWizardPanel.ui" line="2153" />
         <location filename="../Components/SnakeWizardPanel.ui" line="2180" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1366" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1370" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1374" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1385" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1389" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1393" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1454" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1458" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1462" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1409" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1413" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1417" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1428" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1432" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1436" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1497" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1501" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1505" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="527" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1368" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1411" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower threshold only&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nur unterer Schwellenwert&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="562" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1372" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1415" />
         <source>Upper threshold only</source>
         <translation>Nur oberer Schwellenwert</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="619" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1375" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1418" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upper&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obere&lt;br/&gt;Schwelle:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -10776,57 +10962,57 @@ li.checked::marker { content: "\2612"; }
         <location filename="../Components/SnakeWizardPanel.ui" line="638" />
         <location filename="../Components/SnakeWizardPanel.ui" line="745" />
         <location filename="../Components/SnakeWizardPanel.ui" line="1589" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1376" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1380" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1431" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1419" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1423" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1474" />
         <source>More ...</source>
         <translation>Mehr ...</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="645" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1377" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1420" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lower&lt;br/&gt;threshold:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Untere&lt;br/&gt;Schwelle:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="681" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1378" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1421" />
         <source>Threshold mode:</source>
         <translation>Schwellenmodus:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="707" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1379" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1422" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Foreground&lt;br/&gt;cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Vordergrund&lt;br/&gt;Cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="752" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1381" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1424" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Number of&lt;br/&gt;clusters:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="right"&gt;Anzahl der&lt;br/&gt;Cluster:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="796" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1383" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1426" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reinitialize the clusters&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cluster neu initialisieren&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="822" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1387" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1430" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform one iteration of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Eine Iteration der Clusterberechnung durchführen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="848" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1391" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1434" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Perform ten iterations of cluster computation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zehn Iterationen der Clusterberechnung durchführen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="871" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1394" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1437" />
         <source>Clustering iteration:</source>
         <translation>Cluster-Iteration:</translation>
     </message>
@@ -10836,7 +11022,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1035" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1397" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1440" />
         <source>	
 &lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Clear all the examples of the tissue classes painted in the image. This is useful if you want to retrain your classifier using new examples. It is also a good idea to clear examples before pressing 'Next'.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>	
@@ -10848,7 +11034,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1143" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1403" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1446" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Neighboring intensity values around each voxel are included as additional features. Can help you segment images with rich texture or complex patterns, but classification will be slower. Press "More Options" to configure neighborhood size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Umgebende Intensitätswerte um jedes Voxel werden als zusätzliche Merkmale einbezogen. Dies kann bei der Segmentierung von Bildern mit komplexer Textur helfen, verlangsamt aber die Klassifikation. Drücken Sie &amp;quot;Weitere Optionen&amp;quot;, um die Nachbarschaftsgröße einzustellen.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -10858,7 +11044,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1153" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1407" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1450" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Allows you to provide geometrical hints to the segmentation, for example avoiding leaking into a certain region. For this to work, you will likely need to paint more examples that usual.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Ermöglicht geometrische Hinweise für die Segmentierung, z. B. um ein Überlaufen in einen bestimmten Bereich zu vermeiden. Dafür müssen Sie wahrscheinlich mehr Beispiele als üblich malen.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -10868,19 +11054,19 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1212" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1411" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1454" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Display additional classification parameters&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:12pt;"&gt;Zusätzliche Klassifizierungsparameter anzeigen&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1215" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1413" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1456" />
         <source>More Options ...</source>
         <translation>Weitere Optionen ...</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1321" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1419" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1462" />
         <source>Foreground class(es):</source>
         <translation>Vordergrundklasse(n):</translation>
     </message>
@@ -10890,7 +11076,7 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1039" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1400" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1443" />
         <source>Clear Examples</source>
         <translation>Beispiele löschen</translation>
     </message>
@@ -10904,13 +11090,13 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1266" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1415" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1458" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button trains the random forest classifier. The classifier assigns a probability value to each voxel of belonging to the 'foreground' class vs. belonging to all other classes. You must train a classifier before proceeding to the next step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mit diesem Button wird der Random-Forest-Klassifikator trainiert. Der Klassifikator weist jedem Voxel eine Wahrscheinlichkeit für die Zugehörigkeit zur 'Vordergrund'-Klasse gegenüber allen anderen Klassen zu. Sie müssen den Klassifikator trainieren, bevor Sie zum nächsten Schritt fortfahren.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1269" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1417" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1460" />
         <source>Train Classifier</source>
         <translation>Klassifikator trainieren</translation>
     </message>
@@ -10920,55 +11106,55 @@ li.checked::marker { content: "\2612"; }
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="948" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1395" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1438" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Provide examples of at least two tissue classes by selecting the labels below and painting examples on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;1. Geben Sie Beispiele für mindestens zwei Gewebearten, indem Sie die unten stehenden Labels auswählen und Beispiele im Bild markieren.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1081" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1401" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1444" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Configure what features other than voxel intensity should be included, and train the classifier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;2. Legen Sie fest, welche Merkmale außer der Voxelintensität einbezogen werden sollen, und trainieren Sie den Klassifikator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1146" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1405" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1448" />
         <source>Voxel neighborhood</source>
         <translation>Voxel-Nachbarschaft</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1156" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1409" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1452" />
         <source>Voxel coordinates</source>
         <translation>Voxelkoordinaten</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1311" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1418" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1461" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Select one or more tissue classes to include in the active contour segmentation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3. Wählen Sie eine oder mehrere Gewebearten für die aktive Kontursegmentierung aus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1334" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1421" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1464" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Designate one or more classes as the &amp;quot;foreground&amp;quot; class(es). These are the classes that you want to apply segmentation to. The speed image is computed as the sum of probabilities of all the foreground classes, minus the sum of probabilities of the background classes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Weisen Sie eine oder mehrere Klassen als &amp;quot;Vordergrund&amp;quot;-Klasse(n) zu. Dies sind die Klassen, auf die die Segmentierung angewendet wird. Das Geschwindigkeitsbild wird als Summe der Wahrscheinlichkeiten aller Vordergrundklassen minus der Summe der Wahrscheinlichkeiten der Hintergrundklassen berechnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1388" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1423" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1466" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Repeat steps 1-3 as needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;4. Wiederholen Sie bei Bedarf die Schritte 1 bis 3.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1457" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1424" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1467" />
         <source>Import Speed ...</source>
         <translation>Geschwindigkeit importieren ...</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1464" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1425" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1468" />
         <source>Region
 competition</source>
         <translation>Region
@@ -10976,25 +11162,25 @@ Wettbewerb</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1472" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1427" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1470" />
         <source>Which version of active contour method is the speed image intended for?</source>
         <translation>Für welche Version der aktiven Konturen Methode ist das Geschwindigkeitsbild gedacht?</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1501" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1428" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1471" />
         <source>Use this mode to perform segmentation using a speed image  computed outside of ITK-SNAP.</source>
         <translation>Verwenden Sie diesen Modus für die Segmentierung mit einem außerhalb von ITK-SNAP berechneten Geschwindigkeitsbild.</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1511" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1429" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1472" />
         <source>Edge attraction</source>
         <translation>Kantenanziehung</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1570" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1430" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1473" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing&lt;br/&gt;factor:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Glättung&lt;br/&gt;Faktor:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -11002,175 +11188,175 @@ Wettbewerb</translation>
         <location filename="../Components/SnakeWizardPanel.ui" line="1667" />
         <location filename="../Components/SnakeWizardPanel.ui" line="1910" />
         <location filename="../Components/SnakeWizardPanel.ui" line="2334" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1432" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1446" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1472" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1475" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1489" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1515" />
         <source>Back</source>
         <translation>Zurück</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1686" />
         <location filename="../Components/SnakeWizardPanel.ui" line="1929" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1433" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1447" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1476" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1490" />
         <source>Next</source>
         <translation>Weiter</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1712" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1434" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1477" />
         <source>Place bubbles in the image to intialize the contour</source>
         <translation>Platzieren Sie Blasen im Bild, um die Kontur zu initialisieren</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1728" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1435" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1478" />
         <source>Add Bubble at Cursor</source>
         <translation>Blase am Cursor hinzufügen</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1731" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1437" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1480" />
         <source>Return</source>
         <translation>Zurückkehren</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1759" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1439" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1482" />
         <source>Bubble radius:</source>
         <translation>Blasenradius:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1779" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1440" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1483" />
         <source>Active bubbles:</source>
         <translation>Aktive Blasen:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1850" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1441" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1484" />
         <source>Delete Active Bubble</source>
         <translation>Aktive Blase löschen</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1853" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1443" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1486" />
         <source>Backspace</source>
         <translation>Rücktaste</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="1870" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1445" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1488" />
         <source>Press 'Next" to proceed to the next step.</source>
         <translation>Drücken Sie 'Weiter', um zum nächsten Schritt zu gelangen.</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2013" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1448" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1491" />
         <source>Configure the parameters of the contour evolution differential equation</source>
         <translation>Parameter der Differentialgleichung für die Konturentwicklung konfigurieren</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2047" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1449" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1492" />
         <source>Set Parameters ...</source>
         <translation>Parameter einstellen ...</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2085" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1450" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1493" />
         <source>Execute and control the evolution</source>
         <translation>Entwicklung ausführen und steuern</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2129" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1452" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1495" />
         <source>Restart evolution</source>
         <translation>Entwicklung neu starten</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2150" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1456" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1499" />
         <source>Run/pause active contour evolution</source>
         <translation>Konturentwicklung starten/anhalten</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2177" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1460" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1503" />
         <source>Perform a single evolution iteration</source>
         <translation>Eine einzelne Entwicklung-Iteration durchführen</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2244" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1463" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1506" />
         <source>Step size:</source>
         <translation>Schrittgröße:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2251" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1464" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1507" />
         <source>Iteration:</source>
         <translation>Iteration:</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2271" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1466" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1509" />
         <source>Number of evolution steps per iteration.</source>
         <translation>Anzahl der Entwicklungsschritte pro Iteration.</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2291" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1468" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1511" />
         <source>Press 'Finish' to accept the result</source>
         <translation>Drücken Sie 'Fertig', um das Ergebnis zu akzeptieren</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2331" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1470" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1513" />
         <source>Return to bubble placement</source>
         <translation>Zurück zur Blasenplatzierung</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2353" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1474" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1517" />
         <source>Accept segmentation and return to the main ITK-SNAP window</source>
         <translation>Segmentierung akzeptieren und zurück zum Hauptfenster von ITK-SNAP</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2356" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1476" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1519" />
         <source>Finish</source>
         <translation>Fertig</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2399" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1477" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1520" />
         <source>Cancel Segmentation</source>
         <translation>Segmentierung abbrechen</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2406" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1308" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1351" />
         <source>Increase bubble radius</source>
         <translation>Blasenradius vergrößern</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2409" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1310" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1353" />
         <source>+</source>
         <translation>+</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2414" />
         <location filename="../Components/SnakeWizardPanel.ui" line="2417" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1312" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1314" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1355" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1357" />
         <source>Decrease bubble radius</source>
         <translation>Blasenradius verkleinern</translation>
     </message>
     <message>
         <location filename="../Components/SnakeWizardPanel.ui" line="2420" />
-        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1317" />
+        <location filename="../../../../xc64dbg/ui_SnakeWizardPanel.h" line="1360" />
         <source>-</source>
         <translation>-</translation>
     </message>
@@ -11189,97 +11375,97 @@ Wettbewerb</translation>
     <name>SpeedImageDialog</name>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="14" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1023" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1062" />
         <source>Speed Image Generation - ITK-SNAP</source>
         <translation>Geschwindigkeitsbild-Erzeugung - ITK-SNAP</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="62" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1034" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1073" />
         <source>Thresholding</source>
         <translation>Schwellenwertsetzung</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="104" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1024" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1063" />
         <source>Threshold direction:</source>
         <translation>Schwellenwert-Richtung:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="135" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1025" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1064" />
         <source>Two-sided</source>
         <translation>Beidseitig</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="152" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1026" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1065" />
         <source>Lower only</source>
         <translation>Nur unten</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="169" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1027" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1066" />
         <source>Upper only</source>
         <translation>Nur oben</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="292" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1028" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1067" />
         <source>&amp;Lower threshold:</source>
         <translation>&amp;Unterer Schwellenwert:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="309" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1029" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1068" />
         <source>&amp;Upper threshold:</source>
         <translation>&amp;Oberer Schwellenwert:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="326" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1030" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1069" />
         <source>&amp;Smoothness:</source>
         <translation />
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="367" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1031" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1070" />
         <source>Image to threshold:</source>
         <translation>Bild zum Schwellenwertsetzen:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="377" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1032" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1071" />
         <source>Component:</source>
         <translation>Komponente:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="433" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1033" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1072" />
         <source>Thresholding function:</source>
         <translation>Schwellenwertfunktion:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="492" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1063" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1102" />
         <source>Classification</source>
         <translation>Klassifikation</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="501" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1035" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1074" />
         <source>Additional features:</source>
         <translation>Zusätzliche Merkmale:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="553" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1036" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1075" />
         <source>Include the voxels' coordinates as features</source>
         <translation>Koordinaten der Voxel als Merkmale einbeziehen</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="564" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1037" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1076" />
         <source>Allows you to provide geometrical hints to the segmentation, for example avoiding leaking into a certain region</source>
         <translation>Ermöglicht geometrische Hinweise für die Segmentierung, z. B. um Überlaufen in bestimmte Bereiche zu vermeiden</translation>
     </message>
@@ -11287,9 +11473,9 @@ Wettbewerb</translation>
         <location filename="../Windows/SpeedImageDialog.ui" line="583" />
         <location filename="../Windows/SpeedImageDialog.ui" line="620" />
         <location filename="../Windows/SpeedImageDialog.ui" line="656" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1039" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1044" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1048" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1078" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1083" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1087" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The radius of the neighborhood used to produce additional features. When set to 1, the neighborhood size is 3x3x3 voxels. When set to 2, the neighborhood is 5x5x5 voxels, and so on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius der Nachbarschaft zur Erzeugung zusätzlicher Merkmale. Bei 1 beträgt die Nachbarschaft 3x3x3 Voxel, bei 2 5x5x5 Voxel usw.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -11299,7 +11485,7 @@ Wettbewerb</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="601" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1042" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1081" />
         <source>Neighboring intensity values around each voxel are included as additional features. Can help you segment images with rich texture or complex patterns, but classification will be slower</source>
         <translation>Intensitätswerte benachbarter Voxel werden als zusätzliche Merkmale einbezogen. Hilfreich bei texturreichen oder komplexen Bildern, jedoch langsamer bei der Klassifikation</translation>
     </message>
@@ -11313,201 +11499,201 @@ Wettbewerb</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="590" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1041" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1080" />
         <source>Neighborhood radius:</source>
         <translation>Nachbarschaftsradius:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="643" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1046" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1085" />
         <source>Include intensities of neighboring voxels as features:</source>
         <translation>Intensitäten benachbarter Voxel als Merkmale einschließen:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="663" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1051" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1090" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use these controls to set the size of the neighborhood. A neighborhood of radius 1 contains 3x3x3=27 voxels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Verwenden Sie diese Steuerungen, um die Größe der Nachbarschaft festzulegen. Eine Nachbarschaft mit Radius 1 enthält 3x3x3=27 Voxel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="682" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1054" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1093" />
         <source>Random forest classifier settings:</source>
         <translation>Einstellungen des Random-Forest-Klassifikators:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="734" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1055" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1094" />
         <source>Boost the contribution of the foreground class to the speed image</source>
         <translation>Beitrag der Vordergrundklasse zum Geschwindigkeitsbild erhöhen</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="747" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1056" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1095" />
         <source>Number of trees:</source>
         <translation>Anzahl der Bäume:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="787" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1057" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1096" />
         <source>More trees produce more accurate classification at the cost of more time.</source>
         <translation>Mehr Bäume führen zu genauerer Klassifikation, benötigen jedoch mehr Zeit.</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="810" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1058" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1097" />
         <source>Classifier bias:</source>
         <translation>Klassifikator-Bias:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="817" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1059" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1098" />
         <source>Tree depth:</source>
         <translation>Baumtiefen:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="840" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1060" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1099" />
         <source>Increase when there are many features and complex patterns to be learned</source>
         <translation>Erhöhen bei vielen Merkmalen und komplexen Mustern</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="888" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1061" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1100" />
         <source>Load samples ...</source>
         <translation>Proben laden ...</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="895" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1062" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1101" />
         <source>Save samples ...</source>
         <translation>Proben speichern ...</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="906" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1073" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1112" />
         <source>Clustering</source>
         <translation>Clustering</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="945" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1064" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1103" />
         <source>Number of clusters:</source>
         <translation>Anzahl der Cluster:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="984" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1065" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1104" />
         <source>Samples:</source>
         <translation>Proben:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1032" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1066" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1105" />
         <source>Table of clusters:</source>
         <translation>Cluster-Tabelle:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1095" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1067" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1106" />
         <source>Reinitialize</source>
         <translation>Neu initialisieren</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1106" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1068" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1107" />
         <source>Iterate x1</source>
         <translation>Einmal iterieren</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1117" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1069" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1108" />
         <source>Iterate x10</source>
         <translation>Zehnmal iterieren</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1160" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1070" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1109" />
         <source>Cluster probability density plot:</source>
         <translation>Wahrscheinlichkeitsdichteplot der Cluster:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1250" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1071" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1110" />
         <source>X axis:</source>
         <translation>X-Achse:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1292" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1072" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1111" />
         <source>Y axis:</source>
         <translation>Y-Achse:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1328" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1078" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1117" />
         <source>Edge Attraction</source>
         <translation>Kantenanziehung</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1381" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1074" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1113" />
         <source>Edge transformation exponent:</source>
         <translation>Exponent der Kantentransformation:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1404" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1075" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1114" />
         <source>Scale of Gaussian blurring:</source>
         <translation>Maßstab der Gaußschen Weichzeichnung:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1440" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1076" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1115" />
         <source>Edge transformation contrast:</source>
         <translation>Kontrast der Kantentransformation:</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1447" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1077" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1116" />
         <source>Transformation from edge strength to speed value</source>
         <translation>Transformation von Kantenschärfe zu Geschwindigkeitswert</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1584" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1080" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1119" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When selected, the speed image is computed on the fly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bei Auswahl wird das Geschwindigkeitsbild dynamisch berechnet&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1587" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1082" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1121" />
         <source>Live Preview</source>
         <translation>Live-Vorschau</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1615" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1084" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1123" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a non-transparent image with negative values in blue and positive values in white.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zeigt das Geschwindigkeitsbild undurchsichtig mit negativen Werten in Blau und positiven in Weiß.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1618" />
         <location filename="../Windows/SpeedImageDialog.ui" line="1641" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1086" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1090" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1125" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1129" />
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1638" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1088" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1127" />
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display the speed image as a semi-transparent overlay, with positive values in red, negative values transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zeigt das Geschwindigkeitsbild halbtransparent, positive Werte rot, negative transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Windows/SpeedImageDialog.ui" line="1692" />
-        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1091" />
+        <location filename="../../../../xc64dbg/ui_SpeedImageDialog.h" line="1130" />
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -12419,48 +12605,48 @@ ITK-SNAP-Fenstern teilen</translation>
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cxx" line="182" />
+        <location filename="../main.cxx" line="186" />
         <source>ITK-SNAP crashed due to an unexpected error. Your unsaved segmentations have been saved to folder '%1'</source>
         <translation>ITK-SNAP ist aufgrund eines unerwarteten Fehlers abgestürzt. Ihre nicht gespeicherten Segmentierungen wurden im Ordner '%1' gespeichert</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="186" />
+        <location filename="../main.cxx" line="190" />
         <source>Crash Recovery</source>
         <translation>Absturz-Wiederherstellung</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="189" />
+        <location filename="../main.cxx" line="193" />
         <source>Open Folder</source>
         <translation>Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="192" />
+        <location filename="../main.cxx" line="196" />
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="204" />
+        <location filename="../main.cxx" line="208" />
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="204" />
+        <location filename="../main.cxx" line="208" />
         <source>Failed to open the folder: %1</source>
         <translation>Öffnen des Ordners fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="964" />
+        <location filename="../main.cxx" line="968" />
         <source>Workspace Error</source>
         <translation>Arbeitsbereichsfehler</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="965" />
+        <location filename="../main.cxx" line="969" />
         <source>Failed to load workspace %1</source>
         <translation>Arbeitsbereich %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="995" />
-        <location filename="../main.cxx" line="1058" />
+        <location filename="../main.cxx" line="999" />
+        <location filename="../main.cxx" line="1062" />
         <source>Image IO Error</source>
         <translation>Bild-E/A-Fehler</translation>
     </message>
@@ -12473,62 +12659,62 @@ ITK-SNAP-Fenstern teilen</translation>
         <translation type="vanished">Bild von URL %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="942" />
+        <location filename="../main.cxx" line="946" />
         <source>Opening workspace...</source>
         <translation>Arbeitsbereich wird geöffnet...</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="943" />
+        <location filename="../main.cxx" line="947" />
         <source>Loading images...</source>
         <translation>Bilder werden geladen...</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="996" />
+        <location filename="../main.cxx" line="1000" />
         <source>Failed to load segmentation %1</source>
         <translation>Segmentierung %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1018" />
+        <location filename="../main.cxx" line="1022" />
         <source>Overlay IO Error</source>
         <translation>Überlagerungs-E/A-Fehler</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1019" />
+        <location filename="../main.cxx" line="1023" />
         <source>Failed to load overlay %1</source>
         <translation>Überlagerung %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1045" />
+        <location filename="../main.cxx" line="1049" />
         <source>Mesh IO Error</source>
         <translation>Netz-E/A-Fehler</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1046" />
+        <location filename="../main.cxx" line="1050" />
         <source>Failed to load mesh %1</source>
         <translation>Netz %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1059" />
+        <location filename="../main.cxx" line="1063" />
         <source>Failed to load image %1</source>
         <translation>Bild %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1073" />
+        <location filename="../main.cxx" line="1077" />
         <source>Label Description IO Error</source>
         <translation>Fehler beim Laden der Beschriftungsbeschreibung</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1074" />
+        <location filename="../main.cxx" line="1078" />
         <source>Failed to load labels from %1</source>
         <translation>Beschriftungen von %1 konnten nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1657" />
+        <location filename="../main.cxx" line="1676" />
         <source>ITK-SNAP failed to start</source>
         <translation>ITK-SNAP konnte nicht gestartet werden</translation>
     </message>
     <message>
-        <location filename="../main.cxx" line="1657" />
+        <location filename="../main.cxx" line="1676" />
         <source>Exception occurred during ITK-SNAP startup</source>
         <translation>Ausnahmefehler beim Start von ITK-SNAP aufgetreten</translation>
     </message>
