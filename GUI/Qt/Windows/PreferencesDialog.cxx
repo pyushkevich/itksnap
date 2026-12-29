@@ -274,6 +274,19 @@ void
 PreferencesDialog::GoToPage(enum PreferencesDialogPage page)
 {
   ui->listWidget->setCurrentRow(page);
+
+  // The AI extensions page opens on the server, also after it was used to
+  // look at a model
+  if(page == DeepLearningServer)
+    ui->pageDL->ShowServerTab();
+}
+
+void
+PreferencesDialog::ShowDeepLearningModelCard(const std::string &model_id)
+{
+  this->ShowDialog();
+  this->GoToPage(DeepLearningServer);
+  ui->pageDL->ShowModelCard(model_id);
 }
 
 void

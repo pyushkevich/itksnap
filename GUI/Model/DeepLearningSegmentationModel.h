@@ -100,6 +100,12 @@ struct RemoteModelMetadata
   // the AI brush's objects need for undo and redo
   bool supports_restore = false;
 
+  // The model's information card, for showing to the user: its name, the
+  // version of the model (for nnInteractive, of its weights), where to read
+  // about it, how to cite it and the license of its weights. A server only
+  // sends what it knows, so any of these may be empty
+  std::string name, version, url, citation, license;
+
   // Check if the given number of channels is supported by the model
   bool supports_channels(unsigned int k) const
   {
@@ -111,7 +117,8 @@ struct RemoteModelMetadata
     return dimensions == o.dimensions && channels == o.channels && order == o.order &&
            supports_point == o.supports_point && supports_box == o.supports_box &&
            supports_lasso == o.supports_lasso && supports_scribble == o.supports_scribble &&
-           supports_restore == o.supports_restore;
+           supports_restore == o.supports_restore && name == o.name && version == o.version &&
+           url == o.url && citation == o.citation && license == o.license;
   }
 };
 
@@ -352,6 +359,34 @@ public:
   /** Get the ids of the available models, in the order listed by the server */
   std::vector<std::string> GetRemotePipelineIdsInServerOrder();
 
+  /**
+   * Read the list of models from the server's reply to v3/models (JSON).
+   * Throws an IRISException if the reply is not a list of models.
+   */
+  static std::map<std::string, dls_model::RemoteModelMetadata> ParseRemotePipelines(const std::string &json);
+
+  /**
+   * The model whose information card is shown to the user (in the preferences
+   * dialog). All the models of the server are listed, in the server's order
+   * and under their names. This is only for looking at the models: which
+   * model a tool uses is chosen with the tool, since not every model works
+   * with every tool
+   */
+  using ModelCardDomain = OrderedItemSetDomain<std::string, std::string>;
+  irisGenericPropertyAccessMacro(ModelCardId, std::string, ModelCardDomain)
+
+  /** The information card of that model. What the server didn't send is empty */
+  irisSimplePropertyAccessMacro(ModelCardVersion, std::string)
+
+  /**
+   * The kinds of prompts that model takes and ITK-SNAP can make, as the
+   * server names them ("point", "lasso", "scribble"), separated by commas
+   */
+  irisSimplePropertyAccessMacro(ModelCardPrompts, std::string)
+  irisSimplePropertyAccessMacro(ModelCardURL, std::string)
+  irisSimplePropertyAccessMacro(ModelCardCitation, std::string)
+  irisSimplePropertyAccessMacro(ModelCardLicense, std::string)
+
   /** Reset all statuses and proxy URL to inital state */
   void ResetConnection();
 
@@ -424,6 +459,24 @@ protected:
 
   // Request the list of models from the server (called from AsyncCheckStatus)
   std::map<std::string, dls_model::RemoteModelMetadata> FetchRemotePipelines(RESTClient<DLSServerTraits> &cli);
+
+  // The model whose information card is shown. As with the tools, the choice
+  // is kept when the server doesn't have the model, and the first model is
+  // shown meanwhile
+  std::string m_ModelCardId;
+  SmartPtr<AbstractPropertyModel<std::string, ModelCardDomain>> m_ModelCardIdModel;
+  bool GetModelCardIdValueAndRange(std::string &value, ModelCardDomain *domain);
+  void SetModelCardIdValue(std::string value);
+
+  // The fields of the card, each read from the metadata of that model
+  SmartPtr<AbstractSimpleStringProperty> m_ModelCardVersionModel, m_ModelCardURLModel, m_ModelCardPromptsModel;
+  SmartPtr<AbstractSimpleStringProperty> m_ModelCardCitationModel, m_ModelCardLicenseModel;
+  const dls_model::RemoteModelMetadata *GetModelCardMetadata();
+  bool GetModelCardVersionValue(std::string &value);
+  bool GetModelCardPromptsValue(std::string &value);
+  bool GetModelCardURLValue(std::string &value);
+  bool GetModelCardCitationValue(std::string &value);
+  bool GetModelCardLicenseValue(std::string &value);
 
   // Current progress
   SmartPtr<ConcreteRangedDoubleProperty> m_ServerProgressModel;

@@ -31,6 +31,9 @@
 //      back again, their voxels select as regions, and undo and redo of their
 //      steps only change the labels. Voxels of an object painted over with
 //      another label select as a region too.
+//  16. The list of models a server sends is read with the models' information
+//      cards (itksnap-dls 0.1.8), which may be missing or partial, and the
+//      card of the model chosen in the preferences is there to show.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -38,6 +41,7 @@
 #include "LabelImageWrapper.h"
 #include "DLSObjectInteractionModel.h"
 #include "DLSSimpleInteractionModel.h"
+#include "DeepLearningSegmentationModel.h"
 #include "SegmentationUpdateIterator.h"
 #include "GlobalState.h"
 #include "GenericSliceModel.h"
@@ -1310,6 +1314,85 @@ int main(int argc, char *argv[])
     driver->Redo();
     check(selected_id() == 0 && !seg->HasObjectIds() && label_count(2) == n_before_undo, "and so does redoing it");
     gs->SetDrawingColorLabel(1);
+    }
+
+    std::cout << "Model information cards" << std::endl;
+    {
+    // What a server sends: a model with a full card, one with a partial card
+    // (and a field that is not text), and one with no card at all, as servers
+    // before itksnap-dls 0.1.8 send
+    std::string json = R"({"models": [
+      {"id": "SAM2", "channels": [1, 3], "dimensions": 2, "interactions": ["point"], "restore_state": false,
+       "info": {"name": "SAM 2", "version": 21}},
+      {"id": "nnInteractive", "channels": [1], "dimensions": 3,
+       "interactions": ["point", "box", "scribble", "lasso"], "restore_state": true,
+       "info": {"name": "nnInteractive", "version": "v2.0", "url": "https://github.com/MIC-DKFZ/nnInteractive",
+                "citation": "Isensee, F., Kr\u00e4mer, L. (2025). nnInteractive.", "license": "CC BY-NC-SA 4.0"}},
+      {"id": "Old", "channels": [1], "dimensions": 3, "interactions": ["point"]}]})";
+    auto models = DeepLearningSegmentationModel::ParseRemotePipelines(json);
+    auto &nni = models["nnInteractive"];
+    check(models.size() == 3 && nni.order == 1 && nni.dimensions == 3 && nni.supports_restore && nni.supports_lasso,
+          "the models are read as before");
+    check(nni.name == "nnInteractive" && nni.version == "v2.0" && nni.license == "CC BY-NC-SA 4.0" &&
+            nni.url == "https://github.com/MIC-DKFZ/nnInteractive" &&
+            nni.citation == "Isensee, F., Kr\xc3\xa4mer, L. (2025). nnInteractive.",
+          "a model's card is read");
+    check(models["SAM2"].name == "SAM 2" && models["SAM2"].version.empty() && models["SAM2"].url.empty(),
+          "a card may be partial, and a field that is not text is left out");
+    check(models["Old"].name.empty() && models["Old"].citation.empty(), "a model may have no card");
+    bool failed = false;
+    try { DeepLearningSegmentationModel::ParseRemotePipelines("not json"); }
+    catch(IRISException &) { failed = true; }
+    check(failed, "a reply that is not a list of models is an error");
+
+    // A server that says it is connected and has these models. Nothing is
+    // sent to it: the result of the status check is made here
+    DeepLearningSegmentationModel *dls = gui->GetDeepLearningSegmentationModel();
+    std::string value;
+    check(!dls->GetModelCardIdModel()->GetValueAndDomain(value, nullptr) &&
+            !dls->GetModelCardVersionModel()->GetValueAndDomain(value, nullptr),
+          "without a server, there is no model to show a card for");
+    SmartPtr<DeepLearningServerPropertiesModel> sp = DeepLearningServerPropertiesModel::New();
+    sp->SetRemoteConnection(true);
+    sp->SetHostname("localhost");
+    sp->SetPort(1);
+    dls->UpdateServerProperties(sp, true);
+    DeepLearningSegmentationModel::StatusCheck result;
+    result.hash = dls->GetStatusCheckRequest().hash;
+    result.status = dls_model::NetworkStatus(dls_model::NETWORK_CONNECTED_COMPATIBLE);
+    result.pipelines = models;
+    dls->ApplyStatusCheckResponse(result);
+
+    // The first model of the server is shown, and the models are listed in
+    // the server's order under their names
+    DeepLearningSegmentationModel::ModelCardDomain domain;
+    bool valid = dls->GetModelCardIdModel()->GetValueAndDomain(value, &domain);
+    std::string listed;
+    for(auto it = domain.begin(); it != domain.end(); ++it)
+      listed += it->first + "=" + it->second + ";";
+    check(valid && value == "SAM2" && listed == "SAM2=SAM 2;nnInteractive=nnInteractive;Old=Old;",
+          "the models are listed under their names, the first one chosen (" + value + "; " + listed + ")");
+    check(!dls->GetModelCardVersionModel()->GetValueAndDomain(value, nullptr),
+          "a field the server didn't send has nothing to show");
+
+    dls->SetModelCardId("nnInteractive");
+    check(dls->GetModelCardId() == "nnInteractive" && dls->GetModelCardVersion() == "v2.0" &&
+            dls->GetModelCardLicense() == "CC BY-NC-SA 4.0" &&
+            dls->GetModelCardURL() == "https://github.com/MIC-DKFZ/nnInteractive" &&
+            dls->GetModelCardCitation() == nni.citation,
+          "choosing a model shows its card");
+    check(dls->GetModelCardPrompts() == "point,lasso,scribble",
+          "with the kinds of prompts it takes, but for boxes (" + dls->GetModelCardPrompts() + ")");
+
+    // The choice is kept when the server doesn't have the model
+    result.pipelines.erase("nnInteractive");
+    dls->ApplyStatusCheckResponse(result);
+    check(dls->GetModelCardId() == "SAM2" && dls->GetModelCardPrompts() == "point",
+          "without the chosen model, the first one is shown");
+    result.pipelines = models;
+    dls->ApplyStatusCheckResponse(result);
+    check(dls->GetModelCardId() == "nnInteractive" && dls->GetModelCardVersion() == "v2.0",
+          "and the chosen one again when it is back");
     }
     }
   catch(std::exception &exc)

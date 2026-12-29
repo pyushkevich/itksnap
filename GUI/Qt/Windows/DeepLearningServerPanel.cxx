@@ -50,6 +50,52 @@ public:
   }
 };
 
+/**
+ * Traits for showing a web address in a label as a link that can be clicked
+ */
+class LinkQLabelValueTraits : public WidgetValueTraitsBase<std::string, QLabel *>
+{
+public:
+  virtual std::string GetValue(QLabel *w) { return std::string(); }
+
+  virtual void SetValue(QLabel *w, const std::string &value)
+  {
+    QString url = from_utf8(value).toHtmlEscaped();
+    w->setText(QString("<a href=\"%1\">%1</a>").arg(url));
+  }
+
+  virtual void SetValueToNull(QLabel *w) { w->setText(""); }
+};
+
+/**
+ * Traits for listing the kinds of prompts a model takes ("point,scribble")
+ * in a label, in the user's language
+ */
+class PromptListQLabelValueTraits : public WidgetValueTraitsBase<std::string, QLabel *>
+{
+public:
+  virtual std::string GetValue(QLabel *w) { return std::string(); }
+
+  virtual void SetValue(QLabel *w, const std::string &value)
+  {
+    QStringList names;
+    for(const QString &prompt : from_utf8(value).split(',', Qt::SkipEmptyParts))
+    {
+      if(prompt == "point")
+        names << DeepLearningServerPanel::tr("Point");
+      else if(prompt == "scribble")
+        names << DeepLearningServerPanel::tr("Scribble");
+      else if(prompt == "lasso")
+        names << DeepLearningServerPanel::tr("Lasso");
+      else
+        names << prompt;
+    }
+    w->setText(names.join(", "));
+  }
+
+  virtual void SetValueToNull(QLabel *w) { w->setText(""); }
+};
+
 class DeepLearningServerPropertiesDescriptionTraits
 {
 public:
@@ -117,6 +163,22 @@ DeepLearningServerPanel::SetModel(DeepLearningSegmentationModel *model)
   makeCoupling(ui->inActiveServer, m_Model->GetServerModel());
   makeCoupling(ui->lblStatus, m_Model->GetServerStatusModel());
 
+  // The models of the server and the information card of the one selected.
+  // The list is deactivated when there are no models (e.g., not connected),
+  // and what the server doesn't tell us about a model is left blank
+  QtCouplingOptions opts_models(QtCouplingOptions::DEACTIVATE_WHEN_INVALID);
+  makeCoupling(ui->inModelCard, m_Model->GetModelCardIdModel(), opts_models);
+  makeCoupling(ui->outModelVersion, m_Model->GetModelCardVersionModel());
+  makeCoupling(ui->outModelPrompts, m_Model->GetModelCardPromptsModel(), PromptListQLabelValueTraits());
+  makeCoupling(ui->outModelURL, m_Model->GetModelCardURLModel(), LinkQLabelValueTraits());
+  makeCoupling(ui->outModelLicense, m_Model->GetModelCardLicenseModel());
+  makeCoupling(ui->outModelCitation, m_Model->GetModelCardCitationModel());
+
+  // The tab with the models is only there to use when there are models,
+  // i.e., when the server is connected
+  connectITK(m_Model->GetModelCardIdModel(), ValueChangedEvent());
+  updateModelsTab();
+
   makeWidgetVisibilityCoupling(ui->btnEdit, m_Model->GetIsServerConfiguredModel());
   makeWidgetVisibilityCoupling(ui->btnDelete, m_Model->GetIsServerConfiguredModel());
 
@@ -145,6 +207,30 @@ DeepLearningServerPanel::SetModel(DeepLearningSegmentationModel *model)
 
   // Set up the timer
   m_StatusCheckTimer->start(STATUS_CHECK_INIT_DELAY_MS);
+}
+
+void
+DeepLearningServerPanel::ShowServerTab()
+{
+  ui->tabWidgetDL->setCurrentWidget(ui->tabServer);
+}
+
+void
+DeepLearningServerPanel::ShowModelCard(const std::string &model_id)
+{
+  if(m_Model && !model_id.empty())
+    m_Model->SetModelCardId(model_id);
+  if(ui->tabWidgetDL->isTabEnabled(ui->tabWidgetDL->indexOf(ui->tabModels)))
+    ui->tabWidgetDL->setCurrentWidget(ui->tabModels);
+}
+
+void
+DeepLearningServerPanel::updateModelsTab()
+{
+  // Qt goes to another tab by itself if this one is showing when disabled
+  std::string model_id;
+  bool have_models = m_Model->GetModelCardIdModel()->GetValueAndDomain(model_id, nullptr);
+  ui->tabWidgetDL->setTabEnabled(ui->tabWidgetDL->indexOf(ui->tabModels), have_models);
 }
 
 void
@@ -227,6 +313,9 @@ DeepLearningServerPanel::onSSHTunnelDestroyed(QObject *obj)
 void
 DeepLearningServerPanel::onModelUpdate(const EventBucket &bucket)
 {
+  if(bucket.HasEvent(ValueChangedEvent(), m_Model->GetModelCardIdModel()))
+    updateModelsTab();
+
   if(bucket.HasEvent(DeepLearningSegmentationModel::ServerChangeEvent()))
   {
     // The server has changed. We should launch a separate job to connect to the

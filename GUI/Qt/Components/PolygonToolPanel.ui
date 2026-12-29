@@ -242,7 +242,10 @@ p, li { white-space: pre-wrap; }
       </item>
       <item>
        <widget class="QWidget" name="widget_8" native="true">
-        <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,0">
+        <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,0,0">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
          <property name="topMargin">
           <number>0</number>
          </property>
@@ -258,7 +261,7 @@ p, li { white-space: pre-wrap; }
          <property name="verticalSpacing">
           <number>2</number>
          </property>
-         <item row="2" column="0" colspan="2">
+         <item row="2" column="0" colspan="3">
           <widget class="QWidget" name="widget_9" native="true">
            <layout class="QGridLayout" name="gridLayout_4">
             <property name="leftMargin">
@@ -290,6 +293,24 @@ p, li { white-space: pre-wrap; }
           </widget>
          </item>
          <item row="1" column="1">
+          <widget class="QToolButton" name="btnAboutDL">
+           <property name="maximumSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>About the selected model: version, website, license and citation</string>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normalon>:/root/icons8_info_gray_16.png</normalon>
+            </iconset>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
           <widget class="QToolButton" name="btnConfigDL">
            <property name="maximumSize">
             <size>
@@ -313,11 +334,11 @@ p, li { white-space: pre-wrap; }
          <item row="0" column="0">
           <widget class="QLabel" name="label">
            <property name="text">
-            <string>Model:</string>
+            <string>AI Model:</string>
            </property>
           </widget>
          </item>
-         <item row="0" column="1">
+         <item row="0" column="2">
           <widget class="QLabel" name="outDLStatus">
            <property name="toolTip">
             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Status of the deep learning extensions server.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;●: Checking status&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; color:#941100;&quot;&gt;●&lt;/span&gt;: Connection Error&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; color:#008f00;&quot;&gt;●&lt;/span&gt;: Connected&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>

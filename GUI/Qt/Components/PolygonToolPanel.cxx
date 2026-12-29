@@ -79,11 +79,26 @@ void PolygonToolPanel::SetModel(GlobalUIModel *model)
   // there are none (e.g., not connected)
   QtCouplingOptions opts_dl(QtCouplingOptions::DEACTIVATE_WHEN_INVALID);
   makeCoupling(ui->inDLModel, m_Model->GetPolygonSettingsModel()->GetDeepLearningPipelineModel(), opts_dl);
+
+  // There is nothing to tell about a model when there are none
+  connectITK(m_Model->GetPolygonSettingsModel()->GetDeepLearningPipelineModel(), ValueChangedEvent());
+  updateAboutDLButton();
+}
+
+void
+PolygonToolPanel::updateAboutDLButton()
+{
+  std::string model_id;
+  ui->btnAboutDL->setEnabled(
+    m_Model->GetPolygonSettingsModel()->GetDeepLearningPipelineModel()->GetValueAndDomain(model_id, nullptr));
 }
 
 void
 PolygonToolPanel::onModelUpdate(const EventBucket &bucket)
 {
+  if(bucket.HasEvent(ValueChangedEvent(), m_Model->GetPolygonSettingsModel()->GetDeepLearningPipelineModel()))
+    updateAboutDLButton();
+
   auto *dlmm = m_Model->GetPolygonSettingsModel()->GetDeepLearningModeModel();
   if (bucket.HasEvent(ValueChangedEvent(), dlmm))
   {
@@ -107,6 +122,15 @@ PolygonToolPanel::on_btnConfigDL_clicked()
   MainImageWindow *winmain = findParentWidget<MainImageWindow>(this);
   winmain->GetPreferencesDialog()->ShowDialog();
   winmain->GetPreferencesDialog()->GoToPage(PreferencesDialog::DeepLearningServer);
+}
+
+void
+PolygonToolPanel::on_btnAboutDL_clicked()
+{
+  // Show the information card of the model that the AI lasso is using
+  MainImageWindow *winmain = findParentWidget<MainImageWindow>(this);
+  winmain->GetPreferencesDialog()->ShowDeepLearningModelCard(
+    m_Model->GetPolygonSettingsModel()->GetEffectiveDeepLearningPipeline());
 }
 
 void

@@ -32,6 +32,13 @@ public:
   // Goes to a particular page
   void GoToPage(enum PreferencesDialogPage page);
 
+  /**
+   * Show the dialog with the information card of a deep learning model (the
+   * "Interactive Models" tab of the AI extensions page). If the id is empty or
+   * the server doesn't have the model, the tab shows the model it had
+   */
+  void ShowDeepLearningModelCard(const std::string &model_id);
+
 public slots:
 
   void set_page_to_general_default_behavior(void);
