@@ -30,7 +30,17 @@ MARK_AS_ADVANCED(BUILD_SHARED_LIBS)
 # the Logic and Model libraries are built, with their tests, and modules can be
 # left out. This is meant for ITK-SNAP in the browser, where there is no Qt, no
 # libssh and no libcurl. The code gets the options from SNAPFeatures.h.
-OPTION(SNAP_BUILD_QT_GUI "Build the ITK-SNAP application (if off, only the Logic and Model libraries)" ON)
+#
+# Another project can also include ITK-SNAP with ADD_SUBDIRECTORY and link to
+# itksnaplogic and itksnapui_model. Then the Qt GUI and the tests are off.
+IF(CMAKE_SOURCE_DIR STREQUAL SNAP_SOURCE_DIR)
+  SET(SNAP_IS_TOP_LEVEL ON)
+ELSE()
+  SET(SNAP_IS_TOP_LEVEL OFF)
+ENDIF()
+
+OPTION(SNAP_BUILD_QT_GUI "Build the ITK-SNAP application (if off, only the Logic and Model libraries)" ${SNAP_IS_TOP_LEVEL})
+OPTION(SNAP_BUILD_TESTING "Build the tests" ${SNAP_IS_TOP_LEVEL})
 OPTION(SNAP_WITH_SSH "Images at scp:// and sftp:// URLs, and SSH tunnels (needs libssh)" ON)
 OPTION(SNAP_WITH_REMOTE_IO "Images at http(s):// and fw:// URLs, and the REST client (needs libcurl)" ON)
 OPTION(SNAP_WITH_DLS "Deep learning segmentation: the AI brush and the AI lasso" ON)
@@ -39,7 +49,11 @@ OPTION(SNAP_WITH_IPC "Synchronization of the cursor and views between ITK-SNAP w
 
 SET(SNAP_MODULE_OPTIONS
   SNAP_WITH_SSH SNAP_WITH_REMOTE_IO SNAP_WITH_DLS SNAP_WITH_DSS SNAP_WITH_IPC)
-MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI ${SNAP_MODULE_OPTIONS})
+MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI SNAP_BUILD_TESTING ${SNAP_MODULE_OPTIONS})
+
+IF(SNAP_BUILD_QT_GUI AND NOT SNAP_IS_TOP_LEVEL)
+  MESSAGE(FATAL_ERROR "SNAP_BUILD_QT_GUI must be OFF when ITK-SNAP is part of another project")
+ENDIF()
 
 FOREACH(opt ${SNAP_MODULE_OPTIONS})
   IF(NOT ${opt} AND SNAP_BUILD_QT_GUI)
@@ -1253,14 +1267,13 @@ SET(SNAP_VTK_NONQT_LIBS
   VTK::RenderingUI
   VTK::RenderingVolume
   VTK::RenderingVolumeOpenGL2
-  VTK::RenderingGL2PSOpenGL2
   VTK::ViewsContext2D
 )
 
 # Core VTK libraries
 SET(SNAP_VTK_LIBS ${SNAP_VTK_NONQT_LIBS})
 IF(SNAP_BUILD_QT_GUI)
-  LIST(APPEND SNAP_VTK_LIBS VTK::GUISupportQt VTK::RenderingExternal)
+  LIST(APPEND SNAP_VTK_LIBS VTK::GUISupportQt VTK::RenderingExternal VTK::RenderingGL2PSOpenGL2)
 ENDIF()
 
 # Libraries provided by the submodules
@@ -1298,11 +1311,13 @@ SET(SNAP_EXTERNAL_LIBS_LITE
 #--------------------------------------------------------------------------------
 # Include C3D Library as submodule
 #--------------------------------------------------------------------------------
+# The command-line tools of c3d and greedy are packaged with the application, so
+# they are only built with it
 SET(CONVERT3D_SOURCE_DIR ${SNAP_SOURCE_DIR}/Submodules/c3d)
 SET(CONVERT3D_BINARY_DIR ${SNAP_BINARY_DIR}/Submodules/c3d)
 SET(CONVERT3D_BUILD_AS_SUBPROJECT ON)
-SET(CONVERT3D_SUBPROJECT_BUILD_CLI_TOOLS ON)
-SET(CONVERT3D_SUBPROJECT_INSTALL_CLI_TOOLS ON)
+SET(CONVERT3D_SUBPROJECT_BUILD_CLI_TOOLS ${SNAP_BUILD_QT_GUI})
+SET(CONVERT3D_SUBPROJECT_INSTALL_CLI_TOOLS ${SNAP_BUILD_QT_GUI})
 SET(CONVERT3D_SUBPROJECT_CLI_INSTALL_PATH ${SNAP_CLI_INSTALL_PATH})
 ADD_SUBDIRECTORY(${CONVERT3D_SOURCE_DIR})
 
@@ -1312,8 +1327,8 @@ ADD_SUBDIRECTORY(${CONVERT3D_SOURCE_DIR})
 SET(GREEDY_SOURCE_DIR ${SNAP_SOURCE_DIR}/Submodules/greedy)
 SET(GREEDY_BINARY_DIR ${SNAP_BINARY_DIR}/Submodules/greedy)
 SET(GREEDY_BUILD_AS_SUBPROJECT ON)
-SET(GREEDY_SUBPROJECT_BUILD_CLI ON)
-SET(GREEDY_SUBPROJECT_INSTALL_CLI ON)
+SET(GREEDY_SUBPROJECT_BUILD_CLI ${SNAP_BUILD_QT_GUI})
+SET(GREEDY_SUBPROJECT_INSTALL_CLI ${SNAP_BUILD_QT_GUI})
 SET(GREEDY_SUBPROJECT_CLI_INSTALL_PATH ${SNAP_CLI_INSTALL_PATH})
 ADD_SUBDIRECTORY(${GREEDY_SOURCE_DIR})
 
@@ -1391,6 +1406,10 @@ ENDIF()
 FOREACH(target ${SNAP_INTERNAL_LIBS})
   TARGET_INCLUDE_DIRECTORIES(${target} PUBLIC ${SNAP_INCLUDE_DIRS})
 
+  # ITK_USE_FILE only sets the ITK include directories for this project, so
+  # pass them on to a project that includes ITK-SNAP
+  TARGET_INCLUDE_DIRECTORIES(${target} INTERFACE ${ITK_INCLUDE_DIRS})
+
   # VTK autoinit mechanism
   vtk_module_autoinit(TARGETS ${target} MODULES ${VTK_LIBRARIES})
 ENDFOREACH()
@@ -1423,7 +1442,9 @@ ENDFUNCTION()
 # Without the Qt GUI, we are done after the tests and the workspace tool
 #--------------------------------------------------------------------------------
 IF(NOT SNAP_BUILD_QT_GUI)
-  INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
+  IF(SNAP_BUILD_TESTING)
+    INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
+  ENDIF()
   IF(SNAP_WITH_DSS)
     ADD_SUBDIRECTORY(${SNAP_SOURCE_DIR}/Utilities/Workspace)
   ENDIF()
@@ -1526,7 +1547,9 @@ endif()
 #--------------------------------------------------------------------------------
 # Tests and testing-related executables (see Testing/SnapTesting.cmake)
 #--------------------------------------------------------------------------------
-INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
+IF(SNAP_BUILD_TESTING)
+  INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
+ENDIF()
 
 #--------------------------------------------------------------------------------
 # Copy and configure the program data directory

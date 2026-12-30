@@ -68,7 +68,7 @@ INCLUDE(${ITK_USE_FILE})
 # REQUIRE VTK                               #
 #############################################
 IF(SNAP_BUILD_QT_GUI)
-  SET(SNAP_VTK_QT_COMPONENTS GUISupportQt RenderingExternal)
+  SET(SNAP_VTK_QT_COMPONENTS GUISupportQt RenderingExternal RenderingGL2PSOpenGL2)
 ENDIF()
 
 FIND_PACKAGE(VTK 9.3.1 REQUIRED COMPONENTS
@@ -102,7 +102,6 @@ FIND_PACKAGE(VTK 9.3.1 REQUIRED COMPONENTS
   RenderingUI
   RenderingVolume
   RenderingVolumeOpenGL2
-  RenderingGL2PSOpenGL2
   ViewsContext2D)
 
 #############################################
