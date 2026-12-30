@@ -41,14 +41,9 @@ SET(SNAP_MODULE_OPTIONS
   SNAP_WITH_SSH SNAP_WITH_REMOTE_IO SNAP_WITH_DLS SNAP_WITH_DSS SNAP_WITH_IPC)
 MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI ${SNAP_MODULE_OPTIONS})
 
-# Modules that can be left out so far
-SET(SNAP_OPTIONAL_MODULES SNAP_WITH_SSH SNAP_WITH_REMOTE_IO SNAP_WITH_DSS SNAP_WITH_IPC)
-
 FOREACH(opt ${SNAP_MODULE_OPTIONS})
   IF(NOT ${opt} AND SNAP_BUILD_QT_GUI)
     MESSAGE(FATAL_ERROR "The Qt application needs all the modules: ${opt} can only be OFF when SNAP_BUILD_QT_GUI is OFF")
-  ELSEIF(NOT ${opt} AND NOT "${opt}" IN_LIST SNAP_OPTIONAL_MODULES)
-    MESSAGE(FATAL_ERROR "ITK-SNAP cannot be built without ${opt} yet")
   ENDIF()
 ENDFOREACH()
 
@@ -1340,6 +1335,10 @@ IF(NOT SNAP_WITH_REMOTE_IO)
     Logic/ImageWrapper/FlywheelRemoteImageSource.cxx
     Logic/ImageWrapper/HTTPRemoteImageSource.cxx
     Logic/WorkspaceAPI/RESTClient.cxx)
+ENDIF()
+
+IF(NOT SNAP_WITH_DLS)
+  LIST(REMOVE_ITEM UI_GENERIC_CXX GUI/Model/DeepLearningSegmentationModel.cxx)
 ENDIF()
 
 IF(NOT SNAP_WITH_DSS)

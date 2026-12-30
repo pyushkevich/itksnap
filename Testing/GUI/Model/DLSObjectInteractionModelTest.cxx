@@ -48,6 +48,7 @@
 #include "SliceWindowCoordinator.h"
 #include "PaintbrushModel.h"
 #include "PolygonDrawingModel.h"
+#include "PaintbrushSettingsModel.h"
 #include "PolygonSettingsModel.h"
 #include "UndoDataManager.h"
 #include "DLSObjectRenderer.h"
@@ -1393,6 +1394,28 @@ int main(int argc, char *argv[])
     dls->ApplyStatusCheckResponse(result);
     check(dls->GetModelCardId() == "nnInteractive" && dls->GetModelCardVersion() == "v2.0",
           "and the chosen one again when it is back");
+
+    // The tools with an AI mode offer the models of the server that they can
+    // use, once deep learning segmentation is active
+    auto *brush_models = gui->GetPaintbrushSettingsModel()->GetDeepLearningPipelineModel();
+    auto *lasso_models = gui->GetPolygonSettingsModel()->GetDeepLearningPipelineModel();
+    dls->SetIsActive(false);
+    check(!brush_models->GetValueAndDomain(value, nullptr) && !lasso_models->GetValueAndDomain(value, nullptr),
+          "the tools have no models while deep learning is not active");
+    gui->ActivateDLS();
+    check(dls->GetIsActive() && brush_models->GetValueAndDomain(value, nullptr) && value == "SAM2",
+          "the brush uses the first model of the server (" + value + ")");
+    check(lasso_models->GetValueAndDomain(value, nullptr) && value == "nnInteractive",
+          "the lasso uses the first model that supports it (" + value + ")");
+
+    // They hear about it when the server's models change
+    int n_brush_events = 0, n_lasso_events = 0;
+    brush_models->AddObserver(DomainChangedEvent(), [&](const itk::EventObject &) { n_brush_events++; });
+    lasso_models->AddObserver(DomainChangedEvent(), [&](const itk::EventObject &) { n_lasso_events++; });
+    result.pipelines.erase("nnInteractive");
+    dls->ApplyStatusCheckResponse(result);
+    check(n_brush_events > 0 && n_lasso_events > 0 && !lasso_models->GetValueAndDomain(value, nullptr),
+          "the tools are told when the models change");
     }
     }
   catch(std::exception &exc)

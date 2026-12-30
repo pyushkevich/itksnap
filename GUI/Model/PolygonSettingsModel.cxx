@@ -5,6 +5,7 @@
 #include "DeepLearningSegmentationModel.h"
 #include "SNAPEventListenerCallbacks.h"
 #include "Registry.h"
+#include <algorithm>
 
 void PolygonSettingsModel::SetParentModel(GlobalUIModel *model)
 {
@@ -24,34 +25,40 @@ void PolygonSettingsModel::SetParentModel(GlobalUIModel *model)
 
   // The list of pipelines changes when the deep learning server connects or
   // disconnects
-  auto *status = m_ParentModel->GetDeepLearningSegmentationModel()->GetServerStatusModel();
-  m_DeepLearningPipelineModel->Rebroadcast(status, ValueChangedEvent(), ValueChangedEvent());
-  m_DeepLearningPipelineModel->Rebroadcast(status, ValueChangedEvent(), DomainChangedEvent());
+  m_DeepLearningPipelineModel->Rebroadcast(
+        m_ParentModel, GlobalUIModel::DLSModelListChangeEvent(), ValueChangedEvent());
+  m_DeepLearningPipelineModel->Rebroadcast(
+        m_ParentModel, GlobalUIModel::DLSModelListChangeEvent(), DomainChangedEvent());
 }
 
 void PolygonSettingsModel::OnDeepLearningModeChange()
 {
   if(m_DeepLearningModeModel->GetValue())
-    m_ParentModel->GetDeepLearningSegmentationModel()->SetIsActive(true);
+    m_ParentModel->ActivateDLS();
+}
+
+// Get the deep learning models that support lasso, in the order listed by the
+// server
+static std::vector<std::string> GetLassoPipelines(GlobalUIModel *ui)
+{
+  std::vector<std::string> ids;
+  for(auto &id : ui->GetDLSModelIds())
+    {
+    const auto *mm = ui->FindDLSModelMetadata(id);
+    if(mm && mm->supports_lasso)
+      ids.push_back(id);
+    }
+  return ids;
 }
 
 std::string PolygonSettingsModel::GetEffectiveDeepLearningPipeline()
 {
-  auto *dlm = m_ParentModel->GetDeepLearningSegmentationModel();
-  if(!dlm->GetIsActive())
-    return std::string();
-
-  auto pipelines = dlm->GetRemotePipelines();
-  auto it_sel = pipelines.find(m_DeepLearningPipelineId);
-  if(it_sel != pipelines.end() && it_sel->second.supports_lasso)
+  auto ids = GetLassoPipelines(m_ParentModel);
+  if(std::find(ids.begin(), ids.end(), m_DeepLearningPipelineId) != ids.end())
     return m_DeepLearningPipelineId;
 
-  // Default to the first model listed by the server that supports lasso
-  for(auto &id : dlm->GetRemotePipelineIdsInServerOrder())
-    if(pipelines[id].supports_lasso)
-      return id;
-
-  return std::string();
+  // Default to the first model listed by the server
+  return ids.empty() ? std::string() : ids.front();
 }
 
 bool PolygonSettingsModel::GetDeepLearningPipelineValueAndRange(
@@ -63,12 +70,9 @@ bool PolygonSettingsModel::GetDeepLearningPipelineValueAndRange(
 
   if(range)
     {
-    auto *dlm = m_ParentModel->GetDeepLearningSegmentationModel();
-    auto pipelines = dlm->GetRemotePipelines();
     range->clear();
-    for(auto &id : dlm->GetRemotePipelineIdsInServerOrder())
-      if(pipelines[id].supports_lasso)
-        range->push_back(id, id);
+    for(auto &id : GetLassoPipelines(m_ParentModel))
+      range->push_back(id, id);
     }
 
   return true;

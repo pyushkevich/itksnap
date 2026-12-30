@@ -85,6 +85,7 @@ class DeepLearningSegmentationModel;
 class DLSInteractionModel;
 class DLSObjectInteractionModel;
 class DLSSimpleInteractionModel;
+namespace dls_model { struct RemoteModelMetadata; }
 
 namespace itk
 {
@@ -119,6 +120,11 @@ public:
   FIRES(LinkedZoomUpdateEvent)
   FIRES(LabelUnderCursorChangedEvent)
   FIRES(ToolbarModeChangedEvent)
+
+  // Fired when the list of deep learning models may have changed, e.g., when
+  // we connect to a server (see GetDLSModelIds)
+  itkEventMacro(DLSModelListChangeEvent, IRISEvent)
+  FIRES(DLSModelListChangeEvent)
 
 
 
@@ -271,7 +277,7 @@ public:
   /** Model for distributed image segmentation (null if built without SNAP_WITH_DSS) */
   irisGetMacro(DistributedSegmentationModel, DistributedSegmentationModel *)
 
-  /** Model for external deep learning segmentation */
+  /** Model for external deep learning segmentation (null if built without SNAP_WITH_DLS) */
   irisGetMacro(DeepLearningSegmentationModel, DeepLearningSegmentationModel *)
 
   /** The AI brush's objects (#217), for 3D deep learning models */
@@ -281,9 +287,30 @@ public:
   irisGetMacro(DLSSimpleInteractionModel, DLSSimpleInteractionModel *)
 
   /**
+    What the tools with an AI mode (the paintbrush and the polygon) need to
+    know about the deep learning models. They ask here, and not the deep
+    learning segmentation model, which is not there if ITK-SNAP is built
+    without SNAP_WITH_DLS. In that case there are just no models.
+
+    This gives the ids of the models on the server, in the order listed by the
+    server. It is empty when we are not connected or when deep learning
+    segmentation is not active. There is no network access here.
+    */
+  std::vector<std::string> GetDLSModelIds() const;
+
+  /** The description of a deep learning model, or nullptr if there is no such
+      model. This is cheap enough to call on every mouse event */
+  const dls_model::RemoteModelMetadata *FindDLSModelMetadata(const std::string &model_id) const;
+
+  /** Make deep learning segmentation active, i.e., connect to the server. This
+      is called when a tool is put in the AI mode */
+  void ActivateDLS();
+
+  /**
     The interaction model for the AI brush and lasso with a deep learning
     model: the objects for 3D models that can restore their state, and the
-    simple model (no objects) otherwise
+    simple model (no objects) otherwise. Returns nullptr if ITK-SNAP is built
+    without SNAP_WITH_DLS
     */
   DLSInteractionModel *GetDLSInteractionModel(const std::string &model_id);
 

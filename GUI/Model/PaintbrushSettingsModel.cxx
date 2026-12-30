@@ -85,13 +85,9 @@ void PaintbrushSettingsModel::SetParentModel(GlobalUIModel *parent)
   // The deep learning pipeline model needs to be refreshed when the deep learning extension model
   // connects to a new server, etc.
   m_DeepLearningPipelineModel->Rebroadcast(
-    m_ParentModel->GetDeepLearningSegmentationModel()->GetServerStatusModel(),
-    ValueChangedEvent(),
-    ValueChangedEvent());
+    m_ParentModel, GlobalUIModel::DLSModelListChangeEvent(), ValueChangedEvent());
   m_DeepLearningPipelineModel->Rebroadcast(
-    m_ParentModel->GetDeepLearningSegmentationModel()->GetServerStatusModel(),
-    ValueChangedEvent(),
-    DomainChangedEvent());
+    m_ParentModel, GlobalUIModel::DLSModelListChangeEvent(), DomainChangedEvent());
 }
 
 void PaintbrushSettingsModel::OnUpdate()
@@ -124,7 +120,7 @@ PaintbrushSettingsModel
       // image to be on the same grid as the active segmentation
       return !free_rotation && gid->GetMain()->ImageGridMatchesReferenceSpace();
     case UIF_DEEPLEARNING_OK:
-      return !free_rotation;
+      return !free_rotation && m_ParentModel->GetDeepLearningSegmentationModel();
     default:
       return false;
     }
@@ -162,7 +158,7 @@ PaintbrushSettingsModel::SetPaintbrushSmartModeValue(PaintbrushSmartMode value)
 
   // We need to active the smart paintbrush model
   if(value == PAINTBRUSH_DLS)
-    m_ParentModel->GetDeepLearningSegmentationModel()->SetIsActive(true);
+    m_ParentModel->ActivateDLS();
 }
 
 
@@ -221,19 +217,17 @@ PaintbrushSettingsModel::GetDeepLearningModeValue(bool &value)
 }
 
 // Get the deep learning models usable with the paintbrush, in the order listed
-// by the server (the first one is the default). Uses the list cached by the
-// deep learning model, so there is no network access here.
+// by the server (the first one is the default). There is no network access here.
 static PaintbrushSettingsModel::DeepLearningPipelineDomain
-GetUsablePaintbrushPipelines(DeepLearningSegmentationModel *dlm)
+GetUsablePaintbrushPipelines(GlobalUIModel *ui)
 {
   PaintbrushSettingsModel::DeepLearningPipelineDomain usable_pipelines;
-  if(!dlm->GetIsActive())
-    return usable_pipelines;
-
-  auto pipelines = dlm->GetRemotePipelines();
-  for(auto &id : dlm->GetRemotePipelineIdsInServerOrder())
-    if(pipelines[id].supports_point || pipelines[id].supports_scribble)
+  for(auto &id : ui->GetDLSModelIds())
+    {
+    const auto *mm = ui->FindDLSModelMetadata(id);
+    if(mm && (mm->supports_point || mm->supports_scribble))
       usable_pipelines.push_back(id, id);
+    }
 
   return usable_pipelines;
 }
@@ -241,8 +235,7 @@ GetUsablePaintbrushPipelines(DeepLearningSegmentationModel *dlm)
 std::string
 PaintbrushSettingsModel::GetEffectiveDeepLearningPipeline()
 {
-  auto usable_pipelines =
-    GetUsablePaintbrushPipelines(m_ParentModel->GetDeepLearningSegmentationModel());
+  auto usable_pipelines = GetUsablePaintbrushPipelines(m_ParentModel);
   if(usable_pipelines.size() == 0)
     return std::string();
 
@@ -259,8 +252,7 @@ bool
 PaintbrushSettingsModel::GetDeepLearningPipelineValueAndRange(std::string                &value,
                                                               DeepLearningPipelineDomain *range)
 {
-  auto usable_pipelines =
-    GetUsablePaintbrushPipelines(m_ParentModel->GetDeepLearningSegmentationModel());
+  auto usable_pipelines = GetUsablePaintbrushPipelines(m_ParentModel);
   if(usable_pipelines.size() == 0)
     return false;
 
