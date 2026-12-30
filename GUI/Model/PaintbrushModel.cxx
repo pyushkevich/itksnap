@@ -289,7 +289,7 @@ PaintbrushModel::CommitDrawing()
     std::string pipeline_id =
       m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
     const auto *dl_model_props =
-      m_Parent->GetParentUI()->GetDeepLearningSegmentationModel()->FindRemoteModelMetadata(pipeline_id);
+      m_Parent->GetParentUI()->FindDLSModelMetadata(pipeline_id);
 
     // The AI brush didn't paint anything (see ApplyBrush). The prompt is the
     // whole stroke, including the voxels that already have the label: a stroke

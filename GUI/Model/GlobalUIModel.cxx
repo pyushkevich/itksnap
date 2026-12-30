@@ -77,6 +77,7 @@
 #include "VoxelChangeReportModel.h"
 #include "RegistrationModel.h"
 #include "InteractiveRegistrationModel.h"
+#include "SNAPFeatures.h"
 #include "DistributedSegmentationModel.h"
 #include "DeepLearningSegmentationModel.h"
 #include "DLSObjectInteractionModel.h"
@@ -104,21 +105,29 @@ GlobalUIModel::GlobalUIModel()
   // Create the IRIS application login
   m_Driver = IRISApplication::New();
 
+#if SNAP_WITH_DSS
   // Distributed segmentation model
   m_DistributedSegmentationModel = DistributedSegmentationModel::New();
   m_DistributedSegmentationModel->SetParentModel(this);
+#endif
 
   // Distributed segmentation model
+#if SNAP_WITH_DLS
   m_DeepLearningSegmentationModel = DeepLearningSegmentationModel::New();
   m_DeepLearningSegmentationModel->SetParentModel(this);
+  Rebroadcast(m_DeepLearningSegmentationModel->GetServerStatusModel(),
+              ValueChangedEvent(), DLSModelListChangeEvent());
+#endif
 
   // The AI brush's interactions talk to the deep learning server through it
   m_DLSObjectInteractionModel = DLSObjectInteractionModel::New();
   m_DLSObjectInteractionModel->SetParentModel(this);
-  m_DLSObjectInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
   m_DLSSimpleInteractionModel = DLSSimpleInteractionModel::New();
   m_DLSSimpleInteractionModel->SetParentModel(this);
+#if SNAP_WITH_DLS
+  m_DLSObjectInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
   m_DLSSimpleInteractionModel->SetBackend(m_DeepLearningSegmentationModel);
+#endif
 
   // Display layout model
   m_DisplayLayoutModel = DisplayLayoutModel::New();
@@ -214,9 +223,11 @@ GlobalUIModel::GlobalUIModel()
   m_SnakeROIResampleModel = SnakeROIResampleModel::New();
   m_SnakeROIResampleModel->SetParentModel(this);
 
+#if SNAP_WITH_IPC
   // Synchronization model
   m_SynchronizationModel = SynchronizationModel::New();
   m_SynchronizationModel->SetParentModel(this);
+#endif
 
   // Cursor history model
   m_CursorHistoryModel = CursorHistoryModel::New();
@@ -662,10 +673,12 @@ void GlobalUIModel::LoadUserPreferences()
 
   // Apply the default startup behaviors
   m_SliceCoordinator->SetLinkedZoom(dbs->GetLinkedZoom());
+#if SNAP_WITH_IPC
   m_SynchronizationModel->SetSyncEnabled(dbs->GetSynchronization());
   m_SynchronizationModel->SetSyncCursor(dbs->GetSyncCursor());
   m_SynchronizationModel->SetSyncZoom(dbs->GetSyncZoom());
   m_SynchronizationModel->SetSyncPan(dbs->GetSyncPan());
+#endif
   m_Model3D->SetContinuousUpdate(dbs->GetContinuousMeshUpdate());
   m_Driver->GetGlobalState()->SetSliceViewLayerLayout(dbs->GetOverlayLayout());
 
@@ -678,13 +691,17 @@ void GlobalUIModel::LoadUserPreferences()
   pbs.dl_pipeline_id = si->Folder("UserInterface.PaintbrushSettings")["DeepLearningPipeline"][""];
   m_Driver->GetGlobalState()->SetPaintbrushSettings(pbs);
 
+#if SNAP_WITH_DSS
   // Read the DSS-related preferences
   m_DistributedSegmentationModel->LoadPreferences(
         si->Folder("DistributedSegmentationSystem"));
+#endif
 
   // Read the DSS-related preferences
+#if SNAP_WITH_DLS
   m_DeepLearningSegmentationModel->LoadPreferences(
     si->Folder("DeepLearningSegmentationServer"));
+#endif
 
   // Read remote resource settings
   m_Driver->GetGlobalState()->GetRemoteResourceSettings()->ReadFromRegistry(
@@ -719,13 +736,17 @@ void GlobalUIModel::SaveUserPreferences()
   si->Folder("UserInterface.PaintbrushSettings")["DeepLearningPipeline"]
     << m_Driver->GetGlobalState()->GetPaintbrushSettings().dl_pipeline_id;
 
+#if SNAP_WITH_DSS
   // Write the DSS-related preferences
   m_DistributedSegmentationModel->SavePreferences(
         si->Folder("DistributedSegmentationSystem"));
+#endif
 
   // Read the DSS-related preferences
+#if SNAP_WITH_DLS
   m_DeepLearningSegmentationModel->SavePreferences(
     si->Folder("DeepLearningSegmentationServer"));
+#endif
 
   // Write remote resource settings
   m_Driver->GetGlobalState()->GetRemoteResourceSettings()->WriteToRegistry(
@@ -1194,11 +1215,43 @@ GlobalUIModel ::GetDefault4DReplayInterval() const
   return ret;
 }
 
+std::vector<std::string>
+GlobalUIModel::GetDLSModelIds() const
+{
+#if SNAP_WITH_DLS
+  if (m_DeepLearningSegmentationModel->GetIsActive())
+    return m_DeepLearningSegmentationModel->GetRemotePipelineIdsInServerOrder();
+#endif
+  return {};
+}
+
+const dls_model::RemoteModelMetadata *
+GlobalUIModel::FindDLSModelMetadata(const std::string &model_id) const
+{
+#if SNAP_WITH_DLS
+  return m_DeepLearningSegmentationModel->FindRemoteModelMetadata(model_id);
+#else
+  return nullptr;
+#endif
+}
+
+void
+GlobalUIModel::ActivateDLS()
+{
+#if SNAP_WITH_DLS
+  m_DeepLearningSegmentationModel->SetIsActive(true);
+#endif
+}
+
 DLSInteractionModel *
 GlobalUIModel::GetDLSInteractionModel(const std::string &model_id)
 {
+  // There is no server to work with if this build has no DLS
+  if (!m_DeepLearningSegmentationModel)
+    return nullptr;
+
   // Objects need a 3D model whose state the server can put back
-  const auto *mm = m_DeepLearningSegmentationModel->FindRemoteModelMetadata(model_id);
+  const auto *mm = this->FindDLSModelMetadata(model_id);
   if (mm && mm->dimensions == 3 && mm->supports_restore)
     return m_DLSObjectInteractionModel;
   return m_DLSSimpleInteractionModel;

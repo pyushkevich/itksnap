@@ -85,10 +85,14 @@
 #include <sstream>
 #include <iomanip>
 #include <type_traits>
+#include <cstdint>
 #include <vector>
 
 // Platform-specific headers for available memory query (used in image size check)
-#if defined(__APPLE__)
+#if defined(__EMSCRIPTEN__)
+#  include <emscripten/heap.h>
+#  include <unistd.h>
+#elif defined(__APPLE__)
 #  include <mach/mach.h>
 #  include <sys/sysctl.h>
 #elif defined(__linux__)
@@ -1020,7 +1024,13 @@ size_t
 GuidedNativeImageIO::GetAvailableMemory()
 {
   size_t availableRAM = 0;
-#if defined(__APPLE__)
+#if defined(__EMSCRIPTEN__)
+  // With WebAssembly, the heap can grow up to a fixed maximum (2 or 4 GB with
+  // wasm32), and what we can still have is the part above the top of the heap
+  size_t heap_top = reinterpret_cast<size_t>(sbrk(0));
+  size_t heap_max = emscripten_get_heap_max();
+  availableRAM = heap_max > heap_top ? heap_max - heap_top : 0;
+#elif defined(__APPLE__)
   // The share of memory that macOS counts as free, in percent: the number the
   // memory_pressure tool reports. Unlike the free and inactive page counts, it
   // includes memory the system can reclaim, such as file cache and pages it
@@ -1070,7 +1080,9 @@ GuidedNativeImageIO::CheckImageFitsInMemory(size_t nFiles)
 {
   // Compute image size in bytes directly from IO dimensions (more reliable than
   // GetImageSizeInBytes() which may return 0 before data is read).
-  size_t imageBytes = m_IOBase->GetComponentSize();
+  // 64 bits, so that the size of a large image does not wrap around in a
+  // 32-bit build (WebAssembly)
+  uint64_t imageBytes = m_IOBase->GetComponentSize();
   for(unsigned int i = 0; i < m_IOBase->GetNumberOfDimensions(); i++)
     imageBytes *= m_IOBase->GetDimensions(i);
   imageBytes *= m_IOBase->GetNumberOfComponents();
@@ -1079,8 +1091,8 @@ GuidedNativeImageIO::CheckImageFitsInMemory(size_t nFiles)
   // Use 90% of available RAM as the safe limit so the OS and other processes
   // still have breathing room. Fall back to 4 GB if query fails.
   size_t availableRAM = GetAvailableMemory();
-  size_t safeLimit = availableRAM
-    ? static_cast<size_t>(0.90 * static_cast<double>(availableRAM))
+  uint64_t safeLimit = availableRAM
+    ? static_cast<uint64_t>(0.90 * static_cast<double>(availableRAM))
     : (4ULL << 30);
   if(imageBytes > safeLimit)
     {

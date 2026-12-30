@@ -54,7 +54,7 @@
 // #include "itkImage.h"
 
 // Forward reference to the classes pointed at
-class SSHConnectionPool;
+class RemoteSessionPool;
 class GenericImageData;
 class IRISException;
 class IRISImageData;
@@ -896,7 +896,7 @@ protected:
   // Active SSH connection pool, set during a remote workspace load so that
   // all image downloads within the same batch share already-authenticated
   // sessions, avoiding repeated SSH handshakes.  Null at all other times.
-  SmartPtr<SSHConnectionPool> m_ActiveConnectionPool;
+  SmartPtr<RemoteSessionPool> m_ActiveConnectionPool;
 
   // Whether remote downloads use the persistent file cache
   bool m_RemoteCacheEnabled = true;

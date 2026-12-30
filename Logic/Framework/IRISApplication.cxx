@@ -68,7 +68,6 @@
 #include "WorkspaceAPI.h"
 #include "RemoteFileCache.h"
 #include "RemoteResourceSettings.h"
-#include "SSHConnectionPool.h"
 #include "AbstractProgressDelegate.h"
 #include "AbstractSSHAuthDelegate.h"
 #include "vtkAppendPolyData.h"
@@ -2411,12 +2410,12 @@ IRISApplication::OpenWorkspace(const std::string &proj_file, IRISWarningList &wa
   // the same authenticated SSH session instead of re-handshaking each time.
   // The pool is cleared (sessions closed) at the end of this function.
   if (IsRemoteImageURL(proj_file))
-    m_ActiveConnectionPool = SSHConnectionPool::New();
+    m_ActiveConnectionPool = CreateRemoteSessionPool();
 
   // RAII: ensure the pool is always cleared when OpenWorkspace returns, even if
   // an exception is thrown mid-load.  We use a simple scope-exit lambda.
   struct PoolCleaner {
-    SmartPtr<SSHConnectionPool> &pool;
+    SmartPtr<RemoteSessionPool> &pool;
     ~PoolCleaner() { pool = nullptr; }
   } pool_cleaner{m_ActiveConnectionPool};
 

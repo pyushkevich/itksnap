@@ -11,7 +11,6 @@
 #include "ImageIORemote.h"
 #include "HistoryManager.h"
 #include "GenericImageData.h"
-#include "QtReporterDelegates.h"
 #include "AllPurposeProgressAccumulator.h"
 
 #include "IRISException.h"

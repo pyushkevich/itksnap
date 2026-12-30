@@ -35,6 +35,24 @@ After cloning, submodules must be initialized:
 git submodule init && git submodule update
 ```
 
+### Building without Qt
+
+The desktop application always has every module. With `-DSNAP_BUILD_QT_GUI=OFF`, only the Logic and Model libraries (`itksnaplogic`, `itksnapui_model`) and their tests are built, without looking for Qt, and modules can be left out. This is meant for ITK-SNAP in the browser (WebAssembly).
+
+| Option | When OFF |
+|--------|----------|
+| `SNAP_WITH_SSH` | no `scp://` and `sftp://` images or SSH tunnels; libssh not needed |
+| `SNAP_WITH_REMOTE_IO` | no `http(s)://` and `fw://` images or REST client; libcurl not needed. Must be ON for DLS and DSS |
+| `SNAP_WITH_DLS` | no deep learning server; the AI tools have no models |
+| `SNAP_WITH_DSS` | no distributed segmentation and no `itksnap-wt` |
+| `SNAP_WITH_IPC` | no synchronization between ITK-SNAP windows |
+| `SNAP_BUILD_TESTING` | no tests |
+
+- The code checks `SNAPFeatures.h` with `#if SNAP_WITH_...`. Do this in as few `.cxx` files as possible, and never in a header: the layout of a class must not depend on the options.
+- A model that is left out is null in `GlobalUIModel`. The Qt code can rely on all of them; code in `GUI/Model` and `GUI/Renderer` can't. The tools ask `GlobalUIModel` (e.g., `GetDLSModelIds()`), which answers either way.
+- After changing Logic or Model code that uses one of these modules, check that it still builds with all of them OFF. The CI only builds the desktop application.
+- Another project can use ITK-SNAP with `add_subdirectory()` and link to `itksnapui_model` and `itksnaplogic`. Then `SNAP_BUILD_QT_GUI` and `SNAP_BUILD_TESTING` default to OFF (the Qt GUI can't be built this way), and nothing is packaged. The command-line tools of c3d and greedy are only built with the Qt GUI.
+
 ## Running Tests
 
 Tests use CTest (CDash dashboard: `my.cdash.org`, project `ITK-SNAP`):
@@ -109,9 +127,10 @@ CLI flags for the GUI: `-g` (main image), `-s` (segmentation), `-o` (overlays), 
 
 ## Registering New Tests
 
-Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes three files next to it in `Testing/`:
+Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes four files next to it in `Testing/`:
 
-- **`UnitTests.cmake`** — test programs of their own (logic, models, Qt pieces), and programs that are run by hand.
+- **`UnitTests.cmake`** — test programs of their own for the logic and models. They must build without Qt.
+- **`QtTests.cmake`** — test programs of their own for pieces of the Qt GUI, and programs that are run by hand. Only used when `SNAP_BUILD_QT_GUI` is ON, like `GUITests.cmake`.
 - **`RemoteTests.cmake`** — images and workspaces at remote URLs, including the tests against `remote_test_server.py`.
 - **`GUITests.cmake`** — the `GUI_TESTS` list and `ADD_SNAP_GUI_TEST` (ITK-SNAP run with a test script), and the `itksnap-wt` tests.
 

@@ -1,6 +1,5 @@
 #include "PolygonDrawingModel.h"
 #include "DLSInteractionModel.h"
-#include "DeepLearningSegmentationModel.h"
 #include "GenericImageData.h"
 #include "GlobalUIModel.h"
 #include "PolygonScanConvert.h"

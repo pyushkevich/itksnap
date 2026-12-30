@@ -1,5 +1,5 @@
 # Tests that are programs of their own: they need no network and do not run
-# ITK-SNAP itself. This file is included by Testing/SnapTesting.cmake, so paths
+# ITK-SNAP itself, and no Qt (see QtTests.cmake). This file is included by Testing/SnapTesting.cmake, so paths
 # are relative to the top of the source tree.
 
 ADD_EXECUTABLE(SlicingPerformanceTest Testing/Logic/SlicingPerformanceTest.cxx)
@@ -287,18 +287,6 @@ TARGET_INCLUDE_DIRECTORIES(TestMeshPipeline PUBLIC ${SNAP_INCLUDE_DIRS})
 add_test(NAME TestMeshPipeline
   COMMAND TestMeshPipeline ${TESTDATA_DIR} ${TEMP})
 
-# Test: the UI language follows the user's preferred languages, not the region (#210)
-ADD_EXECUTABLE(TestTranslationLocale
-    Testing/GUI/Qt/TestTranslationLocale.cxx
-    GUI/Qt/Components/QtTranslationLocale.cxx)
-TARGET_LINK_LIBRARIES(TestTranslationLocale Qt6::Core)
-IF(APPLE)
-  TARGET_LINK_LIBRARIES(TestTranslationLocale "-framework CoreFoundation")
-ENDIF(APPLE)
-TARGET_INCLUDE_DIRECTORIES(TestTranslationLocale PUBLIC ${SNAP_SOURCE_DIR}/GUI/Qt/Components)
-
-add_test(NAME TestTranslationLocale COMMAND TestTranslationLocale)
-
 # Test: the 3D view follows image free rotation (#229)
 ADD_EXECUTABLE(FreeRotation3DTest
     Testing/GUI/Model/FreeRotation3DTest.cxx)
@@ -323,28 +311,30 @@ TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
 
-# Test: the AI brush's objects, with a fake deep learning server (#217)
-ADD_EXECUTABLE(DLSObjectInteractionModelTest
-    Testing/GUI/Model/DLSObjectInteractionModelTest.cxx)
-TARGET_LINK_LIBRARIES(DLSObjectInteractionModelTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(DLSObjectInteractionModelTest PUBLIC ${SNAP_INCLUDE_DIRS})
+IF(SNAP_WITH_DLS)
+  # Test: the AI brush's objects, with a fake deep learning server (#217)
+  ADD_EXECUTABLE(DLSObjectInteractionModelTest
+      Testing/GUI/Model/DLSObjectInteractionModelTest.cxx)
+  TARGET_LINK_LIBRARIES(DLSObjectInteractionModelTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+  TARGET_INCLUDE_DIRECTORIES(DLSObjectInteractionModelTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
-add_test(NAME DLSObjectInteraction COMMAND DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
+  add_test(NAME DLSObjectInteraction COMMAND DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
 
-# Test: the AI brush's objects with a real deep learning server (#217). It is
-# only added when ITKSNAP_DLS_TEST_URL=host:port is set when CMake configures,
-# because the CI counts skipped tests as failures. The executable is always built
-ADD_EXECUTABLE(DLSServerBackendTest
-    Testing/GUI/Model/DLSServerBackendTest.cxx)
-TARGET_LINK_LIBRARIES(DLSServerBackendTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(DLSServerBackendTest PUBLIC ${SNAP_INCLUDE_DIRS})
+  # Test: the AI brush's objects with a real deep learning server (#217). It is
+  # only added when ITKSNAP_DLS_TEST_URL=host:port is set when CMake configures,
+  # because the CI counts skipped tests as failures. The executable is always built
+  ADD_EXECUTABLE(DLSServerBackendTest
+      Testing/GUI/Model/DLSServerBackendTest.cxx)
+  TARGET_LINK_LIBRARIES(DLSServerBackendTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+  TARGET_INCLUDE_DIRECTORIES(DLSServerBackendTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
-if(DEFINED ENV{ITKSNAP_DLS_TEST_URL})
-  add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
-  set_tests_properties(DLSServerBackend PROPERTIES
-    SKIP_RETURN_CODE 77
-    ENVIRONMENT "ITKSNAP_DLS_TEST_URL=$ENV{ITKSNAP_DLS_TEST_URL}")
-endif()
+  if(DEFINED ENV{ITKSNAP_DLS_TEST_URL})
+    add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
+    set_tests_properties(DLSServerBackend PROPERTIES
+      SKIP_RETURN_CODE 77
+      ENVIRONMENT "ITKSNAP_DLS_TEST_URL=$ENV{ITKSNAP_DLS_TEST_URL}")
+  endif()
+ENDIF()
 
 # Test: picking the active and paint over labels by clicking on a voxel (#208)
 ADD_EXECUTABLE(LabelPickingTest
@@ -385,50 +375,3 @@ TARGET_LINK_LIBRARIES(ReplayModesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itks
 TARGET_INCLUDE_DIRECTORIES(ReplayModesTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME ReplayModes COMMAND ReplayModesTest ${TESTDATA_DIR} ${TEMP})
-
-#--------------------------------------------------------------------------------
-# Programs that are built with the tests but are run by hand
-#--------------------------------------------------------------------------------
-
-# Orientation widget test
-SET(TEST_ORIENTATION_WIDGET_HEADERS
-  GUI/Renderer/OrientationWidget/Test_OrientationWidget/OrientationWidgetGUI.h
-)
-
-SET(TEST_ORIENTATION_WIDGET_CXX
-  GUI/Renderer/OrientationWidget/Test_OrientationWidget/OrientationWidgetGUI.cxx
-  GUI/Renderer/OrientationWidget/Test_OrientationWidget/main.cxx
-)
-
-QT6_WRAP_UI(UI_ORIENTATION_WIDGET_SRCS
-  GUI/Renderer/OrientationWidget/Test_OrientationWidget/OrientationWidgetGUI.ui)
-QT6_WRAP_CPP(MOC_ORIENTATION_WIDGET_SRCS
-  GUI/Renderer/OrientationWidget/Test_OrientationWidget/OrientationWidgetGUI.h)
-
-ADD_EXECUTABLE(Test_OrientationWidget
-  ${TEST_ORIENTATION_WIDGET_CXX} ${TEST_ORIENTATION_WIDGET_HEADERS}
-  ${UI_ORIENTATION_WIDGET_SRCS} ${MOC_ORIENTATION_WIDGET_SRCS}
-)
-
-TARGET_LINK_LIBRARIES(Test_OrientationWidget
-  ${SNAP_INTERNAL_LIBS}
-  ${SNAP_EXTERNAL_LIBS}
-)
-
-TARGET_INCLUDE_DIRECTORIES(Test_OrientationWidget PUBLIC ${SNAP_INCLUDE_DIRS})
-
-# SSH tunnel test
-SET(SSH_TUNNEL_TEST_CXX
-  Testing/GUI/Qt/SSHTunnelTest/main.cxx
-)
-
-ADD_EXECUTABLE(ssh_tunnel_test
-  ${SSH_TUNNEL_TEST_CXX} ${MOC_SSH_TUNNEL_TEST_SRCS}
-)
-
-TARGET_LINK_LIBRARIES(ssh_tunnel_test
-  ${SNAP_INTERNAL_LIBS}
-  ${SNAP_EXTERNAL_LIBS}
-)
-
-TARGET_INCLUDE_DIRECTORIES(ssh_tunnel_test PUBLIC ${SNAP_INCLUDE_DIRS})
