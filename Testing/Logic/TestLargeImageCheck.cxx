@@ -223,7 +223,7 @@ static bool TestNormalSizedImageNoThrow(const std::string &tempDir)
 /**
  * TestAvailableMemoryKnown
  *
- * On the three supported platforms the memory query must succeed. If it
+ * On the platforms we support the memory query must succeed. If it
  * returns 0, the size guard silently falls back to a fixed 4 GB limit, which
  * on Linux refused every image larger than 4 GB (#146).
  */
@@ -231,7 +231,7 @@ static bool TestAvailableMemoryKnown()
 {
   std::cout << "TestAvailableMemoryKnown ... " << std::flush;
   size_t available = GuidedNativeImageIO::GetAvailableMemory();
-#if defined(__APPLE__) || defined(__linux__) || defined(_WIN32)
+#if defined(__APPLE__) || defined(__linux__) || defined(_WIN32) || defined(__EMSCRIPTEN__)
   bool ok = available > 0;
 #else
   bool ok = true;
