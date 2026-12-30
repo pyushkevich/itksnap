@@ -42,7 +42,7 @@ SET(SNAP_MODULE_OPTIONS
 MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI ${SNAP_MODULE_OPTIONS})
 
 # Modules that can be left out so far
-SET(SNAP_OPTIONAL_MODULES SNAP_WITH_DSS SNAP_WITH_IPC)
+SET(SNAP_OPTIONAL_MODULES SNAP_WITH_SSH SNAP_WITH_REMOTE_IO SNAP_WITH_DSS SNAP_WITH_IPC)
 
 FOREACH(opt ${SNAP_MODULE_OPTIONS})
   IF(NOT ${opt} AND SNAP_BUILD_QT_GUI)
@@ -51,6 +51,10 @@ FOREACH(opt ${SNAP_MODULE_OPTIONS})
     MESSAGE(FATAL_ERROR "ITK-SNAP cannot be built without ${opt} yet")
   ENDIF()
 ENDFOREACH()
+
+IF((SNAP_WITH_DLS OR SNAP_WITH_DSS) AND NOT SNAP_WITH_REMOTE_IO)
+  MESSAGE(FATAL_ERROR "SNAP_WITH_DLS and SNAP_WITH_DSS need SNAP_WITH_REMOTE_IO")
+ENDIF()
 
 CONFIGURE_FILE(${SNAP_SOURCE_DIR}/Common/SNAPFeatures.h.in ${SNAP_BINARY_DIR}/SNAPFeatures.h)
 
@@ -312,9 +316,11 @@ SET(LOGIC_CXX
   Logic/ImageWrapper/LabelImageWrapper.cxx
   Logic/ImageWrapper/FlywheelRemoteImageSource.cxx
   Logic/ImageWrapper/GuidedNativeImageIO.cxx
+  Logic/ImageWrapper/HTTPRemoteImageSource.cxx
   Logic/ImageWrapper/ImageIORemote.cxx
   Logic/ImageWrapper/RemoteFileCache.cxx
   Logic/ImageWrapper/RemoteResourceSettings.cxx
+  Logic/ImageWrapper/SCPRemoteImageSource.cxx
   Logic/ImageWrapper/SSHConnectionPool.cxx
   Logic/ImageWrapper/VTIImageIO.cxx
   Logic/ImageWrapper/MultiChannelDisplayMode.cxx
@@ -444,6 +450,7 @@ SET(LOGIC_HEADERS
   Logic/ImageWrapper/DisplayMappingPolicy.h
   Logic/ImageWrapper/FlywheelRemoteImageSource.h
   Logic/ImageWrapper/GuidedNativeImageIO.h
+  Logic/ImageWrapper/HTTPRemoteImageSource.h
   Logic/ImageWrapper/ImageIORemote.h
   Logic/ImageWrapper/RemoteFileCache.h
   Logic/ImageWrapper/RemoteResourceSettings.h
@@ -459,6 +466,7 @@ SET(LOGIC_HEADERS
   Logic/ImageWrapper/MeshDisplayMappingPolicy.h
   Logic/ImageWrapper/VectorToScalarImageAccessor.h
   Logic/ImageWrapper/WrapperBase.h
+  Logic/ImageWrapper/SCPRemoteImageSource.h
   Logic/ImageWrapper/SSHConnectionPool.h
   Logic/RLEImage/RLEImage.h
   Logic/RLEImage/RLEImage.txx
@@ -1268,11 +1276,13 @@ SET(SNAP_SUBMODULE_LIBS
   greedyapi)
 
 # System libraries
-SET(SNAP_SYSTEM_LIBS
-  ${CURL_LIBRARIES}
-  ssh
-  ${SYSTEM_LIBS}
-)
+SET(SNAP_SYSTEM_LIBS ${SYSTEM_LIBS})
+IF(SNAP_WITH_SSH)
+  LIST(PREPEND SNAP_SYSTEM_LIBS ssh)
+ENDIF()
+IF(SNAP_WITH_REMOTE_IO)
+  LIST(PREPEND SNAP_SYSTEM_LIBS ${CURL_LIBRARIES})
+ENDIF()
 
 # Designate the external libraries used by SNAP
 SET(SNAP_EXTERNAL_LIBS 
@@ -1316,6 +1326,22 @@ ADD_SUBDIRECTORY(${GREEDY_SOURCE_DIR})
 #--------------------------------------------------------------------------------
 # Leave out the source files of the modules that are off
 #--------------------------------------------------------------------------------
+IF(NOT SNAP_WITH_SSH)
+  LIST(REMOVE_ITEM LOGIC_CXX
+    Logic/ImageWrapper/SCPRemoteImageSource.cxx
+    Logic/ImageWrapper/SSHConnectionPool.cxx
+    Logic/WorkspaceAPI/SSHConnector.cxx
+    Logic/WorkspaceAPI/SSHLogin.cxx
+    Logic/WorkspaceAPI/SSHTunnel.cxx)
+ENDIF()
+
+IF(NOT SNAP_WITH_REMOTE_IO)
+  LIST(REMOVE_ITEM LOGIC_CXX
+    Logic/ImageWrapper/FlywheelRemoteImageSource.cxx
+    Logic/ImageWrapper/HTTPRemoteImageSource.cxx
+    Logic/WorkspaceAPI/RESTClient.cxx)
+ENDIF()
+
 IF(NOT SNAP_WITH_DSS)
   LIST(REMOVE_ITEM LOGIC_CXX Logic/WorkspaceAPI/WorkspaceAPI_DSS.cxx)
   LIST(REMOVE_ITEM UI_GENERIC_CXX GUI/Model/DistributedSegmentationModel.cxx)

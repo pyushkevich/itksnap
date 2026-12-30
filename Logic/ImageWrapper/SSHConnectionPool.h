@@ -3,6 +3,7 @@
 
 #include "SNAPCommon.h"
 #include "IRISException.h"
+#include "ImageIORemote.h"
 #include "itkObject.h"
 #include "itkObjectFactory.h"
 #include <libssh/sftp.h>
@@ -27,10 +28,10 @@ class AbstractSSHAuthDelegate;
  * Intended lifetime: one pool per workspace-load batch, destroyed as soon as
  * all layers have been downloaded.  Create with SSHConnectionPool::New().
  */
-class SSHConnectionPool : public itk::Object
+class SSHConnectionPool : public RemoteSessionPool
 {
 public:
-  irisITKObjectMacro(SSHConnectionPool, itk::Object)
+  irisITKObjectMacro(SSHConnectionPool, RemoteSessionPool)
 
   /** Opaque pair of an authenticated SSH session and its SFTP sub-session. */
   struct SessionPair

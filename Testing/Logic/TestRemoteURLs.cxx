@@ -13,6 +13,7 @@
 // Usage: TestRemoteURLs
 #include "ImageIORemote.h"
 #include "IRISException.h"
+#include "SNAPFeatures.h"
 #include "GuidedNativeImageIO.h"
 #include <iostream>
 #include <string>
@@ -90,11 +91,15 @@ int main()
 
   // ── 3. Source for each scheme ─────────────────────────────────────────
   std::cout << "CreateRemoteImageSource:" << std::endl;
-  CheckEqual(SourceFor("scp://h/f.nii"), "SCPRemoteImageSource", "scp");
-  CheckEqual(SourceFor("sftp://h/f.nii"), "SCPRemoteImageSource", "sftp");
-  CheckEqual(SourceFor("http://h/f.nii"), "HTTPRemoteImageSource", "http");
-  CheckEqual(SourceFor("https://h/f.nii"), "HTTPRemoteImageSource", "https");
-  CheckEqual(SourceFor("fw://server/g/p"), "FlywheelRemoteImageSource", "fw");
+  // There is no source if the module is not in this build
+  const std::string scp = SNAP_WITH_SSH ? "SCPRemoteImageSource" : "";
+  const std::string http = SNAP_WITH_REMOTE_IO ? "HTTPRemoteImageSource" : "";
+  const std::string fw = SNAP_WITH_REMOTE_IO ? "FlywheelRemoteImageSource" : "";
+  CheckEqual(SourceFor("scp://h/f.nii"), scp, "scp");
+  CheckEqual(SourceFor("sftp://h/f.nii"), scp, "sftp");
+  CheckEqual(SourceFor("http://h/f.nii"), http, "http");
+  CheckEqual(SourceFor("https://h/f.nii"), http, "https");
+  CheckEqual(SourceFor("fw://server/g/p"), fw, "fw");
   CheckEqual(SourceFor("itksnap-https://h/f.nii"), "", "itksnap-* must be resolved first");
   CheckEqual(SourceFor("ftp://h/f.nii"), "", "unsupported scheme");
   CheckEqual(SourceFor("/data/f.nii"), "", "local path");
@@ -143,9 +148,10 @@ int main()
 
   // ── 7. Saving to URLs ──────────────────────────────────────────────────
   std::cout << "CanSaveToURL / SiblingURL:" << std::endl;
-  Check(CanSaveToURL("sftp://user@host/a/b.nii.gz"), "sftp can be saved to");
-  Check(CanSaveToURL("scp://host:2222/a.nii"), "scp can be saved to");
-  Check(CanSaveToURL("fw://site.flywheel.io/acquisitions/x/files/a.nii.gz"), "fw can be saved to");
+  Check(CanSaveToURL("sftp://user@host/a/b.nii.gz") == SNAP_WITH_SSH, "sftp can be saved to if we have SSH");
+  Check(CanSaveToURL("scp://host:2222/a.nii") == SNAP_WITH_SSH, "scp can be saved to if we have SSH");
+  Check(CanSaveToURL("fw://site.flywheel.io/acquisitions/x/files/a.nii.gz") == SNAP_WITH_REMOTE_IO,
+        "fw can be saved to if we have remote IO");
   Check(!CanSaveToURL("https://h/f.nii.gz"), "https cannot be saved to");
   Check(!CanSaveToURL("http://h/f.nii.gz"), "http cannot be saved to");
   Check(!CanSaveToURL("/data/img.nii.gz"), "a local path is not a URL to save to");

@@ -58,11 +58,29 @@ inline std::string UrlEncodePathSegment(const std::string &s)
 }
 
 // Forward declarations — full types only needed in .cxx files that use them.
-class SSHConnectionPool;
 class AbstractSSHAuthDelegate;
 class AbstractProgressDelegate;
 class RemoteFileCache;
 class RemoteResourceSettings;
+
+/**
+ * Connections to servers that stay open while several files are downloaded
+ * (e.g., the images of a workspace), so that we only log in once. The only
+ * kind is SSHConnectionPool, but most of the code only sees this base class,
+ * so that it can be built without SSH.
+ */
+class RemoteSessionPool : public itk::Object
+{
+public:
+  irisITKAbstractObjectMacro(RemoteSessionPool, itk::Object)
+
+protected:
+  RemoteSessionPool() {}
+  virtual ~RemoteSessionPool() {}
+};
+
+/** Create a session pool. Returns null if ITK-SNAP is built without SSH. */
+SmartPtr<RemoteSessionPool> CreateRemoteSessionPool();
 
 /**
  * A bundle of all the objects needed to perform authenticated, cached, and
@@ -75,7 +93,7 @@ class RemoteResourceSettings;
 struct RemoteIOContext
 {
   AbstractProgressDelegate  *progressDelegate   = nullptr;
-  SSHConnectionPool         *connectionPool     = nullptr;
+  RemoteSessionPool         *connectionPool     = nullptr;
   AbstractSSHAuthDelegate   *authDelegate       = nullptr;
   std::string                appDataDir;
   RemoteResourceSettings    *remoteSettings     = nullptr;
@@ -182,13 +200,13 @@ public:
     { m_ProgressCallback = std::move(cb); }
 
   /**
-   * Attach an SSH connection pool so that repeated calls to Download() for
+   * Attach a session pool so that repeated calls to Download() for
    * the same host reuse an already-authenticated session instead of performing
    * a new SSH handshake each time.  Pass nullptr to disable pooling.
    *
    * The pool's lifetime must exceed that of this object; it is not owned here.
    */
-  void SetConnectionPool(SSHConnectionPool *pool)
+  void SetConnectionPool(RemoteSessionPool *pool)
     { m_ConnectionPool = pool; }
 
   /**
@@ -218,57 +236,10 @@ protected:
   }
 
   DownloadProgressCallback  m_ProgressCallback;
-  SSHConnectionPool        *m_ConnectionPool = nullptr;
+  RemoteSessionPool        *m_ConnectionPool = nullptr;
   AbstractSSHAuthDelegate  *m_AuthDelegate   = nullptr;
   RemoteFileCache          *m_FileCache      = nullptr;
   std::string               m_TemporaryDirectory;
-};
-
-
-/**
- * SCP/SFTP-based remote image source.  Handles URLs of the form
- *   scp://[user@]host[:port]/absolute/path/to/image.nii.gz
- *   sftp://[user@]host[:port]/absolute/path/to/image.nii.gz
- */
-class SCPRemoteImageSource : public RemoteImageSource
-{
-public:
-  irisITKObjectMacro(SCPRemoteImageSource, RemoteImageSource)
-
-  std::string Download(const std::string &url) override;
-
-  bool CanUpload() const override { return true; }
-
-  /**
-   * The file is written under a temporary name in the target's directory and
-   * then renamed over the target, so that a failed or cancelled upload leaves
-   * the existing remote file as it was.
-   */
-  void Upload(const std::string &local_path, const std::string &url) override;
-
-protected:
-  SCPRemoteImageSource() {}
-  virtual ~SCPRemoteImageSource() {}
-};
-
-
-/**
- * HTTP/HTTPS remote image source.  Handles public URLs of the form
- *   http://host/path/to/image.nii.gz
- *   https://host/path/to/image.nii.gz
- * No authentication is performed; intended for publicly accessible datasets.
- * Uses RESTClient<GenericServerTraits> (libcurl) for the transfer.
- */
-class HTTPRemoteImageSource : public RemoteImageSource
-{
-public:
-  irisITKObjectMacro(HTTPRemoteImageSource, RemoteImageSource)
-
-  std::string Download(const std::string &url) override;
-
-protected:
-  HTTPRemoteImageSource() {}
-  virtual ~HTTPRemoteImageSource() {}
 };
 
 
@@ -278,7 +249,7 @@ bool IsRemoteImageURL(const std::string &path);
 /**
  * Whether files can be saved to @p url: true for the schemes that support
  * uploads (scp://, sftp://, fw://), false for read-only ones (http://, https://),
- * unknown schemes and local paths.
+ * schemes that are unknown or not supported by this build, and local paths.
  */
 bool CanSaveToURL(const std::string &url);
 
@@ -351,7 +322,8 @@ std::string RemoteFilenameFromURL(const std::string &url);
 
 /**
  * Factory: create the RemoteImageSource appropriate for the scheme in @p url.
- * Throws IRISException for unrecognised schemes.
+ * Throws IRISException for unrecognised schemes, and for those that this build
+ * of ITK-SNAP does not support (see SNAP_WITH_SSH and SNAP_WITH_REMOTE_IO).
  */
 SmartPtr<RemoteImageSource> CreateRemoteImageSource(const std::string &url);
 

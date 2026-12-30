@@ -10,7 +10,9 @@
 #   RemoteTests.cmake  images and workspaces at remote URLs
 #   GUITests.cmake     ITK-SNAP run with a test script, and itksnap-wt
 #
-# QtTests.cmake and GUITests.cmake are only used when SNAP_BUILD_QT_GUI is on.
+# QtTests.cmake and GUITests.cmake are only used when SNAP_BUILD_QT_GUI is on,
+# and RemoteTests.cmake only when SNAP_WITH_SSH and SNAP_WITH_REMOTE_IO are on.
+#
 # They are included, not added as subdirectories, so paths in them are relative
 # to the top of the source tree and all the tests are in one directory scope.
 
@@ -33,7 +35,9 @@ SET(TESTDATA_DIR "${SNAP_SOURCE_DIR}/Testing/TestData")
 set(TEMP ${SNAP_BINARY_DIR}/Testing/Temporary)
 
 INCLUDE(${CMAKE_CURRENT_LIST_DIR}/UnitTests.cmake)
-INCLUDE(${CMAKE_CURRENT_LIST_DIR}/RemoteTests.cmake)
+IF(SNAP_WITH_SSH AND SNAP_WITH_REMOTE_IO)
+  INCLUDE(${CMAKE_CURRENT_LIST_DIR}/RemoteTests.cmake)
+ENDIF()
 IF(SNAP_BUILD_QT_GUI)
   INCLUDE(${CMAKE_CURRENT_LIST_DIR}/QtTests.cmake)
   INCLUDE(${CMAKE_CURRENT_LIST_DIR}/GUITests.cmake)
