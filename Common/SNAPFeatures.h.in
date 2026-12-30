@@ -1,0 +1,17 @@
+#ifndef SNAPFEATURES_H
+#define SNAPFEATURES_H
+
+/**
+ * The optional modules in this build of ITK-SNAP. CMake makes this header from
+ * SNAPFeatures.h.in and the SNAP_WITH_... options in CMakeLists.txt.
+ *
+ * Each one is defined as 0 or 1, so use #if and not #ifdef. Only use them in
+ * .cxx files: the layout of a class should not depend on the options.
+ */
+#cmakedefine01 SNAP_WITH_SSH
+#cmakedefine01 SNAP_WITH_REMOTE_IO
+#cmakedefine01 SNAP_WITH_DLS
+#cmakedefine01 SNAP_WITH_DSS
+#cmakedefine01 SNAP_WITH_IPC
+
+#endif // SNAPFEATURES_H

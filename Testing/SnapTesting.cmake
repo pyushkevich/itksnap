@@ -5,10 +5,12 @@
 # This file is included by the top-level CMakeLists.txt. The tests themselves
 # are in the files next to this one:
 #
-#   UnitTests.cmake    test programs of their own (logic, models, Qt pieces)
+#   UnitTests.cmake    test programs of their own (logic and models, no Qt)
+#   QtTests.cmake      test programs of their own for pieces of the Qt GUI
 #   RemoteTests.cmake  images and workspaces at remote URLs
 #   GUITests.cmake     ITK-SNAP run with a test script, and itksnap-wt
 #
+# QtTests.cmake and GUITests.cmake are only used when SNAP_BUILD_QT_GUI is on.
 # They are included, not added as subdirectories, so paths in them are relative
 # to the top of the source tree and all the tests are in one directory scope.
 
@@ -32,15 +34,21 @@ set(TEMP ${SNAP_BINARY_DIR}/Testing/Temporary)
 
 INCLUDE(${CMAKE_CURRENT_LIST_DIR}/UnitTests.cmake)
 INCLUDE(${CMAKE_CURRENT_LIST_DIR}/RemoteTests.cmake)
-INCLUDE(${CMAKE_CURRENT_LIST_DIR}/GUITests.cmake)
+IF(SNAP_BUILD_QT_GUI)
+  INCLUDE(${CMAKE_CURRENT_LIST_DIR}/QtTests.cmake)
+  INCLUDE(${CMAKE_CURRENT_LIST_DIR}/GUITests.cmake)
+ENDIF()
 
 # On Windows, let every test find the Qt and VTK DLLs by prepending their
 # directories to the inherited PATH (this must follow all ADD_TEST calls)
 IF(WIN32 AND NOT CMAKE_VERSION VERSION_LESS 3.22)
-  FILE(TO_NATIVE_PATH ${QT_BINARY_DIR} QT_BINARY_DIR_NATIVE)
   GET_PROPERTY(SNAP_ALL_TESTS DIRECTORY PROPERTY TESTS)
+  IF(SNAP_BUILD_QT_GUI)
+    FILE(TO_NATIVE_PATH ${QT_BINARY_DIR} QT_BINARY_DIR_NATIVE)
+    SET_PROPERTY(TEST ${SNAP_ALL_TESTS} APPEND PROPERTY ENVIRONMENT_MODIFICATION
+      "PATH=path_list_prepend:${QT_BINARY_DIR_NATIVE}")
+  ENDIF()
   SET_PROPERTY(TEST ${SNAP_ALL_TESTS} APPEND PROPERTY ENVIRONMENT_MODIFICATION
-    "PATH=path_list_prepend:${QT_BINARY_DIR_NATIVE}"
     "PATH=path_list_prepend:$<TARGET_FILE_DIR:VTK::CommonCore>")
 ENDIF()
 

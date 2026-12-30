@@ -24,6 +24,37 @@ OPTION(BUILD_SHARED_LIBS "Build shared (dynamic) libraries" OFF)
 MARK_AS_ADVANCED(BUILD_SHARED_LIBS)
 
 #--------------------------------------------------------------------------------
+# OPTIONAL MODULES
+#--------------------------------------------------------------------------------
+# The desktop application has all the modules. With SNAP_BUILD_QT_GUI off, only
+# the Logic and Model libraries are built, with their tests, and modules can be
+# left out. This is meant for ITK-SNAP in the browser, where there is no Qt, no
+# libssh and no libcurl. The code gets the options from SNAPFeatures.h.
+OPTION(SNAP_BUILD_QT_GUI "Build the ITK-SNAP application (if off, only the Logic and Model libraries)" ON)
+OPTION(SNAP_WITH_SSH "Images at scp:// and sftp:// URLs, and SSH tunnels (needs libssh)" ON)
+OPTION(SNAP_WITH_REMOTE_IO "Images at http(s):// and fw:// URLs, and the REST client (needs libcurl)" ON)
+OPTION(SNAP_WITH_DLS "Deep learning segmentation: the AI brush and the AI lasso" ON)
+OPTION(SNAP_WITH_DSS "Distributed segmentation services" ON)
+OPTION(SNAP_WITH_IPC "Synchronization of the cursor and views between ITK-SNAP windows" ON)
+
+SET(SNAP_MODULE_OPTIONS
+  SNAP_WITH_SSH SNAP_WITH_REMOTE_IO SNAP_WITH_DLS SNAP_WITH_DSS SNAP_WITH_IPC)
+MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI ${SNAP_MODULE_OPTIONS})
+
+# Modules that can be left out so far
+SET(SNAP_OPTIONAL_MODULES)
+
+FOREACH(opt ${SNAP_MODULE_OPTIONS})
+  IF(NOT ${opt} AND SNAP_BUILD_QT_GUI)
+    MESSAGE(FATAL_ERROR "The Qt application needs all the modules: ${opt} can only be OFF when SNAP_BUILD_QT_GUI is OFF")
+  ELSEIF(NOT ${opt} AND NOT ${opt} IN_LIST SNAP_OPTIONAL_MODULES)
+    MESSAGE(FATAL_ERROR "ITK-SNAP cannot be built without ${opt} yet")
+  ENDIF()
+ENDFOREACH()
+
+CONFIGURE_FILE(${SNAP_SOURCE_DIR}/Common/SNAPFeatures.h.in ${SNAP_BINARY_DIR}/SNAPFeatures.h)
+
+#--------------------------------------------------------------------------------
 # MACROS
 #--------------------------------------------------------------------------------C
 # Get today's date (see http://cmake.3232098.n2.nabble.com/How-to-get-the-current-date-td5776870.html)
@@ -335,6 +366,7 @@ SET(LOGIC_CXX
 
 # The headers for the Logic code
 SET(LOGIC_HEADERS
+  ${SNAP_BINARY_DIR}/SNAPFeatures.h
   Common/AbstractModel.h
   Common/AbstractProgressDelegate.h
   Common/AbstractPropertyContainerModel.h
@@ -1134,24 +1166,30 @@ ELSE( CMAKE_GENERATOR MATCHES "Visual Studio 6" )
     ${SNAP_SOURCE_DIR}/GUI/Model
     ${SNAP_SOURCE_DIR}/GUI/Renderer
     ${SNAP_SOURCE_DIR}/GUI/Renderer/OrientationWidget/Reorient
-    ${SNAP_SOURCE_DIR}/GUI/Qt
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Components
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Coupling
-    ${SNAP_SOURCE_DIR}/GUI/Qt/External
-    ${SNAP_SOURCE_DIR}/GUI/Qt/External/ColorWheel
-    ${SNAP_SOURCE_DIR}/GUI/Qt/ModelView
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Testing
-    ${SNAP_SOURCE_DIR}/GUI/Qt/View
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Windows
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/DSS
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/MeshExportWizard
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/MeshImportWizard
-    ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/Registration
     ${SNAP_SOURCE_DIR}/Testing/Logic
-    ${SNAP_SOURCE_DIR}/Testing/GUI/Qt
-    ${SNAP_SOURCE_DIR}/Testing/GUI/Qt/SSHTunnelTest
     ${SNAP_SYSTEM_INCLUDE_DIRS}
   )
+
+  # Without the Qt GUI, nothing should include its headers
+  IF(SNAP_BUILD_QT_GUI)
+    LIST(APPEND SNAP_INCLUDE_DIRS
+      ${SNAP_SOURCE_DIR}/GUI/Qt
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Components
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Coupling
+      ${SNAP_SOURCE_DIR}/GUI/Qt/External
+      ${SNAP_SOURCE_DIR}/GUI/Qt/External/ColorWheel
+      ${SNAP_SOURCE_DIR}/GUI/Qt/ModelView
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Testing
+      ${SNAP_SOURCE_DIR}/GUI/Qt/View
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Windows
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/DSS
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/MeshExportWizard
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/MeshImportWizard
+      ${SNAP_SOURCE_DIR}/GUI/Qt/Windows/Registration
+      ${SNAP_SOURCE_DIR}/Testing/GUI/Qt
+      ${SNAP_SOURCE_DIR}/Testing/GUI/Qt/SSHTunnelTest
+    )
+  ENDIF()
 
 ENDIF( CMAKE_GENERATOR MATCHES "Visual Studio 6" )
 
@@ -1206,7 +1244,6 @@ SET(SNAP_VTK_NONQT_LIBS
   VTK::RenderingAnnotation
   VTK::RenderingContextOpenGL2
   VTK::RenderingCore
-  VTK::RenderingExternal
   VTK::RenderingLOD
   VTK::RenderingOpenGL2
   VTK::RenderingUI
@@ -1217,7 +1254,10 @@ SET(SNAP_VTK_NONQT_LIBS
 )
 
 # Core VTK libraries
-SET(SNAP_VTK_LIBS ${SNAP_VTK_NONQT_LIBS} VTK::GUISupportQt)
+SET(SNAP_VTK_LIBS ${SNAP_VTK_NONQT_LIBS})
+IF(SNAP_BUILD_QT_GUI)
+  LIST(APPEND SNAP_VTK_LIBS VTK::GUISupportQt VTK::RenderingExternal)
+ENDIF()
 
 # Libraries provided by the submodules
 SET(SNAP_SUBMODULE_LIBS
@@ -1276,31 +1316,37 @@ ADD_SUBDIRECTORY(${GREEDY_SOURCE_DIR})
 # Define SNAP library targets (logic and UI)
 #--------------------------------------------------------------------------------
 
-# Wrap the QT input files
-QT6_WRAP_UI(UI_FORM_HEADERS ${UI_FORMS})
-QT6_WRAP_CPP(UI_WRAPPED_MOC_HEADERS ${UI_MOC_HEADERS})
-QT6_ADD_RESOURCES(UI_RESOURCES_RCC ${UI_RESOURCES})
-
 # The SNAP logic library
 ADD_LIBRARY(itksnaplogic ${LOGIC_CXX} ${LOGIC_HEADERS})
 
 # The UI model library
 ADD_LIBRARY(itksnapui_model ${UI_GENERIC_CXX} ${UI_GENERIC_HEADERS})
 
-# The user interface code library
-ADD_LIBRARY(itksnapui_qt
-  ${UI_QT_CXX} ${UI_WRAPPED_MOC_HEADERS} ${UI_MOC_HEADERS} 
-  ${UI_NONMOC_HEADERS} ${UI_FORM_HEADERS} ${UI_RESOURCES_RCC})
-
 # This is experimental: it seems that shared libraries do not
 # build accurately (at least on MacOS) without the following
 # two lines
 TARGET_LINK_LIBRARIES(itksnaplogic ${SNAP_EXTERNAL_LIBS_LITE})
 TARGET_LINK_LIBRARIES(itksnapui_model itksnaplogic ${SNAP_EXTERNAL_LIBS})
-TARGET_LINK_LIBRARIES(itksnapui_qt itksnapui_model ${SNAP_QT_LIBRARIES} ${SNAP_EXTERNAL_LIBS})
 
 # Designate the SNAP internal libraries
-SET(SNAP_INTERNAL_LIBS itksnapui_qt itksnapui_model itksnaplogic)
+SET(SNAP_INTERNAL_LIBS itksnapui_model itksnaplogic)
+
+IF(SNAP_BUILD_QT_GUI)
+
+  # Wrap the QT input files
+  QT6_WRAP_UI(UI_FORM_HEADERS ${UI_FORMS})
+  QT6_WRAP_CPP(UI_WRAPPED_MOC_HEADERS ${UI_MOC_HEADERS})
+  QT6_ADD_RESOURCES(UI_RESOURCES_RCC ${UI_RESOURCES})
+
+  # The user interface code library
+  ADD_LIBRARY(itksnapui_qt
+    ${UI_QT_CXX} ${UI_WRAPPED_MOC_HEADERS} ${UI_MOC_HEADERS}
+    ${UI_NONMOC_HEADERS} ${UI_FORM_HEADERS} ${UI_RESOURCES_RCC})
+  TARGET_LINK_LIBRARIES(itksnapui_qt itksnapui_model ${SNAP_QT_LIBRARIES} ${SNAP_EXTERNAL_LIBS})
+
+  LIST(PREPEND SNAP_INTERNAL_LIBS itksnapui_qt)
+
+ENDIF()
 
 # Set up include directories for these targets
 FOREACH(target ${SNAP_INTERNAL_LIBS})
@@ -1309,6 +1355,39 @@ FOREACH(target ${SNAP_INTERNAL_LIBS})
   # VTK autoinit mechanism
   vtk_module_autoinit(TARGETS ${target} MODULES ${VTK_LIBRARIES})
 ENDFOREACH()
+
+#--------------------------------------------------------------------------------
+# Windows resources of the executables
+#--------------------------------------------------------------------------------
+
+# Application manifest, which requests the UTF-8 process code page so that non-ASCII paths
+# in argv and in narrow Win32 API calls are decoded as UTF-8. MSVC passes .manifest sources
+# to the linker.
+IF(WIN32 AND MSVC)
+  SET(SNAP_WIN32_MANIFEST ${SNAP_SOURCE_DIR}/Utilities/Win32/itksnap.manifest)
+ENDIF()
+
+# On Windows, embed a VERSIONINFO resource so that the version and publisher
+# can be read from the executable (Explorer, deployment tools)
+FUNCTION(snap_add_version_resource target description)
+  IF(WIN32)
+    SET(SNAP_RC_TARGET ${target})
+    SET(SNAP_RC_DESCRIPTION ${description})
+    STRING(SUBSTRING ${SNAP_VERSION_RELEASE_DATE} 0 4 SNAP_RC_YEAR)
+    SET(rc_file ${SNAP_BINARY_DIR}/Win32/${target}_version.rc)
+    CONFIGURE_FILE(${SNAP_SOURCE_DIR}/Utilities/Win32/version.rc.in ${rc_file} @ONLY)
+    TARGET_SOURCES(${target} PRIVATE ${rc_file})
+  ENDIF(WIN32)
+ENDFUNCTION()
+
+#--------------------------------------------------------------------------------
+# Without the Qt GUI, we are done after the tests and the workspace tool
+#--------------------------------------------------------------------------------
+IF(NOT SNAP_BUILD_QT_GUI)
+  INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
+  ADD_SUBDIRECTORY(${SNAP_SOURCE_DIR}/Utilities/Workspace)
+  RETURN()
+ENDIF()
 
 #--------------------------------------------------------------------------------
 # Define main SNAP executable
@@ -1334,29 +1413,10 @@ IF(WIN32)
   # Add the .rc file
   SET(SNAP_MAIN_SRC ${SNAP_MAIN_SRC} ${SNAP_SOURCE_DIR}/Utilities/Win32/itksnap.rc)
 
-  # Application manifest, which requests the UTF-8 process code page so that non-ASCII paths
-  # in argv and in narrow Win32 API calls are decoded as UTF-8. MSVC passes .manifest sources
-  # to the linker.
-  IF(MSVC)
-    SET(SNAP_WIN32_MANIFEST ${SNAP_SOURCE_DIR}/Utilities/Win32/itksnap.manifest)
-    SET(SNAP_MAIN_SRC ${SNAP_MAIN_SRC} ${SNAP_WIN32_MANIFEST})
-  ENDIF(MSVC)
+  # And the manifest (see above)
+  SET(SNAP_MAIN_SRC ${SNAP_MAIN_SRC} ${SNAP_WIN32_MANIFEST})
 
 ENDIF(WIN32)
-
-# On Windows, embed a VERSIONINFO resource so that the version and publisher
-# can be read from the executable (Explorer, deployment tools)
-FUNCTION(snap_add_version_resource target description)
-  IF(WIN32)
-    SET(SNAP_RC_TARGET ${target})
-    SET(SNAP_RC_DESCRIPTION ${description})
-    STRING(SUBSTRING ${SNAP_VERSION_RELEASE_DATE} 0 4 SNAP_RC_YEAR)
-    SET(rc_file ${SNAP_BINARY_DIR}/Win32/${target}_version.rc)
-    CONFIGURE_FILE(${SNAP_SOURCE_DIR}/Utilities/Win32/version.rc.in ${rc_file} @ONLY)
-    TARGET_SOURCES(${target} PRIVATE ${rc_file})
-  ENDIF(WIN32)
-ENDFUNCTION()
-
 
 # Define the main SNAP executable
 SET(SNAP_BUNDLE_NAME ITK-SNAP)

@@ -109,9 +109,10 @@ CLI flags for the GUI: `-g` (main image), `-s` (segmentation), `-o` (overlays), 
 
 ## Registering New Tests
 
-Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes three files next to it in `Testing/`:
+Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes four files next to it in `Testing/`:
 
-- **`UnitTests.cmake`** — test programs of their own (logic, models, Qt pieces), and programs that are run by hand.
+- **`UnitTests.cmake`** — test programs of their own for the logic and models. They must build without Qt.
+- **`QtTests.cmake`** — test programs of their own for pieces of the Qt GUI, and programs that are run by hand. Only used when `SNAP_BUILD_QT_GUI` is ON, like `GUITests.cmake`.
 - **`RemoteTests.cmake`** — images and workspaces at remote URLs, including the tests against `remote_test_server.py`.
 - **`GUITests.cmake`** — the `GUI_TESTS` list and `ADD_SNAP_GUI_TEST` (ITK-SNAP run with a test script), and the `itksnap-wt` tests.
 
