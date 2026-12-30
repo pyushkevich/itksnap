@@ -42,12 +42,12 @@ SET(SNAP_MODULE_OPTIONS
 MARK_AS_ADVANCED(SNAP_BUILD_QT_GUI ${SNAP_MODULE_OPTIONS})
 
 # Modules that can be left out so far
-SET(SNAP_OPTIONAL_MODULES)
+SET(SNAP_OPTIONAL_MODULES SNAP_WITH_DSS SNAP_WITH_IPC)
 
 FOREACH(opt ${SNAP_MODULE_OPTIONS})
   IF(NOT ${opt} AND SNAP_BUILD_QT_GUI)
     MESSAGE(FATAL_ERROR "The Qt application needs all the modules: ${opt} can only be OFF when SNAP_BUILD_QT_GUI is OFF")
-  ELSEIF(NOT ${opt} AND NOT ${opt} IN_LIST SNAP_OPTIONAL_MODULES)
+  ELSEIF(NOT ${opt} AND NOT "${opt}" IN_LIST SNAP_OPTIONAL_MODULES)
     MESSAGE(FATAL_ERROR "ITK-SNAP cannot be built without ${opt} yet")
   ENDIF()
 ENDFOREACH()
@@ -362,6 +362,7 @@ SET(LOGIC_CXX
   Logic/WorkspaceAPI/SSHLogin.cxx
   Logic/WorkspaceAPI/SSHTunnel.cxx
   Logic/WorkspaceAPI/WorkspaceAPI.cxx
+  Logic/WorkspaceAPI/WorkspaceAPI_DSS.cxx
 )
 
 # The headers for the Logic code
@@ -1313,6 +1314,19 @@ ADD_SUBDIRECTORY(${GREEDY_SOURCE_DIR})
 
 
 #--------------------------------------------------------------------------------
+# Leave out the source files of the modules that are off
+#--------------------------------------------------------------------------------
+IF(NOT SNAP_WITH_DSS)
+  LIST(REMOVE_ITEM LOGIC_CXX Logic/WorkspaceAPI/WorkspaceAPI_DSS.cxx)
+  LIST(REMOVE_ITEM UI_GENERIC_CXX GUI/Model/DistributedSegmentationModel.cxx)
+ENDIF()
+
+IF(NOT SNAP_WITH_IPC)
+  LIST(REMOVE_ITEM LOGIC_CXX Common/IPCHandler.cxx)
+  LIST(REMOVE_ITEM UI_GENERIC_CXX GUI/Model/SynchronizationModel.cxx)
+ENDIF()
+
+#--------------------------------------------------------------------------------
 # Define SNAP library targets (logic and UI)
 #--------------------------------------------------------------------------------
 
@@ -1385,7 +1399,9 @@ ENDFUNCTION()
 #--------------------------------------------------------------------------------
 IF(NOT SNAP_BUILD_QT_GUI)
   INCLUDE(${SNAP_SOURCE_DIR}/Testing/SnapTesting.cmake)
-  ADD_SUBDIRECTORY(${SNAP_SOURCE_DIR}/Utilities/Workspace)
+  IF(SNAP_WITH_DSS)
+    ADD_SUBDIRECTORY(${SNAP_SOURCE_DIR}/Utilities/Workspace)
+  ENDIF()
   RETURN()
 ENDIF()
 

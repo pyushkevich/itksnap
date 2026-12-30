@@ -77,6 +77,7 @@
 #include "VoxelChangeReportModel.h"
 #include "RegistrationModel.h"
 #include "InteractiveRegistrationModel.h"
+#include "SNAPFeatures.h"
 #include "DistributedSegmentationModel.h"
 #include "DeepLearningSegmentationModel.h"
 #include "DLSObjectInteractionModel.h"
@@ -104,9 +105,11 @@ GlobalUIModel::GlobalUIModel()
   // Create the IRIS application login
   m_Driver = IRISApplication::New();
 
+#if SNAP_WITH_DSS
   // Distributed segmentation model
   m_DistributedSegmentationModel = DistributedSegmentationModel::New();
   m_DistributedSegmentationModel->SetParentModel(this);
+#endif
 
   // Distributed segmentation model
   m_DeepLearningSegmentationModel = DeepLearningSegmentationModel::New();
@@ -214,9 +217,11 @@ GlobalUIModel::GlobalUIModel()
   m_SnakeROIResampleModel = SnakeROIResampleModel::New();
   m_SnakeROIResampleModel->SetParentModel(this);
 
+#if SNAP_WITH_IPC
   // Synchronization model
   m_SynchronizationModel = SynchronizationModel::New();
   m_SynchronizationModel->SetParentModel(this);
+#endif
 
   // Cursor history model
   m_CursorHistoryModel = CursorHistoryModel::New();
@@ -662,10 +667,12 @@ void GlobalUIModel::LoadUserPreferences()
 
   // Apply the default startup behaviors
   m_SliceCoordinator->SetLinkedZoom(dbs->GetLinkedZoom());
+#if SNAP_WITH_IPC
   m_SynchronizationModel->SetSyncEnabled(dbs->GetSynchronization());
   m_SynchronizationModel->SetSyncCursor(dbs->GetSyncCursor());
   m_SynchronizationModel->SetSyncZoom(dbs->GetSyncZoom());
   m_SynchronizationModel->SetSyncPan(dbs->GetSyncPan());
+#endif
   m_Model3D->SetContinuousUpdate(dbs->GetContinuousMeshUpdate());
   m_Driver->GetGlobalState()->SetSliceViewLayerLayout(dbs->GetOverlayLayout());
 
@@ -678,9 +685,11 @@ void GlobalUIModel::LoadUserPreferences()
   pbs.dl_pipeline_id = si->Folder("UserInterface.PaintbrushSettings")["DeepLearningPipeline"][""];
   m_Driver->GetGlobalState()->SetPaintbrushSettings(pbs);
 
+#if SNAP_WITH_DSS
   // Read the DSS-related preferences
   m_DistributedSegmentationModel->LoadPreferences(
         si->Folder("DistributedSegmentationSystem"));
+#endif
 
   // Read the DSS-related preferences
   m_DeepLearningSegmentationModel->LoadPreferences(
@@ -719,9 +728,11 @@ void GlobalUIModel::SaveUserPreferences()
   si->Folder("UserInterface.PaintbrushSettings")["DeepLearningPipeline"]
     << m_Driver->GetGlobalState()->GetPaintbrushSettings().dl_pipeline_id;
 
+#if SNAP_WITH_DSS
   // Write the DSS-related preferences
   m_DistributedSegmentationModel->SavePreferences(
         si->Folder("DistributedSegmentationSystem"));
+#endif
 
   // Read the DSS-related preferences
   m_DeepLearningSegmentationModel->SavePreferences(

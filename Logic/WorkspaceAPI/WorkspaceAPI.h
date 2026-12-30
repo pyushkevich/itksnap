@@ -285,6 +285,9 @@ public:
                        const std::string &data_subdir = std::string(),
                        bool keep_files = false) const;
 
+  // The functions for DSS tickets below are in WorkspaceAPI_DSS.cxx, and are
+  // only built when SNAP_WITH_DSS is on
+
   /** Upload the workspace */
   void UploadWorkspace(const char *url, int ticket_id, const char *wsfile_suffix,
                        CommandType *cmd_progress = NULL) const;

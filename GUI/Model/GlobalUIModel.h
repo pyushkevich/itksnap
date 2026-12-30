@@ -235,7 +235,7 @@ public:
   /** Model for managing polygon settings */
   irisGetMacro(PolygonSettingsModel, PolygonSettingsModel *)
 
-  /** Model for multi-session sync */
+  /** Model for multi-session sync (null if ITK-SNAP is built without SNAP_WITH_IPC) */
   irisGetMacro(SynchronizationModel, SynchronizationModel *)
 
   /** The history of cursor positions, for the back/forward/reset buttons */
@@ -268,7 +268,7 @@ public:
   /** Model for image registration */
   irisGetMacro(RegistrationModel, RegistrationModel *)
 
-  /** Model for distributed image segmentation */
+  /** Model for distributed image segmentation (null if built without SNAP_WITH_DSS) */
   irisGetMacro(DistributedSegmentationModel, DistributedSegmentationModel *)
 
   /** Model for external deep learning segmentation */
