@@ -311,6 +311,14 @@ TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
 
+# Test: the parent class of the models that handle the mouse in the slice views
+ADD_EXECUTABLE(SliceInteractionTest
+    Testing/GUI/Model/SliceInteractionTest.cxx)
+TARGET_LINK_LIBRARIES(SliceInteractionTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(SliceInteractionTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME SliceInteraction COMMAND SliceInteractionTest ${TESTDATA_DIR} ${TEMP})
+
 IF(SNAP_WITH_DLS)
   # Test: the AI brush's objects, with a fake deep learning server (#217)
   ADD_EXECUTABLE(DLSObjectInteractionModelTest

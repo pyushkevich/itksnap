@@ -616,6 +616,7 @@ SET(UI_GENERIC_CXX
   GUI/Model/RegistrationModel.cxx
   GUI/Model/ReorientImageModel.cxx
   GUI/Model/SaveModifiedLayersModel.cxx
+  GUI/Model/SliceInteractionModel.cxx
   GUI/Model/SliceWindowCoordinator.cxx
   GUI/Model/SmoothLabelsModel.cxx
   GUI/Model/SnakeParameterModel.cxx
@@ -708,6 +709,8 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/SaveModifiedLayersModel.h
   GUI/Model/SNAPUIFlag.h
   GUI/Model/SNAPUIFlag.txx
+  GUI/Model/SliceInteractionModel.h
+  GUI/Model/SlicePointerEvent.h
   GUI/Model/SliceWindowCoordinator.h
   GUI/Model/SmoothLabelsModel.h
   GUI/Model/SnakeParameterModel.h
