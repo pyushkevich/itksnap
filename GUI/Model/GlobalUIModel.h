@@ -43,6 +43,7 @@ class AnnotationModel;
 class InteractiveRegistrationModel;
 class SliceInteractionCoordinator;
 class SliceWindowCoordinator;
+class UserRequestQueue;
 class GuidedNativeImageIO;
 class SystemInterface;
 class GlobalState;
@@ -172,6 +173,9 @@ public:
   /** Get the model that handles the mouse in each slice view */
   SliceInteractionCoordinator *GetSliceInteractionCoordinator(unsigned int i) const
     { return m_SliceInteractionCoordinator[i]; }
+
+  /** Get the queue that the models ask the user questions through */
+  UserRequestQueue *GetUserRequestQueue() const { return m_UserRequestQueue; }
 
   /** Get the slice navigation model for each slice */
   OrthogonalSliceCursorNavigationModel *
@@ -464,6 +468,9 @@ protected:
 
   // Models that pass the mouse events of each slice view to the interaction modes
   SmartPtr<SliceInteractionCoordinator> m_SliceInteractionCoordinator[3];
+
+  // The questions that the models ask the user
+  SmartPtr<UserRequestQueue> m_UserRequestQueue;
 
   // A set of models that support cursor navigation
   SmartPtr<OrthogonalSliceCursorNavigationModel> m_CursorNavigationModel[3];

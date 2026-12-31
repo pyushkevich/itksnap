@@ -28,6 +28,7 @@
 #include "ProgressReportDialog.h"
 #include "QtProgressDelegate.h"
 #include "DLSObjectChoicePopup.h"
+#include "QtUserRequestHost.h"
 #include "DLSSimpleInteractionModel.h"
 #include "QtSSHAuthDelegate.h"
 #include "ui_MainImageWindow.h"
@@ -542,6 +543,9 @@ void MainImageWindow::Initialize(GlobalUIModel *model)
   // a new one with a popup
   m_DLSObjectChoiceDelegate = new QtDLSObjectChoiceDelegate(this);
   m_Model->GetDLSObjectInteractionModel()->SetChoiceDelegate(m_DLSObjectChoiceDelegate);
+
+  // Ask the questions of the models with dialogs (this is our child)
+  new QtUserRequestHost(this, m_Model->GetUserRequestQueue());
 
   // Attach a progress delegate to IRISApplication so remote image downloads
   // (scp://, sftp:// URLs) show in the same overlay widget as DLS tasks.

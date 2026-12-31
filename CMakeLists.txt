@@ -630,6 +630,8 @@ SET(UI_GENERIC_CXX
   GUI/Model/ThumbnailInteractionModel.cxx
   GUI/Model/UIAction.cxx
   GUI/Model/UIReporterDelegates.cxx
+  GUI/Model/UIStateSnapshot.cxx
+  GUI/Model/UserRequestQueue.cxx
   GUI/Model/VoxelChangeReportModel.cxx
   GUI/Renderer/AbstractRenderer.cxx
   GUI/Renderer/AbstractVTKRenderer.cxx
@@ -725,10 +727,14 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/SnakeWizardModel.h
   GUI/Model/StateManagement.h
   GUI/Model/SynchronizationModel.h
+  GUI/Model/Task.h
   GUI/Model/ThumbnailInteractionModel.h
   GUI/Model/UIAction.h
   GUI/Model/UIReporterDelegates.h
   GUI/Model/UIState.h
+  GUI/Model/UIStateSnapshot.h
+  GUI/Model/UserRequest.h
+  GUI/Model/UserRequestQueue.h
   GUI/Model/VoxelChangeReportModel.h
   GUI/Renderer/AbstractRenderer.h
   GUI/Renderer/AbstractContextBasedRenderer.h
@@ -812,6 +818,7 @@ SET(UI_QT_CXX
   GUI/Qt/Components/QtReporterDelegates.cxx
   GUI/Qt/Components/QtTranslationLocale.cxx
   GUI/Qt/Components/QProcessOutputTextWidget.cxx
+  GUI/Qt/Components/QtUserRequestHost.cxx
   GUI/Qt/Components/QtWarningDialog.cxx
   GUI/Qt/Components/QtWidgetActivator.cxx
   GUI/Qt/Components/RecentHistoryItemsView.cxx
@@ -920,6 +927,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Components/QtIPCManager.h
   GUI/Qt/Components/QtLocalDeepLearningServerDelegate.h
   GUI/Qt/Components/QProcessOutputTextWidget.h
+  GUI/Qt/Components/QtUserRequestHost.h
   GUI/Qt/Components/QtWarningDialog.h
   GUI/Qt/Components/QtWidgetActivator.h
   GUI/Qt/Components/RecentHistoryItemsView.h

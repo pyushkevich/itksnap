@@ -107,6 +107,10 @@ Typical usage is a one-liner: `makeCoupling(ui->mySpinBox, myModel)`.
 
 **Interaction Modes**: What the mouse and the keys do in a slice view is in `GUI/Model`, so that the web version can share it. The modes (`CrosshairsInteractionModel` for crosshairs and zoom/pan, `ThumbnailInteractionModel`, `SnakeROIModel`, `InteractiveRegistrationModel`, `PaintbrushModel`, `PolygonDrawingModel`, `AnnotationModel`) inherit from `SliceInteractionModel`, and `SliceInteractionCoordinator` holds them, one coordinator per view. The coordinator passes each event to the thumbnails, the active tool, then the crosshairs, until one of them uses it. In Qt, `SliceInteractionEventFilter` converts events for it. `SliceViewPanel` shows the mouse cursors and warnings that the models ask for, the context menus, and the prompt for the text of an annotation.
 
+**Questions to the user** (`GUI/Model/UserRequestQueue.h`): a command in `GUI/Model` that has to ask something is a coroutine (`Task<>`, given to `UserRequestQueue::Run()`), and waits with `co_await queue->Ask(...)`. `UserRequest.h` lists the questions, with the facts and the type of the answer but no text. The wording, buttons and layout are in the view: `QtUserRequestHost` has one `Ask()` per question. Each question names the parts of the UI state that it depends on (`UIStateSnapshot`), and gets no answer if one of them changed.
+- Only use coroutines in commands that wait for the user, not in Logic or in property models. Long computations still need a thread, and SSH passwords stay blocking.
+- Take parameters by value. After each `co_await`, look up layers again by id. Don't hold a wait cursor or a lock across one.
+
 **Workspace / Remote** (`Logic/WorkspaceAPI/`): Workspace file format, REST client, and SSH tunneling for the distributed deep learning segmentation (DLS) framework.
 
 **Submodules** (`Submodules/`):

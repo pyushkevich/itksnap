@@ -39,6 +39,10 @@ public:
   */
   void PlaceNear(const QPoint &where, const std::vector<QRect> &avoid, const QRect &bounds);
 
+  /** Put the popup next to an interaction in its slice view, on the side where
+      it covers the least of the selected object and of what was drawn */
+  void PlaceNearInteraction(MainImageWindow *window, const DLSInteractionModel::Interaction &it);
+
 private slots:
   // Show or hide the explanation of the two choices (the "?" button)
   void ShowDetails(bool show);

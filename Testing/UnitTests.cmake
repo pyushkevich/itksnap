@@ -319,6 +319,14 @@ TARGET_INCLUDE_DIRECTORIES(SliceInteractionTest PUBLIC ${SNAP_INCLUDE_DIRS})
 
 add_test(NAME SliceInteraction COMMAND SliceInteractionTest ${TESTDATA_DIR} ${TEMP})
 
+# Test: commands that stop to ask the user something
+ADD_EXECUTABLE(UserRequestTest
+    Testing/GUI/Model/UserRequestTest.cxx)
+TARGET_LINK_LIBRARIES(UserRequestTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+TARGET_INCLUDE_DIRECTORIES(UserRequestTest PUBLIC ${SNAP_INCLUDE_DIRS})
+
+add_test(NAME UserRequest COMMAND UserRequestTest ${TESTDATA_DIR} ${TEMP})
+
 IF(SNAP_WITH_DLS)
   # Test: the AI brush's objects, with a fake deep learning server (#217)
   ADD_EXECUTABLE(DLSObjectInteractionModelTest

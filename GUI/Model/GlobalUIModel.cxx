@@ -40,6 +40,7 @@
 #include "CrosshairsInteractionModel.h"
 #include "ThumbnailInteractionModel.h"
 #include <SliceWindowCoordinator.h>
+#include "UserRequestQueue.h"
 #include <GenericImageData.h>
 #include <GuidedNativeImageIO.h>
 #include <ImageIODelegates.h>
@@ -143,6 +144,10 @@ GlobalUIModel::GlobalUIModel()
   // Registration model
   m_RegistrationModel = RegistrationModel::New();
   m_RegistrationModel->SetParentModel(this);
+
+  // The questions that the models ask the user
+  m_UserRequestQueue = UserRequestQueue::New();
+  m_UserRequestQueue->SetDriver(m_Driver);
 
   // Create the slice models
   for (unsigned int i = 0; i < 3; i++)
@@ -425,6 +430,8 @@ GlobalUIModel::GlobalUIModel()
 
 GlobalUIModel::~GlobalUIModel()
 {
+  // Commands that still wait for an answer use the other models
+  m_UserRequestQueue->DropAll();
 }
 
 bool GlobalUIModel::CheckState(UIState state)

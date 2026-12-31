@@ -146,14 +146,13 @@ DLSObjectChoicePopup::PlaceNear(const QPoint &where, const std::vector<QRect> &a
   this->move(best);
 }
 
-DLSObjectChoiceDelegate::Choice
-QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel                 *model,
-                                       const DLSInteractionModel::Interaction &it)
+void
+DLSObjectChoicePopup::PlaceNearInteraction(MainImageWindow *window, const DLSInteractionModel::Interaction &it)
 {
   // The slice view the interaction was made in
-  SliceViewPanel    *panel = m_Window->GetSlicePanel(it.view);
+  SliceViewPanel    *panel = window->GetSlicePanel(it.view);
   QWidget           *canvas = panel->findChild<QWidget *>("sliceViewCanvas");
-  GenericSliceModel *sm = m_Window->GetModel()->GetSliceModel(it.view);
+  GenericSliceModel *sm = window->GetModel()->GetSliceModel(it.view);
   if (!canvas)
     canvas = panel;
 
@@ -186,13 +185,19 @@ QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel                
   // what was drawn
   QPoint             where = toGlobal(to_double(it.prompt.point) + Vector3d(0.5));
   std::vector<QRect> avoid;
-  if (const DLSMask *sel = model->GetSelectedMask())
+  if (const DLSMask *sel = window->GetModel()->GetDLSObjectInteractionModel()->GetSelectedMask())
     avoid.push_back(box(*sel));
   if (!it.drawing.IsEmpty())
     avoid.push_back(box(it.drawing));
 
+  this->PlaceNear(where, avoid, window->frameGeometry());
+}
+
+DLSObjectChoiceDelegate::Choice
+QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &it)
+{
   DLSObjectChoicePopup popup(m_Window, it.prompt.type == AbstractDLSBackend::Prompt::LASSO);
-  popup.PlaceNear(where, avoid, m_Window->frameGeometry());
+  popup.PlaceNearInteraction(m_Window, it);
   popup.exec();
   return popup.result() == QDialog::Accepted ? popup.GetChoice() : CANCEL;
 }
