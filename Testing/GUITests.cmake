@@ -40,6 +40,14 @@ SET(GUI_TESTS
   FreeRotationSegmentation
   LabelPickingClicks
   OptionClickCursor
+  MouseZoomPan
+  MouseThumbnails
+  MousePolygon
+  MouseAnnotation
+  MouseROI
+  MouseRegistration
+  MouseWheel
+  MouseWheelComponents
   SnakeROIPanel
   ReloadSegmentation
   AdaptiveBrush

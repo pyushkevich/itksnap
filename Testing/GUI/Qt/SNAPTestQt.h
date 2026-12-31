@@ -177,6 +177,18 @@ public slots:
   // is the one held down during the move
   void postMouseEvent(QObject *widget, double rel_x, double rel_y, QString eventType, QString button);
 
+  // Post a mouse wheel event at a position relative to the widget size. One
+  // step is one notch of the wheel, positive when it turns away from the user.
+  // The modifiers are optional, e.g. "shift"
+  void postWheelEvent(QObject *widget, double rel_x, double rel_y, int steps, QString modifiers = "");
+
+  // The modal dialog that is open, or null. Waits for one for up to a second
+  QObject *activeDialog();
+
+  // Replace the text in the first line edit of a dialog, as if it was typed.
+  // For dialogs made by Qt (QInputDialog), whose widgets have no names
+  void typeText(QObject *dialog, QString text);
+
   void postKeyEvent(QObject *object, QString key);
 
   void sleep(int milli_sec);
