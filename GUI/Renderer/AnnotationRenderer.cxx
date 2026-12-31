@@ -162,6 +162,21 @@ AnnotationRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
     }
   } // Current line valid
 
+  // A text annotation that is waiting for its text looks as when it was drawn
+  const auto *pending = m_Model->GetPendingAnnotation();
+  if (pending && m_Model->IsAnnotationVisible(pending))
+  {
+    Vector3d xHead, xTail;
+    m_Model->GetLandmarkArrowPoints(pending->GetLandmark(), xHead, xTail);
+    context->SetPenColor(pending->GetColor(), alpha);
+    context->SetPenWidth(3);
+    context->DrawPoint(xHead[0], xHead[1]);
+    context->DrawPoint(xTail[0], xTail[1]);
+    context->SetPenWidth(1);
+    context->SetPenLineType(vtkPen::DOT_LINE);
+    context->DrawLine(xHead[0], xHead[1], xTail[0], xTail[1]);
+  }
+
   // Draw each annotation
   for (auto it = adata->GetAnnotations().begin(); it != adata->GetAnnotations().end(); ++it)
   {

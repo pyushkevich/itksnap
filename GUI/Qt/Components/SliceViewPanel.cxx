@@ -20,7 +20,6 @@
 #include "MainImageWindow.h"
 #include "SNAPQtCommon.h"
 #include "QtWarningDialog.h"
-#include <QInputDialog>
 #include "QtScrollbarCoupling.h"
 #include "QtSliderCoupling.h"
 #include "QtLabelCoupling.h"
@@ -258,8 +257,7 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_GlobalUI->GetDLSSimpleInteractionModel(),
              DLSInteractionModel::InteractionStateChangeEvent());
 
-  // Listen to annotation changes, and to the request for the text of one
-  connectITK(m_GlobalUI->GetAnnotationModel(index), AnnotationModel::AnnotationTextNeededEvent());
+  // Listen to annotation changes
   connectITK(m_GlobalUI->GetAnnotationModel(index), ModelUpdateEvent());
 
   // Listen to registration changes
@@ -370,19 +368,6 @@ void SliceViewPanel::AcceptPolygon()
     QtWarningDialog::show(warnings);
 }
 
-void SliceViewPanel::PromptForAnnotationText()
-{
-  bool ok;
-  QString text = QInputDialog::getText(this, tr("Text Annotation"), tr("Enter annotation text:"), QLineEdit::Normal,
-                                       QString(), &ok);
-  if(ok && text.length())
-    {
-    AnnotationModel *model = m_GlobalUI->GetAnnotationModel(m_Index);
-    model->SetCurrentAnnotationText(to_utf8(text));
-    model->AcceptLine();
-    }
-}
-
 void SliceViewPanel::keyPressEvent(QKeyEvent *ev)
 {
   // Keys that the slice view does not use come here
@@ -434,10 +419,6 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
     IRISWarning warning = sic->GetLastWarning();
     QMetaObject::invokeMethod(this, [warning]() { QtWarningDialog::show({ warning }); }, Qt::QueuedConnection);
   }
-
-  // So does the prompt for the text of an annotation
-  if (eb.HasEvent(AnnotationModel::AnnotationTextNeededEvent(), m_GlobalUI->GetAnnotationModel(m_Index)))
-    QMetaObject::invokeMethod(this, &SliceViewPanel::PromptForAnnotationText, Qt::QueuedConnection);
 
   // The drawing in progress of the AI brush or lasso changes with every mouse
   // move while a stroke is drawn, and it is only shown in the view it is

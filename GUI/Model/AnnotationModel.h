@@ -8,6 +8,7 @@
 #include "GlobalState.h"
 #include "ImageAnnotationData.h"
 #include "TagList.h"
+#include "Task.h"
 
 #include <list>
 #include <utility>
@@ -44,12 +45,6 @@ public:
 
 
   FIRES(StateMachineChangeEvent)
-
-  /** The user has drawn a text annotation, and the view should ask for its text.
-      It then calls SetCurrentAnnotationText() and AcceptLine(), or nothing if
-      the user cancelled */
-  itkEventMacro(AnnotationTextNeededEvent, IRISEvent)
-  FIRES(AnnotationTextNeededEvent)
 
   void SetParentModel(GenericSliceModel *model) override;
 
@@ -104,9 +99,15 @@ public:
 
   bool IsDrawingRuler();
 
+  /** Make an annotation from the line that was drawn. For a text annotation, we
+      first ask the user for the text (see UserRequestQueue) */
   void AcceptLine();
 
   void CancelLine();
+
+  /** The text annotation that was drawn and is waiting for its text, or null. It
+      is not in the image yet, but it is shown while the user is asked */
+  const LandmarkAnnotation *GetPendingAnnotation() const;
 
   void SelectAllOnSlice();
 
@@ -125,9 +126,6 @@ public:
   bool CheckState(UIState state);
 
   bool IsHoveringOverAnnotation(const Vector3d &xSlice);
-
-  /** Set the text assigned to the current annotation */
-  irisGetSetMacro(CurrentAnnotationText, std::string)
 
   Vector3d GetAnnotationCenter(const AbstractAnnotation *annot);
 
@@ -158,8 +156,14 @@ protected:
   int m_MovingSelectionHandle;
   annot::AbstractAnnotation *m_MovingSelectionHandleAnnot;
 
-  // Text assigned to the currently drawn annotation
-  std::string m_CurrentAnnotationText;
+  // Ask for the text of an annotation, and then add it to the image. All the
+  // rest is already set, so the user may change the slice, the tool or the
+  // color before answering
+  Task<> AskForText(SmartPtr<LandmarkAnnotation> lma);
+
+  // The annotation that is waiting for its text, and the main image it is for
+  SmartPtr<LandmarkAnnotation> m_PendingAnnotation;
+  unsigned long                m_PendingImageId = 0;
 
   double GetDistanceToLine(const Vector3d &x1, const Vector3d &x2, const Vector3d &point);
   double GetDistanceToLine(LineSegment &line, const Vector3d &point);

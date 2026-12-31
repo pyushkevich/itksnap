@@ -4,6 +4,7 @@
 #include "GenericImageData.h"
 #include "ImageAnnotationData.h"
 #include "GlobalUIModel.h"
+#include "UserRequestQueue.h"
 #include <limits>
 
 void AnnotationModel::SetParentModel(GenericSliceModel *model)
@@ -469,7 +470,6 @@ void AnnotationModel::AcceptLine()
     {
     // Create the line in image space
     annot::Landmark lm;
-    lm.Text = this->GetCurrentAnnotationText();
     lm.Pos = m_ParentModel->MapSliceToMainImage(m_CurrentLine.first);
 
     // Set the default offset. The default offset corresponds to 5 screen pixels
@@ -480,7 +480,7 @@ void AnnotationModel::AcceptLine()
     Vector2d xTailWinPhys = m_ParentModel->MapSliceToPhysicalWindow(m_ParentModel->MapWindowToSlice(xTailWin));
     lm.Offset = xTailWinPhys - xHeadWinPhys;
 
-    // Add the line
+    // Create the annotation, which is added once it has a text
     SmartPtr<annot::LandmarkAnnotation> lma = annot::LandmarkAnnotation::New();
     lma->SetLandmark(lm);
     lma->SetPlane(this->GetViewPlaneInMainImage());
@@ -489,10 +489,42 @@ void AnnotationModel::AcceptLine()
     lma->SetColor(m_ParentModel->GetParentUI()->GetGlobalState()->GetAnnotationColor());
     lma->SetSelected(false);
 
-    this->GetAnnotations()->AddAnnotation(lma);
-
-    this->InvokeEvent(ModelUpdateEvent());
+    m_FlagDrawingLine = false;
+    m_ParentModel->GetParentUI()->GetUserRequestQueue()->Run(this->AskForText(lma));
     }
+}
+
+const AnnotationModel::LandmarkAnnotation *AnnotationModel::GetPendingAnnotation() const
+{
+  ImageWrapperBase *main = m_ParentModel->GetDriver()->GetMainImage();
+  return main && main->GetUniqueId() == m_PendingImageId ? m_PendingAnnotation.GetPointer() : nullptr;
+}
+
+Task<> AnnotationModel::AskForText(SmartPtr<LandmarkAnnotation> lma)
+{
+  // Show what was drawn while we ask
+  m_PendingAnnotation = lma;
+  m_PendingImageId = m_ParentModel->GetDriver()->GetMainImage()->GetUniqueId();
+  this->InvokeEvent(ModelUpdateEvent());
+
+  // There is no answer if the image was closed in the meantime
+  UserRequestQueue *queue = m_ParentModel->GetParentUI()->GetUserRequestQueue();
+  auto              text = co_await queue->Ask(AnnotationTextRequest{ (unsigned int)m_ParentModel->GetId() });
+
+  // Another one may have been drawn since, where the question does not block
+  if (m_PendingAnnotation == lma)
+  {
+    m_PendingAnnotation = nullptr;
+    this->InvokeEvent(ModelUpdateEvent());
+  }
+  if (!text || text->empty())
+    co_return;
+
+  annot::Landmark lm = lma->GetLandmark();
+  lm.Text = *text;
+  lma->SetLandmark(lm);
+  this->GetAnnotations()->AddAnnotation(lma);
+  this->InvokeEvent(ModelUpdateEvent());
 }
 
 void AnnotationModel::CancelLine()
@@ -998,15 +1030,9 @@ bool AnnotationModel::OnRelease(const SlicePointerEvent &ev)
   bool was_drawing = m_FlagDrawingLine;
   bool used = this->ProcessReleaseEvent(m_XSlice, ev.modifiers == SlicePointerEvent::SHIFT);
 
-  // The line is drawn, unless it is still too short. A ruler is done then, and
-  // a text annotation needs its text
+  // The line is drawn, unless it is still too short
   if (was_drawing && !m_FlagDrawingLine)
-  {
-    if (this->GetAnnotationMode() == ANNOTATION_RULER)
-      this->AcceptLine();
-    else if (this->GetAnnotationMode() == ANNOTATION_LANDMARK)
-      this->InvokeEvent(AnnotationTextNeededEvent());
-  }
+    this->AcceptLine();
 
   this->UpdateHoverCursor();
   return used;

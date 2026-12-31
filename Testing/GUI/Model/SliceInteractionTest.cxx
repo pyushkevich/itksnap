@@ -42,6 +42,7 @@
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionModel.h"
 #include "SliceViewRenderer.h"
+#include "UserRequestQueue.h"
 #include "SliceWindowCoordinator.h"
 #include "SNAPEvents.h"
 #include "UIReporterDelegates.h"
@@ -674,21 +675,55 @@ static void TestAnnotation(GlobalUIModel *gui)
   am->DeleteSelectedOnSlice();
   check(count() == 0, "it can be deleted");
 
-  // The view is asked for the text, and it may answer or not
-  int  n_asked = 0;
-  auto tag = am->AddObserver(AnnotationModel::AnnotationTextNeededEvent(), [&](const itk::EventObject &) { n_asked++; });
+  // The user is asked for the text, and may answer or not
+  UserRequestQueue *queue = gui->GetUserRequestQueue();
+  auto              answer = [queue](const std::string &text) {
+    return queue->Answer<AnnotationTextRequest>(queue->GetCurrentId(), text);
+  };
   gs->SetAnnotationMode(ANNOTATION_LANDMARK);
   drag(a, b);
-  check(n_asked == 1 && count() == 0 && !am->GetFlagDrawingLine(), "a text annotation asks for its text once");
+  check(queue->GetCurrentRequest() && count() == 0 && !am->GetFlagDrawingLine(), "a text annotation asks for its text");
+  check(am->GetPendingAnnotation() && am->IsAnnotationVisible(am->GetPendingAnnotation()), "and is shown meanwhile");
+  queue->Cancel(queue->GetCurrentId());
+  check(!queue->GetCurrentRequest() && count() == 0 && !am->GetPendingAnnotation(),
+        "it is not made if the user cancels");
   drag(a, b);
-  am->SetCurrentAnnotationText("lesion");
-  am->AcceptLine();
-  check(n_asked == 2 && count() == 1, "and is made when there is an answer");
-  am->RemoveObserver(tag);
+  check(answer("") && count() == 0, "or leaves it empty");
+  drag(a, b);
+  check(answer("lesion") && count() == 1 && !am->GetPendingAnnotation(), "but is made when there is an answer");
   check(gui->GetDriver()->GetCursorPosition() == cursor, "drawing does not move the cursor");
+
+  // It goes where it was drawn, also when things changed before the answer
+  auto last = [gui]() {
+    auto &all = gui->GetDriver()->GetCurrentImageData()->GetAnnotations()->GetAnnotations();
+    return dynamic_cast<annot::LandmarkAnnotation *>(all.back().GetPointer());
+  };
+  annot::Landmark lm = last()->GetLandmark();
+  Vector3d        color = last()->GetColor();
+  int             plane = last()->GetPlane();
+  drag(a, b);
+  gui->GetDriver()->SetCursorPosition(cursor + Vector3i(3, 3, 3));
+  gui->GetSliceModel(0)->SetViewZoom(gui->GetSliceModel(0)->GetViewZoom() * 2);
+  gs->SetToolbarMode(CROSSHAIRS_MODE);
+  gs->SetAnnotationColor(Vector3d(0.1, 0.2, 0.3));
+  check(am->GetPendingAnnotation() && !am->IsAnnotationVisible(am->GetPendingAnnotation()),
+        "while it waits, it is only shown in its slice");
+  answer("late");
+  check(count() == 2 && last()->GetLandmark().Text == "late", "it is made after the slice, zoom and tool changed");
+  check((last()->GetLandmark().Pos - lm.Pos).magnitude() < 1e-6 && last()->GetPlane() == plane &&
+          (last()->GetLandmark().Offset - lm.Offset).magnitude() < 1e-6 && (last()->GetColor() - color).magnitude() < 1e-6,
+        "with the place, arrow and color that it was drawn with");
+  gui->GetDriver()->SetCursorPosition(cursor);
+  gs->SetToolbarMode(ANNOTATION_MODE);
   send(Ev::PRESS, a, Ev::LEFT, Ev::ALT);
   send(Ev::RELEASE, a, Ev::LEFT, Ev::ALT);
   check(gui->GetDriver()->GetCursorPosition() != cursor && !am->GetFlagDrawingLine(), "but Option+click does");
+
+  // This is last, since it closes the image
+  drag(a, b);
+  gui->GetDriver()->UnloadMainImage();
+  check(!am->GetPendingAnnotation(), "a pending annotation goes away with its image");
+  check(answer("too late") && !queue->GetCurrentRequest(), "a text for an image that was closed is ignored");
   gs->SetToolbarMode(CROSSHAIRS_MODE);
 }
 

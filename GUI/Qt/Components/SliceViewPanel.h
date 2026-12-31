@@ -55,9 +55,6 @@ private slots:
 
   void OnToolbarModeChange();
 
-  // Ask for the text of the text annotation that was just drawn
-  void PromptForAnnotationText();
-
   // Paint the polygon into the segmentation, and show the warnings
   void AcceptPolygon();
 
