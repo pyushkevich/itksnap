@@ -36,13 +36,11 @@
 #include "QtSliderCoupling.h"
 #include "QtLabelCoupling.h"
 #include <QCursor>
-#include <QBitmap>
 #include <QToolButton>
 #include "AnnotationEditDialog.h"
 #include <vtkRenderWindow.h>
 
 
-#include "CrosshairsInteractionModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionEventFilter.h"
 
@@ -59,28 +57,15 @@
 
 
 /**
- * Chain of interaction mode delegates and render delegates for the slice view.
- * They are in their own class to keep the code a bit more tidy.
+ * The renderers for the slice view, in the order in which they draw. They are
+ * in their own class to keep the code a bit more tidy.
  */
-class SliceViewDelegateChain
+class SliceViewRendererChain
 {
-  friend class SliceViewPanel;
-
 public:
-  SliceViewDelegateChain(QWidget *canvasWidget, GenericSliceRenderer *mainRenderer)
-    : m_CanvasWidget(canvasWidget)
-    , m_MainRenderer(mainRenderer)
+  SliceViewRendererChain(GenericSliceRenderer *mainRenderer)
+    : m_MainRenderer(mainRenderer)
   {
-    // Create the interaction modes
-    m_CrosshairsMode = new SliceInteractionEventFilter(canvasWidget);
-    m_ZoomPanMode = new SliceInteractionEventFilter(canvasWidget);
-    m_ThumbnailMode = new SliceInteractionEventFilter(canvasWidget);
-    m_PolygonMode = new SliceInteractionEventFilter(canvasWidget);
-    m_SnakeROIMode = new SliceInteractionEventFilter(canvasWidget);
-    m_PaintbrushMode = new SliceInteractionEventFilter(canvasWidget);
-    m_AnnotationMode = new SliceInteractionEventFilter(canvasWidget);
-    m_RegistrationMode = new SliceInteractionEventFilter(canvasWidget);
-
     // Create the renderers
     m_CrosshairsRenderer = CrosshairsRenderer::New();
     m_DecorationRenderer = SliceWindowDecorationRenderer::New();
@@ -93,53 +78,16 @@ public:
     m_SnakeROIRenderer = SnakeROIRenderer::New();
     m_RegistrationRenderer = RegistrationRenderer::New();
 
-    // Configure mode map
-    m_ToolbarModeMap[POLYGON_DRAWING_MODE] = std::make_pair(m_PolygonMode, nullptr);
-    m_ToolbarModeMap[PAINTBRUSH_MODE] = std::make_pair(m_PaintbrushMode, m_PaintbrushRenderer);
-    m_ToolbarModeMap[ANNOTATION_MODE] = std::make_pair(m_AnnotationMode, nullptr);
-    m_ToolbarModeMap[REGISTRATION_MODE] = std::make_pair(m_RegistrationMode, m_RegistrationRenderer);
-    m_ToolbarModeMap[ROI_MODE] = std::make_pair(m_SnakeROIMode, m_SnakeROIRenderer);
-    m_ToolbarModeMap[CROSSHAIRS_MODE] = std::make_pair(m_CrosshairsMode, nullptr);
-    m_ToolbarModeMap[NAVIGATION_MODE] = std::make_pair(m_ZoomPanMode, nullptr);
+    // Some tools have a renderer that is only used with them
+    m_ToolRenderers[PAINTBRUSH_MODE] = m_PaintbrushRenderer;
+    m_ToolRenderers[REGISTRATION_MODE] = m_RegistrationRenderer;
+    m_ToolRenderers[ROI_MODE] = m_SnakeROIRenderer;
 
-    // Create list of all modes
-    m_AllModes.push_back(m_ThumbnailMode);
-    for (auto it : m_ToolbarModeMap)
-      m_AllModes.push_back(it.second.first);
-
-    // Configure default chain
-    ConfigureEventChain(CROSSHAIRS_MODE);
+    Configure(CROSSHAIRS_MODE);
   }
 
-  virtual ~SliceViewDelegateChain() {}
-
-  void ConfigureEventChain(ToolbarModeType mode)
+  void Configure(ToolbarModeType mode)
   {
-    auto &active_ir = m_ToolbarModeMap[mode];
-
-    // Remove all event filters from the slice view
-    for (auto *mode_filter : m_AllModes)
-      m_CanvasWidget->removeEventFilter(mode_filter);
-
-    // Now add the event filters in the order in which we want them to react
-    // to events. The last event filter is first to receive events, and should
-    // thus be the thumbnail interaction mode. The first event filter is always
-    // the crosshairs interaction mode, which is the fallback for all others.
-    m_CanvasWidget->installEventFilter(this->m_CrosshairsMode);
-
-    // If the current mode is not crosshairs mode, add it as the filter
-    if (active_ir.first != this->m_CrosshairsMode)
-      m_CanvasWidget->installEventFilter(active_ir.first);
-
-    // Modes that draw or edit let Option+click through, and then the
-    // crosshairs mode moves the cursor with it (in crosshairs mode itself,
-    // Option+click pans)
-    if (m_CrosshairsModel)
-      m_CrosshairsModel->SetAltClickMovesCursor(active_ir.first->GetModel()->GetPassCursorClicks());
-
-    // The last guy in the chain is the thumbnail interactor
-    m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
-
     // Configure the renderers in desired order
     GenericSliceRenderer::RendererDelegateList renderer_delegates;
 
@@ -154,9 +102,10 @@ public:
     // otherwise)
     renderer_delegates.push_back(m_DLSObjectRenderer);
 
-    // This is the mode-specific renderer
-    if(active_ir.second)
-      renderer_delegates.push_back(active_ir.second);
+    // This is the renderer of the tool
+    auto it = m_ToolRenderers.find(mode);
+    if(it != m_ToolRenderers.end())
+      renderer_delegates.push_back(it->second);
 
     // These renderers render on top of everything else
     renderer_delegates.push_back(m_DecorationRenderer);
@@ -167,19 +116,6 @@ public:
 
   void SetModel(GlobalUIModel *model, unsigned int index)
   {
-    // Initialize the interaction modes
-    SliceInteractionCoordinator *sic = model->GetSliceInteractionCoordinator(index);
-    m_CrosshairsModel = dynamic_cast<CrosshairsInteractionModel *>(sic->GetMode(::CROSSHAIRS_MODE));
-    m_CrosshairsMode->SetModel(m_CrosshairsModel);
-    m_ZoomPanMode->SetModel(sic->GetMode(::NAVIGATION_MODE));
-    m_ThumbnailMode->SetModel(sic->GetThumbnailMode());
-    m_PolygonMode->SetModel(sic->GetMode(::POLYGON_DRAWING_MODE));
-    m_SnakeROIMode->SetModel(sic->GetMode(::ROI_MODE));
-    m_PaintbrushMode->SetModel(sic->GetMode(::PAINTBRUSH_MODE));
-    m_AnnotationMode->SetModel(sic->GetMode(::ANNOTATION_MODE));
-    m_RegistrationMode->SetModel(sic->GetMode(::REGISTRATION_MODE));
-
-    // Initialize the renderers
     m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
     m_DecorationRenderer->SetModel(model->GetSliceModel(index));
     m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
@@ -193,19 +129,8 @@ public:
   }
 
 private:
-  // The widget that is rendered on
-  QWidget *m_CanvasWidget;
-
   // Renderer that does the main rendering and accepts delegates
   GenericSliceRenderer *m_MainRenderer;
-
-  // Interaction modes
-  SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode, *m_ThumbnailMode;
-  SliceInteractionEventFilter   *m_SnakeROIMode, *m_RegistrationMode, *m_PolygonMode, *m_PaintbrushMode;
-  SliceInteractionEventFilter   *m_AnnotationMode;
-
-  // The model for the crosshairs mode
-  CrosshairsInteractionModel *m_CrosshairsModel = nullptr;
 
   // Renderers
   SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
@@ -219,12 +144,8 @@ private:
   SmartPtr<RegistrationRenderer>          m_RegistrationRenderer;
   SmartPtr<SliceWindowDecorationRenderer> m_DecorationRenderer;
 
-  // Map from toolbar mode to interaction mode
-  using IRPair = std::pair<SliceInteractionEventFilter *, SliceRendererDelegate *>;
-  std::map<ToolbarModeType, IRPair> m_ToolbarModeMap;
-
-  // All modes including those that don't correspond to a toolbar mode
-  std::list<QObject *> m_AllModes;
+  // The renderers that are only used with some tools
+  std::map<ToolbarModeType, SliceRendererDelegate *> m_ToolRenderers;
 };
 
 
@@ -252,11 +173,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   // Set page size on the slice position widget
   ui->inSlicePosition->setPageStep(5);
 
-  // Set up the drawing cursor
-  QBitmap bmBitmap(":/root/crosshair_cursor_bitmap.png");
-  QBitmap bmMask(":/root/crosshair_cursor_mask.png");
-  m_DrawingCrosshairCursor = new QCursor(bmBitmap, bmMask, 7, 7);
-
   // New stuff - set up the target panel for QPainter
   QHBoxLayout *lo = new QHBoxLayout(ui->sliceViewNew);
   lo->setContentsMargins(0,0,0,0);
@@ -278,11 +194,14 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   m_ViewportReporter = QtViewportReporter::New();
   m_ViewportReporter->SetClientWidget(m_RendererCanvas);
 
-  // Create the interaction modes
-  m_DelegateChain = new SliceViewDelegateChain(m_RendererCanvas, m_Renderer);
+  // Create the renderers
+  m_RendererChain = new SliceViewRendererChain(m_Renderer);
 
-  // Configure wheel event target on crosshairs mode
-  m_DelegateChain->m_CrosshairsMode->SetWheelEventTargetWidget(ui->inSlicePosition);
+  // The interaction modes get the events of the canvas. The wheel goes through
+  // the slices when they don't use it
+  m_EventFilter = new SliceInteractionEventFilter(m_RendererCanvas);
+  m_EventFilter->SetWheelEventTargetWidget(ui->inSlicePosition);
+  m_RendererCanvas->installEventFilter(m_EventFilter);
 
   // Configure the context tool button
   m_ContextToolButton = CreateContextToolButton(m_RendererCanvas);
@@ -352,8 +271,7 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
 SliceViewPanel::~SliceViewPanel()
 {
   delete ui;
-  delete m_DrawingCrosshairCursor;
-  delete m_DelegateChain;
+  delete m_RendererChain;
 }
 
 void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
@@ -403,8 +321,9 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   ui->btnZoomToFit->setMenu(zoom_menu);
   ui->btnZoomToFit->setPopupMode(QToolButton::MenuButtonPopup);
 
-  // Initialize the interaction modes
-  m_DelegateChain->SetModel(model, index);
+  // Initialize the renderers and the interaction modes
+  m_RendererChain->SetModel(model, index);
+  m_EventFilter->SetModel(model->GetSliceInteractionCoordinator(index));
 
   // Listen to cursor change events, which require a repaint of the slice view
   connectITK(m_GlobalUI->GetDriver(), CursorUpdateEvent());
@@ -694,9 +613,8 @@ void SliceViewPanel::OnToolbarModeChange()
 {
   auto tb_mode = m_GlobalUI->GetGlobalState()->GetToolbarMode();
 
-  // Configure the interaction mode widgets' event chain and the renderer
-  // order
-  m_DelegateChain->ConfigureEventChain(tb_mode);
+  // Configure the renderers for the tool
+  m_RendererChain->Configure(tb_mode);
 
   // Need to change to the appropriate page
   QStackedLayout *loPages =

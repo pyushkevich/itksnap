@@ -834,7 +834,6 @@ SET(UI_QT_CXX
   GUI/Qt/ModelView/GMMTableModel.cxx
   GUI/Qt/View/ColorMapInteractionDelegate.cxx
   GUI/Qt/View/GenericView3D.cxx
-  GUI/Qt/View/InteractionModeClient.cxx
   GUI/Qt/View/QtInteractionDelegateWidget.cxx
   GUI/Qt/View/QtVTKInteractionDelegateWidget.cxx
   GUI/Qt/View/QtVTKRenderWindowBox.cxx

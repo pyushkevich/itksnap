@@ -217,8 +217,8 @@ GUI replaceable.
 
 Slice-view interaction uses a strategy pattern, and is in `GUI/Model/` so that the web
 version of ITK-SNAP can share it. The modes inherit from `SliceInteractionModel`, and
-`SliceInteractionEventFilter` passes them the events from Qt. `SliceViewPanel` decides
-which of them get the events.
+`SliceInteractionCoordinator` decides which of them get each event. In Qt,
+`SliceInteractionEventFilter` passes it the events of a slice view.
 
 ### `GUI/Renderer/` — rendering
 

@@ -5,15 +5,16 @@
 #include <QPointer>
 #include <QWidget>
 #include "SNAPCommon.h"
-#include "SliceInteractionModel.h"
+#include "SliceInteractionCoordinator.h"
 
 class QKeyEvent;
 class QWheelEvent;
 
 /**
-  Passes the events of a slice view from Qt to an interaction model. It is
-  installed as an event filter on the widget that the slice is drawn on. All
-  decisions about what the events mean are up to the model.
+  Passes the mouse, trackpad and key events of a slice view from Qt to the
+  coordinator of its interaction modes. It is installed as an event filter on
+  the widget that the slice is drawn on. All decisions about what the events
+  mean are up to the modes.
   */
 class SliceInteractionEventFilter : public QObject
 {
@@ -22,11 +23,10 @@ class SliceInteractionEventFilter : public QObject
 public:
   explicit SliceInteractionEventFilter(QWidget *canvas);
 
-  // Set the model that gets the events
-  void SetModel(SliceInteractionModel *model) { m_Model = model; }
-  SliceInteractionModel *GetModel() const { return m_Model; }
+  // Set the coordinator that gets the events
+  void SetModel(SliceInteractionCoordinator *model) { m_Model = model; }
 
-  // Set the widget that gets the wheel events that the model does not use.
+  // Set the widget that gets the wheel events that no mode uses.
   // This is the slider that goes through the slices
   void SetWheelEventTargetWidget(QWidget *w) { m_WheelEventTarget = w; }
 
@@ -36,14 +36,14 @@ private:
   // Whether Qt sends us a leave event because the application is quitting
   bool IsWindowClosing() const { return !m_Canvas->window()->isVisible(); }
 
-  // Pass an event to the model. Returns true if it was used
+  // Pass an event to the coordinator. Returns true if it was used
   bool PassEvent(QEvent *ev);
   bool PassKeyEvent(QKeyEvent *ev);
   bool PassWheelEvent(QWheelEvent *ev);
 
-  QWidget                        *m_Canvas;
-  QPointer<QWidget>               m_WheelEventTarget;
-  SmartPtr<SliceInteractionModel> m_Model;
+  QWidget                              *m_Canvas;
+  QPointer<QWidget>                     m_WheelEventTarget;
+  SmartPtr<SliceInteractionCoordinator> m_Model;
 };
 
 #endif // SLICEINTERACTIONEVENTFILTER_H
