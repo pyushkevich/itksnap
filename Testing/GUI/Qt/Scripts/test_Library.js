@@ -275,3 +275,56 @@ function takeScreenshot(filename, widget)
     engine.print("Saved screenshot: " + path);
     return path;
 }
+// Functions for tests that use the mouse in a slice view. Positions are
+// [x, y], relative to the size of the canvas, with y pointing down
+function sliceCanvas(panel)
+{
+    return engine.findChild(engine.findChild(mainwin, panel), "sliceViewCanvas");
+}
+function mouseClick(canvas, p, button)
+{
+    engine.postMouseEvent(canvas, p[0], p[1], "click", button);
+    engine.sleep(300);
+}
+function mouseHover(canvas, p)
+{
+    // The view follows the mouse after it enters, as a real mouse would
+    engine.postMouseEvent(canvas, p[0], p[1], "enter", "");
+    engine.postMouseEvent(canvas, p[0], p[1], "move", "");
+    engine.sleep(100);
+}
+function mouseDrag(canvas, points, button)
+{
+    // Press at the first point, move through the others, release at the last
+    var last = points[points.length - 1];
+    engine.postMouseEvent(canvas, points[0][0], points[0][1], "press", button);
+    for (var i = 1; i < points.length; i++)
+        engine.postMouseEvent(canvas, points[i][0], points[i][1], "move", button);
+    engine.postMouseEvent(canvas, last[0], last[1], "release", button);
+    engine.sleep(400);
+}
+function cursorPosition()
+{
+    return [engine.getChildProperty(mainwin, "inCursorX", "value"),
+            engine.getChildProperty(mainwin, "inCursorY", "value"),
+            engine.getChildProperty(mainwin, "inCursorZ", "value")];
+}
+function voxelAt(canvas, p)
+{
+    // The voxel at a point, found by clicking there in crosshairs mode
+    engine.trigger("actionCrosshair");
+    engine.sleep(200);
+    mouseClick(canvas, p, "left");
+    return cursorPosition();
+}
+function labelAt(canvas, p)
+{
+    voxelAt(canvas, p);
+    return engine.getChildProperty(mainwin, "outLabelText", "text");
+}
+function validateNear(actual, expected, tolerance)
+{
+    // Compare voxels, which may differ a little when the mouse is near an edge
+    for (var i = 0; i < expected.length; i++)
+        engine.validateValue(actual[i], expected[i], tolerance);
+}
