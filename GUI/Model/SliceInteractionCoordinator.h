@@ -34,6 +34,9 @@ public:
   /** Set the mode for the thumbnails, or null for none */
   void SetThumbnailMode(SliceInteractionModel *mode);
 
+  /** Get the mode for the thumbnails, which may be null */
+  SliceInteractionModel *GetThumbnailMode() const { return m_Thumbnail.mode; }
+
   /** Set the mode for a tool in the toolbar, or null for none. The one for
       CROSSHAIRS_MODE is also the fallback for the others */
   void SetMode(ToolbarModeType tool, SliceInteractionModel *mode);

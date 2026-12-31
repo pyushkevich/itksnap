@@ -17,7 +17,8 @@
 // until one of them uses the event.
 //
 // And it checks what dragging with each button, pinching, the wheel and the
-// keys do in the crosshairs and zoom/pan modes.
+// keys do in the crosshairs and zoom/pan modes, over the thumbnails, and when
+// editing the region of interest and registering by hand.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -27,6 +28,9 @@
 #include "DisplayLayoutModel.h"
 #include "GlobalState.h"
 #include "LabelPickingModel.h"
+#include "InteractiveRegistrationModel.h"
+#include "RegistrationModel.h"
+#include "SnakeROIModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionModel.h"
 #include "SliceWindowCoordinator.h"
@@ -285,6 +289,130 @@ static void TestShiftWheel(GlobalUIModel *gui, const std::string &datadir)
   check(driver->GetCursorTimePoint() == 0, "and stops at the first one");
 }
 
+// The thumbnails, the region of interest, and registration by hand
+static void TestThumbnailsROIAndRegistration(GlobalUIModel *gui, const std::string &datadir)
+{
+  IRISApplication             *driver = gui->GetDriver();
+  GlobalState                 *gs = driver->GetGlobalState();
+  GenericSliceModel           *sm = gui->GetSliceModel(0);
+  SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+  IRISWarningList              wl;
+  driver->OpenImage((datadir + "/MRIcrop-orig.gipl.gz").c_str(), MAIN_ROLE, wl);
+  driver->SetCursorPosition(Vector3i(39, 55, 32));
+  for (unsigned int i = 0; i < 3; i++)
+    gui->GetSliceModel(i)->Update();
+  gui->GetSliceCoordinator()->Update();
+  gui->GetSliceCoordinator()->ResetViewToFitInAllWindows();
+
+  auto send = [sic](Ev::Type type, const Vector2d &x, Ev::Button button = Ev::NO_BUTTON,
+                    int modifiers = Ev::NO_MODIFIER) { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+  auto drag = [&](const Vector2d &x, const Vector2d &y, int modifiers = Ev::NO_MODIFIER) {
+    send(Ev::MOVE, x);
+    bool used = send(Ev::PRESS, x, Ev::LEFT, modifiers);
+    send(Ev::MOVE, (x + y) * 0.5);
+    send(Ev::MOVE, y);
+    send(Ev::RELEASE, y, Ev::LEFT);
+    return used;
+  };
+  auto on_screen = [sm](const Vector3d &x) {
+    Vector2d w = sm->MapSliceToWindow(x);
+    return Vector2d(w[0] / 2, 200 - w[1] / 2);
+  };
+
+  std::cout << "Region of interest" << std::endl;
+  gs->SetToolbarMode(ROI_MODE);
+  SnakeROIModel *roi = gui->GetSnakeROIModel(0);
+  roi->ResetROI();
+  auto     full = gs->GetSegmentationROI();
+  Vector3d corner[2];
+  roi->GetSystemROICorners(corner);
+  Vector3d mid = (corner[0] + corner[1]) * 0.5, edge = mid, to = mid, change;
+  edge[0] = corner[0][0];
+  to[0] = edge[0] + (corner[1][0] - corner[0][0]) * 0.25;
+  send(Ev::MOVE, on_screen(edge));
+  SnakeROISideSelectionState h = roi->GetHighlight();
+  check(h.Highlighted[1][0] && !h.Highlighted[1][1] && !h.Highlighted[0][0], "the edge under the mouse is highlighted");
+  send(Ev::LEAVE, on_screen(edge));
+  h = roi->GetHighlight();
+  check(!h.AnyHighlighted(), "until the mouse leaves");
+  Vector3i cursor = driver->GetCursorPosition();
+  drag(on_screen(edge), on_screen(to), Ev::ALT);
+  check(gs->GetSegmentationROI() == full && driver->GetCursorPosition() != cursor, "Option+drag moves the cursor instead");
+  drag(on_screen(edge), on_screen(to));
+  Vector3d moved[2];
+  roi->GetSystemROICorners(moved);
+  check(std::abs(moved[0][0] - to[0]) <= 1.0 && (moved[1] - corner[1]).magnitude() < 1e-6 &&
+          std::abs(moved[0][1] - corner[0][1]) < 1e-6,
+        "dragging an edge moves only that edge");
+  roi->ResetROI();
+
+  std::cout << "Zoom thumbnail" << std::endl;
+  gs->SetToolbarMode(PAINTBRUSH_MODE);
+  sm->SetViewZoom(sm->GetViewZoom() * 4);
+  sm->ComputeThumbnailProperties();
+  Vector2i tp = sm->GetZoomThumbnailPosition(), ts = sm->GetZoomThumbnailSize();
+  Vector2d t((tp[0] + ts[0] / 2) / 2.0, 200 - (tp[1] + ts[1] / 2) / 2.0);
+  auto     before = sm->GetViewPosition();
+  check(sm->IsThumbnailOn() && drag(t, t + Vector2d(5, 3)), "a press in it is used, whatever the tool");
+  auto   after = sm->GetViewPosition();
+  double zoom = sm->GetThumbnailZoom();
+  check(std::abs(std::abs(after[0] - before[0]) - 10 / zoom) < 1.5 / zoom &&
+          std::abs(std::abs(after[1] - before[1]) - 6 / zoom) < 1.5 / zoom,
+        "and dragging moves the view as far");
+  sm->ResetViewToFit();
+
+  std::cout << "Layer thumbnails" << std::endl;
+  driver->OpenImage((datadir + "/MRIcrop-orig.gipl.gz").c_str(), OVERLAY_ROLE, wl);
+  gui->GetDisplayLayoutModel()->Update();
+  sm->Update();
+  ImageWrapperBase *main = driver->GetCurrentImageData()->GetMain();
+  gs->SetSelectedLayerId(main->GetUniqueId());
+  Vector2d on_thumb(-1, -1);
+  for (int y = 2; y < 200 && on_thumb[0] < 0; y += 4)
+  {
+    bool              thumb = false;
+    ImageWrapperBase *layer = sm->GetContextLayerAtPosition(285, 200 - y, thumb);
+    if (layer && thumb && layer != main)
+      on_thumb = Vector2d(285, y);
+  }
+  send(Ev::MOVE, on_thumb);
+  unsigned long other = sm->GetHoveredImageLayerId();
+  check(on_thumb[0] > 0 && other != main->GetUniqueId() && sm->GetHoveredImageIsThumbnail(),
+        "the layer under the mouse is known");
+  send(Ev::LEAVE, on_thumb);
+  check(sm->GetHoveredImageLayerId() == -1ul && !sm->GetHoveredImageIsThumbnail(), "until the mouse leaves");
+  send(Ev::MOVE, on_thumb);
+  check(send(Ev::PRESS, on_thumb, Ev::LEFT) && gs->GetSelectedLayerId() == other, "a click selects the layer");
+  check(sm->GetHoveredImageLayerId() == -1ul, "and it is not hovered over until the mouse moves");
+  send(Ev::RELEASE, on_thumb, Ev::LEFT);
+
+  std::cout << "Registration" << std::endl;
+  gs->SetToolbarMode(REGISTRATION_MODE);
+  sm->Update();
+  InteractiveRegistrationModel *irm = gui->GetInteractiveRegistrationModel(0);
+  RegistrationModel            *rm = gui->GetRegistrationModel();
+  rm->GetMovingLayerModel()->SetValue(other);
+  Vector3d center = sm->MapImageToSlice(to_double(rm->GetRotationCenter()));
+  Vector2d c = on_screen(center);
+  auto     tran = [rm]() { return rm->GetTranslationModel()->GetValue(); };
+  auto     rot = [rm]() { return rm->GetEulerAnglesModel()->GetValue(); };
+  Vector3d t0 = tran(), r0 = rot();
+  check(drag(c, c + Vector2d(10, 6)) && (tran() - t0).magnitude() > 1.0 && (rot() - r0).magnitude() < 1e-6,
+        "dragging the moving image translates it");
+  Vector2d ring(-1, -1);
+  for (int x = 4; x < 140 && ring[0] < 0; x++)
+  {
+    send(Ev::MOVE, c + Vector2d(x, 0));
+    if (irm->IsHoveringOverRotationWidget())
+      ring = c + Vector2d(x + 2, 0);
+  }
+  r0 = rot();
+  check(ring[0] > 0 && drag(ring, ring + Vector2d(0, 15)) && (rot() - r0).magnitude() > 1.0,
+        "and dragging the ring rotates it");
+  gs->SetSelectedLayerId(main->GetUniqueId());
+  gs->SetToolbarMode(CROSSHAIRS_MODE);
+}
+
 int main(int argc, char *argv[])
 {
   if (argc < 3)
@@ -424,6 +552,7 @@ int main(int argc, char *argv[])
 
     std::cout << "Passing events along the modes" << std::endl;
     SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+    sic->SetThumbnailMode(nullptr);
     sic->SetMode(CROSSHAIRS_MODE, nullptr);
     sic->SetMode(NAVIGATION_MODE, nullptr);
     check(!sic->ProcessEvent(Ev(Ev::PRESS, a, Ev::LEFT)) && !sic->GetActiveMode(),
@@ -534,6 +663,11 @@ int main(int argc, char *argv[])
     for (unsigned int i = 0; i < 3; i++)
       gui4d->GetSliceModel(i)->SetSizeReporter(reporter);
     TestShiftWheel(gui4d, datadir);
+
+    SmartPtr<GlobalUIModel> gui_modes = GlobalUIModel::New();
+    for (unsigned int i = 0; i < 3; i++)
+      gui_modes->GetSliceModel(i)->SetSizeReporter(reporter);
+    TestThumbnailsROIAndRegistration(gui_modes, datadir);
   }
   catch (std::exception &exc)
   {

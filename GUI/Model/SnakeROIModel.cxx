@@ -6,21 +6,23 @@
 
 SnakeROIModel::SnakeROIModel()
 {
+  // Option+click moves the cursor rather than the region of interest
+  m_PassCursorClicks = true;
 }
 
 
-void SnakeROIModel::SetParent(GenericSliceModel *parent)
+void SnakeROIModel::SetParentModel(GenericSliceModel *parent)
 {
   // Set up the parent
-  m_Parent = parent;
+  Superclass::SetParentModel(parent);
 
   // Listen to changes in the parent's segmentation ROI settings
   Rebroadcast(
-        m_Parent->GetDriver()->GetGlobalState()->GetSegmentationROISettingsModel(),
+        m_ParentModel->GetDriver()->GetGlobalState()->GetSegmentationROISettingsModel(),
         ValueChangedEvent(), ModelUpdateEvent());
 
   // Layer change events too?
-  Rebroadcast(m_Parent->GetDriver(), LayerChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(m_ParentModel->GetDriver(), LayerChangeEvent(), ModelUpdateEvent());
 }
 
 // Return true if the selection state has changed
@@ -76,62 +78,51 @@ SnakeROIModel
   return h;
 }
 
-bool SnakeROIModel::ProcessPushEvent(double x, double y)
+void SnakeROIModel::UpdateHighlight()
 {
-  // Convert the event location into slice u,v coordinates
-  Vector2d uvSlice(x, y);
-
-  // Record the system's corners at the time of drag start
+  // Record the system's corners, which is where they are if a drag starts now
   GetSystemROICorners(m_CornerDragStart);
 
   // Compute the selection
+  Vector2d uvSlice(m_XSlice[0], m_XSlice[1]);
   SnakeROISideSelectionState hl = ComputeSelection(uvSlice, m_CornerDragStart);
   if(hl != m_Highlight)
     {
     m_Highlight = hl;
     InvokeEvent(ModelUpdateEvent());
     }
+}
+
+bool SnakeROIModel::OnPress(const SlicePointerEvent &ev)
+{
+  if(ev.button != SlicePointerEvent::LEFT)
+    return false;
 
   // If nothing was highlighted, then return and let the next handler process
   // the event
+  UpdateHighlight();
   return m_Highlight.AnyHighlighted();
 }
 
-bool SnakeROIModel
-::ProcessMoveEvent(double x, double y)
+bool SnakeROIModel::OnMove(const SlicePointerEvent &)
 {
-  // Convert the event location into slice u,v coordinates
-  Vector2d uvSlice(x, y);
-
-  // Record the system's corners at the time of drag start
-  GetSystemROICorners(m_CornerDragStart);
-
-  // Compute the selection
-  SnakeROISideSelectionState hl = ComputeSelection(uvSlice, m_CornerDragStart);
-  if(hl != m_Highlight)
+  if(IsDragging())
     {
-    m_Highlight = hl;
-    InvokeEvent(ModelUpdateEvent());
-    }
+    // Only do something if there is a highlight
+    if(!m_Highlight.AnyHighlighted())
+      return false;
 
-  return true;
-}
-
-bool SnakeROIModel::ProcessDragEvent(double x, double y,
-                                     double xStart, double yStart,
-                                     bool itkNotUsed(release))
-{
-  // Only do something if there is a highlight
-  if(m_Highlight.AnyHighlighted())
-    {
     // Update the corners in response to the dragging
-    UpdateCorners(Vector2d(x, y), Vector2d(xStart,yStart));
-
-    // Event has been handled
+    UpdateCorners(Vector2d(m_XSlice[0], m_XSlice[1]),
+                  Vector2d(m_LastPressXSlice[0], m_LastPressXSlice[1]));
+    return true;
+    }
+  else if(IsHovering())
+    {
+    UpdateHighlight();
     return true;
     }
 
-  // Event has not been handled
   return false;
 }
 
@@ -181,7 +172,7 @@ void SnakeROIModel
 ::GetSystemROICorners(Vector3d corner[])
 {
   // Get the region of interest in image coordinates
-  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
+  GlobalState *gs = m_ParentModel->GetDriver()->GetGlobalState();
   GlobalState::RegionType roi = gs->GetSegmentationROI();
 
   // Get the lower-valued corner
@@ -191,8 +182,8 @@ void SnakeROIModel
   Vector3d sz = to_double(roi.GetSize());
 
   // Remap to slice coordinates
-  corner[0] = m_Parent->MapImageToSlice(ul);
-  corner[1] = m_Parent->MapImageToSlice(ul + sz);
+  corner[0] = m_ParentModel->MapImageToSlice(ul);
+  corner[1] = m_ParentModel->MapImageToSlice(ul + sz);
 }
 
 void SnakeROIModel
@@ -204,8 +195,8 @@ void SnakeROIModel
 
   // Get the current bounds and extents of the region of interest
   Vector3d xCornerImage[2] = {
-    m_Parent->MapSliceToImage(corner[0]),
-    m_Parent->MapSliceToImage(corner[1])
+    m_ParentModel->MapSliceToImage(corner[0]),
+    m_ParentModel->MapSliceToImage(corner[1])
   };
 
   Vector3d clamp[2][2] =
@@ -216,7 +207,7 @@ void SnakeROIModel
     },
     {
       xCornerImage[0] + Vector3d(1.0,1.0,1.0),
-      to_double(m_Parent->GetDriver()->GetCurrentImageData()->GetReferenceSpaceSize())
+      to_double(m_ParentModel->GetDriver()->GetCurrentImageData()->GetReferenceSpaceSize())
     }
   };
 
@@ -233,32 +224,32 @@ void SnakeROIModel
           m_CornerDragStart[i](1-dir) + uvSliceNow(1-dir) - uvSlicePress(1-dir);
 
         // Map the affected vertex to image space
-        Vector3d vImage = m_Parent->MapSliceToImage(corner[i]);
+        Vector3d vImage = m_ParentModel->MapSliceToImage(corner[i]);
 
         // Clamp the affected vertex in image space
         Vector3d vImageClamped = vImage.clamp(clamp[i][0],clamp[i][1]);
 
         // Map the affected vertex back into slice space
-        corner[i] = m_Parent->MapImageToSlice(vImageClamped);
+        corner[i] = m_ParentModel->MapImageToSlice(vImageClamped);
         }
       }
     }
 
   // Update the region of interest in the system
-  Vector3i xImageLower = to_int(m_Parent->MapSliceToImage(corner[0]));
-  Vector3i xImageUpper = to_int(m_Parent->MapSliceToImage(corner[1]));
+  Vector3i xImageLower = to_int(m_ParentModel->MapSliceToImage(corner[0]));
+  Vector3i xImageUpper = to_int(m_ParentModel->MapSliceToImage(corner[1]));
 
   // Create a region based on the corners
   GlobalState::RegionType roiCorner(
     to_itkIndex(xImageLower),to_itkSize(xImageUpper-xImageLower));
 
   // Get the system's region of interest
-  GlobalState *gs = m_Parent->GetDriver()->GetGlobalState();
+  GlobalState *gs = m_ParentModel->GetDriver()->GetGlobalState();
   GlobalState::RegionType roiSystem = gs->GetSegmentationROI();
 
   // The slice z-direction index and size in the ROI should retain the system's
   // previous value because we are only manipulating the slice in 2D
-  unsigned int idx = m_Parent->GetSliceDirectionInImageSpace();
+  unsigned int idx = m_ParentModel->GetSliceDirectionInImageSpace();
   roiCorner.SetIndex(idx,roiSystem.GetIndex(idx));
   roiCorner.SetSize(idx,roiSystem.GetSize(idx));
 
@@ -270,29 +261,23 @@ void SnakeROIModel::ResetROI()
 {
   // Region of interest from the main image
   GlobalState::RegionType roi =
-      m_Parent->GetDriver()->GetCurrentImageData()->GetReferenceSpaceImageRegion();
+      m_ParentModel->GetDriver()->GetCurrentImageData()->GetReferenceSpaceImageRegion();
 
   // Can't be empty!
   assert(roi.GetNumberOfPixels());
 
   // Update
-  m_Parent->GetDriver()->GetGlobalState()->SetSegmentationROI(roi);
+  m_ParentModel->GetDriver()->GetGlobalState()->SetSegmentationROI(roi);
 }
 
-void SnakeROIModel::ProcessLeaveEvent()
+bool SnakeROIModel::OnLeave(const SlicePointerEvent &)
 {
   // Turn off the highlight
   SnakeROISideSelectionState blank;
-  if(m_Highlight != blank)
+  if(!IsDragging() && m_Highlight != blank)
     {
     m_Highlight = blank;
     InvokeEvent(ModelUpdateEvent());
     }
+  return false;
 }
-
-void SnakeROIModel::ProcessEnterEvent()
-{
-  // Nothing to do here!
-}
-
-

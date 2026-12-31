@@ -627,6 +627,7 @@ SET(UI_GENERIC_CXX
   GUI/Model/SnakeWizardModel.cxx
   GUI/Model/StateManagement.cxx
   GUI/Model/SynchronizationModel.cxx
+  GUI/Model/ThumbnailInteractionModel.cxx
   GUI/Model/UIAction.cxx
   GUI/Model/UIReporterDelegates.cxx
   GUI/Model/VoxelChangeReportModel.cxx
@@ -723,6 +724,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/SnakeWizardModel.h
   GUI/Model/StateManagement.h
   GUI/Model/SynchronizationModel.h
+  GUI/Model/ThumbnailInteractionModel.h
   GUI/Model/UIAction.h
   GUI/Model/UIReporterDelegates.h
   GUI/Model/UIState.h
@@ -839,11 +841,8 @@ SET(UI_QT_CXX
   GUI/Qt/View/QtVTKRenderWindowBox.cxx
   GUI/Qt/View/PaintbrushInteractionMode.cxx
   GUI/Qt/View/PolygonDrawingInteractionMode.cxx
-  GUI/Qt/View/RegistrationInteractionMode.cxx
   GUI/Qt/View/SliceInteractionEventFilter.cxx
   GUI/Qt/View/SliceWindowInteractionDelegateWidget.cxx
-  GUI/Qt/View/SnakeROIInteractionMode.cxx
-  GUI/Qt/View/ThumbnailInteractionMode.cxx
   GUI/Qt/Windows/AboutDialog.cxx
   GUI/Qt/Windows/AnnotationEditDialog.cxx
   GUI/Qt/Windows/DeepLearningInfoDialog.cxx
@@ -954,11 +953,8 @@ SET(UI_MOC_HEADERS
   GUI/Qt/View/QtVTKRenderWindowBox.h
   GUI/Qt/View/PaintbrushInteractionMode.h
   GUI/Qt/View/PolygonDrawingInteractionMode.h
-  GUI/Qt/View/RegistrationInteractionMode.h
   GUI/Qt/View/SliceInteractionEventFilter.h
   GUI/Qt/View/SliceWindowInteractionDelegateWidget.h
-  GUI/Qt/View/SnakeROIInteractionMode.h
-  GUI/Qt/View/ThumbnailInteractionMode.h
   GUI/Qt/Windows/AboutDialog.h
   GUI/Qt/Windows/AnnotationEditDialog.h
   GUI/Qt/Windows/DeepLearningInfoDialog.h

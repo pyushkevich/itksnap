@@ -43,15 +43,13 @@
 #include "CrosshairsInteractionModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionEventFilter.h"
-#include "ThumbnailInteractionMode.h"
 #include "PolygonDrawingInteractionMode.h"
-#include "SnakeROIInteractionMode.h"
 #include "PaintbrushInteractionMode.h"
 #include "AnnotationInteractionMode.h"
-#include "RegistrationInteractionMode.h"
 
 #include "GenericSliceRenderer.h"
 #include "QtReporterDelegates.h"
+#include <QContextMenuEvent>
 #include <QKeyEvent>
 #include <QMessageBox>
 #include <QStackedLayout>
@@ -78,12 +76,12 @@ public:
     // Create the interaction modes
     m_CrosshairsMode = new SliceInteractionEventFilter(canvasWidget);
     m_ZoomPanMode = new SliceInteractionEventFilter(canvasWidget);
-    m_ThumbnailMode = new ThumbnailInteractionMode(sliceView, canvasWidget);
+    m_ThumbnailMode = new SliceInteractionEventFilter(canvasWidget);
     m_PolygonMode = new PolygonDrawingInteractionMode(sliceView, canvasWidget);
-    m_SnakeROIMode = new SnakeROIInteractionMode(sliceView, canvasWidget);
+    m_SnakeROIMode = new SliceInteractionEventFilter(canvasWidget);
     m_PaintbrushMode = new PaintbrushInteractionMode(sliceView, canvasWidget);
     m_AnnotationMode = new AnnotationInteractionMode(sliceView, canvasWidget);
-    m_RegistrationMode = new RegistrationInteractionMode(sliceView, canvasWidget);
+    m_RegistrationMode = new SliceInteractionEventFilter(canvasWidget);
 
     // Create the renderers
     m_CrosshairsRenderer = CrosshairsRenderer::New();
@@ -143,9 +141,11 @@ public:
     // Modes that draw or edit let Option+click through, and then the
     // crosshairs mode moves the cursor with it (in crosshairs mode itself,
     // Option+click pans)
-    auto *active = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
+    auto *widget = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
+    auto *filter = qobject_cast<SliceInteractionEventFilter *>(active_ir.first);
     if (m_CrosshairsModel)
-      m_CrosshairsModel->SetAltClickMovesCursor(active && active->GetPassCursorClicks());
+      m_CrosshairsModel->SetAltClickMovesCursor(
+        widget ? widget->GetPassCursorClicks() : filter->GetModel()->GetPassCursorClicks());
 
     // The last guy in the chain is the thumbnail interactor
     m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
@@ -182,12 +182,12 @@ public:
     m_CrosshairsModel = dynamic_cast<CrosshairsInteractionModel *>(sic->GetMode(::CROSSHAIRS_MODE));
     m_CrosshairsMode->SetModel(m_CrosshairsModel);
     m_ZoomPanMode->SetModel(sic->GetMode(::NAVIGATION_MODE));
-    m_ThumbnailMode->SetModel(model->GetCursorNavigationModel(index));
+    m_ThumbnailMode->SetModel(sic->GetThumbnailMode());
     m_PolygonMode->SetModel(model->GetPolygonDrawingModel(index));
-    m_SnakeROIMode->SetModel(model->GetSnakeROIModel(index));
+    m_SnakeROIMode->SetModel(sic->GetMode(::ROI_MODE));
     m_PaintbrushMode->SetModel(model->GetPaintbrushModel(index));
     m_AnnotationMode->SetModel(model->GetAnnotationModel(index));
-    m_RegistrationMode->SetModel(model->GetInteractiveRegistrationModel(index));
+    m_RegistrationMode->SetModel(sic->GetMode(::REGISTRATION_MODE));
 
     // Initialize the renderers
     m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
@@ -210,13 +210,11 @@ private:
   GenericSliceRenderer *m_MainRenderer;
 
   // Interaction modes
-  SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode;
-  ThumbnailInteractionMode      *m_ThumbnailMode;
+  SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode, *m_ThumbnailMode;
+  SliceInteractionEventFilter   *m_SnakeROIMode, *m_RegistrationMode;
   PolygonDrawingInteractionMode *m_PolygonMode;
-  SnakeROIInteractionMode       *m_SnakeROIMode;
   PaintbrushInteractionMode     *m_PaintbrushMode;
   AnnotationInteractionMode     *m_AnnotationMode;
-  RegistrationInteractionMode   *m_RegistrationMode;
 
   // The model for the crosshairs mode
   CrosshairsInteractionModel *m_CrosshairsModel = nullptr;
@@ -520,6 +518,28 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_Renderer, IRISEvent());
 
   // Correct all the subrenderers to their models
+}
+
+void SliceViewPanel::contextMenuEvent(QContextMenuEvent *ev)
+{
+  // Over the thumbnail of a layer, we show the context menu from the row of
+  // the layer in the layer inspector
+  QPoint pos = m_RendererCanvas->mapFromGlobal(ev->globalPos());
+  bool is_thumbnail = false;
+  ImageWrapperBase *layer = nullptr;
+  if(m_SliceModel && m_SliceModel->IsSliceInitialized() && m_RendererCanvas->rect().contains(pos))
+    layer = m_SliceModel->GetContextLayerAtPosition(
+      pos.x(), (int) m_ViewportReporter->GetLogicalViewportSize()[1] - pos.y(), is_thumbnail);
+
+  if(!layer || !is_thumbnail)
+    {
+    SNAPComponent::contextMenuEvent(ev);
+    return;
+    }
+
+  LayerInspectorDialog *inspector = findParentWidget<MainImageWindow>(this)->GetLayerInspector();
+  if(QMenu *menu = inspector->GetLayerContextMenu(layer))
+    menu->popup(QCursor::pos());
 }
 
 void SliceViewPanel::keyPressEvent(QKeyEvent *ev)

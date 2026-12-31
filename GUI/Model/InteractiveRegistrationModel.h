@@ -27,22 +27,20 @@
 #define INTERACTIVEREGISTRATIONMODEL_H
 
 #include <SNAPCommon.h>
-#include <AbstractModel.h>
+#include "SliceInteractionModel.h"
 
 class GenericSliceModel;
 class RegistrationModel;
 
-class InteractiveRegistrationModel : public AbstractModel
+/**
+ * This model handles registering by hand in a slice view: dragging the moving
+ * image translates it, and dragging the ring around the center of rotation
+ * rotates it
+ */
+class InteractiveRegistrationModel : public SliceInteractionModel
 {
 public:
-  irisITKObjectMacro(InteractiveRegistrationModel, AbstractModel)
-
-  /**
-   * The parent of this model is the main generic slice model, which
-   * handles slice display and interaction
-   */
-  irisSetMacro(Parent, GenericSliceModel *)
-  irisGetMacro(Parent, GenericSliceModel *)
+  irisITKObjectMacro(InteractiveRegistrationModel, SliceInteractionModel)
 
   /**
    * The other parent of this model is the main registration model, which
@@ -51,11 +49,6 @@ public:
   irisSetMacro(RegistrationModel, RegistrationModel *)
   irisGetMacro(RegistrationModel, RegistrationModel *)
 
-
-  bool ProcessPushEvent(const Vector3d &xSlice);
-  bool ProcessDragEvent(const Vector3d &xSlice, const Vector3d &xDragStart);
-  bool ProcessMouseMoveEvent(const Vector3d &xSlice, unsigned long hover_layer_id);
-  bool ProcessReleaseEvent(const Vector3d &xSlice, const Vector3d &xDragStart);
 
   double GetRotationWidgetRadius();
 
@@ -79,7 +72,16 @@ protected:
   InteractiveRegistrationModel();
   ~InteractiveRegistrationModel();
 
-  GenericSliceModel *m_Parent;
+  bool OnPress(const SlicePointerEvent &ev) override;
+  bool OnMove(const SlicePointerEvent &ev) override;
+  bool OnRelease(const SlicePointerEvent &ev) override;
+
+  // Move or rotate the moving image as the mouse is dragged
+  bool ProcessDrag(const Vector3d &xSlice, const Vector3d &xDragStart);
+
+  // See if the mouse is over the moving image and close to the rotation widget
+  bool ProcessHover(const Vector3d &xSlice, unsigned long hover_layer_id);
+
   RegistrationModel *m_RegistrationModel;
 
   // Radius of the rotation widget circle in slice coordinates

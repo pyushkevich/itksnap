@@ -216,9 +216,9 @@ GUI replaceable.
 - `main.cxx` — application entry point.
 
 Slice-view interaction uses a strategy pattern, and is moving to `GUI/Model/` so that
-the web version of ITK-SNAP can share it. The crosshairs and zoom/pan modes
-(`CrosshairsInteractionModel`) are there already, and `SliceInteractionEventFilter` passes
-them the events from Qt. `PaintbrushInteractionMode` and the other modes are still Qt
+the web version of ITK-SNAP can share it. The crosshairs, zoom/pan,
+thumbnail, region of interest and registration modes are there already (they inherit from
+`SliceInteractionModel`), and `SliceInteractionEventFilter` passes them the events from Qt. `PaintbrushInteractionMode` and the other modes are still Qt
 widgets. `SliceViewPanel` decides which of them get the events.
 
 ### `GUI/Renderer/` — rendering

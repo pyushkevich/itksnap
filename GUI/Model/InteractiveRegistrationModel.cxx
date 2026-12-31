@@ -33,7 +33,7 @@
 double InteractiveRegistrationModel::GetRotationWidgetRadius()
 {
   RegistrationModel *rmodel = this->GetRegistrationModel();
-  GenericSliceModel *smodel = this->GetParent();
+  GenericSliceModel *smodel = this->GetParentModel();
   ImageWrapperBase *moving = rmodel->GetMovingLayerWrapper();
 
   if(!moving)
@@ -92,7 +92,7 @@ void InteractiveRegistrationModel::RotateByTheta(double theta)
   // formulation. The axis, in this case, is the normal to the slice in physical space of
   // the reference image.
   RegistrationModel *rmodel = this->GetRegistrationModel();
-  GenericSliceModel *smodel = this->GetParent();
+  GenericSliceModel *smodel = this->GetParentModel();
 
   // Map a vector in the z direction into image coordinates
   Vector3d v_image = to_double(smodel->GetDisplayToImageTransform()->TransformVector(Vector3d(0, 0, -1)));
@@ -122,7 +122,7 @@ InteractiveRegistrationModel::~InteractiveRegistrationModel()
 }
 
 
-bool InteractiveRegistrationModel::ProcessPushEvent(const Vector3d &xSlice)
+bool InteractiveRegistrationModel::OnPress(const SlicePointerEvent &)
 {
   if(m_HoveringOverRotationWidget)
     {
@@ -142,11 +142,21 @@ bool InteractiveRegistrationModel::ProcessPushEvent(const Vector3d &xSlice)
     }
 }
 
-bool InteractiveRegistrationModel::ProcessDragEvent(const Vector3d &xSlice, const Vector3d &xDragStart)
+bool InteractiveRegistrationModel::OnMove(const SlicePointerEvent &)
+{
+  if(!this->IsOverFullLayer())
+    return false;
+
+  return this->IsDragging()
+         ? this->ProcessDrag(m_XSlice, m_LastPressXSlice)
+         : this->ProcessHover(m_XSlice, m_HoverLayer->GetUniqueId());
+}
+
+bool InteractiveRegistrationModel::ProcessDrag(const Vector3d &xSlice, const Vector3d &xDragStart)
 {
   // The user is moving the mouse. We just want to check if we are close to the rotation widget
   RegistrationModel *rmodel = this->GetRegistrationModel();
-  GenericSliceModel *smodel = this->GetParent();
+  GenericSliceModel *smodel = this->GetParentModel();
   ImageWrapperBase *moving = rmodel->GetMovingLayerWrapper();
 
   if(!moving || !m_HoveringOverMovingLayer)
@@ -209,12 +219,12 @@ InteractiveRegistrationModel
 
 bool
 InteractiveRegistrationModel
-::ProcessMouseMoveEvent(
+::ProcessHover(
     const Vector3d &xSlice, unsigned long hover_layer_id)
 {
   // The user is moving the mouse. We just want to check if we are close to the rotation widget
   RegistrationModel *rmodel = this->GetRegistrationModel();
-  GenericSliceModel *smodel = this->GetParent();
+  GenericSliceModel *smodel = this->GetParentModel();
 
   // Does this interaction fall into our provenance?
   if(!this->GetDoProcessInteractionOverLayer(hover_layer_id))
@@ -250,9 +260,12 @@ InteractiveRegistrationModel
   return true;
 }
 
-bool InteractiveRegistrationModel::ProcessReleaseEvent(const Vector3d &xSlice, const Vector3d &xDragStart)
+bool InteractiveRegistrationModel::OnRelease(const SlicePointerEvent &)
 {
-  bool status = this->ProcessDragEvent(xSlice, xDragStart);
+  if(!this->IsDragging())
+    return false;
+
+  bool status = this->ProcessDrag(m_XSlice, m_LastPressXSlice);
   m_LastTheta = 0;
   return status;
 }

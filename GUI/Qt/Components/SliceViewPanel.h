@@ -16,12 +16,9 @@ class QToolButton;
 class SliceWindowDecorationRenderer;
 
 class SliceInteractionEventFilter;
-class ThumbnailInteractionMode;
 class PolygonDrawingInteractionMode;
-class SnakeROIInteractionMode;
 class PaintbrushInteractionMode;
 class AnnotationInteractionMode;
-class RegistrationInteractionMode;
 
 class SliceRendererDelegate;
 class GenericSliceRenderer;
@@ -63,6 +60,7 @@ public:
   void TakeKeyboardFocusIfUnderMouse();
 
 protected:
+  void contextMenuEvent(QContextMenuEvent *ev) override;
   void keyPressEvent(QKeyEvent *ev) override;
 
 private slots:

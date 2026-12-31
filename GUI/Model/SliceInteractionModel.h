@@ -150,6 +150,9 @@ protected:
   // of the layout cell (y up, third coordinate zero), and in slice coordinates
   Vector3d m_XSpace, m_XSlice, m_LastPressXSpace, m_LastPressXSlice;
 
+  // Where the last press that we used was, in the coordinates of the event
+  Vector2d m_LastPressPosition;
+
   // The layer under the pointer, only set while an event is handled
   ImageWrapperBase *m_HoverLayer = nullptr;
   bool m_HoverLayerIsThumbnail = false;
@@ -181,9 +184,6 @@ private:
   // The status of a button
   ButtonStatus &StatusOf(SlicePointerEvent::Button button);
   ButtonStatus m_LeftStatus = NOT_PRESSED, m_RightStatus = NOT_PRESSED, m_MiddleStatus = NOT_PRESSED;
-
-  // Where the last press that we used was, in the coordinates of the event
-  Vector2d m_LastPressPosition;
 
   // The row and column of the layout cell that the pointer was in when it was
   // last not dragging. A drag stays in the cell where it began

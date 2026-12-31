@@ -38,6 +38,7 @@
 #include <SnakeROIModel.h>
 #include "SliceInteractionCoordinator.h"
 #include "CrosshairsInteractionModel.h"
+#include "ThumbnailInteractionModel.h"
 #include <SliceWindowCoordinator.h>
 #include <GenericImageData.h>
 #include <GuidedNativeImageIO.h>
@@ -154,7 +155,11 @@ GlobalUIModel::GlobalUIModel()
         OrthogonalSliceCursorNavigationModel::New();
     m_CursorNavigationModel[i]->SetParent(m_SliceModel[i]);
 
-    // What the mouse does with each of the tools
+    // What the mouse does over the thumbnails, and with each of the tools
+    auto thumbnail = ThumbnailInteractionModel::New();
+    thumbnail->SetNavigationModel(m_CursorNavigationModel[i]);
+    m_SliceInteractionCoordinator[i]->SetThumbnailMode(thumbnail);
+
     auto crosshairs = CrosshairsInteractionModel::New();
     crosshairs->SetNavigationModel(m_CursorNavigationModel[i]);
     m_SliceInteractionCoordinator[i]->SetMode(CROSSHAIRS_MODE, crosshairs);
@@ -168,7 +173,8 @@ GlobalUIModel::GlobalUIModel()
     m_PolygonDrawingModel[i]->SetParent(m_SliceModel[i]);
 
     m_SnakeROIModel[i] = SnakeROIModel::New();
-    m_SnakeROIModel[i]->SetParent(m_SliceModel[i]);
+    m_SnakeROIModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(ROI_MODE, m_SnakeROIModel[i]);
 
     m_PaintbrushModel[i] = PaintbrushModel::New();
     m_PaintbrushModel[i]->SetParent(m_SliceModel[i]);
@@ -177,8 +183,9 @@ GlobalUIModel::GlobalUIModel()
     m_AnnotationModel[i]->SetParent(m_SliceModel[i]);
 
     m_InteractiveRegistrationModel[i] = InteractiveRegistrationModel::New();
-    m_InteractiveRegistrationModel[i]->SetParent(m_SliceModel[i]);
+    m_InteractiveRegistrationModel[i]->SetParentModel(m_SliceModel[i]);
     m_InteractiveRegistrationModel[i]->SetRegistrationModel(m_RegistrationModel);
+    m_SliceInteractionCoordinator[i]->SetMode(REGISTRATION_MODE, m_InteractiveRegistrationModel[i]);
     }
 
 

@@ -24,6 +24,7 @@ public:
 
   // Set the model that gets the events
   void SetModel(SliceInteractionModel *model) { m_Model = model; }
+  SliceInteractionModel *GetModel() const { return m_Model; }
 
   // Set the widget that gets the wheel events that the model does not use.
   // This is the slider that goes through the slices

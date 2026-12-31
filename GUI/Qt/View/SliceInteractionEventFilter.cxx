@@ -76,13 +76,16 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
       return this->PassWheelEvent(static_cast<QWheelEvent *>(ev));
 
     case QEvent::Enter:
-      // The slice view under the mouse has the keyboard focus
+      // The slice view under the mouse has the keyboard focus, and it gets the
+      // moves of the mouse also when no button is down
       m_Canvas->setFocus();
+      m_Canvas->setMouseTracking(true);
       out.type = SlicePointerEvent::ENTER;
       break;
 
     case QEvent::Leave:
       m_Canvas->clearFocus();
+      m_Canvas->setMouseTracking(false);
       out.type = SlicePointerEvent::LEAVE;
       break;
 

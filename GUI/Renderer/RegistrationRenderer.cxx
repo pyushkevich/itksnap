@@ -10,7 +10,7 @@
 
 void RegistrationRenderer::DrawRotationWidget(AbstractRenderContext *context, double beta)
 {
-  GenericSliceModel *slice_model = m_Model->GetParent();
+  GenericSliceModel *slice_model = m_Model->GetParentModel();
 
   // The rotation widget is a circular arc that is drawn around the center of rotation
   // The radius of the arc is chosen so that there is maximum overlap between the arc
@@ -67,7 +67,7 @@ void RegistrationRenderer::DrawRotationWidget(AbstractRenderContext *context, do
 void
 RegistrationRenderer::DrawGrid(AbstractRenderContext *context)
 {
-  GenericSliceModel *slice_model = m_Model->GetParent();
+  GenericSliceModel *slice_model = m_Model->GetParentModel();
 
   // Get the dimensions of the viewport that should be gridded
   Vector2ui vp_pos, vp_size;
@@ -116,7 +116,7 @@ RegistrationRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
 {
   // Find out what layer is being used for registration
   RegistrationModel *rmodel = m_Model->GetRegistrationModel();
-  SNAPAppearanceSettings *as = m_Model->GetParent()->GetParentUI()->GetAppearanceSettings();
+  SNAPAppearanceSettings *as = m_Model->GetParentModel()->GetParentUI()->GetAppearanceSettings();
   ImageWrapperBase *moving = rmodel->GetMovingLayerWrapper();
   if(vp.isThumbnail || !moving)
     return;
