@@ -8,7 +8,8 @@
  *   - DeleteAfterDownload leaves the file in its temp directory;
  *   - several cache instances storing at the same time (as several ITK-SNAP
  *     processes would) do not lose each other's entries;
- *   - RemoteDownload deletes a temporary download when destroyed.
+ *   - RemoteDownload deletes a temporary download when destroyed;
+ *   - a new temporary directory is made even if its first name is taken.
  *
  * Usage: TestRemoteFileCache <temp_dir>
  */
@@ -16,14 +17,22 @@
 #include "ImageIORemote.h"
 #include "RemoteFileCache.h"
 #include "RemoteResourceSettings.h"
+#include "SystemInterface.h"
+#include "UIReporterDelegates.h"
 
 #include "itksys/SystemTools.hxx"
 
 #include <fstream>
 #include <iostream>
+#include <memory>
+#include <set>
 #include <string>
 #include <thread>
 #include <vector>
+
+#ifdef _WIN32
+#  include <windows.h>
+#endif
 
 using itksys::SystemTools;
 
@@ -176,6 +185,73 @@ static void TestConcurrentStores(RemoteResourceSettings *settings)
   CHECK(n_hits == n_threads * n_per_thread, "every concurrently stored entry can be looked up");
 }
 
+/** Minimal delegate; DownloadTempDir only asks it for the temp directory */
+class TempDirDelegate : public SystemInfoDelegate
+{
+public:
+  std::string GetApplicationDirectory() override { return std::string(); }
+  std::string GetApplicationFile() override { return std::string(); }
+  std::string GetApplicationPermanentDataLocation() override { return std::string(); }
+  std::string GetUserDocumentsLocation() override { return std::string(); }
+  std::string GetTempDirectory() override { return g_Root; }
+  std::string EncodeServerURL(const std::string &url) override { return url; }
+  void LoadResourceAsImage2D(std::string, GrayscaleImage *) override {}
+  void LoadResourceAsRegistry(std::string, Registry &) override {}
+  void WriteRGBAImage2D(std::string, RGBAImageType *) override {}
+};
+
+static void TestTempDirs()
+{
+  TempDirDelegate sidel;
+  SystemInterface::SetSystemInfoDelegate(&sidel);
+
+#ifdef _WIN32
+  // Windows makes the names from the clock and then counts up. Make directories with
+  // the next names, as left behind by, or in use by, another ITK-SNAP process. If the
+  // clock moves past them before they are used, the test passes without testing this.
+  char name[MAX_PATH + 1] = "";
+  UINT first = GetTempFileNameA(g_Root.c_str(), "itksnap_test", 0, name);
+  CHECK(first != 0, "a temp file name can be made");
+  DeleteFileA(name);
+  for (UINT i = 0; i < 50; i++)
+    {
+    char taken[MAX_PATH + 1] = "";
+    GetTempFileNameA(g_Root.c_str(), "itksnap_test", first + i, taken);
+    CreateDirectoryA((std::string(taken) + "_d").c_str(), nullptr);
+    }
+#endif
+
+  std::set<std::string> paths;
+  std::string error;
+  bool all_exist = true;
+  const size_t n = 10;
+  {
+  std::vector<std::unique_ptr<DownloadTempDir>> dirs;
+  try
+    {
+    for (size_t i = 0; i < n; i++)
+      {
+      dirs.emplace_back(new DownloadTempDir("itksnap_test"));
+      paths.insert(dirs.back()->GetPath());
+      all_exist = all_exist && SystemTools::FileIsDirectory(dirs.back()->GetPath());
+      }
+    }
+  catch (std::exception &exc)
+    {
+    error = exc.what();
+    }
+  }
+  CHECK(error.empty(), "temp directories are made when names are taken " + error);
+  CHECK(paths.size() == n && all_exist, "temp directories exist and are all different");
+
+  bool any_left = false;
+  for (const std::string &p : paths)
+    any_left = any_left || SystemTools::FileExists(p);
+  CHECK(!any_left, "temp directories are deleted when released");
+
+  SystemInterface::SetSystemInfoDelegate(nullptr);
+}
+
 static void TestRemoteDownload()
 {
   std::string a = MakeDownload("rd_a", "a.nii", 10);
@@ -226,6 +302,7 @@ int main(int argc, char *argv[])
   TestEviction(settings);
   TestDeleteAfterDownload(settings);
   TestConcurrentStores(settings);
+  TestTempDirs();
   TestRemoteDownload();
 
   SystemTools::RemoveADirectory(g_Root);
