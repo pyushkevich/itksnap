@@ -65,7 +65,7 @@ ProgressReportWidget::ProgressReportWidget(QWidget *parent, bool floating)
     m_fadeOutAnimation->setEndValue(0.0);
 
     connect(m_fadeInAnimation, &QPropertyAnimation::finished, this,
-            [=](){ this->graphicsEffect()->setEnabled(false); });
+            [this](){ this->graphicsEffect()->setEnabled(false); });
     connect(m_fadeOutAnimation, &QPropertyAnimation::finished, this,
             [this] { setVisible(false); });
   }
@@ -200,7 +200,7 @@ ProgressReportWidget::startTask(const QString &id, const QString &label,
     task->autoRemoveTimer.stop();
     task->autoRemoveTimer.setSingleShot(true);
     task->autoRemoveTimer.start(m_autoRemoveSecs * 1000);
-    connect(&task->autoRemoveTimer, &QTimer::timeout, this, [=] { removeTask(id); });
+    connect(&task->autoRemoveTimer, &QTimer::timeout, this, [=, this] { removeTask(id); });
   }
 
   // Show a spinner until the task reports a percentage. A task that reports
@@ -330,7 +330,7 @@ ProgressReportWidget::finishTask(const QString &id)
   task->fadeAndRemoveTimer.stop();
   task->fadeAndRemoveTimer.setSingleShot(true);
   task->fadeAndRemoveTimer.start(50);
-  connect(&task->fadeAndRemoveTimer, &QTimer::timeout, this, [=] {
+  connect(&task->fadeAndRemoveTimer, &QTimer::timeout, this, [=, this] {
     double opacity = eff->opacity() - 0.05;
     if (opacity > 0)
     {
@@ -370,14 +370,14 @@ ProgressReportWidget::showMessage(const QString &id, const QString &text, int ms
     // belongs to the opacity effect, so if the message is shown again while
     // fading, removing the effect stops the animation too
     task->autoRemoveTimer.setSingleShot(true);
-    connect(&task->autoRemoveTimer, &QTimer::timeout, this, [=] {
+    connect(&task->autoRemoveTimer, &QTimer::timeout, this, [=, this] {
       auto *eff = new QGraphicsOpacityEffect(task->widget);
       task->widget->setGraphicsEffect(eff);
       auto *anim = new QPropertyAnimation(eff, "opacity", eff);
       anim->setDuration(500);
       anim->setStartValue(1.0);
       anim->setEndValue(0.0);
-      connect(anim, &QPropertyAnimation::finished, this, [=] { removeTask(id); });
+      connect(anim, &QPropertyAnimation::finished, this, [=, this] { removeTask(id); });
       anim->start();
     });
   }
