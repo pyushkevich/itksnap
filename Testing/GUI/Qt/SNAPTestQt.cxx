@@ -645,6 +645,10 @@ void SNAPTestQt::testFailed(QString reason)
 }
 
 
+// The mouse and wheel events are created on the GUI thread, not only handled
+// there: their constructors change the state of the mouse that Qt shares between
+// all events (QPointingDevice), so creating them on the script's thread while the
+// GUI thread uses another event can corrupt the memory
 void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QString eventType, QString button)
 {
   if(!checkObject(object, QString("postMouseEvent called on a null object")))
@@ -659,8 +663,10 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
     }
 
   QWidget *widget = dynamic_cast<QWidget *>(object);
-  if(widget)
-    {
+  if(!widget)
+    return;
+
+  RunOnGuiThread([&]() {
     QSize size = widget->size();
     QPointF localPos((int)(size.width() * rel_x), (int)(size.height() * rel_y));
     QPointF globalPos = widget->mapToGlobal(localPos); // added global pos to fix deprected QMouseEvent Constructor issue
@@ -689,7 +695,7 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
     if(eventType == "enter")
       {
       QApplication::postEvent(widget, new QEnterEvent(localPos, localPos, globalPos));
-      return;
+      return true;
       }
 
     QEvent::Type type = QEvent::None;
@@ -704,7 +710,8 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
     Qt::MouseButton evbtn = (type == QEvent::MouseMove) ? Qt::NoButton : btn;
     QMouseEvent *event = new QMouseEvent(type, localPos, globalPos, evbtn, btn, mods);
     QApplication::postEvent(widget, event);
-    }
+    return true;
+  });
 }
 
 void SNAPTestQt::postWheelEvent(QObject *object, double rel_x, double rel_y, int steps, QString modifiers)
@@ -713,8 +720,10 @@ void SNAPTestQt::postWheelEvent(QObject *object, double rel_x, double rel_y, int
     return;
 
   QWidget *widget = dynamic_cast<QWidget *>(object);
-  if(widget)
-    {
+  if(!widget)
+    return;
+
+  RunOnGuiThread([&]() {
     QSize size = widget->size();
     QPointF localPos((int)(size.width() * rel_x), (int)(size.height() * rel_y));
     QPointF globalPos = widget->mapToGlobal(localPos);
@@ -730,7 +739,8 @@ void SNAPTestQt::postWheelEvent(QObject *object, double rel_x, double rel_y, int
     // One notch of a mouse wheel is 120 units
     QApplication::postEvent(widget, new QWheelEvent(
       localPos, globalPos, QPoint(), QPoint(0, 120 * steps), Qt::NoButton, mods, Qt::NoScrollPhase, false));
-    }
+    return true;
+  });
 }
 
 QObject *SNAPTestQt::activeDialog()

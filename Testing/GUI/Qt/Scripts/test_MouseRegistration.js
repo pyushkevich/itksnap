@@ -56,6 +56,13 @@ var tran = get("inTran").join();
 mouseClick(canvas, thumbs[0], "left");
 mouseHover(canvas, A);
 mouseClick(canvas, A, "left");
-validateNear(cursorPosition(), atA, 1);
+var clicked = cursorPosition();
 engine.validateValue(get("inTran").join(), tran);
+
+//=== The cursor should be where the crosshairs mode puts it for the same click
+// (we click there again rather than use the voxel from the start of the test,
+// since the registration panel can change the size of the slice view)
+engine.validateValue(clicked.join() != cursor.join(), true);
+voxelAt(canvas, B);
+validateNear(voxelAt(canvas, A), clicked, 0);
 engine.print("Test MouseRegistration completed");
