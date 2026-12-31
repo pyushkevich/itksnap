@@ -5,29 +5,12 @@
 #include <GlobalState.h>
 
 class QMenu;
-class SnakeModeRenderer;
-class SliceWindowDecorationRenderer;
-class DeformationGridRenderer;
 class GenericSliceModel;
 class QCursor;
 class QToolButton;
-
-class SliceWindowDecorationRenderer;
-
 class SliceInteractionEventFilter;
-
-class SliceRendererDelegate;
-class GenericSliceRenderer;
-class CrosshairsRenderer;
-class PolygonDrawingRenderer;
-class PaintbrushRenderer;
-class AnnotationRenderer;
-class DeformationGridRenderer;
-class SnakeModeRenderer;
-class SnakeROIRenderer;
-class RegistrationRenderer;
+class SliceViewRenderer;
 class QtViewportReporter;
-class SliceViewRendererChain;
 
 namespace Ui {
     class SliceViewPanel;
@@ -121,16 +104,13 @@ private:
   QToolButton *m_ContextToolButton;
 
   // Main renderer - owns this
-  SmartPtr<GenericSliceRenderer> m_Renderer;
+  SmartPtr<SliceViewRenderer> m_Renderer;
 
   // Canvas on which we are rendering
   QWidget *m_RendererCanvas;
 
   // Passes the events of the canvas to the interaction modes
   SliceInteractionEventFilter *m_EventFilter;
-
-  // The renderers
-  SliceViewRendererChain *m_RendererChain;
 
   // A size reporter for the area being painted by the renderers
   SmartPtr<QtViewportReporter> m_ViewportReporter;

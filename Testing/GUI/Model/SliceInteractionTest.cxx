@@ -20,6 +20,9 @@
 // keys do in the crosshairs and zoom/pan modes, over the thumbnails, when
 // editing the region of interest and registering by hand, and when painting,
 // drawing polygons and annotating.
+//
+// Last, it checks which overlays the renderer of a slice view draws with each
+// tool.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -38,6 +41,7 @@
 #include "SnakeROIModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionModel.h"
+#include "SliceViewRenderer.h"
 #include "SliceWindowCoordinator.h"
 #include "SNAPEvents.h"
 #include "UIReporterDelegates.h"
@@ -590,6 +594,40 @@ static void TestPaintbrushAndPolygon(GlobalUIModel *gui, const std::string &data
   gs->SetToolbarMode(CROSSHAIRS_MODE);
 }
 
+// The overlays that are drawn over a slice with each tool, in order
+static void TestOverlays(GlobalUIModel *gui)
+{
+  std::cout << "Overlays" << std::endl;
+  SmartPtr<SliceViewRenderer> renderer = SliceViewRenderer::New();
+  renderer->SetModel(gui, 0);
+
+  auto names = [&renderer](ToolbarModeType mode) {
+    std::string s;
+    for (auto *overlay : renderer->GetOverlays(mode))
+      s += std::string(overlay->GetNameOfClass()) + " ";
+    return s;
+  };
+  const std::string below = "SnakeModeRenderer DeformationGridRenderer CrosshairsRenderer "
+                            "PolygonDrawingRenderer AnnotationRenderer DLSObjectRenderer ";
+  const std::string top = "SliceWindowDecorationRenderer ";
+
+  for (ToolbarModeType mode : { CROSSHAIRS_MODE, NAVIGATION_MODE, POLYGON_DRAWING_MODE, ANNOTATION_MODE })
+    check(names(mode) == below + top, "tool " + std::to_string((int)mode) + " has no overlay of its own");
+  check(names(PAINTBRUSH_MODE) == below + "PaintbrushRenderer " + top, "the paintbrush is drawn over the rest");
+  check(names(ROI_MODE) == below + "SnakeROIRenderer " + top, "and so is the region of interest");
+  check(names(REGISTRATION_MODE) == below + "RegistrationRenderer " + top, "and the registration tool");
+
+  // Changing the tool asks for a repaint
+  int  n_updates = 0;
+  auto counter = itk::CStyleCommand::New();
+  counter->SetCallback([](itk::Object *, const itk::EventObject &, void *n) { (*static_cast<int *>(n))++; });
+  counter->SetClientData(&n_updates);
+  renderer->AddObserver(ModelUpdateEvent(), counter);
+  gui->GetGlobalState()->SetToolbarMode(PAINTBRUSH_MODE);
+  check(n_updates > 0, "changing the tool updates the renderer");
+  gui->GetGlobalState()->SetToolbarMode(CROSSHAIRS_MODE);
+}
+
 // Annotations, with the events sent as a view does
 static void TestAnnotation(GlobalUIModel *gui)
 {
@@ -929,6 +967,7 @@ int main(int argc, char *argv[])
       gui_draw->GetSliceModel(i)->SetSizeReporter(reporter);
     TestPaintbrushAndPolygon(gui_draw, datadir);
     TestAnnotation(gui_draw);
+    TestOverlays(gui);
   }
   catch (std::exception &exc)
   {

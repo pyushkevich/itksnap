@@ -652,6 +652,7 @@ SET(UI_GENERIC_CXX
   GUI/Renderer/PolygonDrawingRenderer.cxx
   GUI/Renderer/PolygonVTKProp2D.cxx
   GUI/Renderer/RegistrationRenderer.cxx
+  GUI/Renderer/SliceViewRenderer.cxx
   GUI/Renderer/SliceWindowDecorationRenderer.cxx
   GUI/Renderer/SnakeParameterPreviewRenderer.cxx
   GUI/Renderer/SnakeROIRenderer.cxx
@@ -751,6 +752,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Renderer/PolygonDrawingRenderer.h
   GUI/Renderer/PolygonScanConvert.h
   GUI/Renderer/RegistrationRenderer.h
+  GUI/Renderer/SliceViewRenderer.h
   GUI/Renderer/SliceWindowDecorationRenderer.h
   GUI/Renderer/SnakeParameterPreviewRenderer.h
   GUI/Renderer/SnakeROIRenderer.h

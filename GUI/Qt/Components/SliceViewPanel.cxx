@@ -5,30 +5,19 @@
 #include "SNAPEvents.h"
 #include "IRISApplication.h"
 #include "GenericImageData.h"
-#include "CrosshairsRenderer.h"
-#include "PolygonDrawingRenderer.h"
-#include "DeformationGridRenderer.h"
-#include "PaintbrushRenderer.h"
-#include "DLSObjectRenderer.h"
 #include "DLSObjectInteractionModel.h"
 #include "DLSSimpleInteractionModel.h"
-#include "SnakeROIRenderer.h"
 #include "SnakeROIModel.h"
 #include "SliceWindowCoordinator.h"
 #include "PolygonDrawingModel.h"
-#include "PolygonDrawingRenderer.h"
 #include "AnnotationModel.h"
 #include "InteractiveRegistrationModel.h"
-#include "AnnotationRenderer.h"
 #include "QtWidgetActivator.h"
-#include "SnakeModeRenderer.h"
 #include "SnakeWizardModel.h"
 #include "DisplayLayoutModel.h"
 #include "PaintbrushModel.h"
-#include "SliceWindowDecorationRenderer.h"
 #include "LayerInspectorDialog.h"
 #include "MainImageWindow.h"
-#include "RegistrationRenderer.h"
 #include "SNAPQtCommon.h"
 #include "QtWarningDialog.h"
 #include <QInputDialog>
@@ -44,7 +33,7 @@
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionEventFilter.h"
 
-#include "GenericSliceRenderer.h"
+#include "SliceViewRenderer.h"
 #include "QtReporterDelegates.h"
 #include <QContextMenuEvent>
 #include <QKeyEvent>
@@ -54,99 +43,6 @@
 #include <algorithm>
 
 #include "QtFrameBufferOpenGLWidget.h"
-
-
-/**
- * The renderers for the slice view, in the order in which they draw. They are
- * in their own class to keep the code a bit more tidy.
- */
-class SliceViewRendererChain
-{
-public:
-  SliceViewRendererChain(GenericSliceRenderer *mainRenderer)
-    : m_MainRenderer(mainRenderer)
-  {
-    // Create the renderers
-    m_CrosshairsRenderer = CrosshairsRenderer::New();
-    m_DecorationRenderer = SliceWindowDecorationRenderer::New();
-    m_PolygonDrawingRenderer = PolygonDrawingRenderer::New();
-    m_PaintbrushRenderer = PaintbrushRenderer::New();
-    m_DLSObjectRenderer = DLSObjectRenderer::New();
-    m_AnnotationRenderer = AnnotationRenderer::New();
-    m_DeformationGridRenderer = DeformationGridRenderer::New();
-    m_SnakeModeRenderer = SnakeModeRenderer::New();
-    m_SnakeROIRenderer = SnakeROIRenderer::New();
-    m_RegistrationRenderer = RegistrationRenderer::New();
-
-    // Some tools have a renderer that is only used with them
-    m_ToolRenderers[PAINTBRUSH_MODE] = m_PaintbrushRenderer;
-    m_ToolRenderers[REGISTRATION_MODE] = m_RegistrationRenderer;
-    m_ToolRenderers[ROI_MODE] = m_SnakeROIRenderer;
-
-    Configure(CROSSHAIRS_MODE);
-  }
-
-  void Configure(ToolbarModeType mode)
-  {
-    // Configure the renderers in desired order
-    GenericSliceRenderer::RendererDelegateList renderer_delegates;
-
-    // These renderers render below everything else
-    renderer_delegates.push_back(m_SnakeModeRenderer);
-    renderer_delegates.push_back(m_DeformationGridRenderer);
-    renderer_delegates.push_back(m_CrosshairsRenderer);
-    renderer_delegates.push_back(m_PolygonDrawingRenderer);
-    renderer_delegates.push_back(m_AnnotationRenderer);
-
-    // The AI brush's objects, with the brush and the lasso (it draws nothing
-    // otherwise)
-    renderer_delegates.push_back(m_DLSObjectRenderer);
-
-    // This is the renderer of the tool
-    auto it = m_ToolRenderers.find(mode);
-    if(it != m_ToolRenderers.end())
-      renderer_delegates.push_back(it->second);
-
-    // These renderers render on top of everything else
-    renderer_delegates.push_back(m_DecorationRenderer);
-
-    // Send the delegates
-    m_MainRenderer->SetDelegates(renderer_delegates);
-  }
-
-  void SetModel(GlobalUIModel *model, unsigned int index)
-  {
-    m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
-    m_DecorationRenderer->SetModel(model->GetSliceModel(index));
-    m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
-    m_DLSObjectRenderer->SetModel(model->GetSliceModel(index));
-    m_PolygonDrawingRenderer->SetModel(model->GetPolygonDrawingModel(index));
-    m_AnnotationRenderer->SetModel(model->GetAnnotationModel(index));
-    m_DeformationGridRenderer->SetModel(model->GetSliceModel(index)->GetDeformationGridModel());
-    m_SnakeModeRenderer->SetModel(model->GetSliceModel(index));
-    m_SnakeROIRenderer->SetModel(model->GetSnakeROIModel(index));
-    m_RegistrationRenderer->SetModel(model->GetInteractiveRegistrationModel(index));
-  }
-
-private:
-  // Renderer that does the main rendering and accepts delegates
-  GenericSliceRenderer *m_MainRenderer;
-
-  // Renderers
-  SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
-  SmartPtr<PolygonDrawingRenderer>        m_PolygonDrawingRenderer;
-  SmartPtr<PaintbrushRenderer>            m_PaintbrushRenderer;
-  SmartPtr<DLSObjectRenderer>             m_DLSObjectRenderer;
-  SmartPtr<AnnotationRenderer>            m_AnnotationRenderer;
-  SmartPtr<DeformationGridRenderer>       m_DeformationGridRenderer;
-  SmartPtr<SnakeModeRenderer>             m_SnakeModeRenderer;
-  SmartPtr<SnakeROIRenderer>              m_SnakeROIRenderer;
-  SmartPtr<RegistrationRenderer>          m_RegistrationRenderer;
-  SmartPtr<SliceWindowDecorationRenderer> m_DecorationRenderer;
-
-  // The renderers that are only used with some tools
-  std::map<ToolbarModeType, SliceRendererDelegate *> m_ToolRenderers;
-};
 
 
 SliceViewPanel::SliceViewPanel(QWidget *parent) :
@@ -184,7 +80,7 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   lo->addWidget(canvas);
 
   // Create a renderer
-  m_Renderer = GenericSliceRenderer::New();
+  m_Renderer = SliceViewRenderer::New();
   canvas->SetRenderer(m_Renderer.GetPointer());
   m_RendererCanvas = canvas;
   m_RendererCanvas->setObjectName("sliceViewCanvas");
@@ -193,9 +89,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   // TODO: eventually this should just be m_RendererCanvas
   m_ViewportReporter = QtViewportReporter::New();
   m_ViewportReporter->SetClientWidget(m_RendererCanvas);
-
-  // Create the renderers
-  m_RendererChain = new SliceViewRendererChain(m_Renderer);
 
   // The interaction modes get the events of the canvas. The wheel goes through
   // the slices when they don't use it
@@ -271,7 +164,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
 SliceViewPanel::~SliceViewPanel()
 {
   delete ui;
-  delete m_RendererChain;
 }
 
 void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
@@ -321,8 +213,7 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   ui->btnZoomToFit->setMenu(zoom_menu);
   ui->btnZoomToFit->setPopupMode(QToolButton::MenuButtonPopup);
 
-  // Initialize the renderers and the interaction modes
-  m_RendererChain->SetModel(model, index);
+  // Initialize the interaction modes
   m_EventFilter->SetModel(model->GetSliceInteractionCoordinator(index));
 
   // Listen to cursor change events, which require a repaint of the slice view
@@ -431,10 +322,8 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
              SLOT(OnHoveredLayerChange(const EventBucket &)));
 
   // Connect renderer to model
-  m_Renderer->SetModel(m_SliceModel);
+  m_Renderer->SetModel(model, index);
   connectITK(m_Renderer, IRISEvent());
-
-  // Correct all the subrenderers to their models
 }
 
 void SliceViewPanel::contextMenuEvent(QContextMenuEvent *ev)
@@ -611,11 +500,6 @@ SliceViewPanel::SaveScreenshot(const std::string &filename)
 
 void SliceViewPanel::OnToolbarModeChange()
 {
-  auto tb_mode = m_GlobalUI->GetGlobalState()->GetToolbarMode();
-
-  // Configure the renderers for the tool
-  m_RendererChain->Configure(tb_mode);
-
   // Need to change to the appropriate page
   QStackedLayout *loPages =
       static_cast<QStackedLayout *>(ui->toolbar->layout());

@@ -103,7 +103,7 @@ Typical usage is a one-liner: `makeCoupling(ui->mySpinBox, myModel)`.
 
 **RLE Label Images** (`Logic/RLEImage/`): Custom ITK-compatible image type using run-length encoding for memory-efficient storage of segmentation label images. Fully interoperable with ITK iterators.
 
-**Slice Rendering** (`GUI/Renderer/`): `AbstractVTKRenderer` / `AbstractVTKSceneRenderer` decouple VTK pipelines from Qt widgets. 2D slices use a custom OpenGL2 renderer (new in 4.4); 3D view uses VTK.
+**Slice Rendering** (`GUI/Renderer/`): `AbstractVTKRenderer` / `AbstractVTKSceneRenderer` decouple VTK pipelines from Qt widgets. 2D slices use a custom OpenGL2 renderer (new in 4.4): `SliceViewRenderer` draws one slice view, the layers and then the overlays (crosshairs, polygons, the active tool, ...), and doesn't depend on Qt; 3D view uses VTK.
 
 **Interaction Modes**: What the mouse and the keys do in a slice view is in `GUI/Model`, so that the web version can share it. The modes (`CrosshairsInteractionModel` for crosshairs and zoom/pan, `ThumbnailInteractionModel`, `SnakeROIModel`, `InteractiveRegistrationModel`, `PaintbrushModel`, `PolygonDrawingModel`, `AnnotationModel`) inherit from `SliceInteractionModel`, and `SliceInteractionCoordinator` holds them, one coordinator per view. The coordinator passes each event to the thumbnails, the active tool, then the crosshairs, until one of them uses it. In Qt, `SliceInteractionEventFilter` converts events for it. `SliceViewPanel` shows the mouse cursors and warnings that the models ask for, the context menus, and the prompt for the text of an annotation.
 
