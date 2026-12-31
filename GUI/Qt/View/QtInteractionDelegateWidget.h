@@ -105,6 +105,10 @@ protected:
   // Whether we are between a press and a release for a particular button
   ButtonStatus m_LeftStatus, m_RightStatus, m_MiddleStatus;
 
+  // Forget the presses of buttons that are no longer down, whose release we
+  // did not get
+  void ClearMissedReleases(QMouseEvent *ev);
+
   // Whether we are currently filtering an event from another widget
   bool m_Filtering;
 
