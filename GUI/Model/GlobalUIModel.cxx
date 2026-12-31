@@ -36,6 +36,7 @@
 #include <PolygonDrawingModel.h>
 #include <AnnotationModel.h>
 #include <SnakeROIModel.h>
+#include "SliceInteractionCoordinator.h"
 #include <SliceWindowCoordinator.h>
 #include <GenericImageData.h>
 #include <GuidedNativeImageIO.h>
@@ -146,6 +147,8 @@ GlobalUIModel::GlobalUIModel()
     {
     m_SliceModel[i] = GenericSliceModel::New();
     m_SliceModel[i]->Initialize(this, i);
+    m_SliceInteractionCoordinator[i] = SliceInteractionCoordinator::New();
+    m_SliceInteractionCoordinator[i]->SetParentModel(this);
     m_CursorNavigationModel[i] =
         OrthogonalSliceCursorNavigationModel::New();
     m_CursorNavigationModel[i]->SetParent(m_SliceModel[i]);

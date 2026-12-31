@@ -11,6 +11,10 @@
 //   - Option+click, and the drag after it, go to the next mode if asked
 //   - Ctrl+click and Shift+Ctrl+click pick labels, but not outside of the image
 //   - a new mouse cursor is only announced when it changes
+//
+// It also checks that the coordinator of a slice view passes events to the
+// thumbnails, the mode of the selected tool and the crosshairs, in that order,
+// until one of them uses the event.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -19,6 +23,7 @@
 #include "DisplayLayoutModel.h"
 #include "GlobalState.h"
 #include "LabelPickingModel.h"
+#include "SliceInteractionCoordinator.h"
 #include "SliceInteractionModel.h"
 #include "SliceWindowCoordinator.h"
 #include "SNAPEvents.h"
@@ -87,13 +92,15 @@ static void check(bool condition, const std::string &what)
     n_failures++;
 }
 
-// A mode that uses left clicks over an image, and writes down what it gets
+// A mode that uses left clicks (or clicks with another button) over an image,
+// and writes down what it gets
 class RecordingMode : public SliceInteractionModel
 {
 public:
   irisITKObjectMacro(RecordingMode, SliceInteractionModel)
 
   std::string log;
+  Ev::Button  button = Ev::LEFT;
   Vector3d    x_slice, x_press;
   bool        thumb = false, full = false, dragging = false, hovering = false;
   double      moved = 0.0;
@@ -101,6 +108,7 @@ public:
 
   void SetPass(bool pass) { m_PassCursorClicks = pass; }
   using SliceInteractionModel::SetMouseCursor;
+  using SliceInteractionModel::Warn;
 
 protected:
   void Record(const char *what, const Ev &ev)
@@ -122,7 +130,7 @@ protected:
     LabelPickKind pick = this->GetLabelPickKind(ev);
     if (pick != NO_LABEL_PICK)
       this->PickLabelAt(pick, m_XSlice);
-    return ev.button == Ev::LEFT && this->IsOverFullLayer();
+    return ev.button == button && this->IsOverFullLayer();
   }
   bool OnMove(const Ev &ev) override { Record("M", ev); return this->IsDragging(); }
   bool OnRelease(const Ev &ev) override { Record("R", ev); return this->IsDragging(); }
@@ -278,6 +286,66 @@ int main(int argc, char *argv[])
     mode->SetMouseCursor(MOUSE_CURSOR_OPEN_HAND);
     mode->SetMouseCursor(MOUSE_CURSOR_OPEN_HAND);
     check(n_events == 1 && mode->GetMouseCursor() == MOUSE_CURSOR_OPEN_HAND, "announced when it changes");
+
+    std::cout << "Passing events along the modes" << std::endl;
+    SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+    check(!sic->ProcessEvent(Ev(Ev::PRESS, a, Ev::LEFT)) && !sic->GetActiveMode(),
+          "without modes, no event is used");
+    SmartPtr<RecordingMode> thumbs = RecordingMode::New(), cross = RecordingMode::New(),
+                            brush = RecordingMode::New();
+    for (RecordingMode *m : { thumbs.GetPointer(), cross.GetPointer(), brush.GetPointer() })
+      m->SetParentModel(sm);
+    thumbs->button = Ev::MIDDLE;
+    cross->button = Ev::RIGHT;
+    brush->SetPass(true);
+    sic->SetThumbnailMode(thumbs);
+    sic->SetMode(CROSSHAIRS_MODE, cross);
+    sic->SetMode(PAINTBRUSH_MODE, brush);
+
+    // Click, and say which modes got the press, and whether it was used
+    auto chain = [&](Ev::Button button, int modifiers = Ev::NO_MODIFIER) {
+      thumbs->log = brush->log = cross->log = "";
+      bool        used = sic->ProcessEvent(Ev(Ev::PRESS, a, button, modifiers));
+      std::string got;
+      got += std::string(thumbs->log.size(), 'T') + std::string(brush->log.size(), 'B') +
+             std::string(cross->log.size(), 'C') + (used ? "+" : "-");
+      sic->ProcessEvent(Ev(Ev::RELEASE, a, button, modifiers));
+      return got;
+    };
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
+    check(chain(Ev::MIDDLE) == "T+", "the thumbnails come first");
+    check(chain(Ev::RIGHT) == "TC+", "then the crosshairs, once, in crosshairs mode");
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    check(sic->GetActiveMode() == brush && chain(Ev::LEFT) == "TB+", "the paintbrush uses a click");
+    check(chain(Ev::RIGHT) == "TBC+", "the crosshairs get what it does not use");
+    check(chain(Ev::LEFT, Ev::ALT) == "TC-", "and an Option+click");
+    gs->SetToolbarMode(POLYGON_DRAWING_MODE);
+    check(!sic->GetActiveMode() && chain(Ev::RIGHT) == "TC+", "a tool without a mode is skipped");
+
+    n_events = 0;
+    sic->AddObserver(SliceInteractionModel::MouseCursorChangeEvent(), counter);
+    brush->SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
+    check(n_events == 0 && sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT,
+          "the mouse cursor of a mode that is not active is not shown");
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    check(n_events > 0 && sic->GetMouseCursor() == MOUSE_CURSOR_POINTING_HAND, "until its tool is selected");
+    n_events = 0;
+    brush->SetMouseCursor(MOUSE_CURSOR_DEFAULT);
+    check(n_events == 1 && sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT, "and then its changes are too");
+
+    n_events = 0;
+    sic->AddObserver(SliceInteractionModel::InteractionWarningEvent(), counter);
+    cross->Warn(IRISWarning("Something is wrong"));
+    check(n_events == 1 && std::string(sic->GetLastWarning().what()).find("wrong") != std::string::npos,
+          "warnings are passed on");
+    sic->SetMode(PAINTBRUSH_MODE, nullptr);
+    n_events = 0;
+    brush->SetMouseCursor(MOUSE_CURSOR_OPEN_HAND);
+    brush->Warn(IRISWarning("Too late"));
+    check(n_events == 0, "but not from a mode that was taken out");
+    sic->SetThumbnailMode(nullptr);
+    sic->SetMode(CROSSHAIRS_MODE, nullptr);
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
 
     // A second layer is shown as a thumbnail, or next to the first one
     std::cout << "Thumbnails" << std::endl;

@@ -41,6 +41,7 @@ class OrthogonalSliceCursorNavigationModel;
 class PolygonDrawingModel;
 class AnnotationModel;
 class InteractiveRegistrationModel;
+class SliceInteractionCoordinator;
 class SliceWindowCoordinator;
 class GuidedNativeImageIO;
 class SystemInterface;
@@ -167,6 +168,10 @@ public:
 
   GenericSliceModel *GetSliceModel(unsigned int i) const
     { return m_SliceModel[i]; }
+
+  /** Get the model that handles the mouse in each slice view */
+  SliceInteractionCoordinator *GetSliceInteractionCoordinator(unsigned int i) const
+    { return m_SliceInteractionCoordinator[i]; }
 
   /** Get the slice navigation model for each slice */
   OrthogonalSliceCursorNavigationModel *
@@ -456,6 +461,9 @@ protected:
   // A set of three slice models, representing the UI state of each
   // of the 2D slice panels the user interacts with
   SmartPtr<GenericSliceModel> m_SliceModel[3];
+
+  // Models that pass the mouse events of each slice view to the interaction modes
+  SmartPtr<SliceInteractionCoordinator> m_SliceInteractionCoordinator[3];
 
   // A set of models that support cursor navigation
   SmartPtr<OrthogonalSliceCursorNavigationModel> m_CursorNavigationModel[3];
