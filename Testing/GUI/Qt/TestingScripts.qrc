@@ -40,6 +40,14 @@
         <file>Scripts/test_FreeRotationSegmentation.js</file>
         <file>Scripts/test_LabelPickingClicks.js</file>
         <file>Scripts/test_OptionClickCursor.js</file>
+        <file>Scripts/test_MouseZoomPan.js</file>
+        <file>Scripts/test_MouseThumbnails.js</file>
+        <file>Scripts/test_MousePolygon.js</file>
+        <file>Scripts/test_MouseAnnotation.js</file>
+        <file>Scripts/test_MouseROI.js</file>
+        <file>Scripts/test_MouseRegistration.js</file>
+        <file>Scripts/test_MouseWheel.js</file>
+        <file>Scripts/test_MouseWheelComponents.js</file>
         <file>Scripts/test_4DToMC.js</file>
         <file>Scripts/test_MCTo4D.js</file>
         <file>Scripts/test_DeformationGrid.js</file>

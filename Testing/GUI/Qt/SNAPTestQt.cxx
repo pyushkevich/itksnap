@@ -16,6 +16,7 @@
 #include <QAbstractItemView>
 #include <QComboBox>
 #include <QMouseEvent>
+#include <QWheelEvent>
 #include <QApplication>
 #include <QKeySequence>
 #include <QDir>
@@ -683,6 +684,14 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
         mods |= Qt::AltModifier;
       }
 
+    // The mouse entering the widget is an event of its own. The slice views
+    // only follow the mouse without a button after they get one
+    if(eventType == "enter")
+      {
+      QApplication::postEvent(widget, new QEnterEvent(localPos, localPos, globalPos));
+      return;
+      }
+
     QEvent::Type type = QEvent::None;
     if(eventType == "press")
       type = QEvent::MouseButtonPress;
@@ -696,6 +705,62 @@ void SNAPTestQt::postMouseEvent(QObject *object, double rel_x, double rel_y, QSt
     QMouseEvent *event = new QMouseEvent(type, localPos, globalPos, evbtn, btn, mods);
     QApplication::postEvent(widget, event);
     }
+}
+
+void SNAPTestQt::postWheelEvent(QObject *object, double rel_x, double rel_y, int steps, QString modifiers)
+{
+  if(!checkObject(object, QString("postWheelEvent called on a null object")))
+    return;
+
+  QWidget *widget = dynamic_cast<QWidget *>(object);
+  if(widget)
+    {
+    QSize size = widget->size();
+    QPointF localPos((int)(size.width() * rel_x), (int)(size.height() * rel_y));
+    QPointF globalPos = widget->mapToGlobal(localPos);
+
+    Qt::KeyboardModifiers mods = Qt::NoModifier;
+    if(modifiers.contains("ctrl"))
+      mods |= Qt::ControlModifier;
+    if(modifiers.contains("shift"))
+      mods |= Qt::ShiftModifier;
+    if(modifiers.contains("alt"))
+      mods |= Qt::AltModifier;
+
+    // One notch of a mouse wheel is 120 units
+    QApplication::postEvent(widget, new QWheelEvent(
+      localPos, globalPos, QPoint(), QPoint(0, 120 * steps), Qt::NoButton, mods, Qt::NoScrollPhase, false));
+    }
+}
+
+QObject *SNAPTestQt::activeDialog()
+{
+  for(int i = 0; i < 20; i++)
+    {
+    QObject *dialog = RunOnGuiThread([]() -> QObject * { return QApplication::activeModalWidget(); });
+    if(dialog)
+      return dialog;
+    QThread::msleep(50);
+    }
+  return nullptr;
+}
+
+void SNAPTestQt::typeText(QObject *dialog, QString text)
+{
+  if(!checkObject(dialog, QString("typeText called on a null dialog")))
+    return;
+
+  bool found = RunOnGuiThread([&]() {
+    QLineEdit *edit = dialog->findChild<QLineEdit *>();
+    if(edit)
+      {
+      edit->selectAll();
+      edit->insert(text);
+      }
+    return edit != nullptr;
+  });
+  if(!found)
+    testFailed("typeText found no line edit");
 }
 
 void SNAPTestQt::postKeyEvent(QObject *object, QString key)
