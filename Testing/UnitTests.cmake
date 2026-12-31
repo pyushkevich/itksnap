@@ -1,39 +1,114 @@
-# Tests that are programs of their own: they need no network and do not run
-# ITK-SNAP itself. This file is included by Testing/SnapTesting.cmake, so paths
-# are relative to the top of the source tree.
+# Tests that do not run ITK-SNAP itself, and the programs they are built into. This
+# file is included by Testing/SnapTesting.cmake, so paths are relative to the top of
+# the source tree.
+#
+# The tests are built into a few programs, because each program takes a lot of disk
+# space when the libraries are static (#353). The first argument of the program is the
+# name of the test to run:
+#
+#   itksnap_logic_tests   tests that only need the logic library
+#   itksnap_model_tests   tests that need the UI models
+#   itksnap_qt_tests      tests that use Qt
 
-ADD_EXECUTABLE(SlicingPerformanceTest Testing/Logic/SlicingPerformanceTest.cxx)
-TARGET_LINK_LIBRARIES(SlicingPerformanceTest ${ITK_LIBRARIES})
-TARGET_INCLUDE_DIRECTORIES(SlicingPerformanceTest PUBLIC ${SNAP_INCLUDE_DIRS})
+# Build a program out of tests. Each file in TESTS has a function with the name of the
+# file and the arguments of main(), e.g. int MyTest(int argc, char *argv[]) in
+# MyTest.cxx. All other functions, classes and variables in the file must be in an
+# anonymous namespace: many tests have classes with the same name, which the linker
+# would mix up without any error. SOURCES are other files to compile into the program.
+FUNCTION(SNAP_ADD_TEST_DRIVER SNAP_TEST_DRIVER)
+  CMAKE_PARSE_ARGUMENTS(ARG "" "" "TESTS;SOURCES;LIBS" ${ARGN})
+  SET(SNAP_TEST_DECLARATIONS)
+  SET(SNAP_TEST_TABLE)
+  FOREACH(_file ${ARG_TESTS})
+    GET_FILENAME_COMPONENT(_test ${_file} NAME_WE)
+    STRING(APPEND SNAP_TEST_DECLARATIONS "int ${_test}(int argc, char *argv[]);\n")
+    STRING(APPEND SNAP_TEST_TABLE "  { \"${_test}\", ${_test} },\n")
+  ENDFOREACH()
+  SET(_main ${SNAP_BINARY_DIR}/Testing/${SNAP_TEST_DRIVER}.cxx)
+  CONFIGURE_FILE(${SNAP_SOURCE_DIR}/Testing/TestDriver.cxx.in ${_main} @ONLY)
 
-ADD_EXECUTABLE(testRLE Testing/Logic/testRLE.cxx)
-TARGET_LINK_LIBRARIES(testRLE ${ITK_LIBRARIES})
-TARGET_INCLUDE_DIRECTORIES(testRLE PUBLIC ${SNAP_INCLUDE_DIRS})
+  # The manifest is the one of ITK-SNAP. NonAsciiPathTest needs it to get the UTF-8
+  # process code page
+  ADD_EXECUTABLE(${SNAP_TEST_DRIVER}
+    ${_main} ${ARG_TESTS} ${ARG_SOURCES} ${SNAP_WIN32_MANIFEST})
+  TARGET_LINK_LIBRARIES(${SNAP_TEST_DRIVER} ${ARG_LIBS})
+  TARGET_INCLUDE_DIRECTORIES(${SNAP_TEST_DRIVER} PUBLIC ${SNAP_INCLUDE_DIRS})
+ENDFUNCTION()
 
-ADD_EXECUTABLE(testTDigest Testing/Logic/TestTDigest.cxx)
-TARGET_LINK_LIBRARIES(testTDigest ${ITK_LIBRARIES})
-TARGET_INCLUDE_DIRECTORIES(testTDigest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-ADD_EXECUTABLE(testTDigestSampling Testing/Logic/TestTDigestSampling.cxx)
-TARGET_LINK_LIBRARIES(testTDigestSampling ${ITK_LIBRARIES})
-TARGET_INCLUDE_DIRECTORIES(testTDigestSampling PUBLIC ${SNAP_INCLUDE_DIRS})
-
-ADD_EXECUTABLE(iteratorTests
-    Testing/Logic/itkRegionOfInterestImageFilterTest.cxx
-    Testing/Logic/itkIteratorTests.cxx
+# This also checks that programs can be built using the logic library only, without
+# Qt (which is in SNAP_EXTERNAL_LIBS but not in SNAP_EXTERNAL_LIBS_LITE). The
+# itk*.cxx files are ITK's iterator tests, which iteratorTests.cxx calls
+SNAP_ADD_TEST_DRIVER(itksnap_logic_tests
+  TESTS
+    Testing/Logic/FullExtentRegionTest.cxx
+    Testing/Logic/ImageCoordinateGeometryTest.cxx
+    Testing/Logic/IRISApplicationTest.cxx
+    Testing/Logic/iteratorTests.cxx
+    Testing/Logic/NonAsciiPathTest.cxx
+    Testing/Logic/RemoteImageLoadTest.cxx
+    Testing/Logic/SliceMaskTest.cxx
+    Testing/Logic/SlicingPerformanceTest.cxx
+    Testing/Logic/TestColorLabelTableFile.cxx
+    Testing/Logic/TestDicomSeriesDetection.cxx
+    Testing/Logic/TestExportWorkspace.cxx
+    Testing/Logic/TestIRISSlicerPreview.cxx
+    Testing/Logic/TestLarge2DSlicing.cxx
+    Testing/Logic/TestLargeImageCheck.cxx
+    Testing/Logic/TestMeshPipeline.cxx
+    Testing/Logic/TestMovedWorkspace.cxx
+    Testing/Logic/TestNrrdSequenceIO.cxx
+    Testing/Logic/TestRebroadcaster.cxx
+    Testing/Logic/TestRemoteFileCache.cxx
+    Testing/Logic/TestRemoteURLs.cxx
+    Testing/Logic/testRLE.cxx
+    Testing/Logic/TestSegmentationLoadChecks.cxx
+    Testing/Logic/TestSegmentationStatistics.cxx
+    Testing/Logic/TestStripFilenameExtension.cxx
+    Testing/Logic/TestTDigest.cxx
+    Testing/Logic/TestTDigestSampling.cxx
+    Testing/Logic/TestUndoPayloadAndObjectIds.cxx
+    Testing/Logic/TestUndoRedo.cxx
+    Testing/Logic/TestVTIImageIO.cxx
+  SOURCES
     Testing/Logic/itkImageIteratorsForwardBackwardTest.cxx
     Testing/Logic/itkImageIteratorTest.cxx
     Testing/Logic/itkImageIteratorWithIndexTest.cxx
     Testing/Logic/itkImageRegionConstIteratorWithOnlyIndexTest.cxx
     Testing/Logic/itkImageRegionIteratorTest.cxx
     Testing/Logic/itkImageScanlineIteratorTest1.cxx
-    Testing/Logic/iteratorTests.cxx)
-TARGET_LINK_LIBRARIES(iteratorTests ${ITK_LIBRARIES})
-TARGET_INCLUDE_DIRECTORIES(iteratorTests PUBLIC ${SNAP_INCLUDE_DIRS})
+    Testing/Logic/itkIteratorTests.cxx
+    Testing/Logic/itkRegionOfInterestImageFilterTest.cxx
+  LIBS ${SNAP_EXTERNAL_LIBS_LITE} itksnaplogic)
 
+SNAP_ADD_TEST_DRIVER(itksnap_model_tests
+  TESTS
+    Testing/GUI/Model/CursorHistoryTest.cxx
+    Testing/GUI/Model/CursorRestoreTest.cxx
+    Testing/GUI/Model/DLSObjectInteractionModelTest.cxx
+    Testing/GUI/Model/DLSServerBackendTest.cxx
+    Testing/GUI/Model/FreeRotation3DTest.cxx
+    Testing/GUI/Model/FreeRotationOverlayTest.cxx
+    Testing/GUI/Model/LabelPickingTest.cxx
+    Testing/GUI/Model/PortReviewFixesTest.cxx
+    Testing/GUI/Model/ReplayModesTest.cxx
+    Testing/GUI/Model/ZoomShortcutsTest.cxx
+  LIBS ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
+
+SNAP_ADD_TEST_DRIVER(itksnap_qt_tests
+  TESTS
+    Testing/GUI/Qt/TestTranslationLocale.cxx
+  SOURCES
+    GUI/Qt/Components/QtTranslationLocale.cxx
+  LIBS Qt6::Core)
+IF(APPLE)
+  # For QtTranslationLocale.cxx
+  TARGET_LINK_LIBRARIES(itksnap_qt_tests "-framework CoreFoundation")
+ENDIF(APPLE)
+
+# Slicing of segmentations stored as RLE images
 add_test(NAME BasicSlicingTestX39 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/X39.nii.gz ${TEMP}/X39.nii.gz
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/MRIcrop-seg.gipl.gz
         ${TEMP}/X39.nii.gz
         X 39 irisRLE
@@ -41,7 +116,7 @@ add_test(NAME BasicSlicingTestX39 COMMAND itkTestDriver
 
 add_test(NAME BasicSlicingTestY55 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/Y55.nii.gz ${TEMP}/Y55.nii.gz
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/MRIcrop-seg.gipl.gz
         ${TEMP}/Y55.nii.gz
         Y 55 irisRLE
@@ -49,7 +124,7 @@ add_test(NAME BasicSlicingTestY55 COMMAND itkTestDriver
 
 add_test(NAME BasicSlicingTestZ32 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/Z32.nii.gz ${TEMP}/Z32.nii.gz
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/MRIcrop-seg.gipl.gz
         ${TEMP}/Z32.nii.gz
         Z 32 irisRLE
@@ -57,7 +132,7 @@ add_test(NAME BasicSlicingTestZ32 COMMAND itkTestDriver
 
 add_test(NAME SlicingPerformanceTestX300 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/X300.mha ${TEMP}/X300.mha
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/vb-seg.mha
         ${TEMP}/X300.mha
         X 300 irisRLE
@@ -65,7 +140,7 @@ add_test(NAME SlicingPerformanceTestX300 COMMAND itkTestDriver
 
 add_test(NAME SlicingPerformanceTestY300 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/Y300.mha ${TEMP}/Y300.mha
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/vb-seg.mha
         ${TEMP}/Y300.mha
         Y 300 irisRLE
@@ -73,318 +148,143 @@ add_test(NAME SlicingPerformanceTestY300 COMMAND itkTestDriver
 
 add_test(NAME SlicingPerformanceTestZ150 COMMAND itkTestDriver
   --compare ${TESTDATA_DIR}/Z150.mha ${TEMP}/Z150.mha
-  $<TARGET_FILE:SlicingPerformanceTest>
+  $<TARGET_FILE:itksnap_logic_tests> SlicingPerformanceTest
         ${TESTDATA_DIR}/vb-seg.mha
         ${TEMP}/Z150.mha
         Z 150 irisRLE
 )
 
-add_test(NAME TDigestTest COMMAND testTDigest ${TESTDATA_DIR}/tdigest_test.nii.gz 0.98)
+add_test(NAME TDigestTest COMMAND itksnap_logic_tests TestTDigest ${TESTDATA_DIR}/tdigest_test.nii.gz 0.98)
 
 # The exact image min and max when the t-digest samples the image (#332)
-add_test(NAME TDigestSampling COMMAND testTDigestSampling)
+add_test(NAME TDigestSampling COMMAND itksnap_logic_tests TestTDigestSampling)
 
 # RLE image (segmentation storage): slicing along every axis permutation and
 # direction, and conversion to and from itk::Image, on a full-size and on a
 # cropped segmentation
-add_test(NAME RLEImageTest COMMAND testRLE ${TESTDATA_DIR}/MRIcrop-seg.gipl.gz)
-add_test(NAME RLEImageTestCropped COMMAND testRLE ${TESTDATA_DIR}/MRIcrop-seg-hippoR-04mm.nii.gz)
+add_test(NAME RLEImageTest COMMAND itksnap_logic_tests testRLE ${TESTDATA_DIR}/MRIcrop-seg.gipl.gz)
+add_test(NAME RLEImageTestCropped COMMAND itksnap_logic_tests testRLE ${TESTDATA_DIR}/MRIcrop-seg-hippoR-04mm.nii.gz)
 
 # ITK's iterator tests, run on RLE images
-add_test(NAME RLEIteratorTests COMMAND iteratorTests)
+add_test(NAME RLEIteratorTests COMMAND itksnap_logic_tests iteratorTests)
 
 # Test: the full-extent region (cursor range, zoom to fit) in the reference space
-ADD_EXECUTABLE(FullExtentRegionTest
-    Testing/Logic/FullExtentRegionTest.cxx)
-TARGET_LINK_LIBRARIES(FullExtentRegionTest ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(FullExtentRegionTest PUBLIC ${SNAP_INCLUDE_DIRS})
+add_test(NAME FullExtentRegion COMMAND itksnap_logic_tests FullExtentRegionTest ${TEMP})
 
-add_test(NAME FullExtentRegion COMMAND FullExtentRegionTest ${TEMP})
+# Test: the main logic object can be created without the GUI
+add_test(NAME IRISApplicationTest COMMAND itksnap_logic_tests IRISApplicationTest)
 
-# This test basically checks whether we can build using the logic library onlu
-ADD_EXECUTABLE(logic_api_test
-    Testing/Logic/IRISApplicationTest.cxx)
-TARGET_LINK_LIBRARIES(logic_api_test ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(logic_api_test PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME IRISApplicationTest COMMAND logic_api_test)
-
-# Needs the same manifest as the main executable to get the UTF-8 process code page
-ADD_EXECUTABLE(nonascii_path_test
-    Testing/Logic/NonAsciiPathTest.cxx ${SNAP_WIN32_MANIFEST})
-TARGET_LINK_LIBRARIES(nonascii_path_test ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(nonascii_path_test PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME NonAsciiPathTest COMMAND nonascii_path_test ${TEMP})
+# Test: folders and files with non-ASCII names
+add_test(NAME NonAsciiPathTest COMMAND itksnap_logic_tests NonAsciiPathTest ${TEMP})
 
 # Regression coverage for global anatomical-axis assignment of oblique images.
-ADD_EXECUTABLE(image_coordinate_geometry_test
-    Testing/Logic/ImageCoordinateGeometryTest.cxx)
-TARGET_LINK_LIBRARIES(image_coordinate_geometry_test
-    ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(image_coordinate_geometry_test PUBLIC
-    ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME ImageCoordinateGeometryTest
-    COMMAND image_coordinate_geometry_test)
+    COMMAND itksnap_logic_tests ImageCoordinateGeometryTest)
 
 # Test: large-image size guard throws IRISException instead of crashing with SIGBUS
-ADD_EXECUTABLE(TestLargeImageCheck
-    Testing/Logic/TestLargeImageCheck.cxx)
-TARGET_LINK_LIBRARIES(TestLargeImageCheck ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestLargeImageCheck PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestLargeImageCheck COMMAND TestLargeImageCheck ${TEMP})
+add_test(NAME TestLargeImageCheck COMMAND itksnap_logic_tests TestLargeImageCheck ${TEMP})
 
 # Test: label description files with Windows line endings or no header are recognized
-ADD_EXECUTABLE(TestColorLabelTableFile
-    Testing/Logic/TestColorLabelTableFile.cxx)
-TARGET_LINK_LIBRARIES(TestColorLabelTableFile ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestColorLabelTableFile PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestColorLabelTableFile COMMAND TestColorLabelTableFile ${TEMP})
+add_test(NAME TestColorLabelTableFile COMMAND itksnap_logic_tests TestColorLabelTableFile ${TEMP})
 
 # Test: NRRD sequence (.seq.nrrd) export round-trips geometry and voxel values
-ADD_EXECUTABLE(TestNrrdSequenceIO
-    Testing/Logic/TestNrrdSequenceIO.cxx)
-TARGET_LINK_LIBRARIES(TestNrrdSequenceIO ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestNrrdSequenceIO PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestNrrdSequenceIO COMMAND TestNrrdSequenceIO ${TEMP})
+add_test(NAME TestNrrdSequenceIO COMMAND itksnap_logic_tests TestNrrdSequenceIO ${TEMP})
 
 # Test: choosing one series in a directory of DICOM series, incl. 4D CTA (#218)
-ADD_EXECUTABLE(TestDicomSeriesDetection
-    Testing/Logic/TestDicomSeriesDetection.cxx)
-TARGET_LINK_LIBRARIES(TestDicomSeriesDetection ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestDicomSeriesDetection PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestDicomSeriesDetection COMMAND TestDicomSeriesDetection ${TESTDATA_DIR})
+add_test(NAME TestDicomSeriesDetection COMMAND itksnap_logic_tests TestDicomSeriesDetection ${TESTDATA_DIR})
 
 # Test: the mask of obliquely sliced images, outside of which nothing is drawn (#193)
-ADD_EXECUTABLE(SliceMaskTest
-    Testing/Logic/SliceMaskTest.cxx)
-TARGET_LINK_LIBRARIES(SliceMaskTest ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(SliceMaskTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME SliceMaskTest COMMAND SliceMaskTest)
+add_test(NAME SliceMaskTest COMMAND itksnap_logic_tests SliceMaskTest)
 
 # Test: remote file cache stores, evicts and locks its metadata correctly
-ADD_EXECUTABLE(TestRemoteFileCache
-    Testing/Logic/TestRemoteFileCache.cxx)
-TARGET_LINK_LIBRARIES(TestRemoteFileCache ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestRemoteFileCache PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestRemoteFileCache COMMAND TestRemoteFileCache ${TEMP})
+add_test(NAME TestRemoteFileCache COMMAND itksnap_logic_tests TestRemoteFileCache ${TEMP})
 
 # Test: VTK XML image (.vti) IO handles orientation, extents and arrays
-ADD_EXECUTABLE(TestVTIImageIO
-    Testing/Logic/TestVTIImageIO.cxx)
-TARGET_LINK_LIBRARIES(TestVTIImageIO ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestVTIImageIO PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestVTIImageIO COMMAND TestVTIImageIO ${TEMP})
+add_test(NAME TestVTIImageIO COMMAND itksnap_logic_tests TestVTIImageIO ${TEMP})
 
 # Test: slicing from preview pipelines that only buffer the requested slice
-ADD_EXECUTABLE(TestIRISSlicerPreview
-    Testing/Logic/TestIRISSlicerPreview.cxx)
-TARGET_LINK_LIBRARIES(TestIRISSlicerPreview ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestIRISSlicerPreview PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestIRISSlicerPreview COMMAND TestIRISSlicerPreview)
+add_test(NAME TestIRISSlicerPreview COMMAND itksnap_logic_tests TestIRISSlicerPreview)
 
 # Test: rebroadcasting events between objects
-ADD_EXECUTABLE(TestRebroadcaster
-    Testing/Logic/TestRebroadcaster.cxx)
-TARGET_LINK_LIBRARIES(TestRebroadcaster ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestRebroadcaster PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestRebroadcaster COMMAND TestRebroadcaster)
+add_test(NAME TestRebroadcaster COMMAND itksnap_logic_tests TestRebroadcaster)
 
 # Test: checks when loading segmentations (overlap, single time point in 4D)
-ADD_EXECUTABLE(TestSegmentationLoadChecks
-    Testing/Logic/TestSegmentationLoadChecks.cxx)
-TARGET_LINK_LIBRARIES(TestSegmentationLoadChecks ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestSegmentationLoadChecks PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestSegmentationLoadChecks
-  COMMAND TestSegmentationLoadChecks ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestSegmentationLoadChecks ${TESTDATA_DIR} ${TEMP})
 
 # Test: layer nicknames from filenames with periods and compound extensions
-ADD_EXECUTABLE(TestStripFilenameExtension
-    Testing/Logic/TestStripFilenameExtension.cxx)
-TARGET_LINK_LIBRARIES(TestStripFilenameExtension ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestStripFilenameExtension PUBLIC ${SNAP_INCLUDE_DIRS})
+add_test(NAME TestStripFilenameExtension COMMAND itksnap_logic_tests TestStripFilenameExtension)
 
-add_test(NAME TestStripFilenameExtension COMMAND TestStripFilenameExtension)
+# Test: the payload of undo points and the object ids of segmentations
+add_test(NAME TestUndoPayloadAndObjectIds
+  COMMAND itksnap_logic_tests TestUndoPayloadAndObjectIds ${TESTDATA_DIR} ${TEMP})
 
 # Test: segmentation statistics with upsampled segmentations and rotated overlays
-ADD_EXECUTABLE(TestUndoPayloadAndObjectIds
-    Testing/Logic/TestUndoPayloadAndObjectIds.cxx)
-TARGET_LINK_LIBRARIES(TestUndoPayloadAndObjectIds ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestUndoPayloadAndObjectIds PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestUndoPayloadAndObjectIds
-  COMMAND TestUndoPayloadAndObjectIds ${TESTDATA_DIR} ${TEMP})
-
-ADD_EXECUTABLE(TestSegmentationStatistics
-    Testing/Logic/TestSegmentationStatistics.cxx)
-TARGET_LINK_LIBRARIES(TestSegmentationStatistics ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestSegmentationStatistics PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestSegmentationStatistics
-  COMMAND TestSegmentationStatistics ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestSegmentationStatistics ${TESTDATA_DIR} ${TEMP})
 
 # Parsing of remote URLs (no network access)
-ADD_EXECUTABLE(TestRemoteURLs
-    Testing/Logic/TestRemoteURLs.cxx)
-TARGET_LINK_LIBRARIES(TestRemoteURLs ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestRemoteURLs PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME TestRemoteURLs COMMAND TestRemoteURLs)
+add_test(NAME TestRemoteURLs COMMAND itksnap_logic_tests TestRemoteURLs)
 
 # Undo and redo of segmentation edits, per segmentation and per time point
-ADD_EXECUTABLE(TestUndoRedo
-    Testing/Logic/TestUndoRedo.cxx)
-TARGET_LINK_LIBRARIES(TestUndoRedo ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestUndoRedo PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestUndoRedo
-  COMMAND TestUndoRedo ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestUndoRedo ${TESTDATA_DIR} ${TEMP})
 
 # Opening a workspace after it was copied or moved with its images
-ADD_EXECUTABLE(TestMovedWorkspace
-    Testing/Logic/TestMovedWorkspace.cxx)
-TARGET_LINK_LIBRARIES(TestMovedWorkspace ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestMovedWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestMovedWorkspace
-  COMMAND TestMovedWorkspace ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestMovedWorkspace ${TESTDATA_DIR} ${TEMP})
 
 # Exporting a workspace with copies of its images and meshes (#323)
-ADD_EXECUTABLE(TestExportWorkspace
-    Testing/Logic/TestExportWorkspace.cxx)
-TARGET_LINK_LIBRARIES(TestExportWorkspace ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestExportWorkspace PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestExportWorkspace
-  COMMAND TestExportWorkspace ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestExportWorkspace ${TESTDATA_DIR} ${TEMP})
 
 # Sampling of large 2D images (non-orthogonal slicing), with overlays and segmentations
-ADD_EXECUTABLE(TestLarge2DSlicing
-    Testing/Logic/TestLarge2DSlicing.cxx)
-TARGET_LINK_LIBRARIES(TestLarge2DSlicing ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestLarge2DSlicing PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestLarge2DSlicing
-  COMMAND TestLarge2DSlicing ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestLarge2DSlicing ${TESTDATA_DIR} ${TEMP})
 
 # The 3D meshes of a segmentation and of a level set, against marching cubes (#333)
-ADD_EXECUTABLE(TestMeshPipeline
-    Testing/Logic/TestMeshPipeline.cxx)
-TARGET_LINK_LIBRARIES(TestMeshPipeline ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(TestMeshPipeline PUBLIC ${SNAP_INCLUDE_DIRS})
-
 add_test(NAME TestMeshPipeline
-  COMMAND TestMeshPipeline ${TESTDATA_DIR} ${TEMP})
+  COMMAND itksnap_logic_tests TestMeshPipeline ${TESTDATA_DIR} ${TEMP})
 
 # Test: the UI language follows the user's preferred languages, not the region (#210)
-ADD_EXECUTABLE(TestTranslationLocale
-    Testing/GUI/Qt/TestTranslationLocale.cxx
-    GUI/Qt/Components/QtTranslationLocale.cxx)
-TARGET_LINK_LIBRARIES(TestTranslationLocale Qt6::Core)
-IF(APPLE)
-  TARGET_LINK_LIBRARIES(TestTranslationLocale "-framework CoreFoundation")
-ENDIF(APPLE)
-TARGET_INCLUDE_DIRECTORIES(TestTranslationLocale PUBLIC ${SNAP_SOURCE_DIR}/GUI/Qt/Components)
-
-add_test(NAME TestTranslationLocale COMMAND TestTranslationLocale)
+add_test(NAME TestTranslationLocale COMMAND itksnap_qt_tests TestTranslationLocale)
 
 # Test: the 3D view follows image free rotation (#229)
-ADD_EXECUTABLE(FreeRotation3DTest
-    Testing/GUI/Model/FreeRotation3DTest.cxx)
-TARGET_LINK_LIBRARIES(FreeRotation3DTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(FreeRotation3DTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME FreeRotation3D COMMAND FreeRotation3DTest ${TEMP})
+add_test(NAME FreeRotation3D COMMAND itksnap_model_tests FreeRotation3DTest ${TEMP})
 
 # Test: image free rotation rotates the overlays with the main image (#228)
-ADD_EXECUTABLE(FreeRotationOverlayTest
-    Testing/GUI/Model/FreeRotationOverlayTest.cxx)
-TARGET_LINK_LIBRARIES(FreeRotationOverlayTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(FreeRotationOverlayTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME FreeRotationOverlay COMMAND FreeRotationOverlayTest ${TEMP})
+add_test(NAME FreeRotationOverlay COMMAND itksnap_model_tests FreeRotationOverlayTest ${TEMP})
 
 # Test: zooming in and out with the keyboard, and panning (#324)
-ADD_EXECUTABLE(ZoomShortcutsTest
-    Testing/GUI/Model/ZoomShortcutsTest.cxx)
-TARGET_LINK_LIBRARIES(ZoomShortcutsTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(ZoomShortcutsTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME ZoomShortcuts COMMAND ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME ZoomShortcuts COMMAND itksnap_model_tests ZoomShortcutsTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: the AI brush's objects, with a fake deep learning server (#217)
-ADD_EXECUTABLE(DLSObjectInteractionModelTest
-    Testing/GUI/Model/DLSObjectInteractionModelTest.cxx)
-TARGET_LINK_LIBRARIES(DLSObjectInteractionModelTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(DLSObjectInteractionModelTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME DLSObjectInteraction COMMAND DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME DLSObjectInteraction COMMAND itksnap_model_tests DLSObjectInteractionModelTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: the AI brush's objects with a real deep learning server (#217). It is
 # only added when ITKSNAP_DLS_TEST_URL=host:port is set when CMake configures,
-# because the CI counts skipped tests as failures. The executable is always built
-ADD_EXECUTABLE(DLSServerBackendTest
-    Testing/GUI/Model/DLSServerBackendTest.cxx)
-TARGET_LINK_LIBRARIES(DLSServerBackendTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(DLSServerBackendTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
+# because the CI counts skipped tests as failures. The test is always compiled
 if(DEFINED ENV{ITKSNAP_DLS_TEST_URL})
-  add_test(NAME DLSServerBackend COMMAND DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
+  add_test(NAME DLSServerBackend COMMAND itksnap_model_tests DLSServerBackendTest ${TESTDATA_DIR} ${TEMP})
   set_tests_properties(DLSServerBackend PROPERTIES
     SKIP_RETURN_CODE 77
     ENVIRONMENT "ITKSNAP_DLS_TEST_URL=$ENV{ITKSNAP_DLS_TEST_URL}")
 endif()
 
 # Test: picking the active and paint over labels by clicking on a voxel (#208)
-ADD_EXECUTABLE(LabelPickingTest
-    Testing/GUI/Model/LabelPickingTest.cxx)
-TARGET_LINK_LIBRARIES(LabelPickingTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(LabelPickingTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME LabelPicking COMMAND LabelPickingTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME LabelPicking COMMAND itksnap_model_tests LabelPickingTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: bugs found by the FlyWheel web port of ITK-SNAP (#336)
-ADD_EXECUTABLE(PortReviewFixesTest
-    Testing/GUI/Model/PortReviewFixesTest.cxx)
-TARGET_LINK_LIBRARIES(PortReviewFixesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(PortReviewFixesTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME PortReviewFixes COMMAND PortReviewFixesTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME PortReviewFixes COMMAND itksnap_model_tests PortReviewFixesTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: images and workspaces reopen at the saved cursor and time point (#157)
-ADD_EXECUTABLE(CursorRestoreTest
-    Testing/GUI/Model/CursorRestoreTest.cxx)
-TARGET_LINK_LIBRARIES(CursorRestoreTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(CursorRestoreTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME CursorRestore COMMAND CursorRestoreTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME CursorRestore COMMAND itksnap_model_tests CursorRestoreTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: the history of cursor places for Back, Forward and Reset (#157)
-ADD_EXECUTABLE(CursorHistoryTest
-    Testing/GUI/Model/CursorHistoryTest.cxx)
-TARGET_LINK_LIBRARIES(CursorHistoryTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(CursorHistoryTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME CursorHistory COMMAND CursorHistoryTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME CursorHistory COMMAND itksnap_model_tests CursorHistoryTest ${TESTDATA_DIR} ${TEMP})
 
 # Test: 4D replay is only allowed in the crosshairs and zoom/pan modes (#217)
-ADD_EXECUTABLE(ReplayModesTest
-    Testing/GUI/Model/ReplayModesTest.cxx)
-TARGET_LINK_LIBRARIES(ReplayModesTest ${SNAP_EXTERNAL_LIBS} itksnapui_model itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(ReplayModesTest PUBLIC ${SNAP_INCLUDE_DIRS})
-
-add_test(NAME ReplayModes COMMAND ReplayModesTest ${TESTDATA_DIR} ${TEMP})
+add_test(NAME ReplayModes COMMAND itksnap_model_tests ReplayModesTest ${TESTDATA_DIR} ${TEMP})
 
 #--------------------------------------------------------------------------------
 # Programs that are built with the tests but are run by hand

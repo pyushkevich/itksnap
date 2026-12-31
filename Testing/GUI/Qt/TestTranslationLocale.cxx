@@ -11,6 +11,9 @@
 #include <cstdlib>
 #include <iostream>
 
+namespace
+{
+
 static int errors = 0;
 
 static bool
@@ -56,8 +59,10 @@ checkPOSIX(const QString     &language,
   }
 }
 
+} // namespace
+
 int
-main()
+TestTranslationLocale(int, char *[])
 {
   // English speakers keep English, whatever else is in their list
   checkSelection({ "en-US" }, "en_US");

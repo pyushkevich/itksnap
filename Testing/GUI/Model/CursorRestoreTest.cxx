@@ -31,6 +31,9 @@
 #include "itksys/SystemTools.hxx"
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -75,11 +78,13 @@ static std::string str(const Vector3i &v)
   return std::to_string(v[0]) + "," + std::to_string(v[1]) + "," + std::to_string(v[2]);
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int CursorRestoreTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " CursorRestoreTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

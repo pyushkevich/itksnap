@@ -34,6 +34,9 @@
 #include <iostream>
 #include <string>
 
+namespace
+{
+
 static int g_Failures = 0;
 
 #define CHECK(cond, msg)                                                       \
@@ -221,12 +224,14 @@ Test4DRejected(const std::string &tempdir)
   itksys::SystemTools::RemoveFile(fn);
 }
 
+} // namespace
+
 int
-main(int argc, char *argv[])
+TestVTIImageIO(int argc, char *argv[])
 {
   if (argc < 2)
   {
-    std::cerr << "Usage: " << argv[0] << " <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestVTIImageIO <temp_dir>" << std::endl;
     return 1;
   }
   std::string tempdir = argv[1];

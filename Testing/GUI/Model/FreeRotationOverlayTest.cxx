@@ -35,6 +35,9 @@
 #include <vnl/vnl_math.h>
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -130,11 +133,13 @@ static SmartPtr<ITKTransform> SavedTransform(const std::string &ws, const std::s
   throw IRISException("No layer for %s in the workspace", file.c_str());
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int FreeRotationOverlayTest(int argc, char *argv[])
 {
   if (argc < 2)
   {
-    std::cerr << "Usage: " << argv[0] << " <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " FreeRotationOverlayTest <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

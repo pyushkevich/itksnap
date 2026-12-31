@@ -27,6 +27,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -120,11 +123,13 @@ static void PaintCheckerboard(LabelImageWrapper *seg, LabelType label, const cha
   it.Finalize(undo_name);
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestUndoRedo(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestUndoRedo <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

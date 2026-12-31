@@ -25,6 +25,9 @@
 #include "itksys/SystemTools.hxx"
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -98,11 +101,13 @@ static Vector2d CursorOnScreen(GenericSliceModel *sm)
   return sm->MapSliceToWindow(sm->MapImageToSlice(to_double(cursor) + Vector3d(0.5)));
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int ZoomShortcutsTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " ZoomShortcutsTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

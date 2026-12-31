@@ -134,9 +134,16 @@ xvfb-run -a ctest
 
 The suite has two kinds of test:
 
-**Logic and unit tests** are standalone executables (`logic_api_test`, `testTDigest`,
-`TestLargeImageCheck`, the slicing tests) built from `Testing/Logic/` and driven by
-`itkTestDriver`.
+**Logic and unit tests** are built from `Testing/Logic/`, `Testing/GUI/Model/` and
+`Testing/GUI/Qt/` into three executables: `itksnap_logic_tests`, `itksnap_model_tests` and
+`itksnap_qt_tests`. The first argument is the name of the test, followed by the arguments of the test. Without arguments, they list their
+tests:
+
+```bash
+./itksnap_logic_tests TestUndoRedo <path-to>/Testing/TestData <temp-dir>
+```
+
+To add a test, see `Testing/UnitTests.cmake`.
 
 **GUI tests** drive the real application. Each is registered from the `GUI_TESTS` list in
 the top-level `CMakeLists.txt` and runs as:

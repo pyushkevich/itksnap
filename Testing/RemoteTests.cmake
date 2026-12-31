@@ -4,18 +4,13 @@
 # to the top of the source tree. GUITests.cmake uses GITHUB_TESTDATA_URL and
 # SNAP_REMOTE_SERVER_TESTS, which are set here.
 
-ADD_EXECUTABLE(remote_image_load_test
-    Testing/Logic/RemoteImageLoadTest.cxx)
-TARGET_LINK_LIBRARIES(remote_image_load_test ${SNAP_EXTERNAL_LIBS} itksnaplogic)
-TARGET_INCLUDE_DIRECTORIES(remote_image_load_test PUBLIC ${SNAP_INCLUDE_DIRS})
-
 # Base URL for GitHub raw content used by the remote tests below.
 set(GITHUB_TESTDATA_URL
   "itksnap-https://raw.githubusercontent.com/pyushkevich/itksnap/refs/heads/master/Testing/TestData")
 
 # Test: load a single image over HTTPS and compare against the local copy.
 add_test(NAME RemoteImageLoadTest_SingleImage
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --regression-test -g
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl.gz"
     "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")
@@ -24,7 +19,7 @@ add_test(NAME RemoteImageLoadTest_SingleImage
 # must not be used as a printf format (where %2E is a conversion), and the
 # downloaded file must get the decoded name so the format is detected.
 add_test(NAME RemoteImageLoadTest_EncodedURL
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --regression-test -g
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl%2Egz"
     "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")
@@ -32,7 +27,7 @@ add_test(NAME RemoteImageLoadTest_EncodedURL
 # Test: load a workspace that includes a standalone mesh layer over HTTPS
 # and verify both the image layers and the mesh layer count match local.
 add_test(NAME RemoteImageLoadTest_WorkspaceWithMesh
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --regression-test -w
     "${GITHUB_TESTDATA_URL}/MRIcrop-with-mesh.itksnap"
     "${TESTDATA_DIR}/MRIcrop-with-mesh.itksnap")
@@ -41,28 +36,28 @@ add_test(NAME RemoteImageLoadTest_WorkspaceWithMesh
 # is populated with ETag/Last-Modified tokens, download again, and confirm
 # the file was not re-written (304 conditional-GET hit).
 add_test(NAME RemoteImageLoadTest_Cache
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --test-cache
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl.gz")
 
 # Test: the history and the per-image settings of an image loaded from a URL
 # use the URL, so the settings come back when it is opened again.
 add_test(NAME RemoteImageLoadTest_URLKeys
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --test-url-keys
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl.gz?x=1")
 
 # Test: save a workspace containing a layer loaded from a URL, check that the
 # URL is stored as-is, and reopen it.
 add_test(NAME RemoteImageLoadTest_SaveWorkspace
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --test-save-workspace
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl.gz"
     ${TEMP})
 
 # Test: cancelling an HTTP download from the progress callback stops it
 add_test(NAME RemoteImageLoadTest_Cancel
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --test-cancel
     "${GITHUB_TESTDATA_URL}/MRIcrop-orig.gipl.gz")
 
@@ -103,7 +98,7 @@ endforeach()
 # before USERPROFILE on Windows too, so this works on every platform. No Remote
 # label since it runs offline.
 add_test(NAME RemoteImageLoadTest_FlywheelURLForms
-  COMMAND remote_image_load_test --test-fw-url-forms)
+  COMMAND itksnap_logic_tests RemoteImageLoadTest --test-fw-url-forms)
 set(FW_URLFORMS_HOME "${CMAKE_CURRENT_BINARY_DIR}/Testing/FlywheelURLFormsHome")
 file(MAKE_DIRECTORY ${FW_URLFORMS_HOME})
 set_tests_properties(RemoteImageLoadTest_FlywheelURLForms PROPERTIES
@@ -159,7 +154,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
 
   # Downloads from the test server with key login and a known host key
   add_remote_server_test(RemoteImageLoadTest_SFTPServer 8943
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --regression-test -g "sftp://testuser@127.0.0.1:8943/MRIcrop-orig.gipl.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")
 
@@ -172,7 +167,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
     list(GET _case 2 _scheme)
     list(GET _case 3 _file)
     add_remote_server_test(RemoteSaveTest_${_name} ${_port}
-      -- $<TARGET_FILE:remote_image_load_test>
+      -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
          --test-upload "${_scheme}://testuser@127.0.0.1:${_port}/${_file}"
          "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz" "${TESTDATA_DIR}/MRIcrop-seg.gipl.gz"
          "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_${_name}_Server/sftp/${_file}")
@@ -181,13 +176,13 @@ IF(SNAP_REMOTE_SERVER_TESTS)
   # A format that writes two files: both must be uploaded
   set(_srv "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_MHD_Server/sftp")
   add_remote_server_test(RemoteSaveTest_MHD 8952
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --test-upload-multifile "sftp://testuser@127.0.0.1:8952/uploaded.mhd"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz" "${_srv}/uploaded.mhd" "${_srv}/uploaded.raw")
 
   # A cancelled upload leaves the file on the server as it was
   add_remote_server_test(RemoteSaveTest_Cancel 8955
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --test-upload-cancel "sftp://testuser@127.0.0.1:8955/MRIcrop-seg.gipl.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz"
        "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_Cancel_Server/sftp/MRIcrop-seg.gipl.gz"
@@ -206,7 +201,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
     list(GET _case 3 _file)
     math(EXPR _fw_port "${_port} + 2")
     add_remote_server_test(RemoteSaveTest_${_name} ${_port}
-      -- $<TARGET_FILE:remote_image_load_test>
+      -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
          --test-upload "fw://127.0.0.1:${_fw_port}/${_container}/files/${_file}"
          "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz" "${TESTDATA_DIR}/MRIcrop-seg.gipl.gz"
          "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_${_name}_Server/fw/acquisitions/a0001/${_file}")
@@ -214,13 +209,13 @@ IF(SNAP_REMOTE_SERVER_TESTS)
 
   # A wrong Flywheel API key is reported, not ignored
   add_remote_server_test(RemoteSaveTest_FlywheelBadKey 8964 --fw-config-key wrongkey
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --test-upload-refused "fw://127.0.0.1:8966/acquisitions/a0001/files/uploaded.nii.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")
 
   # A cancelled Flywheel upload leaves the file as it was
   add_remote_server_test(RemoteSaveTest_FlywheelCancel 8967
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --test-upload-cancel "fw://127.0.0.1:8969/acquisitions/a0001/files/MRIcrop-seg.gipl.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz"
        "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_FlywheelCancel_Server/fw/acquisitions/a0001/MRIcrop-seg.gipl.gz"
@@ -233,7 +228,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
     list(GET _case 2 _container)
     math(EXPR _fw_port "${_port} + 2")
     add_remote_server_test(RemoteImageLoadTest_Flywheel${_name} ${_port}
-      -- $<TARGET_FILE:remote_image_load_test>
+      -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
          --regression-test -g "fw://127.0.0.1:${_fw_port}/${_container}/files/MRIcrop-orig.gipl.gz"
          "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")
   endforeach()
@@ -242,7 +237,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
   # name next to it
   set(_ws MRIcrop-with-mesh.itksnap)
   add_remote_server_test(RemoteSaveTest_WorkspaceSFTP 8985
-    -- $<TARGET_FILE:remote_image_load_test>
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
        --test-workspace-upload "sftp://testuser@127.0.0.1:8985/${_ws}"
        "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_WorkspaceSFTP_Server/sftp/${_ws}"
        "${TESTDATA_DIR}/MRIcrop-seg.gipl.gz")
@@ -252,7 +247,7 @@ IF(SNAP_REMOTE_SERVER_TESTS)
     list(GET _case 2 _container)
     math(EXPR _fw_port "${_port} + 2")
     add_remote_server_test(RemoteSaveTest_WorkspaceFlywheel${_name} ${_port}
-      -- $<TARGET_FILE:remote_image_load_test>
+      -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest
          --test-workspace-upload "fw://127.0.0.1:${_fw_port}/${_container}/files/${_ws}"
          "${CMAKE_CURRENT_BINARY_DIR}/Testing/RemoteSaveTest_WorkspaceFlywheel${_name}_Server/fw/acquisitions/a0001/${_ws}"
          "${TESTDATA_DIR}/MRIcrop-seg.gipl.gz")
@@ -264,24 +259,24 @@ IF(SNAP_REMOTE_SERVER_TESTS)
   set(_fw "fw://127.0.0.1:8999")
   set(_seg MRIcrop-seg.gipl.gz)
   add_remote_server_test(RemoteSaveTest_FlywheelAnalysisURL 8997
-    -- $<TARGET_FILE:remote_image_load_test> --test-save-url
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest --test-save-url
        "${_fw}/analyses/n0001/files/${_seg}" "${_fw}/sessions/e0001/files/${_seg}"
        "${_fw}/${_fw_find_analysis}/files/${_seg}" "${_fw}/sessions/e0001/files/${_seg}"
        "${_fw}/acquisitions/a0001/files/${_seg}" "${_fw}/acquisitions/a0001/files/${_seg}"
        "sftp://testuser@127.0.0.1:8997/${_seg}" "sftp://testuser@127.0.0.1:8997/${_seg}"
        "http://127.0.0.1:8998/${_seg}" "http://127.0.0.1:8998/${_seg}")
   add_remote_server_test(RemoteSaveTest_FlywheelAnalysisGear 9000
-    -- $<TARGET_FILE:remote_image_load_test> --test-upload-refused
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest --test-upload-refused
        "fw://127.0.0.1:9002/analyses/n0001/files/new.nii.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz" "HTTP 422")
   add_remote_server_test(RemoteSaveTest_FlywheelAnalysisRepeat 9003
-    -- $<TARGET_FILE:remote_image_load_test> --test-upload-refused
+    -- $<TARGET_FILE:itksnap_logic_tests> RemoteImageLoadTest --test-upload-refused
        "fw://127.0.0.1:9005/analyses/n0002/files/MRIcrop-orig.gipl.gz"
        "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz" "HTTP 409")
 ENDIF()
 
 # Saving to an http(s) URL is refused before any connection is made
 add_test(NAME RemoteSaveTest_HTTPRefused
-  COMMAND remote_image_load_test
+  COMMAND itksnap_logic_tests RemoteImageLoadTest
     --test-upload-refused "https://127.0.0.1:1/uploaded.nii.gz"
     "${TESTDATA_DIR}/MRIcrop-orig.gipl.gz")

@@ -25,6 +25,9 @@
 #include <random>
 #include <string>
 
+namespace
+{
+
 static int n_failures = 0;
 
 static void check(bool condition, const std::string &what)
@@ -74,7 +77,9 @@ static std::string str(float vmin, float vmax)
   return "min " + std::to_string(vmin) + ", max " + std::to_string(vmax);
 }
 
-int main(int, char *[])
+} // namespace
+
+int TestTDigestSampling(int, char *[])
 {
   using FloatImage = itk::Image<float, 3>;
   using ShortImage = itk::Image<short, 3>;

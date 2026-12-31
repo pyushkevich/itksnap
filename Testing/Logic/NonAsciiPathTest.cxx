@@ -2,7 +2,7 @@
  * Test directory creation and Registry IO on paths containing non-ASCII characters.
  *
  * The test is set up like ITK-SNAP itself: it calls setlocale(LC_ALL, ".UTF8") as main()
- * does, and on Windows it is linked with the same application manifest
+ * does, and on Windows the test driver is linked with the same application manifest
  * (Utilities/Win32/itksnap.manifest). On Windows it also checks
  *  - that SystemInterface starts when %APPDATA% contains non-ASCII characters, as it does
  *    for a user name with non-ASCII characters (ITK-SNAP used to refuse to start), and
@@ -28,6 +28,9 @@
 #else
 #  include <sys/stat.h>
 #endif
+
+namespace
+{
 
 // U+00FC and U+65E5 U+672C, as explicit UTF-8 bytes so that the test does not depend on
 // the encoding the compiler assumes for this source file.
@@ -108,7 +111,7 @@ PathSurvivesCommandLine(const std::string &utf8_path)
   if (n_exe == 0 || n_exe >= 4096)
     return false;
 
-  std::wstring cmd = L"\"" + std::wstring(exe) + L"\" --check-argv \"" +
+  std::wstring cmd = L"\"" + std::wstring(exe) + L"\" NonAsciiPathTest --check-argv \"" +
                      Utf8ToWide(ToBackslashes(utf8_path)) + L"\"";
 
   STARTUPINFOW        si = { sizeof(si) };
@@ -164,8 +167,10 @@ SystemInterfaceStartsWithAppData(const std::string &utf8_appdata)
 }
 #endif
 
+} // namespace
+
 int
-main(int argc, char *argv[])
+NonAsciiPathTest(int argc, char *argv[])
 {
 #ifdef WIN32
   // Same locale as ITK-SNAP's main(), which Registry's file IO relies on
@@ -178,7 +183,7 @@ main(int argc, char *argv[])
 
   if (argc < 2)
   {
-    std::cerr << "usage: nonascii_path_test <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " NonAsciiPathTest <temp_dir>" << std::endl;
     return 1;
   }
 
