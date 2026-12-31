@@ -1,7 +1,7 @@
 #ifndef ANNOTATIONMODEL_H
 #define ANNOTATIONMODEL_H
 
-#include "AbstractModel.h"
+#include "SliceInteractionModel.h"
 #include "PropertyModel.h"
 #include "SNAPCommon.h"
 #include "IRISException.h"
@@ -19,7 +19,7 @@ class GenericSliceModel;
 /**
  * @brief The UI model for slice annotation
  */
-class AnnotationModel : public AbstractModel
+class AnnotationModel : public SliceInteractionModel
 {
 public:
 
@@ -29,7 +29,7 @@ public:
 
   typedef annot::LineSegment LineSegment;
 
-  irisITKObjectMacro(AnnotationModel, AbstractModel)
+  irisITKObjectMacro(AnnotationModel, SliceInteractionModel)
 
   // States
   enum UIState {
@@ -45,9 +45,13 @@ public:
 
   FIRES(StateMachineChangeEvent)
 
-  irisGetMacro(Parent, GenericSliceModel *)
+  /** The user has drawn a text annotation, and the view should ask for its text.
+      It then calls SetCurrentAnnotationText() and AcceptLine(), or nothing if
+      the user cancelled */
+  itkEventMacro(AnnotationTextNeededEvent, IRISEvent)
+  FIRES(AnnotationTextNeededEvent)
 
-  void SetParent(GenericSliceModel *model);
+  void SetParentModel(GenericSliceModel *model) override;
 
   /** Get the line drawing state */
   irisGetMacro(FlagDrawingLine, bool)
@@ -136,8 +140,13 @@ protected:
   AnnotationModel();
   virtual ~AnnotationModel();
 
-  // Parent model
-  GenericSliceModel *m_Parent;
+  // The mouse. Annotations are drawn, selected and moved with the left button
+  bool OnPress(const SlicePointerEvent &ev) override;
+  bool OnMove(const SlicePointerEvent &ev) override;
+  bool OnRelease(const SlicePointerEvent &ev) override;
+
+  // An open hand over an annotation that can be selected
+  void UpdateHoverCursor();
 
   // Current state for line drawing
   bool m_FlagDrawingLine;

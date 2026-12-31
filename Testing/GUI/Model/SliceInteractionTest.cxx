@@ -18,8 +18,8 @@
 //
 // And it checks what dragging with each button, pinching, the wheel and the
 // keys do in the crosshairs and zoom/pan modes, over the thumbnails, when
-// editing the region of interest and registering by hand, and when painting and
-// drawing polygons.
+// editing the region of interest and registering by hand, and when painting,
+// drawing polygons and annotating.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -31,6 +31,7 @@
 #include "LabelPickingModel.h"
 #include "InteractiveRegistrationModel.h"
 #include "LabelImageWrapper.h"
+#include "AnnotationModel.h"
 #include "PaintbrushModel.h"
 #include "PolygonDrawingModel.h"
 #include "RegistrationModel.h"
@@ -589,6 +590,70 @@ static void TestPaintbrushAndPolygon(GlobalUIModel *gui, const std::string &data
   gs->SetToolbarMode(CROSSHAIRS_MODE);
 }
 
+// Annotations, with the events sent as a view does
+static void TestAnnotation(GlobalUIModel *gui)
+{
+  GlobalState                 *gs = gui->GetDriver()->GetGlobalState();
+  SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+  AnnotationModel             *am = gui->GetAnnotationModel(0);
+
+  auto send = [sic](Ev::Type type, const Vector2d &x, Ev::Button button = Ev::NO_BUTTON,
+                    int modifiers = Ev::NO_MODIFIER) { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+  auto drag = [&](const Vector2d &x, const Vector2d &y) {
+    send(Ev::PRESS, x, Ev::LEFT);
+    send(Ev::MOVE, (x + y) * 0.5);
+    send(Ev::MOVE, y);
+    send(Ev::RELEASE, y, Ev::LEFT);
+  };
+  auto count = [am]() { return am->GetAnnotationCount(false, false); };
+  auto selected = [am]() { return am->GetAnnotationCount(true, false); };
+
+  std::cout << "Annotation" << std::endl;
+  Vector2d a(120, 100), b(170, 100), m(145, 100), down(0, 30);
+  Vector3i cursor = gui->GetDriver()->GetCursorPosition();
+  gs->SetToolbarMode(ANNOTATION_MODE);
+  gs->SetAnnotationMode(ANNOTATION_RULER);
+  check(sic->GetActiveMode() == am, "annotation is the mode of its tool");
+  drag(a, b);
+  check(count() == 1 && !am->GetFlagDrawingLine(), "a drag draws a ruler");
+  send(Ev::PRESS, a, Ev::LEFT);
+  send(Ev::RELEASE, a, Ev::LEFT);
+  check(count() == 1 && am->GetFlagDrawingLine(), "a click begins one");
+  am->CancelLine();
+
+  gs->SetAnnotationMode(ANNOTATION_SELECT);
+  send(Ev::MOVE, m + down);
+  check(sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT, "away from the ruler there is no hand");
+  send(Ev::MOVE, m);
+  check(sic->GetMouseCursor() == MOUSE_CURSOR_OPEN_HAND, "over it the hand is open");
+  send(Ev::PRESS, m, Ev::LEFT);
+  check(sic->GetMouseCursor() == MOUSE_CURSOR_CLOSED_HAND && selected() == 1, "a press selects it and closes the hand");
+  send(Ev::MOVE, m + down);
+  send(Ev::RELEASE, m + down, Ev::LEFT);
+  check(sic->GetMouseCursor() == MOUSE_CURSOR_OPEN_HAND, "a drag moves it with the mouse");
+  send(Ev::MOVE, m);
+  check(sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT, "and it is not where it was");
+  am->DeleteSelectedOnSlice();
+  check(count() == 0, "it can be deleted");
+
+  // The view is asked for the text, and it may answer or not
+  int  n_asked = 0;
+  auto tag = am->AddObserver(AnnotationModel::AnnotationTextNeededEvent(), [&](const itk::EventObject &) { n_asked++; });
+  gs->SetAnnotationMode(ANNOTATION_LANDMARK);
+  drag(a, b);
+  check(n_asked == 1 && count() == 0 && !am->GetFlagDrawingLine(), "a text annotation asks for its text once");
+  drag(a, b);
+  am->SetCurrentAnnotationText("lesion");
+  am->AcceptLine();
+  check(n_asked == 2 && count() == 1, "and is made when there is an answer");
+  am->RemoveObserver(tag);
+  check(gui->GetDriver()->GetCursorPosition() == cursor, "drawing does not move the cursor");
+  send(Ev::PRESS, a, Ev::LEFT, Ev::ALT);
+  send(Ev::RELEASE, a, Ev::LEFT, Ev::ALT);
+  check(gui->GetDriver()->GetCursorPosition() != cursor && !am->GetFlagDrawingLine(), "but Option+click does");
+  gs->SetToolbarMode(CROSSHAIRS_MODE);
+}
+
 int main(int argc, char *argv[])
 {
   if (argc < 3)
@@ -863,6 +928,7 @@ int main(int argc, char *argv[])
     for (unsigned int i = 0; i < 3; i++)
       gui_draw->GetSliceModel(i)->SetSizeReporter(reporter);
     TestPaintbrushAndPolygon(gui_draw, datadir);
+    TestAnnotation(gui_draw);
   }
   catch (std::exception &exc)
   {

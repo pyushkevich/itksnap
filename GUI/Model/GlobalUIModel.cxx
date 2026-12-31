@@ -182,7 +182,8 @@ GlobalUIModel::GlobalUIModel()
     m_SliceInteractionCoordinator[i]->SetMode(PAINTBRUSH_MODE, m_PaintbrushModel[i]);
 
     m_AnnotationModel[i] = AnnotationModel::New();
-    m_AnnotationModel[i]->SetParent(m_SliceModel[i]);
+    m_AnnotationModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(ANNOTATION_MODE, m_AnnotationModel[i]);
 
     m_InteractiveRegistrationModel[i] = InteractiveRegistrationModel::New();
     m_InteractiveRegistrationModel[i]->SetParentModel(m_SliceModel[i]);

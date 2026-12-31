@@ -215,11 +215,10 @@ GUI replaceable.
 - `Resources/`, `Translations/` — icons, `.qrc` resources, and translation files.
 - `main.cxx` — application entry point.
 
-Slice-view interaction uses a strategy pattern, and is moving to `GUI/Model/` so that
-the web version of ITK-SNAP can share it. All modes except for annotation are there already
-(they inherit from `SliceInteractionModel`), and `SliceInteractionEventFilter` passes them
-the events from Qt. `AnnotationInteractionMode` is still a Qt widget. `SliceViewPanel`
-decides which of them get the events.
+Slice-view interaction uses a strategy pattern, and is in `GUI/Model/` so that the web
+version of ITK-SNAP can share it. The modes inherit from `SliceInteractionModel`, and
+`SliceInteractionEventFilter` passes them the events from Qt. `SliceViewPanel` decides
+which of them get the events.
 
 ### `GUI/Renderer/` — rendering
 

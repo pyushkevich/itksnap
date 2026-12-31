@@ -31,6 +31,7 @@
 #include "RegistrationRenderer.h"
 #include "SNAPQtCommon.h"
 #include "QtWarningDialog.h"
+#include <QInputDialog>
 #include "QtScrollbarCoupling.h"
 #include "QtSliderCoupling.h"
 #include "QtLabelCoupling.h"
@@ -44,7 +45,6 @@
 #include "CrosshairsInteractionModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionEventFilter.h"
-#include "AnnotationInteractionMode.h"
 
 #include "GenericSliceRenderer.h"
 #include "QtReporterDelegates.h"
@@ -67,9 +67,8 @@ class SliceViewDelegateChain
   friend class SliceViewPanel;
 
 public:
-  SliceViewDelegateChain(QWidget *sliceView, QWidget *canvasWidget, GenericSliceRenderer *mainRenderer)
-    : m_SliceView(sliceView)
-    , m_CanvasWidget(canvasWidget)
+  SliceViewDelegateChain(QWidget *canvasWidget, GenericSliceRenderer *mainRenderer)
+    : m_CanvasWidget(canvasWidget)
     , m_MainRenderer(mainRenderer)
   {
     // Create the interaction modes
@@ -79,7 +78,7 @@ public:
     m_PolygonMode = new SliceInteractionEventFilter(canvasWidget);
     m_SnakeROIMode = new SliceInteractionEventFilter(canvasWidget);
     m_PaintbrushMode = new SliceInteractionEventFilter(canvasWidget);
-    m_AnnotationMode = new AnnotationInteractionMode(sliceView, canvasWidget);
+    m_AnnotationMode = new SliceInteractionEventFilter(canvasWidget);
     m_RegistrationMode = new SliceInteractionEventFilter(canvasWidget);
 
     // Create the renderers
@@ -108,11 +107,6 @@ public:
     for (auto it : m_ToolbarModeMap)
       m_AllModes.push_back(it.second.first);
 
-    // Add the interaction modes to the main slice view's layout
-    for (auto *mode : m_AllModes)
-      if (auto *widget = qobject_cast<QWidget *>(mode))
-        m_SliceView->layout()->addWidget(widget);
-
     // Configure default chain
     ConfigureEventChain(CROSSHAIRS_MODE);
   }
@@ -140,11 +134,8 @@ public:
     // Modes that draw or edit let Option+click through, and then the
     // crosshairs mode moves the cursor with it (in crosshairs mode itself,
     // Option+click pans)
-    auto *widget = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
-    auto *filter = qobject_cast<SliceInteractionEventFilter *>(active_ir.first);
     if (m_CrosshairsModel)
-      m_CrosshairsModel->SetAltClickMovesCursor(
-        widget ? widget->GetPassCursorClicks() : filter->GetModel()->GetPassCursorClicks());
+      m_CrosshairsModel->SetAltClickMovesCursor(active_ir.first->GetModel()->GetPassCursorClicks());
 
     // The last guy in the chain is the thumbnail interactor
     m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
@@ -185,7 +176,7 @@ public:
     m_PolygonMode->SetModel(sic->GetMode(::POLYGON_DRAWING_MODE));
     m_SnakeROIMode->SetModel(sic->GetMode(::ROI_MODE));
     m_PaintbrushMode->SetModel(sic->GetMode(::PAINTBRUSH_MODE));
-    m_AnnotationMode->SetModel(model->GetAnnotationModel(index));
+    m_AnnotationMode->SetModel(sic->GetMode(::ANNOTATION_MODE));
     m_RegistrationMode->SetModel(sic->GetMode(::REGISTRATION_MODE));
 
     // Initialize the renderers
@@ -202,8 +193,8 @@ public:
   }
 
 private:
-  // Client widget, widget that actually is rendered on
-  QWidget *m_SliceView, *m_CanvasWidget;
+  // The widget that is rendered on
+  QWidget *m_CanvasWidget;
 
   // Renderer that does the main rendering and accepts delegates
   GenericSliceRenderer *m_MainRenderer;
@@ -211,7 +202,7 @@ private:
   // Interaction modes
   SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode, *m_ThumbnailMode;
   SliceInteractionEventFilter   *m_SnakeROIMode, *m_RegistrationMode, *m_PolygonMode, *m_PaintbrushMode;
-  AnnotationInteractionMode     *m_AnnotationMode;
+  SliceInteractionEventFilter   *m_AnnotationMode;
 
   // The model for the crosshairs mode
   CrosshairsInteractionModel *m_CrosshairsModel = nullptr;
@@ -229,7 +220,7 @@ private:
   SmartPtr<SliceWindowDecorationRenderer> m_DecorationRenderer;
 
   // Map from toolbar mode to interaction mode
-  using IRPair = std::pair<QObject *, SliceRendererDelegate *>;
+  using IRPair = std::pair<SliceInteractionEventFilter *, SliceRendererDelegate *>;
   std::map<ToolbarModeType, IRPair> m_ToolbarModeMap;
 
   // All modes including those that don't correspond to a toolbar mode
@@ -288,7 +279,7 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   m_ViewportReporter->SetClientWidget(m_RendererCanvas);
 
   // Create the interaction modes
-  m_DelegateChain = new SliceViewDelegateChain(ui->sliceViewNew, m_RendererCanvas, m_Renderer);
+  m_DelegateChain = new SliceViewDelegateChain(m_RendererCanvas, m_Renderer);
 
   // Configure wheel event target on crosshairs mode
   m_DelegateChain->m_CrosshairsMode->SetWheelEventTargetWidget(ui->inSlicePosition);
@@ -457,7 +448,8 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_GlobalUI->GetDLSSimpleInteractionModel(),
              DLSInteractionModel::InteractionStateChangeEvent());
 
-  // Listen to annotation changes
+  // Listen to annotation changes, and to the request for the text of one
+  connectITK(m_GlobalUI->GetAnnotationModel(index), AnnotationModel::AnnotationTextNeededEvent());
   connectITK(m_GlobalUI->GetAnnotationModel(index), ModelUpdateEvent());
 
   // Listen to registration changes
@@ -570,6 +562,19 @@ void SliceViewPanel::AcceptPolygon()
     QtWarningDialog::show(warnings);
 }
 
+void SliceViewPanel::PromptForAnnotationText()
+{
+  bool ok;
+  QString text = QInputDialog::getText(this, tr("Text Annotation"), tr("Enter annotation text:"), QLineEdit::Normal,
+                                       QString(), &ok);
+  if(ok && text.length())
+    {
+    AnnotationModel *model = m_GlobalUI->GetAnnotationModel(m_Index);
+    model->SetCurrentAnnotationText(to_utf8(text));
+    model->AcceptLine();
+    }
+}
+
 void SliceViewPanel::keyPressEvent(QKeyEvent *ev)
 {
   // Keys that the slice view does not use come here
@@ -601,16 +606,16 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
     UpdateExpandViewButton();
   }
 
-  // The tools that are still in Qt set the mouse cursor themselves
+  // The mouse cursor of the tool
   SliceInteractionCoordinator *sic = m_GlobalUI->GetSliceInteractionCoordinator(m_Index);
-  if (eb.HasEvent(SliceInteractionModel::MouseCursorChangeEvent(), sic) && sic->GetActiveMode())
+  if (eb.HasEvent(SliceInteractionModel::MouseCursorChangeEvent(), sic))
   {
     switch (sic->GetMouseCursor())
     {
-      case MOUSE_CURSOR_POINTING_HAND: setCursor(Qt::PointingHandCursor); break;
-      case MOUSE_CURSOR_OPEN_HAND: setCursor(Qt::OpenHandCursor); break;
-      case MOUSE_CURSOR_CLOSED_HAND: setCursor(Qt::ClosedHandCursor); break;
-      default: setCursor(Qt::ArrowCursor); break;
+      case MOUSE_CURSOR_POINTING_HAND: m_RendererCanvas->setCursor(Qt::PointingHandCursor); break;
+      case MOUSE_CURSOR_OPEN_HAND: m_RendererCanvas->setCursor(Qt::OpenHandCursor); break;
+      case MOUSE_CURSOR_CLOSED_HAND: m_RendererCanvas->setCursor(Qt::ClosedHandCursor); break;
+      default: m_RendererCanvas->setCursor(Qt::ArrowCursor); break;
     }
   }
 
@@ -621,6 +626,10 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
     IRISWarning warning = sic->GetLastWarning();
     QMetaObject::invokeMethod(this, [warning]() { QtWarningDialog::show({ warning }); }, Qt::QueuedConnection);
   }
+
+  // So does the prompt for the text of an annotation
+  if (eb.HasEvent(AnnotationModel::AnnotationTextNeededEvent(), m_GlobalUI->GetAnnotationModel(m_Index)))
+    QMetaObject::invokeMethod(this, &SliceViewPanel::PromptForAnnotationText, Qt::QueuedConnection);
 
   // The drawing in progress of the AI brush or lasso changes with every mouse
   // move while a stroke is drawn, and it is only shown in the view it is

@@ -74,19 +74,6 @@
     </message>
 </context>
 <context>
-    <name>AnnotationInteractionMode</name>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Text Annotation</source>
-        <translation>文本标注</translation>
-    </message>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Enter annotation text:</source>
-        <translation>请输入标注文本：</translation>
-    </message>
-</context>
-<context>
     <name>AnnotationToolPanel</name>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="14" />
@@ -9751,6 +9738,16 @@ the context menu.</source>
 </context>
 <context>
     <name>SliceViewPanel</name>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Text Annotation</source>
+        <translation>文本标注</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Enter annotation text:</source>
+        <translation>请输入标注文本：</translation>
+    </message>
     <message>
         <location filename="../Components/SliceViewPanel.cxx" line="296" />
         <source>Crash simulation</source>

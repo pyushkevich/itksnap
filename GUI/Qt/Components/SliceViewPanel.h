@@ -16,7 +16,6 @@ class QToolButton;
 class SliceWindowDecorationRenderer;
 
 class SliceInteractionEventFilter;
-class AnnotationInteractionMode;
 
 class SliceRendererDelegate;
 class GenericSliceRenderer;
@@ -73,6 +72,9 @@ private slots:
   void onModelUpdate(const EventBucket &eb) override;
 
   void OnToolbarModeChange();
+
+  // Ask for the text of the text annotation that was just drawn
+  void PromptForAnnotationText();
 
   // Paint the polygon into the segmentation, and show the warnings
   void AcceptPolygon();

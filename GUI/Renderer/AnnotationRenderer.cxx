@@ -58,7 +58,7 @@ AnnotationRenderer::DrawLineLength(AbstractRenderContext *context,
   double length = m_Model->GetLineLength(xSlice1, xSlice2);
 
   // Get the retina pixel ratio
-  auto *parentModel = m_Model->GetParent();
+  auto *parentModel = m_Model->GetParentModel();
 
   // Shared settings for text drawing
   auto text_offset_slice = context->MapScreenOffsetToWorldOffset(Vector2d(5., 5.));
@@ -91,7 +91,7 @@ void
 AnnotationRenderer::DrawSelectionHandle(AbstractRenderContext *context, const Vector3d &xSlice)
 {
   // Determine the width of the line
-  double vppr = m_Model->GetParent()->GetSizeReporter()->GetViewportPixelRatio();
+  double vppr = m_Model->GetParentModel()->GetSizeReporter()->GetViewportPixelRatio();
   auto offset = context->MapScreenOffsetToWorldOffset(Vector2d(4., 4.));
 
   context->SetBrush(Vector3d(1,1,1), 1.0);
@@ -106,8 +106,8 @@ AnnotationRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
                                             const SubViewport        &vp)
 {
   // Get appearance settings
-  auto *parentModel = m_Model->GetParent();
-  auto *gs = m_Model->GetParent()->GetDriver()->GetGlobalState();
+  auto *parentModel = m_Model->GetParentModel();
+  auto *gs = m_Model->GetParentModel()->GetDriver()->GetGlobalState();
 
   // Get the opacity of the annotations, and stop if it is zero
   double alpha = gs->GetAnnotationAlpha();

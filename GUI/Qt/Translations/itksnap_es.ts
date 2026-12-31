@@ -74,19 +74,6 @@
     </message>
 </context>
 <context>
-    <name>AnnotationInteractionMode</name>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Text Annotation</source>
-        <translation>Anotación de texto</translation>
-    </message>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Enter annotation text:</source>
-        <translation>Ingrese el texto de la anotación:</translation>
-    </message>
-</context>
-<context>
     <name>AnnotationToolPanel</name>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="14" />
@@ -9785,6 +9772,16 @@ rebanada usando el menú contextual.</translation>
 </context>
 <context>
     <name>SliceViewPanel</name>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Text Annotation</source>
+        <translation>Anotación de texto</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Enter annotation text:</source>
+        <translation>Ingrese el texto de la anotación:</translation>
+    </message>
     <message>
         <location filename="../Components/SliceViewPanel.cxx" line="296" />
         <source>Crash simulation</source>
