@@ -38,6 +38,7 @@ protected:
   CrosshairsInteractionModel() { this->SetButtonsForCrosshairsMode(); }
   virtual ~CrosshairsInteractionModel() {}
 
+  bool OnLabelPick(LabelPickKind kind) override;
   bool OnPress(const SlicePointerEvent &ev) override;
   bool OnMove(const SlicePointerEvent &ev) override;
   bool OnRelease(const SlicePointerEvent &ev) override;

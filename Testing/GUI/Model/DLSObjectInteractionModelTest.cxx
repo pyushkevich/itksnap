@@ -47,6 +47,7 @@
 #include "GenericSliceModel.h"
 #include "SliceWindowCoordinator.h"
 #include "PaintbrushModel.h"
+#include "SliceInteractionCoordinator.h"
 #include "PolygonDrawingModel.h"
 #include "PaintbrushSettingsModel.h"
 #include "PolygonSettingsModel.h"
@@ -1407,6 +1408,106 @@ int main(int argc, char *argv[])
           "the brush uses the first model of the server (" + value + ")");
     check(lasso_models->GetValueAndDomain(value, nullptr) && value == "nnInteractive",
           "the lasso uses the first model that supports it (" + value + ")");
+
+    // The mouse and the keys with a model that works with objects. A small
+    // region with a label of its own is painted by hand to begin with
+    {
+    typedef SlicePointerEvent Ev;
+    GenericSliceModel *sm = gui->GetSliceModel(0);
+    SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+    DLSObjectInteractionModel *objects = gui->GetDLSObjectInteractionModel();
+    SmartPtr<DummyViewportReporter> reporter = DummyViewportReporter::New();
+    for(unsigned int i = 0; i < 3; i++)
+      gui->GetSliceModel(i)->SetSizeReporter(reporter);
+    gui->GetSliceCoordinator()->ResetViewToFitInAllWindows();
+    sm->Update();
+    Vector3i v = to_int(driver->GetCursorPosition());
+    Vector2d w = sm->MapSliceToWindow(sm->MapImageToSlice(to_double(v) + Vector3d(0.5)));
+    Vector2d x(w[0] / 2, 200 - w[1] / 2);
+    auto send = [&](Ev::Type type, Ev::Button button = Ev::NO_BUTTON, int modifiers = Ev::NO_MODIFIER)
+      { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+    auto hover = [&]() { return objects->GetHoverMask(0) != nullptr; };
+
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    PaintbrushSettings pbs = gs->GetPaintbrushSettings();
+    pbs.smart_mode = PAINTBRUSH_MANUAL;
+    pbs.radius = 2;
+    pbs.volumetric = false;
+    gs->SetPaintbrushSettings(pbs);
+    gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+    gs->SetDrawingColorLabel(12);
+    send(Ev::ENTER);
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    check(label_at(v) == 12, "a region is painted by hand");
+    gs->SetDrawingColorLabel(13);
+
+    pbs.smart_mode = PAINTBRUSH_DLS;
+    gs->SetPaintbrushSettings(pbs);
+    gui->GetPaintbrushSettingsModel()->GetDeepLearningPipelineModel()->SetValue("nnInteractive");
+    check(gui->GetActiveDLSInteractionModel() == objects, "the brush works with objects");
+    objects->Deselect();
+    send(Ev::MOVE);
+    check(!hover(), "a region with another label is not highlighted");
+    sic->ProcessModifiers(Ev::CTRL);
+    check(hover() && sic->GetMouseCursor() == MOUSE_CURSOR_POINTING_HAND,
+          "until Ctrl is pressed, and the mouse cursor is a pointing hand");
+    sic->ProcessModifiers(Ev::NO_MODIFIER);
+    check(!hover() && sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT, "and not after it is let go");
+    send(Ev::MOVE, Ev::NO_BUTTON, Ev::CTRL);
+    bool before = hover();
+    send(Ev::LEAVE);
+    check(before && !hover(), "nothing is highlighted once the mouse leaves");
+
+    send(Ev::ENTER);
+    send(Ev::PRESS, Ev::LEFT, Ev::CTRL);
+    send(Ev::RELEASE, Ev::LEFT, Ev::CTRL);
+    check(objects->GetSelectedObject() && gs->GetDrawingColorLabel() == 12, "Ctrl+click selects the region and its label");
+    check(sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && !objects->GetSelectedObject(),
+          "and Esc deselects it");
+
+    // Nobody listens at the server's port, so a click on a clear voxel fails,
+    // and the view is asked to show a warning. The next click works as usual
+    int n_warnings = 0;
+    auto tag = sic->AddObserver(SliceInteractionModel::InteractionWarningEvent(),
+                                [&](const itk::EventObject &) { n_warnings++; });
+    Vector2d x_region = x;
+    x = x + Vector2d(30, 0);
+    size_t n_commits = seg->GetUndoManager()->GetNumberOfCommits();
+    send(Ev::MOVE);
+    Vector3i v_clear = gui->GetPaintbrushModel(0)->GetMousePosition();
+    bool clear = label_at(v_clear) == 0;
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    check(clear && n_warnings == 1 && label_at(v_clear) == 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits,
+          "a click that fails on the server gives one warning (" + std::string(sic->GetLastWarning().what()) + ")");
+    sic->RemoveObserver(tag);
+    x = x_region;
+
+    // The lasso only highlights while Ctrl is held and no polygon is drawn
+    gs->SetToolbarMode(POLYGON_DRAWING_MODE);
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(true);
+    check(gui->GetActiveDLSInteractionModel() == objects, "the lasso works with objects");
+    send(Ev::ENTER);
+    send(Ev::MOVE);
+    before = hover();
+    sic->ProcessModifiers(Ev::CTRL);
+    check(!before && hover(), "the lasso highlights the region when Ctrl is pressed");
+    send(Ev::PRESS, Ev::LEFT, Ev::CTRL);
+    send(Ev::RELEASE, Ev::LEFT, Ev::CTRL);
+    check(objects->GetSelectedObject() != nullptr, "Ctrl+click selects it");
+    sic->ProcessModifiers(Ev::NO_MODIFIER);
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    sic->ProcessModifiers(Ev::CTRL);
+    check(!hover() && !sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && objects->GetSelectedObject(),
+          "with a polygon started, nothing is highlighted, and Esc is left to the polygon");
+    gui->GetPolygonDrawingModel(0)->Reset();
+    check(sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && !objects->GetSelectedObject(),
+          "without one, Esc deselects the region");
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(false);
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
+    }
 
     // They hear about it when the server's models change
     int n_brush_events = 0, n_lasso_events = 0;

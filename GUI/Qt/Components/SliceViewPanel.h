@@ -16,8 +16,6 @@ class QToolButton;
 class SliceWindowDecorationRenderer;
 
 class SliceInteractionEventFilter;
-class PolygonDrawingInteractionMode;
-class PaintbrushInteractionMode;
 class AnnotationInteractionMode;
 
 class SliceRendererDelegate;
@@ -75,6 +73,9 @@ private slots:
   void onModelUpdate(const EventBucket &eb) override;
 
   void OnToolbarModeChange();
+
+  // Paint the polygon into the segmentation, and show the warnings
+  void AcceptPolygon();
 
   void onContextMenu();
 

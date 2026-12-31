@@ -22,16 +22,47 @@ SliceInteractionModel::SliceInteractionModel()
 
 bool SliceInteractionModel::ProcessEvent(const SlicePointerEvent &ev)
 {
+  this->HandleMissedReleases(ev);
   if (m_PassCursorClicks && this->IsPassedCursorClick(ev))
     return false;
 
   this->LocateEvent(ev);
-  bool accepted = this->Dispatch(ev);
+  bool accepted = this->HandleLabelPick(ev) || this->Dispatch(ev);
   this->UpdateButtonStatus(ev, accepted);
 
   // The layer may be gone by the next event
   m_HoverLayer = nullptr;
   return accepted;
+}
+
+void SliceInteractionModel::HandleMissedReleases(const SlicePointerEvent &ev)
+{
+  bool press = ev.type == SlicePointerEvent::PRESS || ev.type == SlicePointerEvent::DOUBLE_CLICK;
+  if (!press && ev.type != SlicePointerEvent::MOVE)
+    return;
+
+  // If a button is pressed that we think is down, we missed its release too
+  int down = ev.buttons_down;
+  if (down >= 0 && press)
+    down &= ~ev.button;
+
+  if (down >= 0)
+  {
+    if (!(down & SlicePointerEvent::LEFT))
+      m_CursorClickInProgress = false;
+
+    // The drag ends where the pointer was last seen, not where it is now
+    for (auto button : { SlicePointerEvent::LEFT, SlicePointerEvent::RIGHT, SlicePointerEvent::MIDDLE })
+    {
+      if (StatusOf(button) == NOT_PRESSED || (down & button))
+        continue;
+      SlicePointerEvent up(SlicePointerEvent::RELEASE, m_LastPosition, button, ev.modifiers);
+      if (!this->HandleLabelPick(up))
+        this->Dispatch(up);
+      this->UpdateButtonStatus(up, true);
+    }
+  }
+  m_LastPosition = ev.position;
 }
 
 bool SliceInteractionModel::IsPassedCursorClick(const SlicePointerEvent &ev)
@@ -203,6 +234,32 @@ SliceInteractionModel::LabelPickKind SliceInteractionModel::GetLabelPickKind(int
   if (modifiers == (SlicePointerEvent::CTRL | SlicePointerEvent::SHIFT))
     return PICK_PAINT_OVER;
   return NO_LABEL_PICK;
+}
+
+bool SliceInteractionModel::HandleLabelPick(const SlicePointerEvent &ev)
+{
+  switch (ev.type)
+  {
+    case SlicePointerEvent::PRESS:
+    case SlicePointerEvent::DOUBLE_CLICK:
+    {
+      LabelPickKind kind = this->GetLabelPickKind(ev);
+      if (kind == NO_LABEL_PICK || !this->OnLabelPick(kind))
+        return false;
+      m_LabelPickInProgress = true;
+      return true;
+    }
+    case SlicePointerEvent::MOVE:
+      return m_LabelPickInProgress;
+    case SlicePointerEvent::RELEASE:
+    {
+      bool used = m_LabelPickInProgress;
+      m_LabelPickInProgress = false;
+      return used;
+    }
+    default:
+      return false;
+  }
 }
 
 void SliceInteractionModel::PickLabelAt(LabelPickKind kind, const Vector3d &xSlice)

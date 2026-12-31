@@ -33,6 +33,9 @@ public:
   bool eventFilter(QObject *obj, QEvent *ev) override;
 
 private:
+  // Whether Qt sends us a leave event because the application is quitting
+  bool IsWindowClosing() const { return !m_Canvas->window()->isVisible(); }
+
   // Pass an event to the model. Returns true if it was used
   bool PassEvent(QEvent *ev);
   bool PassKeyEvent(QKeyEvent *ev);

@@ -41,7 +41,7 @@ PolygonDrawingRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
     return;
 
   // Pointers to the polygon model and the parent model
-  auto *parentModel = this->GetModel()->GetParent();
+  auto *parentModel = this->GetModel()->GetParentModel();
 
   // Polygon drawing state
   PolygonDrawingModel::PolygonState state = m_Model->GetState();

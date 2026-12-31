@@ -56,6 +56,10 @@ public:
   /** Handle a key. Returns true if it was used */
   bool ProcessKeyEvent(const SliceKeyEvent &ev) { return this->OnKey(ev); }
 
+  /** Tell the model which modifier keys are down. The view does this when any
+      key goes up or down, before it passes on the key */
+  void ProcessModifiers(int modifiers) { this->OnModifiers(modifiers); }
+
   /** Whether this mode lets Option+click (Alt+click elsewhere) through to the
       crosshairs mode behind it, so that the click moves the cursor */
   irisGetMacro(PassCursorClicks, bool)
@@ -70,6 +74,10 @@ protected:
   SliceInteractionModel();
   virtual ~SliceInteractionModel() {}
 
+  // Ctrl+click (Cmd+click on the Mac) picks the active label from the voxel
+  // under the mouse, and Shift+Ctrl+click picks the paint over label (#208)
+  enum LabelPickKind { NO_LABEL_PICK, PICK_ACTIVE_LABEL, PICK_PAINT_OVER };
+
   // What the modes override to handle events. They return true if they used
   // the event. A double click counts as another press, except that it does not
   // start a drag
@@ -82,6 +90,13 @@ protected:
   virtual bool OnWheel(const SlicePointerEvent &) { return false; }
   virtual bool OnPinch(const SlicePointerEvent &) { return false; }
   virtual bool OnKey(const SliceKeyEvent &) { return false; }
+  virtual void OnModifiers(int) {}
+
+  // Ctrl+click or Shift+Ctrl+click over an image, which picks a label in most
+  // modes (#208). If this returns true, the click was a pick, and the mode does
+  // not get the press, nor the moves and the release after it. Otherwise it is
+  // a press like any other
+  virtual bool OnLabelPick(LabelPickKind) { return false; }
 
   // Whether a button is down whose press this mode has used
   bool IsDragging() const;
@@ -102,9 +117,25 @@ protected:
   // Ask the view to show a warning
   void Warn(const IRISWarning &warning);
 
-  // Ctrl+click (Cmd+click on the Mac) picks the active label from the voxel
-  // under the mouse, and Shift+Ctrl+click picks the paint over label (#208)
-  enum LabelPickKind { NO_LABEL_PICK, PICK_ACTIVE_LABEL, PICK_PAINT_OVER };
+  // Run a function that handles an event and returns whether it was used. If
+  // it throws an exception, the event was not used, and the view shows the
+  // message, unless it was the user who cancelled
+  template <class TFunction> bool WarnOnException(TFunction f)
+  {
+    try
+    {
+      return f();
+    }
+    catch (IRISUserCancelException &)
+    {
+      // E.g., a request to a deep learning server. There is nothing to report
+    }
+    catch (std::exception &exc)
+    {
+      this->Warn(IRISWarning("%s", exc.what()));
+    }
+    return false;
+  }
 
   // Which label, if any, a press should pick
   LabelPickKind GetLabelPickKind(const SlicePointerEvent &ev) const;
@@ -153,13 +184,13 @@ protected:
   // Where the last press that we used was, in the coordinates of the event
   Vector2d m_LastPressPosition;
 
+  // The row and column of the layout cell that the pointer was in when it was
+  // last not dragging. A drag stays in the cell where it began
+  Vector2ui m_Cell;
+
   // The layer under the pointer, only set while an event is handled
   ImageWrapperBase *m_HoverLayer = nullptr;
   bool m_HoverLayerIsThumbnail = false;
-
-  // This is set while the button that picked a label is down, so that moving
-  // the mouse and letting go of the button don't paint or draw anything
-  bool m_LabelPickInProgress = false;
 
 private:
   enum ButtonStatus
@@ -181,13 +212,22 @@ private:
   // Call the method for the event
   bool Dispatch(const SlicePointerEvent &ev);
 
+  // Handles the clicks that pick a label. Returns true if the event was part
+  // of one
+  bool HandleLabelPick(const SlicePointerEvent &ev);
+
+  // Handle the release of buttons that went up without us being told
+  void HandleMissedReleases(const SlicePointerEvent &ev);
+
+  // Where the pointer was in the last event that has a position
+  Vector2d m_LastPosition = Vector2d(0.0);
+
   // The status of a button
   ButtonStatus &StatusOf(SlicePointerEvent::Button button);
   ButtonStatus m_LeftStatus = NOT_PRESSED, m_RightStatus = NOT_PRESSED, m_MiddleStatus = NOT_PRESSED;
 
-  // The row and column of the layout cell that the pointer was in when it was
-  // last not dragging. A drag stays in the cell where it began
-  Vector2ui m_Cell;
+  // Set from a click that picked a label until the button is released
+  bool m_LabelPickInProgress = false;
 
   // Set from an Option+click until its button is released
   bool m_CursorClickInProgress = false;

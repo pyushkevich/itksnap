@@ -46,21 +46,22 @@ void CrosshairsInteractionModel::BeginDrag(SlicePointerEvent::Button button, con
     m_Model->BeginPan();
 }
 
+bool CrosshairsInteractionModel::OnLabelPick(LabelPickKind kind)
+{
+  // Shift+Ctrl+click picks the paint over label. Ctrl+click is for OnPress()
+  if (kind != PICK_PAINT_OVER)
+    return false;
+  this->PickLabelAt(kind, m_XSlice);
+  return true;
+}
+
 bool CrosshairsInteractionModel::OnPress(const SlicePointerEvent &ev)
 {
   m_DragButton = this->GetEmulatedButton(ev);
 
-  // Shift+Ctrl+click picks the paint over label. Ctrl+click may pick the
-  // active label or zoom, and we only know which when the mouse moves or the
-  // button is released (#208)
-  LabelPickKind pick = this->GetLabelPickKind(ev);
-  if (pick == PICK_PAINT_OVER)
-  {
-    this->PickLabelAt(pick, m_XSlice);
-    m_LabelPickInProgress = true;
-    return true;
-  }
-  else if (pick == PICK_ACTIVE_LABEL)
+  // Ctrl+click may pick the active label or zoom, and we only know which when
+  // the mouse moves or the button is released (#208)
+  if (this->GetLabelPickKind(ev) == PICK_ACTIVE_LABEL)
   {
     m_ZoomOrPickPending = true;
     return true;
@@ -76,9 +77,6 @@ bool CrosshairsInteractionModel::OnPress(const SlicePointerEvent &ev)
 
 bool CrosshairsInteractionModel::OnMove(const SlicePointerEvent &ev)
 {
-  if (m_LabelPickInProgress)
-    return true;
-
   // Once the mouse has moved a few pixels after a Ctrl+click, it is a drag
   if (m_ZoomOrPickPending)
   {
@@ -103,12 +101,6 @@ bool CrosshairsInteractionModel::OnMove(const SlicePointerEvent &ev)
 
 bool CrosshairsInteractionModel::OnRelease(const SlicePointerEvent &)
 {
-  if (m_LabelPickInProgress)
-  {
-    m_LabelPickInProgress = false;
-    return true;
-  }
-
   // A Ctrl+click without moving the mouse picks the active label
   if (m_ZoomOrPickPending)
   {

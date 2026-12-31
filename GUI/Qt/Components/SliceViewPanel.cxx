@@ -30,6 +30,7 @@
 #include "MainImageWindow.h"
 #include "RegistrationRenderer.h"
 #include "SNAPQtCommon.h"
+#include "QtWarningDialog.h"
 #include "QtScrollbarCoupling.h"
 #include "QtSliderCoupling.h"
 #include "QtLabelCoupling.h"
@@ -43,8 +44,6 @@
 #include "CrosshairsInteractionModel.h"
 #include "SliceInteractionCoordinator.h"
 #include "SliceInteractionEventFilter.h"
-#include "PolygonDrawingInteractionMode.h"
-#include "PaintbrushInteractionMode.h"
 #include "AnnotationInteractionMode.h"
 
 #include "GenericSliceRenderer.h"
@@ -77,9 +76,9 @@ public:
     m_CrosshairsMode = new SliceInteractionEventFilter(canvasWidget);
     m_ZoomPanMode = new SliceInteractionEventFilter(canvasWidget);
     m_ThumbnailMode = new SliceInteractionEventFilter(canvasWidget);
-    m_PolygonMode = new PolygonDrawingInteractionMode(sliceView, canvasWidget);
+    m_PolygonMode = new SliceInteractionEventFilter(canvasWidget);
     m_SnakeROIMode = new SliceInteractionEventFilter(canvasWidget);
-    m_PaintbrushMode = new PaintbrushInteractionMode(sliceView, canvasWidget);
+    m_PaintbrushMode = new SliceInteractionEventFilter(canvasWidget);
     m_AnnotationMode = new AnnotationInteractionMode(sliceView, canvasWidget);
     m_RegistrationMode = new SliceInteractionEventFilter(canvasWidget);
 
@@ -183,9 +182,9 @@ public:
     m_CrosshairsMode->SetModel(m_CrosshairsModel);
     m_ZoomPanMode->SetModel(sic->GetMode(::NAVIGATION_MODE));
     m_ThumbnailMode->SetModel(sic->GetThumbnailMode());
-    m_PolygonMode->SetModel(model->GetPolygonDrawingModel(index));
+    m_PolygonMode->SetModel(sic->GetMode(::POLYGON_DRAWING_MODE));
     m_SnakeROIMode->SetModel(sic->GetMode(::ROI_MODE));
-    m_PaintbrushMode->SetModel(model->GetPaintbrushModel(index));
+    m_PaintbrushMode->SetModel(sic->GetMode(::PAINTBRUSH_MODE));
     m_AnnotationMode->SetModel(model->GetAnnotationModel(index));
     m_RegistrationMode->SetModel(sic->GetMode(::REGISTRATION_MODE));
 
@@ -211,9 +210,7 @@ private:
 
   // Interaction modes
   SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode, *m_ThumbnailMode;
-  SliceInteractionEventFilter   *m_SnakeROIMode, *m_RegistrationMode;
-  PolygonDrawingInteractionMode *m_PolygonMode;
-  PaintbrushInteractionMode     *m_PaintbrushMode;
+  SliceInteractionEventFilter   *m_SnakeROIMode, *m_RegistrationMode, *m_PolygonMode, *m_PaintbrushMode;
   AnnotationInteractionMode     *m_AnnotationMode;
 
   // The model for the crosshairs mode
@@ -296,43 +293,46 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   // Configure wheel event target on crosshairs mode
   m_DelegateChain->m_CrosshairsMode->SetWheelEventTargetWidget(ui->inSlicePosition);
 
-  // Connect the context menu signal from polygon mode to this widget
-  connect(m_DelegateChain->m_PolygonMode, SIGNAL(contextMenuRequested()), SLOT(onContextMenu()));
-
   // Configure the context tool button
   m_ContextToolButton = CreateContextToolButton(m_RendererCanvas);
 
-  // And also connect toolbar buttons to the corresponding slots in polygon mode
-  auto *polygon_mode = m_DelegateChain->m_PolygonMode;
-  connect(ui->actionAccept, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onAcceptPolygon);
-  connect(ui->actionPaste, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onPastePolygon);
-  connect(ui->actionClearDrawing, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCancelDrawing);
-  connect(ui->actionComplete, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndEdit);
-  connect(ui->actionCompleteAndAccept, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndAccept);
+  // Connect the toolbar buttons and the menu items of the polygon mode
+  auto connect_polygon = [this](QAction *action, void (PolygonDrawingModel::*method)()) {
+    connect(action, &QAction::triggered, this,
+            [this, method]() { (m_GlobalUI->GetPolygonDrawingModel(m_Index)->*method)(); });
+  };
+  connect_polygon(ui->actionPaste, &PolygonDrawingModel::PastePolygon);
+  connect_polygon(ui->actionClearDrawing, &PolygonDrawingModel::Reset);
+  connect_polygon(ui->actionComplete, &PolygonDrawingModel::ClosePolygon);
+  connect_polygon(ui->actionDeleteSelected, &PolygonDrawingModel::DeleteSelected);
+  connect_polygon(ui->actionClearPolygon, &PolygonDrawingModel::Reset);
+  connect_polygon(ui->actionSplitSelected, &PolygonDrawingModel::SplitSelectedEdges);
+  connect_polygon(ui->actionUndo, &PolygonDrawingModel::DropLastPoint);
+  connect(ui->actionAccept, &QAction::triggered, this, &SliceViewPanel::AcceptPolygon);
+
+  // First close the polygon, then accept it
+  connect_polygon(ui->actionCompleteAndAccept, &PolygonDrawingModel::ClosePolygon);
+  connect(ui->actionCompleteAndAccept, &QAction::triggered, this, &SliceViewPanel::AcceptPolygon);
 
   // This action has no button, so we add it to the panel for its Ctrl+Return
   // to work. Each slice view has its own copy, hence the narrower context
   ui->actionCompleteAndAccept->setShortcutContext(Qt::WidgetWithChildrenShortcut);
   addAction(ui->actionCompleteAndAccept);
-  connect(ui->actionDeleteSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onDeleteSelected);
-  connect(ui->actionClearPolygon, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onClearPolygon);
-  connect(ui->actionSplitSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onSplitSelected);
-  connect(ui->actionUndo, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onUndoLastPoint);
 
   // Create the popup menus for the polygon mode
   QString menuStyle = "font-size: 12px;";
-  m_MenuPolyInactive = new QMenu(polygon_mode);
+  m_MenuPolyInactive = new QMenu(this);
   m_MenuPolyInactive->setStyleSheet(menuStyle);
   m_MenuPolyInactive->addAction(ui->actionPaste);
 
-  m_MenuPolyDrawing = new QMenu(polygon_mode);
+  m_MenuPolyDrawing = new QMenu(this);
   m_MenuPolyDrawing->setStyleSheet(menuStyle);
   m_MenuPolyDrawing->addAction(ui->actionComplete);
   m_MenuPolyDrawing->addAction(ui->actionCompleteAndAccept);
   m_MenuPolyDrawing->addAction(ui->actionUndo);
   m_MenuPolyDrawing->addAction(ui->actionClearDrawing);
 
-  m_MenuPolyEditing = new QMenu(polygon_mode);
+  m_MenuPolyEditing = new QMenu(this);
   m_MenuPolyEditing->setStyleSheet(menuStyle);
   m_MenuPolyEditing->addAction(ui->actionAccept);
   m_MenuPolyEditing->addAction(ui->actionDeleteSelected);
@@ -422,11 +422,17 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   // Add listener for changes to the model
   connectITK(m_SliceModel, ModelUpdateEvent());
 
+  // Listen to the interaction modes, for the mouse cursor and the warnings
+  SliceInteractionCoordinator *sic = m_GlobalUI->GetSliceInteractionCoordinator(index);
+  connectITK(sic, SliceInteractionModel::MouseCursorChangeEvent());
+  connectITK(sic, SliceInteractionModel::InteractionWarningEvent());
+
   // Listen to toolbar change events
   connectITK(m_GlobalUI, ToolbarModeChangeEvent());
 
   // Listen to polygon and annotation model state change events
   connectITK(m_GlobalUI->GetPolygonDrawingModel(index), StateMachineChangeEvent());
+  connectITK(m_GlobalUI->GetPolygonDrawingModel(index), ModelUpdateEvent());
   connectITK(m_GlobalUI->GetAnnotationModel(index), StateMachineChangeEvent());
 
   // Listen to the Snake ROI model too
@@ -531,15 +537,37 @@ void SliceViewPanel::contextMenuEvent(QContextMenuEvent *ev)
     layer = m_SliceModel->GetContextLayerAtPosition(
       pos.x(), (int) m_ViewportReporter->GetLogicalViewportSize()[1] - pos.y(), is_thumbnail);
 
-  if(!layer || !is_thumbnail)
+  if(layer && is_thumbnail)
     {
-    SNAPComponent::contextMenuEvent(ev);
+    LayerInspectorDialog *inspector = findParentWidget<MainImageWindow>(this)->GetLayerInspector();
+    if(QMenu *menu = inspector->GetLayerContextMenu(layer))
+      menu->popup(QCursor::pos());
     return;
     }
 
-  LayerInspectorDialog *inspector = findParentWidget<MainImageWindow>(this)->GetLayerInspector();
-  if(QMenu *menu = inspector->GetLayerContextMenu(layer))
-    menu->popup(QCursor::pos());
+  // The polygon mode has menus too. We bring them up on the right click only if
+  // the option is enabled. But we always bring them up if there are modifiers
+  GlobalState *gs = m_GlobalUI ? m_GlobalUI->GetGlobalState() : nullptr;
+  if(gs && gs->GetToolbarMode() == POLYGON_DRAWING_MODE && m_RendererCanvas->rect().contains(pos) &&
+     (gs->GetPolygonDrawingContextMenu() || (ev->modifiers() & (Qt::ControlModifier | Qt::MetaModifier))))
+    {
+    this->onContextMenu();
+    return;
+    }
+
+  SNAPComponent::contextMenuEvent(ev);
+}
+
+void SliceViewPanel::AcceptPolygon()
+{
+  PolygonDrawingModel *model = m_GlobalUI->GetPolygonDrawingModel(m_Index);
+  std::vector<IRISWarning> warnings;
+
+  // Shift adds the AI lasso to the selected object without asking
+  model->SetAddModifier(QGuiApplication::keyboardModifiers().testFlag(Qt::ShiftModifier));
+  model->AcceptPolygon(warnings);
+  if(warnings.size())
+    QtWarningDialog::show(warnings);
 }
 
 void SliceViewPanel::keyPressEvent(QKeyEvent *ev)
@@ -571,6 +599,27 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
       eb.HasEvent(DisplayLayoutModel::LayerLayoutChangeEvent()))
   {
     UpdateExpandViewButton();
+  }
+
+  // The tools that are still in Qt set the mouse cursor themselves
+  SliceInteractionCoordinator *sic = m_GlobalUI->GetSliceInteractionCoordinator(m_Index);
+  if (eb.HasEvent(SliceInteractionModel::MouseCursorChangeEvent(), sic) && sic->GetActiveMode())
+  {
+    switch (sic->GetMouseCursor())
+    {
+      case MOUSE_CURSOR_POINTING_HAND: setCursor(Qt::PointingHandCursor); break;
+      case MOUSE_CURSOR_OPEN_HAND: setCursor(Qt::OpenHandCursor); break;
+      case MOUSE_CURSOR_CLOSED_HAND: setCursor(Qt::ClosedHandCursor); break;
+      default: setCursor(Qt::ArrowCursor); break;
+    }
+  }
+
+  // The warning is shown once we are done here, since the dialog has an event
+  // loop of its own
+  if (eb.HasEvent(SliceInteractionModel::InteractionWarningEvent(), sic))
+  {
+    IRISWarning warning = sic->GetLastWarning();
+    QMetaObject::invokeMethod(this, [warning]() { QtWarningDialog::show({ warning }); }, Qt::QueuedConnection);
   }
 
   // The drawing in progress of the AI brush or lasso changes with every mouse

@@ -53,6 +53,9 @@ public:
   /** Pass a key to the modes. Returns true if one of them used it */
   bool ProcessKeyEvent(const SliceKeyEvent &ev);
 
+  /** Tell the modes which modifier keys are down, when a key goes up or down */
+  void ProcessModifiers(int modifiers);
+
   /** The mouse cursor to show, which is up to the active mode */
   SliceMouseCursor GetMouseCursor() const;
 

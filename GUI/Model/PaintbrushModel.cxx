@@ -14,6 +14,9 @@
 
 PaintbrushModel::PaintbrushModel()
 {
+  // Option+click moves the cursor rather than painting
+  m_PassCursorClicks = true;
+
   m_ReverseMode = false;
   m_Watershed = new BrushWatershedPipeline();
   m_ContextLayerId = (unsigned long)-1;
@@ -32,7 +35,7 @@ PaintbrushModel::ComputeOffset()
   if (fmod(pbs.radius, 1.0) == 0)
   {
     offset.fill(0.5);
-    offset(m_Parent->GetSliceDirectionInImageSpace()) = 0.0;
+    offset(m_ParentModel->GetSliceDirectionInImageSpace()) = 0.0;
   }
 
   return offset;
@@ -42,26 +45,26 @@ void
 PaintbrushModel::ComputeMousePosition(const Vector3d &xSlice)
 {
   // Only when an image is loaded
-  if (!m_Parent->GetDriver()->IsMainImageLoaded())
+  if (!m_ParentModel->GetDriver()->IsMainImageLoaded())
     return;
 
   // Get the paintbrush properties
-  PaintbrushSettings pbs = m_Parent->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
+  PaintbrushSettings pbs = m_ParentModel->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
 
   // Compute the new cross-hairs position in image space
-  Vector3d xCross = m_Parent->MapSliceToImage(xSlice);
+  Vector3d xCross = m_ParentModel->MapSliceToImage(xSlice);
 
   // Round the cross-hairs position down to integer
   Vector3i xCrossInteger = to_int(xCross + ComputeOffset());
 
   // Make sure that the cross-hairs position is within bounds by clamping
   // it to image dimensions
-  auto seg_region = m_Parent->GetDriver()->GetCurrentImageData()->GetReferenceSpaceImageRegion();
+  auto seg_region = m_ParentModel->GetDriver()->GetCurrentImageData()->GetReferenceSpaceImageRegion();
   auto newpos = xCrossInteger.clamp(seg_region.GetIndex(), seg_region.GetUpperIndex());
 
   // If the current slice is outside the reference space, there is nowhere
   // valid to paint - hide the brush instead of using the clamped (wrong) slice
-  int axis = (int) m_Parent->GetSliceDirectionInImageSpace();
+  int axis = (int) m_ParentModel->GetSliceDirectionInImageSpace();
   if (newpos[axis] != xCrossInteger[axis])
   {
     if (m_MouseInside)
@@ -83,7 +86,7 @@ PaintbrushModel::ComputeMousePosition(const Vector3d &xSlice)
 bool
 PaintbrushModel::HasMainImageTransformed()
 {
-  return m_Parent->GetDriver()->GetCurrentImageData()->IsFreeRotation();
+  return m_ParentModel->GetDriver()->GetCurrentImageData()->IsFreeRotation();
 }
 
 bool
@@ -102,7 +105,7 @@ PaintbrushModel::TestInside(const Vector3d &x, const PaintbrushSettings &ps)
   Vector3d xTest = x;
   if (ps.isotropic)
   {
-    const Vector3d &spacing = m_Parent->GetReferenceSpaceSpacing();
+    const Vector3d &spacing = m_ParentModel->GetReferenceSpaceSpacing();
     double          xMinVoxelDim = spacing.min_value();
     xTest(0) *= spacing(0) / xMinVoxelDim;
     xTest(1) *= spacing(1) / xMinVoxelDim;
@@ -124,10 +127,10 @@ bool
 PaintbrushModel ::ProcessPushEvent(const Vector3d &xSlice, const Vector2ui &gridCell, bool reverse_mode)
 {
   // Get the paintbrush properties (TODO: should we own them?)
-  PaintbrushSettings pbs = m_Parent->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
+  PaintbrushSettings pbs = m_ParentModel->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
 
   // Store the unique ID of the layer in context
-  ImageWrapperBase *layer = m_Parent->GetLayerForNthTile(gridCell[0], gridCell[1]);
+  ImageWrapperBase *layer = m_ParentModel->GetLayerForNthTile(gridCell[0], gridCell[1]);
   if (layer)
   {
     // Set the layer
@@ -249,11 +252,11 @@ PaintbrushModel::ShowDLSStroke()
 {
   // The AI brush doesn't paint as the stroke is drawn, but shows the stroke so
   // far, the way it would look painted
-  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
-  LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
+  DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel();
+  LabelImageWrapper *seg = m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
   if (dls && seg)
     dls->SetDrawingInProgress(DLSMask::FromVoxels(seg->GetImage()->GetBufferedRegion(), m_DLSStroke),
-                              !m_ReverseMode, m_Parent->GetId());
+                              !m_ReverseMode, m_ParentModel->GetId());
 }
 
 bool
@@ -275,7 +278,7 @@ PaintbrushModel::ProcessMouseLeaveEvent()
 void
 PaintbrushModel::CommitDrawing()
 {
-  IRISApplication   *driver = m_Parent->GetDriver();
+  IRISApplication   *driver = m_ParentModel->GetDriver();
   GlobalState       *gs = driver->GetGlobalState();
   PaintbrushSettings pbs = gs->GetPaintbrushSettings();
   LabelImageWrapper *seg = driver->GetSelectedSegmentationLayer();
@@ -284,12 +287,12 @@ PaintbrushModel::CommitDrawing()
   // slice axes, so in free rotation mode the stroke is kept as drawn (the
   // deep learning mode button is disabled in this case, and there is no
   // active AI tool)
-  if (DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel())
+  if (DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel())
   {
     std::string pipeline_id =
-      m_Parent->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
+      m_ParentModel->GetParentUI()->GetPaintbrushSettingsModel()->GetEffectiveDeepLearningPipeline();
     const auto *dl_model_props =
-      m_Parent->GetParentUI()->FindDLSModelMetadata(pipeline_id);
+      m_ParentModel->GetParentUI()->FindDLSModelMetadata(pipeline_id);
 
     // The AI brush didn't paint anything (see ApplyBrush). The prompt is the
     // whole stroke, including the voxels that already have the label: a stroke
@@ -302,7 +305,7 @@ PaintbrushModel::CommitDrawing()
     m_DLSStroke.clear();
     if (n_voxels == 0)
     {
-      dls->SetDrawingInProgress(DLSMask(), true, m_Parent->GetId());
+      dls->SetDrawingInProgress(DLSMask(), true, m_ParentModel->GetId());
       return;
     }
 
@@ -314,7 +317,7 @@ PaintbrushModel::CommitDrawing()
 
     it.model_id = pipeline_id;
     it.layer = driver->GetCurrentImageData()->GetMain();
-    it.view = m_Parent->GetId();
+    it.view = m_ParentModel->GetId();
     it.add = m_AddModifier;
     if (is_point)
     {
@@ -345,10 +348,10 @@ PaintbrushModel::CommitDrawing()
 void
 PaintbrushModel::AcceptAtCursor()
 {
-  IRISApplication *driver = m_Parent->GetDriver();
+  IRISApplication *driver = m_ParentModel->GetDriver();
 
   Vector3i cursor = driver->GetCursorPosition();
-  if (!m_Parent->IsSliceInReferenceSpace(cursor))
+  if (!m_ParentModel->IsSliceInReferenceSpace(cursor))
   {
     throw IRISWarning("Warning: Cannot paint here."
                        "The current slice is outside the bounds of the "
@@ -376,7 +379,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
     return ApplyBrushByPolygonRasterization(reverse_mode, dragging);
 
   // Get the global objects
-  IRISApplication  *driver = m_Parent->GetDriver();
+  IRISApplication  *driver = m_ParentModel->GetDriver();
   GlobalState      *gs = driver->GetGlobalState();
   GenericImageData *gid = driver->GetCurrentImageData();
 
@@ -412,7 +415,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
   LabelImageWrapper::ImageType::RegionType xTestRegion;
   for (size_t i = 0; i < 3; i++)
   {
-    if (i != imgLabel->GetDisplaySliceImageAxis(m_Parent->GetId()) || pbs.volumetric)
+    if (i != imgLabel->GetDisplaySliceImageAxis(m_ParentModel->GetId()) || pbs.volumetric)
     {
       // For watersheds, the radius must be > 2
       double rad = (flagWatershed && pbs.radius < 1.5) ? 1.5 : pbs.radius;
@@ -435,7 +438,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
     // Obtain a cast to float pipeline from the layer chosen above
     // TODO: this causes repeated memory allocation - should probably create when entering mode
     auto *img_source =
-      watershed_layer->CreateCastToFloatPipeline("WatershedBrush", this->m_Parent->GetId());
+      watershed_layer->CreateCastToFloatPipeline("WatershedBrush", this->m_ParentModel->GetId());
 
     // Precompute the watersheds. ITK's watershed filter throws when the region
     // has a single basin (e.g., the image is constant under the brush). Such a
@@ -456,7 +459,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
     }
 
     // Release the casting pipeline
-    watershed_layer->ReleaseInternalPipeline("WatershedBrush", this->m_Parent->GetId());
+    watershed_layer->ReleaseInternalPipeline("WatershedBrush", this->m_ParentModel->GetId());
   }
 
   // Shift vector (different depending on whether the brush has odd/even diameter
@@ -469,7 +472,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
     offset.fill(0.5);
 
   // The AI brush and its deep learning model, if the brush is in AI mode
-  DLSInteractionModel *dls = m_Parent->GetParentUI()->GetActiveDLSInteractionModel();
+  DLSInteractionModel *dls = m_ParentModel->GetParentUI()->GetActiveDLSInteractionModel();
 
   // Iterate over the region using
   SegmentationUpdateIterator it_update(imgLabel, xTestRegion, drawing_color, drawover);
@@ -480,7 +483,7 @@ PaintbrushModel::ApplyBrush(bool reverse_mode, bool dragging, bool release)
 
     Vector3d xDelta = offset + to_double(idx) - to_double(m_MousePosition);
     Vector3d xDeltaSliceSpace =
-      to_double(m_Parent->GetImageToDisplayTransform()->TransformVector(xDelta));
+      to_double(m_ParentModel->GetImageToDisplayTransform()->TransformVector(xDelta));
 
     // Check if the pixel is inside
     if (!TestInside(xDeltaSliceSpace, pbs))
@@ -531,7 +534,7 @@ PaintbrushSettings
 PaintbrushModel::GetEffectivePaintbrushSettings()
 {
   // Get the settings from global state
-  PaintbrushSettings pbs = m_Parent->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
+  PaintbrushSettings pbs = m_ParentModel->GetDriver()->GetGlobalState()->GetPaintbrushSettings();
 
   // Override the brush width when using deep learning mode
   pbs.radius = (pbs.smart_mode == PAINTBRUSH_DLS) ? 0.5 : pbs.radius;
@@ -546,9 +549,9 @@ PaintbrushModel::GetCenterOfPaintbrushInSliceSpace()
   PaintbrushSettings pbs = GetEffectivePaintbrushSettings();
 
   if (fmod(pbs.radius, 1.0) == 0)
-    return m_Parent->MapImageToSlice(to_double(m_MousePosition));
+    return m_ParentModel->MapImageToSlice(to_double(m_MousePosition));
   else
-    return m_Parent->MapImageToSlice(to_double(m_MousePosition) + Vector3d(0.5));
+    return m_ParentModel->MapImageToSlice(to_double(m_MousePosition) + Vector3d(0.5));
 }
 
 bool
@@ -565,7 +568,7 @@ PaintbrushModel ::ApplyBrushByPolygonRasterization(bool reverse_mode, bool dragg
   }
 
   // run voxelization code
-  m_Parent->Voxelize2DPolygonToSegmentationSlice(
+  m_ParentModel->Voxelize2DPolygonToSegmentationSlice(
     vts2d, "Oblique Paintbrush Update", false, reverse_mode);
   return true;
 }
@@ -605,7 +608,7 @@ PaintbrushModel::GetBrushOutline()
 {
   // Get the current properties
   PaintbrushSettings ps = GetEffectivePaintbrushSettings();
-  Vector3d           spref = m_Parent->GetDriver()->GetCurrentImageData()->GetReferenceSpaceSpacing();
+  Vector3d           spref = m_ParentModel->GetDriver()->GetCurrentImageData()->GetReferenceSpaceSpacing();
 
   // Check if the cached outline can be used
   if (m_BrushOutline.size() && spref == m_BrushOutlineSpacing &&
@@ -691,4 +694,81 @@ PaintbrushModel::GetBrushOutline()
   InsertWithCollinearCheck(xStart);
 
   return m_BrushOutline;
+}
+
+bool PaintbrushModel::OnLabelPick(LabelPickKind kind)
+{
+  // With the AI brush's objects, Ctrl+click picks the object under the mouse,
+  // and with it its label
+  this->PickObjectOrLabelAt(kind, m_XSlice);
+  return true;
+}
+
+bool PaintbrushModel::OnPress(const SlicePointerEvent &ev)
+{
+  bool erase = ev.button == SlicePointerEvent::RIGHT;
+  if (ev.button != SlicePointerEvent::LEFT && !erase)
+    return false;
+
+  return this->WarnOnException([&]() {
+    // Shift+click adds to the AI brush's selected object without asking
+    m_AddModifier = ev.modifiers & SlicePointerEvent::SHIFT;
+    bool used = this->ProcessPushEvent(m_XSlice, m_Cell, erase);
+
+    // Nothing is highlighted while a stroke is drawn, since its voxels would
+    // show up as a region under the mouse
+    this->UpdateDLSHover(false, m_MousePosition, ev.modifiers);
+    return used;
+  });
+}
+
+bool PaintbrushModel::OnMove(const SlicePointerEvent &ev)
+{
+  return this->WarnOnException([&]() {
+    if (this->IsDragging())
+      return this->ProcessDragEvent(m_XSlice, m_LastPressXSlice, this->GetNumberOfPixelsMoved(ev), false);
+
+    if (!this->IsHovering())
+      return false;
+
+    bool used = this->ProcessMouseMoveEvent(m_XSlice);
+    this->UpdateDLSHover(m_MouseInside, m_MousePosition, ev.modifiers);
+    return used;
+  });
+}
+
+bool PaintbrushModel::OnRelease(const SlicePointerEvent &ev)
+{
+  return this->WarnOnException([&]() {
+    bool used = this->ProcessDragEvent(m_XSlice, m_LastPressXSlice, this->GetNumberOfPixelsMoved(ev), true);
+    this->UpdateDLSHover(m_MouseInside, m_MousePosition, ev.modifiers);
+    return used;
+  });
+}
+
+bool PaintbrushModel::OnLeave(const SlicePointerEvent &)
+{
+  this->UpdateDLSHover(false, m_MousePosition, SlicePointerEvent::NO_MODIFIER);
+  this->ProcessMouseLeaveEvent();
+  return false;
+}
+
+void PaintbrushModel::OnModifiers(int modifiers)
+{
+  // Objects of all labels are highlighted while the pick modifier is held
+  this->UpdateDLSHoverModifiers(modifiers);
+}
+
+bool PaintbrushModel::OnKey(const SliceKeyEvent &ev)
+{
+  if (ev.key == SliceKeyEvent::KEY_ESCAPE)
+    return this->DeselectDLSObject();
+
+  if (ev.key == SliceKeyEvent::KEY_SPACE)
+    return this->WarnOnException([this]() {
+      this->AcceptAtCursor();
+      return true;
+    });
+
+  return false;
 }

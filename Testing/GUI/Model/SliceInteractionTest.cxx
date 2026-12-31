@@ -17,8 +17,9 @@
 // until one of them uses the event.
 //
 // And it checks what dragging with each button, pinching, the wheel and the
-// keys do in the crosshairs and zoom/pan modes, over the thumbnails, and when
-// editing the region of interest and registering by hand.
+// keys do in the crosshairs and zoom/pan modes, over the thumbnails, when
+// editing the region of interest and registering by hand, and when painting and
+// drawing polygons.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -29,6 +30,9 @@
 #include "GlobalState.h"
 #include "LabelPickingModel.h"
 #include "InteractiveRegistrationModel.h"
+#include "LabelImageWrapper.h"
+#include "PaintbrushModel.h"
+#include "PolygonDrawingModel.h"
 #include "RegistrationModel.h"
 #include "SnakeROIModel.h"
 #include "SliceInteractionCoordinator.h"
@@ -112,6 +116,7 @@ public:
   Vector3d    x_slice, x_press;
   bool        thumb = false, full = false, dragging = false, hovering = false;
   double      moved = 0.0;
+  bool        picks = true;
   ImageWrapperBase *layer = nullptr;
 
   void SetPass(bool pass) { m_PassCursorClicks = pass; }
@@ -132,12 +137,17 @@ protected:
     moved = this->GetNumberOfPixelsMoved(ev);
   }
 
+  bool OnLabelPick(LabelPickKind kind) override
+  {
+    log += "L";
+    full = this->IsOverFullLayer();
+    if (picks)
+      this->PickLabelAt(kind, m_XSlice);
+    return picks;
+  }
   bool OnPress(const Ev &ev) override
   {
     Record("P", ev);
-    LabelPickKind pick = this->GetLabelPickKind(ev);
-    if (pick != NO_LABEL_PICK)
-      this->PickLabelAt(pick, m_XSlice);
     return ev.button == button && this->IsOverFullLayer();
   }
   bool OnMove(const Ev &ev) override { Record("M", ev); return this->IsDragging(); }
@@ -413,6 +423,172 @@ static void TestThumbnailsROIAndRegistration(GlobalUIModel *gui, const std::stri
   gs->SetToolbarMode(CROSSHAIRS_MODE);
 }
 
+// The paintbrush and the polygon, with the events sent as a view does
+static void TestPaintbrushAndPolygon(GlobalUIModel *gui, const std::string &datadir)
+{
+  IRISApplication *driver = gui->GetDriver();
+  GlobalState     *gs = driver->GetGlobalState();
+  IRISWarningList  wl;
+  driver->OpenImage((datadir + "/MRIcrop-orig.gipl.gz").c_str(), MAIN_ROLE, wl);
+  for (unsigned int i = 0; i < 3; i++)
+    gui->GetSliceModel(i)->Update();
+  gui->GetSliceCoordinator()->Update();
+  gui->GetSliceCoordinator()->ResetViewToFitInAllWindows();
+
+  GenericSliceModel           *sm = gui->GetSliceModel(0);
+  SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+  sm->Update();
+
+  auto send = [sic](Ev::Type type, const Vector2d &x, Ev::Button button = Ev::NO_BUTTON,
+                    int modifiers = Ev::NO_MODIFIER) { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+  auto label_at = [&](const Vector3i &v) {
+    return (int) driver->GetSelectedSegmentationLayer()->GetImage()->GetPixel(to_itkIndex(v));
+  };
+  auto n_commits = [&]() {
+    return driver->GetSelectedSegmentationLayer()->GetUndoManager()->GetNumberOfCommits();
+  };
+
+  // Two voxels that are 10 voxels apart in the slice, and the middle
+  Vector3i va = to_int(driver->GetCursorPosition()), vb = va, vm = va;
+  Vector3d along = sm->MapSliceToImage(Vector3d(10, 0, 0)) - sm->MapSliceToImage(Vector3d(0, 0, 0));
+  for (int d = 0; d < 3; d++)
+  {
+    vb[d] += (int) std::lround(along[d]);
+    vm[d] += (int) std::lround(along[d] / 2);
+  }
+  Vector2d a = VoxelOnScreen(sm, va), b = VoxelOnScreen(sm, vb), m = VoxelOnScreen(sm, vm);
+
+  std::cout << "Paintbrush" << std::endl;
+  PaintbrushModel   *brush = gui->GetPaintbrushModel(0);
+  PaintbrushSettings pbs = gs->GetPaintbrushSettings();
+  pbs.shape = PAINTBRUSH_RECTANGULAR;
+  pbs.smart_mode = PAINTBRUSH_MANUAL;
+  pbs.radius = 0.5;
+  pbs.volumetric = false;
+  pbs.isotropic = false;
+  pbs.chase = false;
+  gs->SetPaintbrushSettings(pbs);
+  gs->SetDrawingColorLabel(3);
+  gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+  gs->SetToolbarMode(PAINTBRUSH_MODE);
+  check(sic->GetActiveMode() == brush, "the paintbrush is the mode of its tool");
+
+  send(Ev::ENTER, a);
+  send(Ev::MOVE, a);
+  check(brush->IsMouseInside() && brush->GetMousePosition() == va, "the brush follows the mouse");
+  auto n0 = n_commits();
+  send(Ev::PRESS, a, Ev::LEFT);
+  send(Ev::MOVE, b);
+  check(n_commits() == n0, "there is no undo point while a stroke is drawn");
+  send(Ev::RELEASE, b, Ev::LEFT);
+  check(label_at(va) == 3 && label_at(vm) == 3 && label_at(vb) == 3 && n_commits() == n0 + 1,
+        "the left button paints a stroke without gaps, with one undo point");
+
+  // If the view did not get the release, the stroke ends where the mouse was
+  // last seen, and later moves don't paint
+  driver->Undo();
+  send(Ev::PRESS, a, Ev::LEFT);
+  Ev up(Ev::MOVE, b);
+  up.buttons_down = 0;
+  sic->ProcessEvent(up);
+  check(label_at(va) == 3 && label_at(vm) == 0 && label_at(vb) == 0 && n_commits() == n0 + 1,
+        "a stroke ends when its release is missed");
+  send(Ev::PRESS, a, Ev::LEFT);
+  send(Ev::MOVE, b);
+  send(Ev::RELEASE, b, Ev::LEFT);
+
+  send(Ev::PRESS, m, Ev::RIGHT);
+  send(Ev::RELEASE, m, Ev::RIGHT);
+  check(label_at(vm) == 0 && label_at(va) == 3 && label_at(vb) == 3, "the right button erases");
+
+  n0 = n_commits();
+  gs->SetDrawingColorLabel(5);
+  send(Ev::PRESS, a, Ev::LEFT, Ev::CTRL);
+  send(Ev::MOVE, m, Ev::NO_BUTTON, Ev::CTRL);
+  send(Ev::RELEASE, m, Ev::LEFT, Ev::CTRL);
+  check(gs->GetDrawingColorLabel() == 3 && n_commits() == n0 && label_at(vm) == 0,
+        "Ctrl+click picks the label and paints nothing");
+
+  gs->SetDrawingColorLabel(5);
+  send(Ev::PRESS, m, Ev::LEFT, Ev::ALT);
+  send(Ev::RELEASE, m, Ev::LEFT, Ev::ALT);
+  check(to_int(driver->GetCursorPosition()) == vm && label_at(vm) == 0, "Option+click moves the cursor and paints nothing");
+  check(sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_SPACE)) && label_at(vm) == 5,
+        "the space bar paints at the cursor");
+  check(!sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)), "Esc is not used without the AI brush");
+  send(Ev::LEAVE, m);
+  check(!brush->IsMouseInside(), "the brush is not drawn when the mouse is not in the view");
+
+  std::cout << "Polygon" << std::endl;
+  PolygonDrawingModel *poly = gui->GetPolygonDrawingModel(0);
+  gs->SetToolbarMode(POLYGON_DRAWING_MODE);
+  check(sic->GetActiveMode() == poly, "the polygon is the mode of its tool");
+  Vector2d corners[] = { a + Vector2d(-20, -20), a + Vector2d(20, -20), a + Vector2d(20, 20), a + Vector2d(-20, 20) };
+  send(Ev::ENTER, a);
+  for (const auto &x : corners)
+  {
+    send(Ev::MOVE, x);
+    send(Ev::PRESS, x, Ev::LEFT);
+    send(Ev::RELEASE, x, Ev::LEFT);
+  }
+  check(poly->GetState() == PolygonDrawingModel::DRAWING_STATE && poly->GetVertices().size() == 4,
+        "each click adds a vertex (" + std::to_string(poly->GetVertices().size()) + ")");
+  send(Ev::PRESS, a, Ev::LEFT, Ev::ALT);
+  send(Ev::RELEASE, a, Ev::LEFT, Ev::ALT);
+  check(poly->GetVertices().size() == 4 && to_int(driver->GetCursorPosition()) == va,
+        "Option+click moves the cursor and adds none");
+
+  int n_updates = 0;
+  auto tag = poly->AddObserver(ModelUpdateEvent(), [&](const itk::EventObject &) { n_updates++; });
+  send(Ev::MOVE, corners[0]);
+  check(poly->IsHoverOverFirstVertex() && n_updates > 0, "the view is drawn again when the mouse is over the first vertex");
+  poly->RemoveObserver(tag);
+  send(Ev::PRESS, corners[0], Ev::LEFT);
+  send(Ev::RELEASE, corners[0], Ev::LEFT);
+  check(poly->GetState() == PolygonDrawingModel::EDITING_STATE, "a click there closes the polygon");
+
+  // On the Mac, Ctrl+click is a right click, which the crosshairs mode behind
+  // the polygon uses to zoom. The menu that it opens gets the release, so the
+  // next move, with no button down, has to end the zoom
+  auto move_with = [&](const Vector2d &x, int buttons_down) {
+    Ev ev(Ev::MOVE, x);
+    ev.buttons_down = buttons_down;
+    return sic->ProcessEvent(ev);
+  };
+  double zoom = sm->GetViewZoom();
+  send(Ev::PRESS, a, Ev::RIGHT, Ev::META);
+  move_with(a + Vector2d(0, -10), Ev::RIGHT);
+  double zoomed = sm->GetViewZoom();
+  move_with(a + Vector2d(0, -20), 0);
+  move_with(a + Vector2d(0, -30), 0);
+  check(zoomed > zoom && sm->GetViewZoom() == zoomed, "a zoom ends when its release went to a menu");
+  sm->SetViewZoom(zoom);
+
+  // Drag a box around the first corner, which selects it, then drag the corner
+  send(Ev::PRESS, a, Ev::LEFT);
+  send(Ev::RELEASE, a, Ev::LEFT);
+  double x0 = poly->GetVertices().front().x;
+  send(Ev::PRESS, corners[0], Ev::LEFT);
+  send(Ev::MOVE, corners[0] + Vector2d(-10, 0));
+  send(Ev::RELEASE, corners[0] + Vector2d(-10, 0), Ev::LEFT);
+  check(std::abs(poly->GetVertices().front().x - x0) > 0.5, "a vertex can be dragged");
+
+  gs->SetDrawingColorLabel(6);
+  std::vector<IRISWarning> warnings;
+  poly->AcceptPolygon(warnings);
+  check(warnings.empty() && label_at(va) == 6 && poly->GetState() == PolygonDrawingModel::INACTIVE_STATE,
+        "accepting the polygon paints it");
+  gs->SetDrawingColorLabel(5);
+  send(Ev::PRESS, a, Ev::LEFT, Ev::CTRL);
+  send(Ev::RELEASE, a, Ev::LEFT, Ev::CTRL);
+  check(gs->GetDrawingColorLabel() == 6 && poly->GetState() == PolygonDrawingModel::INACTIVE_STATE,
+        "Ctrl+click picks the label and starts no polygon");
+  check(!send(Ev::PRESS, a, Ev::MIDDLE) || poly->GetState() == PolygonDrawingModel::INACTIVE_STATE,
+        "the other buttons draw nothing");
+  send(Ev::RELEASE, a, Ev::MIDDLE);
+  gs->SetToolbarMode(CROSSHAIRS_MODE);
+}
+
 int main(int argc, char *argv[])
 {
   if (argc < 3)
@@ -538,6 +714,19 @@ int main(int argc, char *argv[])
     click(Vector2d(2, 100), Ev::LEFT, Ev::CTRL);
     check(mode->full && gs->GetDrawingColorLabel() == label, "next to the image there is nothing to pick");
 
+    auto pick_and_move = [&]() {
+      mode->log = "";
+      send(mode, Ev::PRESS, l, Ev::LEFT, Ev::CTRL);
+      send(mode, Ev::MOVE, l + Vector2d(9, 0), Ev::NO_BUTTON, Ev::CTRL);
+      send(mode, Ev::RELEASE, l + Vector2d(9, 0), Ev::LEFT, Ev::CTRL);
+      send(mode, Ev::MOVE, l);
+      return mode->log;
+    };
+    check(pick_and_move() == "LM", "a mode gets no press, moves or release from a click that picks (" + mode->log + ")");
+    mode->picks = false;
+    check(pick_and_move() == "LPMRM", "unless it does not pick labels (" + mode->log + ")");
+    mode->picks = true;
+
     TestCrosshairsAndZoomPan(gui, va, vl);
 
     std::cout << "Mouse cursor" << std::endl;
@@ -585,6 +774,7 @@ int main(int argc, char *argv[])
     check(sic->GetActiveMode() == brush && chain(Ev::LEFT) == "TB+", "the paintbrush uses a click");
     check(chain(Ev::RIGHT) == "TBC+", "the crosshairs get what it does not use");
     check(chain(Ev::LEFT, Ev::ALT) == "TC-", "and an Option+click");
+    sic->SetMode(POLYGON_DRAWING_MODE, nullptr);
     gs->SetToolbarMode(POLYGON_DRAWING_MODE);
     check(!sic->GetActiveMode() && chain(Ev::RIGHT) == "TC+", "a tool without a mode is skipped");
 
@@ -668,6 +858,11 @@ int main(int argc, char *argv[])
     for (unsigned int i = 0; i < 3; i++)
       gui_modes->GetSliceModel(i)->SetSizeReporter(reporter);
     TestThumbnailsROIAndRegistration(gui_modes, datadir);
+
+    SmartPtr<GlobalUIModel> gui_draw = GlobalUIModel::New();
+    for (unsigned int i = 0; i < 3; i++)
+      gui_draw->GetSliceModel(i)->SetSizeReporter(reporter);
+    TestPaintbrushAndPolygon(gui_draw, datadir);
   }
   catch (std::exception &exc)
   {

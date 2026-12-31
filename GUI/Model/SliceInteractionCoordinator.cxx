@@ -89,6 +89,14 @@ bool SliceInteractionCoordinator::ProcessKeyEvent(const SliceKeyEvent &ev)
   return this->PassAlong([&ev](SliceInteractionModel *mode) { return mode->ProcessKeyEvent(ev); });
 }
 
+void SliceInteractionCoordinator::ProcessModifiers(int modifiers)
+{
+  this->PassAlong([modifiers](SliceInteractionModel *mode) {
+    mode->ProcessModifiers(modifiers);
+    return false;
+  });
+}
+
 SliceMouseCursor SliceInteractionCoordinator::GetMouseCursor() const
 {
   SliceInteractionModel *active = this->GetActiveMode();

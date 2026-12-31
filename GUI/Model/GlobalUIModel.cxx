@@ -170,14 +170,16 @@ GlobalUIModel::GlobalUIModel()
     m_SliceInteractionCoordinator[i]->SetMode(NAVIGATION_MODE, zoom_pan);
 
     m_PolygonDrawingModel[i] = PolygonDrawingModel::New();
-    m_PolygonDrawingModel[i]->SetParent(m_SliceModel[i]);
+    m_PolygonDrawingModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(POLYGON_DRAWING_MODE, m_PolygonDrawingModel[i]);
 
     m_SnakeROIModel[i] = SnakeROIModel::New();
     m_SnakeROIModel[i]->SetParentModel(m_SliceModel[i]);
     m_SliceInteractionCoordinator[i]->SetMode(ROI_MODE, m_SnakeROIModel[i]);
 
     m_PaintbrushModel[i] = PaintbrushModel::New();
-    m_PaintbrushModel[i]->SetParent(m_SliceModel[i]);
+    m_PaintbrushModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(PAINTBRUSH_MODE, m_PaintbrushModel[i]);
 
     m_AnnotationModel[i] = AnnotationModel::New();
     m_AnnotationModel[i]->SetParent(m_SliceModel[i]);

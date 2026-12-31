@@ -32,6 +32,9 @@ using namespace std;
 PolygonDrawingModel
 ::PolygonDrawingModel()
 {
+  // Option+click moves the cursor rather than adding a point
+  m_PassCursorClicks = true;
+
   m_CachedPolygon = false;
   m_State = INACTIVE_STATE;
   m_SelectedVertices = false;
@@ -51,10 +54,10 @@ PolygonDrawingModel
 
 Vector2d PolygonDrawingModel::GetPixelSize()
 {
-  double vppr = m_Parent->GetSizeReporter()->GetViewportPixelRatio();
+  double vppr = m_ParentModel->GetSizeReporter()->GetViewportPixelRatio();
   Vector3d x =
-    m_Parent->MapWindowToSlice(Vector2d(vppr)) -
-    m_Parent->MapWindowToSlice(Vector2d(0.0));
+    m_ParentModel->MapWindowToSlice(Vector2d(vppr)) -
+    m_ParentModel->MapWindowToSlice(Vector2d(0.0));
 
   return Vector2d(x[0],x[1]);
 }
@@ -620,8 +623,8 @@ PolygonDrawingModel::ComputeLassoMask(LabelImageWrapper *seg)
   // the other way from the merge (which maps voxels to the slice), but for
   // the slice axes it finds the same voxels
   auto   region = seg->GetImage()->GetBufferedRegion();
-  bool   invert = m_Parent->GetDriver()->GetGlobalState()->GetPolygonInvert();
-  double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
+  bool   invert = m_ParentModel->GetDriver()->GetGlobalState()->GetPolygonInvert();
+  double z = m_ParentModel->GetCursorPositionInSliceCoordinates()[2];
   std::vector<itk::Index<3>> voxels;
   for (itk::ImageRegionConstIteratorWithIndex<PolygonSliceType> it(m_PolygonSlice,
                                                                    m_PolygonSlice->GetBufferedRegion());
@@ -631,7 +634,7 @@ PolygonDrawingModel::ComputeLassoMask(LabelImageWrapper *seg)
     if ((it.Get() != 0) ^ invert)
     {
       itk::Index<2> p = it.GetIndex();
-      Vector3d      x = m_Parent->MapSliceToImage(Vector3d(p[0] + 0.5, p[1] + 0.5, z));
+      Vector3d      x = m_ParentModel->MapSliceToImage(Vector3d(p[0] + 0.5, p[1] + 0.5, z));
       itk::Index<3> v = {{ (itk::IndexValueType) std::floor(x[0]),
                            (itk::IndexValueType) std::floor(x[1]),
                            (itk::IndexValueType) std::floor(x[2]) }};
@@ -669,7 +672,7 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
   // The current slice may be outside of the segmentation image, in which case
   // there is nothing to draw into. Keep the polygon so that the user can move
   // to a slice inside the segmentation and accept it there.
-  if (!m_Parent->IsSliceInReferenceSpace(m_Parent->GetDriver()->GetCursorPosition()))
+  if (!m_ParentModel->IsSliceInReferenceSpace(m_ParentModel->GetDriver()->GetCursorPosition()))
   {
     warnings.push_back(IRISWarning("Warning: Cannot draw here."
                                    "The current slice is outside the bounds of the "
@@ -680,8 +683,8 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
   // Allocate the polygon to match current image size. This will only
   // allocate new memory if the slice size changed
-  itk::Size<2> sz = { { (itk::SizeValueType)m_Parent->GetReferenceSpaceSize()[0],
-                        (itk::SizeValueType)m_Parent->GetReferenceSpaceSize()[1] } };
+  itk::Size<2> sz = { { (itk::SizeValueType)m_ParentModel->GetReferenceSpaceSize()[0],
+                        (itk::SizeValueType)m_ParentModel->GetReferenceSpaceSize()[1] } };
   m_PolygonSlice->SetRegions(sz);
   m_PolygonSlice->Allocate();
 
@@ -690,7 +693,7 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
   m_Vertices.erase(itEnd, m_Vertices.end());
 
   // Are we rendering into a 2D slice or into a rotated 3D volume?
-  LabelImageWrapper *seg = this->m_Parent->GetDriver()->GetSelectedSegmentationLayer();
+  LabelImageWrapper *seg = this->m_ParentModel->GetDriver()->GetSelectedSegmentationLayer();
 
   if (!seg->ImageSpaceMatchesReferenceSpace())
   {
@@ -698,8 +701,8 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
     for (auto &v : m_Vertices)
       vts2d.push_back(Vector2d(v.x, v.y));
 
-    bool invert = m_Parent->GetDriver()->GetGlobalState()->GetPolygonInvert();
-    m_Parent->Voxelize2DPolygonToSegmentationSlice(vts2d, "Oblique Polygon Drawing", invert, false);
+    bool invert = m_ParentModel->GetDriver()->GetGlobalState()->GetPolygonInvert();
+    m_ParentModel->Voxelize2DPolygonToSegmentationSlice(vts2d, "Oblique Polygon Drawing", invert, false);
   }
   else
   {
@@ -724,10 +727,10 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
     // Apply the segmentation to the main segmentation, unless the polygon is
     // a lasso for the deep learning model (see below)
-    auto *ps = this->m_Parent->GetParentUI()->GetPolygonSettingsModel();
+    auto *ps = this->m_ParentModel->GetParentUI()->GetPolygonSettingsModel();
     if (!ps->GetDeepLearningMode())
     {
-      int nUpdates = m_Parent->MergeSliceSegmentation(m_PolygonSlice);
+      int nUpdates = m_ParentModel->MergeSliceSegmentation(m_PolygonSlice);
       if (nUpdates == 0)
       {
         warnings.push_back(IRISWarning("Warning: No voxels updated."
@@ -737,7 +740,7 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
       }
     }
 
-    IRISApplication *driver = m_Parent->GetDriver();
+    IRISApplication *driver = m_ParentModel->GetDriver();
 
     // In deep learning mode, the polygon is a lasso for the deep learning
     // model, and the model's result is what gets painted, so the polygon
@@ -765,15 +768,15 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
 
         it.model_id = model_id;
         it.layer = driver->GetCurrentImageData()->GetMain();
-        it.view = m_Parent->GetId();
+        it.view = m_ParentModel->GetId();
         it.prompt.type = AbstractDLSBackend::Prompt::LASSO;
         it.add = m_AddModifier;
 
         // Where the lasso starts is its first vertex, like where a scribble
         // starts, or if that's off the image, the first voxel of the lasso
-        double z = m_Parent->GetCursorPositionInSliceCoordinates()[2];
+        double z = m_ParentModel->GetCursorPositionInSliceCoordinates()[2];
         const Vertex &v0 = m_Vertices.front();
-        it.prompt.point = to_int(m_Parent->MapSliceToImage(Vector3d(v0.x, v0.y, z)));
+        it.prompt.point = to_int(m_ParentModel->MapSliceToImage(Vector3d(v0.x, v0.y, z)));
         if (!it.prompt.mask.GetImageRegion().IsInside(to_itkIndex(it.prompt.point)))
         {
           itk::Index<3> first = it.prompt.mask.GetFirstVoxel();
@@ -781,7 +784,7 @@ PolygonDrawingModel ::AcceptPolygon(std::vector<IRISWarning> &warnings)
         }
 
         // The interaction model applies the result and stores the undo point
-        m_Parent->GetParentUI()->GetDLSInteractionModel(model_id)->Interact(it);
+        m_ParentModel->GetParentUI()->GetDLSInteractionModel(model_id)->Interact(it);
       }
       catch(IRISUserCancelException &)
       {
@@ -972,4 +975,81 @@ bool PolygonDrawingModel::CheckState(PolygonDrawingUIState state)
     }
 
   return false;
+}
+
+bool PolygonDrawingModel::OnLabelPick(LabelPickKind kind)
+{
+  // When the AI lasso works with objects and no polygon is being drawn,
+  // Ctrl+click picks the object under the mouse, and with it its label
+  this->PickObjectOrLabelAt(kind, m_XSlice, m_State == INACTIVE_STATE);
+  return true;
+}
+
+bool PolygonDrawingModel::OnPress(const SlicePointerEvent &ev)
+{
+  bool used = ev.button == SlicePointerEvent::LEFT &&
+              this->ProcessPushEvent(m_XSlice[0], m_XSlice[1], ev.modifiers & SlicePointerEvent::SHIFT);
+  this->UpdateHover(ev.modifiers);
+  return used;
+}
+
+bool PolygonDrawingModel::OnMove(const SlicePointerEvent &ev)
+{
+  if (this->IsDragging())
+    return this->ProcessDragEvent(m_XSlice[0], m_XSlice[1]);
+
+  if (!this->IsHovering())
+    return false;
+
+  // The first vertex looks different when the mouse is over it
+  bool used = this->ProcessMouseMoveEvent(m_XSlice[0], m_XSlice[1]);
+  if (used)
+    this->InvokeEvent(ModelUpdateEvent());
+  this->UpdateHover(ev.modifiers);
+  return used;
+}
+
+bool PolygonDrawingModel::OnRelease(const SlicePointerEvent &ev)
+{
+  bool used = ev.button == SlicePointerEvent::LEFT && this->ProcessReleaseEvent(m_XSlice[0], m_XSlice[1]);
+  this->UpdateHover(ev.modifiers);
+  return used;
+}
+
+bool PolygonDrawingModel::OnEnter(const SlicePointerEvent &)
+{
+  m_MouseInView = true;
+  return false;
+}
+
+bool PolygonDrawingModel::OnLeave(const SlicePointerEvent &)
+{
+  m_MouseInView = false;
+  this->UpdateDLSHover(false, Vector3i(0, 0, 0), SlicePointerEvent::NO_MODIFIER);
+  return false;
+}
+
+void PolygonDrawingModel::OnModifiers(int modifiers)
+{
+  // The highlight comes and goes with the pick modifier, while the mouse is
+  // in this view and no button is down
+  if (m_MouseInView && this->IsHovering())
+    this->UpdateHover(modifiers);
+}
+
+bool PolygonDrawingModel::OnKey(const SliceKeyEvent &ev)
+{
+  // Esc deselects the AI lasso's object, when no polygon is being drawn (Esc
+  // cancels the polygon otherwise)
+  return ev.key == SliceKeyEvent::KEY_ESCAPE && m_State == INACTIVE_STATE && this->DeselectDLSObject();
+}
+
+void PolygonDrawingModel::UpdateHover(int modifiers)
+{
+  // The AI lasso highlights what a click would select. A plain click always
+  // starts a polygon (a lasso that starts on an object works on that object),
+  // and only Ctrl/Cmd+click selects, so the highlight is only shown while the
+  // pick modifier is held, and not while a polygon is being drawn
+  bool active = m_State == INACTIVE_STATE && GetLabelPickKind(modifiers) == PICK_ACTIVE_LABEL;
+  this->UpdateDLSHover(active, to_int(m_ParentModel->MapSliceToImage(m_XSlice)), modifiers);
 }

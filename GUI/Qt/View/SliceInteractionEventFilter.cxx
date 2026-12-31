@@ -54,6 +54,7 @@ bool SliceInteractionEventFilter::eventFilter(QObject *obj, QEvent *ev)
     case QEvent::Wheel:
     case QEvent::Gesture:
     case QEvent::KeyPress:
+    case QEvent::KeyRelease:
     {
       bool used = this->PassEvent(ev);
       ev->setAccepted(used);
@@ -70,6 +71,7 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
   switch (ev->type())
   {
     case QEvent::KeyPress:
+    case QEvent::KeyRelease:
       return this->PassKeyEvent(static_cast<QKeyEvent *>(ev));
 
     case QEvent::Wheel:
@@ -86,6 +88,11 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
     case QEvent::Leave:
       m_Canvas->clearFocus();
       m_Canvas->setMouseTracking(false);
+
+      // Quitting with the mouse over a slice view used to crash when the
+      // paintbrush was told about it
+      if (this->IsWindowClosing())
+        return false;
       out.type = SlicePointerEvent::LEAVE;
       break;
 
@@ -117,6 +124,10 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
                    : SlicePointerEvent::MOVE;
       out.position = Vector2d(mouse->position().x(), mouse->position().y());
       out.button = ConvertButton(mouse->button());
+      out.buttons_down = 0;
+      for (Qt::MouseButton button : { Qt::LeftButton, Qt::RightButton, Qt::MiddleButton })
+        if (mouse->buttons() & button)
+          out.buttons_down |= ConvertButton(button);
       out.modifiers = ConvertModifiers(mouse->modifiers());
     }
   }
@@ -125,6 +136,12 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
 
 bool SliceInteractionEventFilter::PassKeyEvent(QKeyEvent *ev)
 {
+  // The highlight of the AI tools depends on the modifiers
+  int modifiers = ConvertModifiers(ev->modifiers());
+  m_Model->ProcessModifiers(modifiers);
+  if (ev->type() == QEvent::KeyRelease)
+    return false;
+
   SliceKeyEvent::Key key;
   switch (ev->key())
   {
@@ -134,9 +151,11 @@ bool SliceInteractionEventFilter::PassKeyEvent(QKeyEvent *ev)
     case Qt::Key_Right: key = SliceKeyEvent::KEY_RIGHT; break;
     case Qt::Key_PageUp: key = SliceKeyEvent::KEY_PAGE_UP; break;
     case Qt::Key_PageDown: key = SliceKeyEvent::KEY_PAGE_DOWN; break;
+    case Qt::Key_Space: key = SliceKeyEvent::KEY_SPACE; break;
+    case Qt::Key_Escape: key = SliceKeyEvent::KEY_ESCAPE; break;
     default: return false;
   }
-  return m_Model->ProcessKeyEvent(SliceKeyEvent(key, ConvertModifiers(ev->modifiers())));
+  return m_Model->ProcessKeyEvent(SliceKeyEvent(key, modifiers));
 }
 
 bool SliceInteractionEventFilter::PassWheelEvent(QWheelEvent *ev)

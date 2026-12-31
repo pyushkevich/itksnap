@@ -16,7 +16,7 @@ PaintbrushRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
     return;
 
   // Paint all the edges in the paintbrush definition
-  auto *as = m_Model->GetParent()->GetParentUI()->GetAppearanceSettings();
+  auto *as = m_Model->GetParentModel()->GetParentUI()->GetAppearanceSettings();
   const auto *elt = as->GetUIElement(SNAPAppearanceSettings::PAINTBRUSH_OUTLINE);
 
   // Build the mask edges

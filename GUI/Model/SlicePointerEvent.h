@@ -56,6 +56,11 @@ struct SlicePointerEvent
   // The button that was pressed or released
   Button button = NO_BUTTON;
 
+  // All the buttons that are down, a combination of Button values, or -1 if the
+  // view can't tell. We don't always get the release of a button, e.g., when
+  // the press opens a menu. With this, a drag does not go on after that
+  int buttons_down = -1;
+
   // The modifier keys that are down, a combination of Modifier values
   int modifiers = NO_MODIFIER;
 
@@ -79,7 +84,9 @@ struct SliceKeyEvent
     KEY_LEFT,
     KEY_RIGHT,
     KEY_PAGE_UP,
-    KEY_PAGE_DOWN
+    KEY_PAGE_DOWN,
+    KEY_SPACE,
+    KEY_ESCAPE
   };
 
   SliceKeyEvent(Key key, int modifiers = SlicePointerEvent::NO_MODIFIER)
