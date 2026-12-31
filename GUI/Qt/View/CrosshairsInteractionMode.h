@@ -88,8 +88,10 @@ protected:
   // See SetAltClickMovesCursor
   bool m_AltClickMovesCursor = false;
 
-  // Start what the (emulated) button does when dragged
-  void BeginDrag(Qt::MouseButton btn);
+  // Start what the (emulated) button does when dragged. The position is where
+  // the button was pressed (while a press is handled, that is m_XSpace, since
+  // m_LastPressXSpace is still that of the press before it)
+  void BeginDrag(Qt::MouseButton btn, const Vector3d &xSpace);
 
   // Ctrl+click is used both to zoom (as the right button) and to pick the
   // active label (#208). This is set from the press until we know which: a

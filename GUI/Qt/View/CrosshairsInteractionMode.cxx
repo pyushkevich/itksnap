@@ -91,12 +91,12 @@ void CrosshairsInteractionMode
   SetParentModel(model->GetParent());
 }
 
-void CrosshairsInteractionMode::BeginDrag(Qt::MouseButton btn)
+void CrosshairsInteractionMode::BeginDrag(Qt::MouseButton btn, const Vector3d &xSpace)
 {
   // Use model to envoke event
   if(btn == m_BtnCursor)
     {
-    m_Model->UpdateCursor(Vector2d(m_LastPressXSpace[0], m_LastPressXSpace[1]),
+    m_Model->UpdateCursor(Vector2d(xSpace[0], xSpace[1]),
                           IRISApplication::CURSOR_DRAG_START);
     }
   else if(btn == m_BtnZoom)
@@ -137,7 +137,7 @@ void CrosshairsInteractionMode::mousePressEvent(QMouseEvent *ev)
   // region corresponding to an image view and not to a thumbnail
   if(this->IsMouseOverFullLayer())
     {
-    this->BeginDrag(btn);
+    this->BeginDrag(btn, m_XSpace);
 
     // Eat this event
     ev->accept();
@@ -161,7 +161,7 @@ void CrosshairsInteractionMode::mouseMoveEvent(QMouseEvent *ev)
       return;
       }
     m_ZoomOrPickPending = false;
-    this->BeginDrag(m_LastPressEmulatedButton);
+    this->BeginDrag(m_LastPressEmulatedButton, m_LastPressXSpace);
     }
 
   if(isDragging())
