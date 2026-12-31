@@ -1,4 +1,5 @@
 #include "SliceInteractionCoordinator.h"
+#include "CrosshairsInteractionModel.h"
 #include "GlobalUIModel.h"
 #include "itkCommand.h"
 
@@ -57,7 +58,7 @@ SliceInteractionModel *SliceInteractionCoordinator::GetActiveMode() const
   return this->GetMode(m_ParentModel->GetGlobalState()->GetToolbarMode());
 }
 
-bool SliceInteractionCoordinator::ProcessEvent(const SlicePointerEvent &ev)
+template <class TFunction> bool SliceInteractionCoordinator::PassAlong(TFunction f)
 {
   // We hold on to the modes, and look up the active one now, since handling
   // the event may change the tool
@@ -65,11 +66,27 @@ bool SliceInteractionCoordinator::ProcessEvent(const SlicePointerEvent &ev)
   SmartPtr<SliceInteractionModel> active = this->GetActiveMode();
   SmartPtr<SliceInteractionModel> crosshairs = this->GetMode(CROSSHAIRS_MODE);
 
-  if (thumbnail && thumbnail->ProcessEvent(ev))
+  if (thumbnail && f(thumbnail.GetPointer()))
     return true;
-  if (active && active != crosshairs && active->ProcessEvent(ev))
+  if (active && active != crosshairs && f(active.GetPointer()))
     return true;
-  return crosshairs && crosshairs->ProcessEvent(ev);
+  return crosshairs && f(crosshairs.GetPointer());
+}
+
+bool SliceInteractionCoordinator::ProcessEvent(const SlicePointerEvent &ev)
+{
+  // Modes that draw or edit let Option+click through, and then the crosshairs
+  // mode moves the cursor with it (in crosshairs mode itself, it pans)
+  SliceInteractionModel *active = this->GetActiveMode(), *crosshairs = this->GetMode(CROSSHAIRS_MODE);
+  if (auto *cim = dynamic_cast<CrosshairsInteractionModel *>(crosshairs))
+    cim->SetAltClickMovesCursor(active && active != crosshairs && active->GetPassCursorClicks());
+
+  return this->PassAlong([&ev](SliceInteractionModel *mode) { return mode->ProcessEvent(ev); });
+}
+
+bool SliceInteractionCoordinator::ProcessKeyEvent(const SliceKeyEvent &ev)
+{
+  return this->PassAlong([&ev](SliceInteractionModel *mode) { return mode->ProcessKeyEvent(ev); });
 }
 
 SliceMouseCursor SliceInteractionCoordinator::GetMouseCursor() const

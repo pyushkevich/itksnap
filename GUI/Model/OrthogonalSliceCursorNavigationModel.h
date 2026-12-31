@@ -67,9 +67,6 @@ public:
   // drag or three-finger gesture)
   void ProcessPanGesture(Vector2d uvOffset);
 
-  // Process a scrolling-type gesture (mouse wheel, or two-finger scroll)
-  void ProcessScrollGesture(double gLength);
-
   // Check if the user press position is inside the thumbnail
   bool CheckZoomThumbnail(Vector2i xCanvas);
 

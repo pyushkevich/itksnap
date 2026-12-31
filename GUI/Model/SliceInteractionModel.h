@@ -53,6 +53,9 @@ public:
       should get it */
   bool ProcessEvent(const SlicePointerEvent &ev);
 
+  /** Handle a key. Returns true if it was used */
+  bool ProcessKeyEvent(const SliceKeyEvent &ev) { return this->OnKey(ev); }
+
   /** Whether this mode lets Option+click (Alt+click elsewhere) through to the
       crosshairs mode behind it, so that the click moves the cursor */
   irisGetMacro(PassCursorClicks, bool)
@@ -78,6 +81,7 @@ protected:
   virtual bool OnLeave(const SlicePointerEvent &) { return false; }
   virtual bool OnWheel(const SlicePointerEvent &) { return false; }
   virtual bool OnPinch(const SlicePointerEvent &) { return false; }
+  virtual bool OnKey(const SliceKeyEvent &) { return false; }
 
   // Whether a button is down whose press this mode has used
   bool IsDragging() const;

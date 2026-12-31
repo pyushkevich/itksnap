@@ -582,6 +582,7 @@ SET(UI_GENERIC_CXX
   GUI/Model/AnnotationModel.cxx
   GUI/Model/ColorLabelQuickListModel.cxx
   GUI/Model/ColorMapModel.cxx
+  GUI/Model/CrosshairsInteractionModel.cxx
   GUI/Model/CursorHistoryModel.cxx
   GUI/Model/CursorInspectionModel.cxx
   GUI/Model/DeepLearningSegmentationModel.cxx
@@ -673,6 +674,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/AnnotationModel.h
   GUI/Model/ColorMapModel.h
   GUI/Model/ColorLabelQuickListModel.h
+  GUI/Model/CrosshairsInteractionModel.h
   GUI/Model/CursorHistoryModel.h
   GUI/Model/CursorInspectionModel.h
   GUI/Model/DeepLearningSegmentationModel.h
@@ -830,7 +832,6 @@ SET(UI_QT_CXX
   GUI/Qt/ModelView/GMMTableModel.cxx
   GUI/Qt/View/AnnotationInteractionMode.cxx
   GUI/Qt/View/ColorMapInteractionDelegate.cxx
-  GUI/Qt/View/CrosshairsInteractionMode.cxx
   GUI/Qt/View/GenericView3D.cxx
   GUI/Qt/View/InteractionModeClient.cxx
   GUI/Qt/View/QtInteractionDelegateWidget.cxx
@@ -839,6 +840,7 @@ SET(UI_QT_CXX
   GUI/Qt/View/PaintbrushInteractionMode.cxx
   GUI/Qt/View/PolygonDrawingInteractionMode.cxx
   GUI/Qt/View/RegistrationInteractionMode.cxx
+  GUI/Qt/View/SliceInteractionEventFilter.cxx
   GUI/Qt/View/SliceWindowInteractionDelegateWidget.cxx
   GUI/Qt/View/SnakeROIInteractionMode.cxx
   GUI/Qt/View/ThumbnailInteractionMode.cxx
@@ -946,7 +948,6 @@ SET(UI_MOC_HEADERS
   GUI/Qt/ModelView/GMMTableModel.h
   GUI/Qt/View/AnnotationInteractionMode.h
   GUI/Qt/View/ColorMapInteractionDelegate.h
-  GUI/Qt/View/CrosshairsInteractionMode.h
   GUI/Qt/View/GenericView3D.h
   GUI/Qt/View/QtInteractionDelegateWidget.h
   GUI/Qt/View/QtVTKInteractionDelegateWidget.h
@@ -954,6 +955,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/View/PaintbrushInteractionMode.h
   GUI/Qt/View/PolygonDrawingInteractionMode.h
   GUI/Qt/View/RegistrationInteractionMode.h
+  GUI/Qt/View/SliceInteractionEventFilter.h
   GUI/Qt/View/SliceWindowInteractionDelegateWidget.h
   GUI/Qt/View/SnakeROIInteractionMode.h
   GUI/Qt/View/ThumbnailInteractionMode.h

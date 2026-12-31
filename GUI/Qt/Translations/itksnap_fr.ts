@@ -744,19 +744,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>CrosshairsInteractionMode</name>
-    <message>
-        <location filename="../View/CrosshairsInteractionMode.cxx" line="296" />
-        <source>Crash simulation</source>
-        <translation>Simulation de plantage</translation>
-    </message>
-    <message>
-        <location filename="../View/CrosshairsInteractionMode.cxx" line="297" />
-        <source>This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?</source>
-        <translation>Cette combinaison de touches simule un plantage dans ITK-SNAP. Voulez-vous que ITK-SNAP plante maintenant ?</translation>
-    </message>
-</context>
-<context>
     <name>CursorInspector</name>
     <message>
         <location filename="../Components/CursorInspector.ui" line="14" />
@@ -9703,6 +9690,16 @@ le menu contextuel.</translation>
 </context>
 <context>
     <name>SliceViewPanel</name>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="296" />
+        <source>Crash simulation</source>
+        <translation>Simulation de plantage</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="297" />
+        <source>This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?</source>
+        <translation>Cette combinaison de touches simule un plantage dans ITK-SNAP. Voulez-vous que ITK-SNAP plante maintenant ?</translation>
+    </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="14" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="519" />

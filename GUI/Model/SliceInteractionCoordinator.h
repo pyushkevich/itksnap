@@ -9,7 +9,7 @@
 class GlobalUIModel;
 
 /**
-  Passes the mouse and trackpad events of one slice view to the interaction
+  Passes the mouse, trackpad and key events of one slice view to the interaction
   modes. The thumbnails get each event first, then the mode of the tool that is
   selected in the toolbar, and then the crosshairs, which are the fallback for
   all other modes. The first mode that uses an event keeps it.
@@ -47,6 +47,9 @@ public:
   /** Pass an event to the modes. Returns true if one of them used it */
   bool ProcessEvent(const SlicePointerEvent &ev);
 
+  /** Pass a key to the modes. Returns true if one of them used it */
+  bool ProcessKeyEvent(const SliceKeyEvent &ev);
+
   /** The mouse cursor to show, which is up to the active mode */
   SliceMouseCursor GetMouseCursor() const;
 
@@ -63,6 +66,9 @@ protected:
     SmartPtr<SliceInteractionModel> mode;
     unsigned long                   cursor_tag = 0, warning_tag = 0;
   };
+
+  // Call a function on the modes in order, until it returns true for one
+  template <class TFunction> bool PassAlong(TFunction f);
 
   // Put a mode in a slot, in place of the one that was there
   void Assign(Slot &slot, SliceInteractionModel *mode);

@@ -66,4 +66,29 @@ struct SlicePointerEvent
   double pinch_scale = 1.0;
 };
 
+/**
+  A key that was pressed while a slice view has the keyboard focus. Only the
+  keys that the interaction models use are here. The view keeps the others.
+  */
+struct SliceKeyEvent
+{
+  enum Key
+  {
+    KEY_UP,
+    KEY_DOWN,
+    KEY_LEFT,
+    KEY_RIGHT,
+    KEY_PAGE_UP,
+    KEY_PAGE_DOWN
+  };
+
+  SliceKeyEvent(Key key, int modifiers = SlicePointerEvent::NO_MODIFIER)
+    : key(key), modifiers(modifiers) {}
+
+  Key key;
+
+  // A combination of SlicePointerEvent::Modifier values
+  int modifiers;
+};
+
 #endif // SLICEPOINTEREVENT_H

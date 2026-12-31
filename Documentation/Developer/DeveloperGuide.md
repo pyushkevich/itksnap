@@ -215,9 +215,11 @@ GUI replaceable.
 - `Resources/`, `Translations/` — icons, `.qrc` resources, and translation files.
 - `main.cxx` — application entry point.
 
-Slice-view interaction uses a strategy pattern: `CrosshairsInteractionMode`,
-`PaintbrushInteractionMode`, and their siblings share a common interface, and
-`InteractionModeClient` manages which one is active.
+Slice-view interaction uses a strategy pattern, and is moving to `GUI/Model/` so that
+the web version of ITK-SNAP can share it. The crosshairs and zoom/pan modes
+(`CrosshairsInteractionModel`) are there already, and `SliceInteractionEventFilter` passes
+them the events from Qt. `PaintbrushInteractionMode` and the other modes are still Qt
+widgets. `SliceViewPanel` decides which of them get the events.
 
 ### `GUI/Renderer/` — rendering
 

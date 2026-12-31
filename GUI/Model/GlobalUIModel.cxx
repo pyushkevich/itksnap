@@ -37,6 +37,7 @@
 #include <AnnotationModel.h>
 #include <SnakeROIModel.h>
 #include "SliceInteractionCoordinator.h"
+#include "CrosshairsInteractionModel.h"
 #include <SliceWindowCoordinator.h>
 #include <GenericImageData.h>
 #include <GuidedNativeImageIO.h>
@@ -152,6 +153,16 @@ GlobalUIModel::GlobalUIModel()
     m_CursorNavigationModel[i] =
         OrthogonalSliceCursorNavigationModel::New();
     m_CursorNavigationModel[i]->SetParent(m_SliceModel[i]);
+
+    // What the mouse does with each of the tools
+    auto crosshairs = CrosshairsInteractionModel::New();
+    crosshairs->SetNavigationModel(m_CursorNavigationModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(CROSSHAIRS_MODE, crosshairs);
+
+    auto zoom_pan = CrosshairsInteractionModel::New();
+    zoom_pan->SetNavigationModel(m_CursorNavigationModel[i]);
+    zoom_pan->SetButtonsForZoomPanMode();
+    m_SliceInteractionCoordinator[i]->SetMode(NAVIGATION_MODE, zoom_pan);
 
     m_PolygonDrawingModel[i] = PolygonDrawingModel::New();
     m_PolygonDrawingModel[i]->SetParent(m_SliceModel[i]);

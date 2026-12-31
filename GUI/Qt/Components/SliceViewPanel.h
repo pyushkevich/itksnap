@@ -15,7 +15,7 @@ class QToolButton;
 
 class SliceWindowDecorationRenderer;
 
-class CrosshairsInteractionMode;
+class SliceInteractionEventFilter;
 class ThumbnailInteractionMode;
 class PolygonDrawingInteractionMode;
 class SnakeROIInteractionMode;
@@ -62,6 +62,9 @@ public:
   // a mouse that does not move (e.g., when an image is opened)
   void TakeKeyboardFocusIfUnderMouse();
 
+protected:
+  void keyPressEvent(QKeyEvent *ev) override;
+
 private slots:
   void on_actionAnnotationEdit_triggered();
 
@@ -71,7 +74,7 @@ private slots:
   // Update the menu of the zoom to fit button before it is shown
   void UpdateZoomMenu();
 
-  void onModelUpdate(const EventBucket &eb);
+  void onModelUpdate(const EventBucket &eb) override;
 
   void OnToolbarModeChange();
 

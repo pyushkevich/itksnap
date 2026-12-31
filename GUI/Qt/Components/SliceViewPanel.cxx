@@ -40,7 +40,9 @@
 #include <vtkRenderWindow.h>
 
 
-#include "CrosshairsInteractionMode.h"
+#include "CrosshairsInteractionModel.h"
+#include "SliceInteractionCoordinator.h"
+#include "SliceInteractionEventFilter.h"
 #include "ThumbnailInteractionMode.h"
 #include "PolygonDrawingInteractionMode.h"
 #include "SnakeROIInteractionMode.h"
@@ -50,6 +52,8 @@
 
 #include "GenericSliceRenderer.h"
 #include "QtReporterDelegates.h"
+#include <QKeyEvent>
+#include <QMessageBox>
 #include <QStackedLayout>
 #include <QMenu>
 #include <algorithm>
@@ -72,8 +76,8 @@ public:
     , m_MainRenderer(mainRenderer)
   {
     // Create the interaction modes
-    m_CrosshairsMode = new CrosshairsInteractionMode(sliceView, canvasWidget);
-    m_ZoomPanMode = new CrosshairsInteractionMode(sliceView, canvasWidget);
+    m_CrosshairsMode = new SliceInteractionEventFilter(canvasWidget);
+    m_ZoomPanMode = new SliceInteractionEventFilter(canvasWidget);
     m_ThumbnailMode = new ThumbnailInteractionMode(sliceView, canvasWidget);
     m_PolygonMode = new PolygonDrawingInteractionMode(sliceView, canvasWidget);
     m_SnakeROIMode = new SnakeROIInteractionMode(sliceView, canvasWidget);
@@ -108,8 +112,9 @@ public:
       m_AllModes.push_back(it.second.first);
 
     // Add the interaction modes to the main slice view's layout
-    for (auto *widget : m_AllModes)
-      m_SliceView->layout()->addWidget(widget);
+    for (auto *mode : m_AllModes)
+      if (auto *widget = qobject_cast<QWidget *>(mode))
+        m_SliceView->layout()->addWidget(widget);
 
     // Configure default chain
     ConfigureEventChain(CROSSHAIRS_MODE);
@@ -122,8 +127,8 @@ public:
     auto &active_ir = m_ToolbarModeMap[mode];
 
     // Remove all event filters from the slice view
-    for (auto *widget : m_AllModes)
-      m_CanvasWidget->removeEventFilter(widget);
+    for (auto *mode_filter : m_AllModes)
+      m_CanvasWidget->removeEventFilter(mode_filter);
 
     // Now add the event filters in the order in which we want them to react
     // to events. The last event filter is first to receive events, and should
@@ -139,8 +144,8 @@ public:
     // crosshairs mode moves the cursor with it (in crosshairs mode itself,
     // Option+click pans)
     auto *active = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
-    m_CrosshairsMode->SetAltClickMovesCursor(active && active != m_CrosshairsMode &&
-                                             active->GetPassCursorClicks());
+    if (m_CrosshairsModel)
+      m_CrosshairsModel->SetAltClickMovesCursor(active && active->GetPassCursorClicks());
 
     // The last guy in the chain is the thumbnail interactor
     m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
@@ -173,9 +178,10 @@ public:
   void SetModel(GlobalUIModel *model, unsigned int index)
   {
     // Initialize the interaction modes
-    m_CrosshairsMode->SetModel(model->GetCursorNavigationModel(index));
-    m_ZoomPanMode->SetModel(model->GetCursorNavigationModel(index));
-    m_ZoomPanMode->SetMouseButtonBehaviorToZoomPanMode();
+    SliceInteractionCoordinator *sic = model->GetSliceInteractionCoordinator(index);
+    m_CrosshairsModel = dynamic_cast<CrosshairsInteractionModel *>(sic->GetMode(::CROSSHAIRS_MODE));
+    m_CrosshairsMode->SetModel(m_CrosshairsModel);
+    m_ZoomPanMode->SetModel(sic->GetMode(::NAVIGATION_MODE));
     m_ThumbnailMode->SetModel(model->GetCursorNavigationModel(index));
     m_PolygonMode->SetModel(model->GetPolygonDrawingModel(index));
     m_SnakeROIMode->SetModel(model->GetSnakeROIModel(index));
@@ -204,13 +210,16 @@ private:
   GenericSliceRenderer *m_MainRenderer;
 
   // Interaction modes
-  CrosshairsInteractionMode     *m_CrosshairsMode, *m_ZoomPanMode;
+  SliceInteractionEventFilter   *m_CrosshairsMode, *m_ZoomPanMode;
   ThumbnailInteractionMode      *m_ThumbnailMode;
   PolygonDrawingInteractionMode *m_PolygonMode;
   SnakeROIInteractionMode       *m_SnakeROIMode;
   PaintbrushInteractionMode     *m_PaintbrushMode;
   AnnotationInteractionMode     *m_AnnotationMode;
   RegistrationInteractionMode   *m_RegistrationMode;
+
+  // The model for the crosshairs mode
+  CrosshairsInteractionModel *m_CrosshairsModel = nullptr;
 
   // Renderers
   SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
@@ -225,11 +234,11 @@ private:
   SmartPtr<SliceWindowDecorationRenderer> m_DecorationRenderer;
 
   // Map from toolbar mode to interaction mode
-  using IRPair = std::pair<QWidget *, SliceRendererDelegate *>;
+  using IRPair = std::pair<QObject *, SliceRendererDelegate *>;
   std::map<ToolbarModeType, IRPair> m_ToolbarModeMap;
 
   // All modes including those that don't correspond to a toolbar mode
-  std::list<QWidget *> m_AllModes;
+  std::list<QObject *> m_AllModes;
 };
 
 
@@ -269,6 +278,7 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   ui->sliceViewNew->setLayout(lo);
   auto *canvas = new QtFrameBufferOpenGLWidget(ui->sliceViewNew); //  FrameBufferOpenGLWidget(ui->sliceViewNew);
   canvas->grabGesture(Qt::PinchGesture);
+  this->grabGesture(Qt::PinchGesture);
   lo->addWidget(canvas);
 
   // Create a renderer
@@ -510,6 +520,24 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   connectITK(m_Renderer, IRISEvent());
 
   // Correct all the subrenderers to their models
+}
+
+void SliceViewPanel::keyPressEvent(QKeyEvent *ev)
+{
+  // Keys that the slice view does not use come here
+  if(ev->key() == Qt::Key_G && (ev->modifiers() & Qt::AltModifier) && (ev->modifiers() & Qt::ShiftModifier))
+    {
+    QMessageBox::StandardButton reply = QMessageBox::question(
+      this,
+      tr("Crash simulation"),
+      tr("This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?"),
+      QMessageBox::Yes | QMessageBox::No);
+    if(reply == QMessageBox::Yes)
+      throw std::runtime_error("Simulated uncaught exception");
+    return;
+    }
+
+  SNAPComponent::keyPressEvent(ev);
 }
 
 void

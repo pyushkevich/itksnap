@@ -30,9 +30,6 @@
 #include "SNAPCommon.h"
 #include "GenericSliceRenderer.h"
 
-
-class OrthogonalSliceCursorNavigationModel;
-
 class CrosshairsRenderer : public SliceRendererDelegate
 {
 public:

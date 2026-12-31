@@ -15,11 +15,15 @@
 // It also checks that the coordinator of a slice view passes events to the
 // thumbnails, the mode of the selected tool and the crosshairs, in that order,
 // until one of them uses the event.
+//
+// And it checks what dragging with each button, pinching, the wheel and the
+// keys do in the crosshairs and zoom/pan modes.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
 #include "GenericImageData.h"
 #include "GenericSliceModel.h"
+#include "ImageWrapperBase.h"
 #include "DisplayLayoutModel.h"
 #include "GlobalState.h"
 #include "LabelPickingModel.h"
@@ -152,6 +156,135 @@ static Vector2d VoxelOnScreen(GenericSliceModel *sm, const Vector3i &voxel)
   return Vector2d(w[0] / 2, 200 - w[1] / 2);
 }
 
+// The crosshairs and zoom/pan modes, with the events sent as a view does. The
+// voxels are two that are in the slice
+static void TestCrosshairsAndZoomPan(GlobalUIModel *gui, const Vector3i &va, const Vector3i &vb)
+{
+  IRISApplication             *driver = gui->GetDriver();
+  GlobalState                 *gs = driver->GetGlobalState();
+  GenericSliceModel           *sm = gui->GetSliceModel(0);
+  SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+
+  auto send = [sic](Ev::Type type, const Vector2d &x, Ev::Button button = Ev::NO_BUTTON,
+                    int modifiers = Ev::NO_MODIFIER) { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+  auto drag = [&](const Vector2d &x, const Vector2d &y, Ev::Button button, int modifiers = Ev::NO_MODIFIER) {
+    send(Ev::PRESS, x, button, modifiers);
+    send(Ev::MOVE, y);
+    send(Ev::RELEASE, y, button);
+  };
+  auto cursor = [driver]() { return driver->GetCursorPosition(); };
+  auto on_screen = [sm](const Vector3i &v) { return VoxelOnScreen(sm, v); };
+  auto near = [](double x, double y, double tol) { return std::abs(x - y) <= tol; };
+
+  for (ToolbarModeType tool : { CROSSHAIRS_MODE, NAVIGATION_MODE })
+  {
+    bool cross = tool == CROSSHAIRS_MODE;
+    std::cout << (cross ? "Crosshairs mode" : "Zoom/pan mode") << std::endl;
+    gs->SetToolbarMode(tool);
+    sm->ResetViewToFit();
+    Ev::Button cursor_button = cross ? Ev::LEFT : Ev::MIDDLE, pan_button = cross ? Ev::MIDDLE : Ev::LEFT;
+    Vector2d   a = on_screen(va), b = on_screen(vb), up = a - Vector2d(0, 20);
+
+    // The last press is somewhere else, which should not matter
+    drag(b, b, cursor_button);
+    check(cursor() == vb, "a click moves the cursor");
+    check(send(Ev::PRESS, a, cursor_button) && cursor() == va, "as soon as the button is pressed");
+    check(send(Ev::MOVE, b) && cursor() == vb, "and a drag takes it along");
+    check(send(Ev::RELEASE, a, cursor_button) && cursor() == va, "until the release");
+    check(!send(Ev::MOVE, b) && cursor() == va, "a move without a button does nothing");
+
+    double zoom = sm->GetViewZoom();
+    drag(a, up, Ev::RIGHT);
+    check(near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "dragging up with the right button zooms in");
+    drag(a, a + Vector2d(0, 20), Ev::RIGHT);
+    check(near(sm->GetViewZoom(), zoom, 0.03 * zoom) && cursor() == va, "and dragging down zooms out");
+    sm->ResetViewToFit();
+    drag(a, up, Ev::LEFT, Ev::CTRL);
+    check(near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "Ctrl and the left button zoom too");
+    sm->ResetViewToFit();
+
+    drag(a, b, pan_button);
+    Vector2d moved = on_screen(va);
+    check(near(moved[0], b[0], 1) && near(moved[1], b[1], 1) && cursor() == va && sm->GetViewZoom() == zoom,
+          "dragging with the pan button moves the image along");
+    sm->ResetViewToFit();
+    drag(a, b, Ev::LEFT, Ev::ALT);
+    check(cross ? cursor() == va && near(on_screen(va)[0], b[0], 1) : cursor() == vb,
+          "Alt and the left button are the middle button");
+    sm->ResetViewToFit();
+    driver->SetCursorPosition(va);
+
+    gs->SetDrawingColorLabel(0);
+    LabelType label = gui->GetLabelPickingModel()->GetLabelAtVoxel(vb);
+    drag(b, b + Vector2d(2, 0), Ev::LEFT, Ev::CTRL);
+    check(label != 0 && gs->GetDrawingColorLabel() == label && cursor() == va && sm->GetViewZoom() == zoom,
+          "Ctrl+click picks the label instead");
+  }
+
+  std::cout << "Pinching, the wheel and the keys" << std::endl;
+  gs->SetToolbarMode(CROSSHAIRS_MODE);
+  double zoom = sm->GetViewZoom();
+  Ev     pinch(Ev::PINCH_BEGIN, Vector2d(150, 100));
+  sic->ProcessEvent(pinch);
+  pinch.type = Ev::PINCH_UPDATE;
+  pinch.pinch_scale = 1.5;
+  sic->ProcessEvent(pinch);
+  pinch.type = Ev::PINCH_END;
+  pinch.pinch_scale = 2.0;
+  check(sic->ProcessEvent(pinch) && near(sm->GetViewZoom(), 2 * zoom, 0.02 * zoom), "a pinch zooms by its scale");
+  sm->ResetViewToFit();
+
+  Ev wheel(Ev::WHEEL, Vector2d(150, 100));
+  wheel.wheel = Vector2d(0, 120);
+  check(!sic->ProcessEvent(wheel) && cursor() == va, "the wheel is left to the view");
+  wheel.modifiers = Ev::SHIFT;
+  check(!sic->ProcessEvent(wheel), "also with Shift, if there are no components or time points");
+
+  // One voxel to the right on the screen
+  Vector2d x0 = on_screen(va);
+  auto     key = [&](SliceKeyEvent::Key k, int modifiers = Ev::NO_MODIFIER) {
+    return sic->ProcessKeyEvent(SliceKeyEvent(k, modifiers));
+  };
+  key(SliceKeyEvent::KEY_RIGHT);
+  Vector2d x1 = on_screen(cursor());
+  check((cursor() - va).inf_norm() == 1 && x1[0] > x0[0] && near(x1[1], x0[1], 1e-6), "the right key moves the cursor");
+  key(SliceKeyEvent::KEY_LEFT);
+  key(SliceKeyEvent::KEY_UP, Ev::SHIFT);
+  check((cursor() - va).inf_norm() == 5 && on_screen(cursor())[1] < x0[1], "by five voxels with Shift");
+  driver->SetCursorPosition(va);
+  key(SliceKeyEvent::KEY_PAGE_UP);
+  Vector2d x2 = on_screen(cursor());
+  check((cursor() - va).inf_norm() == 1 && near(x2[0], x0[0], 1e-6), "Page Up goes to the next slice");
+  driver->SetCursorPosition(va);
+  key(SliceKeyEvent::KEY_RIGHT, Ev::CTRL);
+  check(cursor() == va && !near(on_screen(va)[0], x0[0], 5), "with Ctrl, the arrow keys pan the view");
+  sm->ResetViewToFit();
+}
+
+// Shift and the wheel, for an image with components and one with time points
+static void TestShiftWheel(GlobalUIModel *gui, const std::string &datadir)
+{
+  std::cout << "Shift and the wheel" << std::endl;
+  IRISApplication             *driver = gui->GetDriver();
+  SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+  IRISWarningList              wl;
+  auto                         turn = [sic](double amount) {
+    Ev ev(Ev::WHEEL, Vector2d(150, 100), Ev::NO_BUTTON, Ev::SHIFT);
+    ev.wheel = Vector2d(amount, 0);
+    return sic->ProcessEvent(ev);
+  };
+
+  driver->OpenImage((datadir + "/img4d_11f.nii.gz").c_str(), MAIN_ROLE, wl);
+  for (unsigned int i = 0; i < 3; i++)
+    gui->GetSliceModel(i)->Update();
+  driver->SetCursorTimePoint(3);
+  check(turn(-240) && driver->GetCursorTimePoint() == 1, "goes through time points");
+  check(turn(60) && driver->GetCursorTimePoint() == 1 && turn(60) && driver->GetCursorTimePoint() == 2,
+        "adding up small turns");
+  turn(-1200);
+  check(driver->GetCursorTimePoint() == 0, "and stops at the first one");
+}
+
 int main(int argc, char *argv[])
 {
   if (argc < 3)
@@ -277,6 +410,8 @@ int main(int argc, char *argv[])
     click(Vector2d(2, 100), Ev::LEFT, Ev::CTRL);
     check(mode->full && gs->GetDrawingColorLabel() == label, "next to the image there is nothing to pick");
 
+    TestCrosshairsAndZoomPan(gui, va, vl);
+
     std::cout << "Mouse cursor" << std::endl;
     int  n_events = 0;
     auto counter = itk::CStyleCommand::New();
@@ -289,6 +424,8 @@ int main(int argc, char *argv[])
 
     std::cout << "Passing events along the modes" << std::endl;
     SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+    sic->SetMode(CROSSHAIRS_MODE, nullptr);
+    sic->SetMode(NAVIGATION_MODE, nullptr);
     check(!sic->ProcessEvent(Ev(Ev::PRESS, a, Ev::LEFT)) && !sic->GetActiveMode(),
           "without modes, no event is used");
     SmartPtr<RecordingMode> thumbs = RecordingMode::New(), cross = RecordingMode::New(),
@@ -392,6 +529,11 @@ int main(int argc, char *argv[])
     Vector3d away = sm->MapWindowToSlice(Vector2d(w[0] + 300, w[1] - 200)) - mode->x_slice;
     check(std::abs(away[0]) < 1.0 && std::abs(away[1]) < 1.0, "a drag to another cell goes on in the first one");
     send(mode, Ev::RELEASE, in_cell(1, 1), Ev::LEFT);
+
+    SmartPtr<GlobalUIModel> gui4d = GlobalUIModel::New();
+    for (unsigned int i = 0; i < 3; i++)
+      gui4d->GetSliceModel(i)->SetSizeReporter(reporter);
+    TestShiftWheel(gui4d, datadir);
   }
   catch (std::exception &exc)
   {
