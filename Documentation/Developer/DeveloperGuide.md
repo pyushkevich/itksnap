@@ -43,7 +43,7 @@ confusing ways. If CMake reports missing sources under `Submodules/`, this is wh
 
 ## Dependencies
 
-ITK-SNAP is C++17 and requires CMake ≥ 3.16.
+ITK-SNAP is C++20 and requires CMake ≥ 3.16.
 
 | Dependency  | Minimum   | Notes                                                              |
 | ----------- | --------- | ------------------------------------------------------------------ |
@@ -331,7 +331,7 @@ the nearby `SNAP_CXX` and `UI_QT_CXX` blocks.
 
 ## Coding style
 
-- **C++17.** The minimum standard is set in the top-level `CMakeLists.txt`.
+- **C++20.** The minimum standard is set in the top-level `CMakeLists.txt`.
 - **Use the project's ITK object conventions.** Logic and model classes derive from
   `itk::Object`, declare their boilerplate with `irisITKObjectMacro(ClassName, SuperClass)`,
   and are held in `SmartPtr<T>` (an alias for `itk::SmartPointer<T>`) and created with

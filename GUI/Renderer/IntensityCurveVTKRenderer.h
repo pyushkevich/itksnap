@@ -54,7 +54,7 @@ protected:
 
   IntensityCurveModel *m_Model;
 
-  enum { CURVE_RESOLUTION = 64 };
+  static constexpr int CURVE_RESOLUTION = 64;
 
   void OnCurrentControlPointChangedInScene(vtkObject *, unsigned long, void *);
 
