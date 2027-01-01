@@ -34,6 +34,9 @@
 #  include <windows.h>
 #endif
 
+namespace
+{
+
 using itksys::SystemTools;
 
 static int g_Failures = 0;
@@ -282,11 +285,13 @@ static void TestRemoteDownload()
   CHECK(SystemTools::FileExists(c), "cached file is kept");
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestRemoteFileCache(int argc, char *argv[])
 {
   if (argc < 2)
     {
-    std::cerr << "Usage: " << argv[0] << " <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestRemoteFileCache <temp_dir>" << std::endl;
     return 1;
     }
 

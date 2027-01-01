@@ -35,6 +35,9 @@
 #include <vnl/vnl_math.h>
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -104,11 +107,13 @@ static bool FindVoxel(LabelImageWrapper *seg, int label, Vector3i &voxel, LabelT
   return false;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int LabelPickingTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " LabelPickingTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

@@ -43,6 +43,9 @@
 #include <utility>
 #include <vector>
 
+namespace
+{
+
 static int g_Failures = 0;
 
 #define CHECK(cond, msg)                                                       \
@@ -321,12 +324,14 @@ TestObliqueCTA(const std::string &dir)
   CHECK(n_bad == 0, tag << n_bad << " slices have the wrong intensity");
 }
 
+} // namespace
+
 int
-main(int argc, char *argv[])
+TestDicomSeriesDetection(int argc, char *argv[])
 {
   if (argc < 2)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestDicomSeriesDetection <testdata_dir>" << std::endl;
     return 1;
   }
 

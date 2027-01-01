@@ -48,6 +48,9 @@
 #include <iostream>
 #include <cmath>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -171,11 +174,13 @@ static Vector3d BoundsCenter(vtkPolyData *pd)
   return Vector3d((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2);
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int FreeRotation3DTest(int argc, char *argv[])
 {
   if (argc < 2)
   {
-    std::cerr << "Usage: " << argv[0] << " <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " FreeRotation3DTest <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

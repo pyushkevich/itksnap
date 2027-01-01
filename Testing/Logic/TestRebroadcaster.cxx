@@ -13,6 +13,9 @@
 #include "itkObject.h"
 #include <iostream>
 
+namespace
+{
+
 static int n_failures = 0;
 
 static void Check(bool cond, const char *what)
@@ -41,7 +44,9 @@ struct Counter
   }
 };
 
-int main(int, char *[])
+} // namespace
+
+int TestRebroadcaster(int, char *[])
 {
   // Basic forwarding, and deduplication of identical requests
   {

@@ -17,6 +17,9 @@
 #include <iostream>
 #include <string>
 
+namespace
+{
+
 static int n_failures = 0;
 
 static void Check(bool cond, const std::string &what)
@@ -48,7 +51,9 @@ static std::string SourceFor(const std::string &url)
   catch(IRISException &) { return ""; }
 }
 
-int main()
+} // namespace
+
+int TestRemoteURLs(int, char *[])
 {
   // ── 1. Remote URL detection and itksnap-* schemes ──────────────────────
   std::cout << "IsRemoteImageURL / ResolveITKSnapURL:" << std::endl;

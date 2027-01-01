@@ -67,6 +67,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 using LabelImage = itk::Image<LabelType, 3>;
 using RLELabelImage = MultiLabelMeshPipeline::InputImageType;
 using FloatImage = itk::Image<float, 3>;
@@ -476,11 +479,13 @@ static void TestLevelSet(const LabelImage *geometry)
   CompareWithReference(pipeline->GetMesh(), ref, image, 1e-3, "level set");
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestMeshPipeline(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir> [segmentation]" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestMeshPipeline <testdata_dir> <temp_dir> [segmentation]" << std::endl;
     return 1;
     }
 

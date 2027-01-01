@@ -19,6 +19,9 @@ using namespace std;
 #include "RLERegionOfInterestImageFilter.h"
 #include <itkTimeProbe.h>
 
+namespace
+{
+
 typedef itk::Image<short, 3> Seg3DImageType;
 typedef itk::Image<short, 2> Seg2DImageType;
 typedef itk::LabelMap<itk::LabelObject<short, 3 > > Label3DType;
@@ -202,12 +205,14 @@ Seg3DImageType::Pointer cropRLE(Label3DType::Pointer image)
     return lm2li->GetOutput();
 }
 
+} // namespace
+
 //do some slicing operations, measure time taken
-int main(int argc, char *argv[])
+int SlicingPerformanceTest(int argc, char *argv[])
 {
     if (argc < 5)
     {
-        cout << "Usage:\n" << argv[0] << " InputImage3D.ext OutputSlice2D.ext X|Y|Z SliceNumber [RLE|RLI|IRIS|Normal]" << endl;
+        cout << "Usage:\n" << argv[0] << " SlicingPerformanceTest InputImage3D.ext OutputSlice2D.ext X|Y|Z SliceNumber [RLE|RLI|IRIS|Normal]" << endl;
         return 1;
     }
 

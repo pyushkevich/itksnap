@@ -13,6 +13,9 @@
 #include "itkShiftScaleImageFilter.h"
 #include <iostream>
 
+namespace
+{
+
 using ImageType = itk::Image<float, 3>;
 using SliceType = itk::Image<float, 2>;
 using SlicerType = IRISSlicer<ImageType, SliceType, ImageType>;
@@ -79,7 +82,9 @@ static void CheckSlice(SlicerType *slicer, unsigned int axis, int slice,
     }
 }
 
-int main(int, char *[])
+} // namespace
+
+int TestIRISSlicerPreview(int, char *[])
 {
   // 1. Main input only, fully buffered
     {

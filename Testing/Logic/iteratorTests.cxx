@@ -11,7 +11,7 @@ extern int itkImageRegionConstIteratorWithOnlyIndexTest(int argc, char *argv[]);
 extern int itkImageRegionIteratorTest(int argc, char *argv[]);
 extern int itkRegionOfInterestImageFilterTest(int argc, char *argv[]);
 
-int main(int argc, char *argv[])
+int iteratorTests(int argc, char *argv[])
 {
     // Each test returns EXIT_SUCCESS or EXIT_FAILURE; run them all and fail if any failed
     int nFailed = 0;

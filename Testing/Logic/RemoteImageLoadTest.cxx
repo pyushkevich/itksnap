@@ -29,6 +29,9 @@
 #  include <sys/stat.h>
 #endif
 
+namespace
+{
+
 // Minimal delegate — returns system temp dir, stubs everything else
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
@@ -118,8 +121,9 @@ static const char *RoleName(LayerRole role)
 }
 
 
-static void PrintUsage(const char *prog)
+static void PrintUsage(const char *exe)
 {
+  const std::string prog = std::string(exe) + " RemoteImageLoadTest";
   std::cerr << "Usage:" << std::endl;
   std::cerr << "  " << prog << " -g <url-or-path>   load a single image" << std::endl;
   std::cerr << "  " << prog << " -w <url-or-path>   load a workspace" << std::endl;
@@ -1344,7 +1348,9 @@ static int TestFlywheelURLForms()
 //  main
 // -----------------------------------------------------------------------
 
-int main(int argc, char *argv[])
+} // namespace
+
+int RemoteImageLoadTest(int argc, char *argv[])
 {
   if (argc < 2)
     {
