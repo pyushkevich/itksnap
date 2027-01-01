@@ -27,6 +27,9 @@
 #include <functional>
 #include <iostream>
 
+// Many tests have classes with these names, and they are all in one program
+namespace
+{
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -289,7 +292,9 @@ static void RunTests(IRISApplication *driver, const std::string &datadir)
   check(Alive::count == 0, "and nothing is left behind with the queue");
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int UserRequestTest(int argc, char *argv[])
 {
   if (argc < 3)
   {

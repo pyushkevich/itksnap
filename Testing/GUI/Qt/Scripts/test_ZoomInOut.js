@@ -55,6 +55,30 @@ engine.sleep(300);
 if (getCursor() == before)
     engine.testFailed("The Right arrow key should move the cursor");
 
+//=== In polygon mode, the right button zooms and can also open a menu, which
+//=== then gets the release of the button. Moving the mouse with no button down
+//=== must not zoom after that, also after another click
+engine.setProperty(canvas, "mouseTracking", true);
+engine.trigger("actionPolygon");
+engine.sleep(300);
+engine.postMouseEvent(canvas, 0.5, 0.5, "press", "right");
+engine.postMouseEvent(canvas, 0.5, 0.45, "move", "right");
+engine.sleep(300);
+var zoomed = getCommonZoom();
+if (zoomed <= 2.5)
+    engine.testFailed("Dragging with the right button should zoom in");
+engine.postMouseEvent(canvas, 0.5, 0.4, "move", "");
+engine.postMouseEvent(canvas, 0.5, 0.35, "move", "");
+engine.sleep(300);
+engine.validateValue(getCommonZoom(), zoomed, 1e-3);
+engine.postMouseEvent(canvas, 0.45, 0.45, "click", "left");
+engine.postMouseEvent(canvas, 0.5, 0.3, "move", "");
+engine.sleep(300);
+engine.validateValue(getCommonZoom(), zoomed, 1e-3);
+engine.trigger("actionClearDrawing");
+engine.trigger("actionCrosshair");
+engine.sleep(300);
+
 //=== Restore the user's linked zoom setting
 engine.setChildProperty(mainwin, "chkLinkedZoom", "checked", linkedZoomBefore);
 engine.sleep(500);

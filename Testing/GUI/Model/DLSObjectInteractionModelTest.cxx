@@ -73,6 +73,9 @@
 #include <set>
 #include <sstream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -312,11 +315,13 @@ static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &f
   return it;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int DLSObjectInteractionModelTest(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " DLSObjectInteractionModelTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
     }
 

@@ -33,6 +33,9 @@
 #include <cmath>
 #include <cstdio>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -203,11 +206,13 @@ static vnl_matrix_fixed<double, 3, 3> RotationMatrix(vnl_vector_fixed<double, 3>
   return I + K * sin(angle) + K * K * (1.0 - cos(angle));
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestSegmentationStatistics(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestSegmentationStatistics <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

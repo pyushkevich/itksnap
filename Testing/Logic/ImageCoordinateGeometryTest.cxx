@@ -34,7 +34,7 @@ bool ExpectCode(const std::string &name,
 }
 }
 
-int main()
+int ImageCoordinateGeometryTest(int, char *[])
 {
   bool success = true;
 

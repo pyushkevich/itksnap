@@ -34,6 +34,9 @@
 #include <cstdlib>
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -135,11 +138,13 @@ static bool InOnePlane(LabelImageWrapper *seg, LabelType label, const Vector3i &
   return same[0] || same[1] || same[2];
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int DLSServerBackendTest(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " DLSServerBackendTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
     }
 

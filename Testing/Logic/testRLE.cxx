@@ -11,6 +11,9 @@
 #include "IRISSlicer.h"
 #include "itkTestingComparisonImageFilter.h"
 
+namespace
+{
+
 //using namespace std;
 
 typedef itk::Image<short, 3> Seg3DImageType;
@@ -276,11 +279,13 @@ int testRowPieces(shortRLEImage *rle, Seg3DImageType *img)
     return failures > 0 ? 1 : 0;
 }
 
-int main(int argc, char* argv[])
+} // namespace
+
+int testRLE(int argc, char* argv[])
 {
     if (argc < 2)
     {
-        std::cerr << "Usage: " << argv[0] << " segmentation_image" << std::endl;
+        std::cerr << "Usage: " << argv[0] << " testRLE segmentation_image" << std::endl;
         return EXIT_FAILURE;
     }
 

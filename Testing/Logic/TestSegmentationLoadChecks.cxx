@@ -26,6 +26,9 @@
 #include <iostream>
 #include <string>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -123,11 +126,13 @@ static IRISWarningList LoadSeg(IRISApplication *app, const std::string &fn, std:
   return wl;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestSegmentationLoadChecks(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestSegmentationLoadChecks <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

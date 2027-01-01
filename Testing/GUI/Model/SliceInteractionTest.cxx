@@ -54,6 +54,9 @@
 #include "itksys/SystemTools.hxx"
 #include <iostream>
 
+// Many tests have classes with these names, and they are all in one program
+namespace
+{
 typedef SlicePointerEvent Ev;
 
 class DummySystemInfoDelegate : public SystemInfoDelegate
@@ -727,7 +730,9 @@ static void TestAnnotation(GlobalUIModel *gui)
   gs->SetToolbarMode(CROSSHAIRS_MODE);
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int SliceInteractionTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
