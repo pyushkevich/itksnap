@@ -629,6 +629,31 @@ static void TestOverlays(GlobalUIModel *gui)
   renderer->AddObserver(ModelUpdateEvent(), counter);
   gui->GetGlobalState()->SetToolbarMode(PAINTBRUSH_MODE);
   check(n_updates > 0, "changing the tool updates the renderer");
+
+  // So does what is drawn with a tool: the view only listens to the renderer
+  auto          *coordinator = gui->GetSliceInteractionCoordinator(0);
+  const Vector2d x1(140, 90), x2(160, 110);
+  auto           updates = [&](const SlicePointerEvent &ev) {
+    n_updates = 0;
+    coordinator->ProcessEvent(ev);
+    return n_updates > 0;
+  };
+  coordinator->ProcessEvent(Ev(Ev::MOVE, x1));
+  check(updates(Ev(Ev::MOVE, x2)), "moving the paintbrush updates it");
+
+  gui->GetGlobalState()->SetToolbarMode(POLYGON_DRAWING_MODE);
+  coordinator->ProcessEvent(Ev(Ev::MOVE, x1));
+  check(updates(Ev(Ev::PRESS, x1, Ev::LEFT)), "and so does starting a polygon");
+  coordinator->ProcessEvent(Ev(Ev::RELEASE, x1, Ev::LEFT));
+  gui->GetPolygonDrawingModel(0)->Reset();
+
+  gui->GetGlobalState()->SetAnnotationMode(ANNOTATION_RULER);
+  gui->GetGlobalState()->SetToolbarMode(ANNOTATION_MODE);
+  coordinator->ProcessEvent(Ev(Ev::MOVE, x1));
+  coordinator->ProcessEvent(Ev(Ev::PRESS, x1, Ev::LEFT));
+  check(updates(Ev(Ev::MOVE, x2)), "and drawing a ruler");
+  coordinator->ProcessEvent(Ev(Ev::RELEASE, x2, Ev::LEFT));
+  gui->GetDriver()->GetCurrentImageData()->GetAnnotations()->Reset();
   gui->GetGlobalState()->SetToolbarMode(CROSSHAIRS_MODE);
 }
 
@@ -1006,8 +1031,8 @@ int SliceInteractionTest(int argc, char *argv[])
     for (unsigned int i = 0; i < 3; i++)
       gui_draw->GetSliceModel(i)->SetSizeReporter(reporter);
     TestPaintbrushAndPolygon(gui_draw, datadir);
-    TestAnnotation(gui_draw);
-    TestOverlays(gui);
+    TestOverlays(gui_draw);
+    TestAnnotation(gui_draw);  // This closes the image
   }
   catch (std::exception &exc)
   {

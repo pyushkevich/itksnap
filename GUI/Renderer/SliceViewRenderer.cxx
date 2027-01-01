@@ -3,7 +3,9 @@
 #include "AnnotationRenderer.h"
 #include "CrosshairsRenderer.h"
 #include "DeformationGridRenderer.h"
+#include "DLSObjectInteractionModel.h"
 #include "DLSObjectRenderer.h"
+#include "DLSSimpleInteractionModel.h"
 #include "GenericSliceModel.h"
 #include "GlobalUIModel.h"
 #include "InteractiveRegistrationModel.h"
@@ -16,6 +18,7 @@
 #include "SnakeModeRenderer.h"
 #include "SnakeROIModel.h"
 #include "SnakeROIRenderer.h"
+#include "SnakeWizardModel.h"
 
 SliceViewRenderer::SliceViewRenderer()
 {
@@ -52,6 +55,25 @@ SliceViewRenderer::SetModel(GlobalUIModel *model, unsigned int index)
 
   // Another tool may have other overlays
   Rebroadcast(model, ToolbarModeChangeEvent(), ModelUpdateEvent());
+
+  // The parent class listens to what changes the image layers. These are the
+  // models that the overlays draw
+  Rebroadcast(model->GetPolygonDrawingModel(index), StateMachineChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetPolygonDrawingModel(index), ModelUpdateEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetAnnotationModel(index), StateMachineChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetAnnotationModel(index), ModelUpdateEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetPaintbrushModel(index), PaintbrushModel::PaintbrushMovedEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetSnakeROIModel(index), ModelUpdateEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetInteractiveRegistrationModel(index), ModelUpdateEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetSnakeWizardModel(), IRISEvent(), ModelUpdateEvent());
+
+  // The AI brush's objects, and what is drawn while the server works
+  DLSObjectInteractionModel *dls = model->GetDLSObjectInteractionModel();
+  Rebroadcast(dls, DLSObjectInteractionModel::SelectionChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(dls, DLSObjectInteractionModel::HoverChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(dls, DLSInteractionModel::InteractionStateChangeEvent(), ModelUpdateEvent());
+  Rebroadcast(model->GetDLSSimpleInteractionModel(), DLSInteractionModel::InteractionStateChangeEvent(),
+              ModelUpdateEvent());
 }
 
 SliceViewRenderer::RendererDelegateList
