@@ -25,6 +25,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 using itksys::SystemTools;
 
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
@@ -127,11 +130,13 @@ static void CheckLayers(IRISApplication *app, const std::vector<std::string> &ex
     CheckEqual(got[i], expected[i], what + ": layer " + std::to_string(i));
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestMovedWorkspace(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestMovedWorkspace <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

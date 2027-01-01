@@ -5,7 +5,7 @@
 # This file is included by the top-level CMakeLists.txt. The tests themselves
 # are in the files next to this one:
 #
-#   UnitTests.cmake    test programs of their own (logic, models, Qt pieces)
+#   UnitTests.cmake    logic, models and Qt pieces, tested without ITK-SNAP
 #   RemoteTests.cmake  images and workspaces at remote URLs
 #   GUITests.cmake     ITK-SNAP run with a test script, and itksnap-wt
 #

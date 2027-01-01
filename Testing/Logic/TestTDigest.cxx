@@ -8,10 +8,13 @@
 
 #include "tdigest_apache/tdigest.hpp"
 
+namespace
+{
+
 int usage()
 {
-  printf("testTDigest: test t-digest quantiles (https://github.com/apache/datasketches-cpp)\n");
-  printf("usage: testTDigest <image> <quantile> [target_value] [tolerance]\n");
+  printf("TestTDigest: test t-digest quantiles (https://github.com/apache/datasketches-cpp)\n");
+  printf("usage: TestTDigest <image> <quantile> [target_value] [tolerance]\n");
   return -1;
 }
 
@@ -36,7 +39,9 @@ test_qtile_result(const char     *resulttype,
   return ok;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestTDigest(int argc, char *argv[])
 {
   if(argc < 2)
     return usage();

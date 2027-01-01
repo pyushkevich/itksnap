@@ -28,6 +28,9 @@
 #include <stdexcept>
 #include <string>
 
+namespace
+{
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -241,11 +244,13 @@ static bool TestAvailableMemoryKnown()
   return ok;
 }
 
+} // namespace
+
 // ---------------------------------------------------------------------------
-// main
+// The test
 // ---------------------------------------------------------------------------
 
-int main(int argc, char *argv[])
+int TestLargeImageCheck(int argc, char *argv[])
 {
   // Use the directory of the test binary (or a supplied temp dir) for temp files
   std::string tempDir = itksys::SystemTools::GetFilenamePath(argv[0]);

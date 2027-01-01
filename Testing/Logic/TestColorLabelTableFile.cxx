@@ -15,6 +15,9 @@
 #include <iostream>
 #include <string>
 
+namespace
+{
+
 static int errors = 0;
 
 static void
@@ -36,12 +39,14 @@ writeFile(const std::string &dir, const std::string &name, const std::string &co
   return path;
 }
 
+} // namespace
+
 int
-main(int argc, char *argv[])
+TestColorLabelTableFile(int argc, char *argv[])
 {
   if (argc < 2)
   {
-    std::cerr << "Usage: " << argv[0] << " <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestColorLabelTableFile <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
   std::string dir = argv[1];

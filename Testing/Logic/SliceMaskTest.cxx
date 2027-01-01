@@ -35,6 +35,9 @@
 #include <cmath>
 #include <iostream>
 
+namespace
+{
+
 static int g_Failures = 0;
 
 #define CHECK(cond, msg)                                                       \
@@ -75,8 +78,10 @@ MakeImage()
   return img;
 }
 
+} // namespace
+
 int
-main(int, char *[])
+SliceMaskTest(int, char *[])
 {
   auto image = MakeImage();
 

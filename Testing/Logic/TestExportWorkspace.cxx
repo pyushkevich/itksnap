@@ -31,6 +31,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 using itksys::SystemTools;
 
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
@@ -131,11 +134,13 @@ static void CheckExport(const std::string &ws_file, const std::string &dir,
   Check(app->GetIRISImageData()->GetMeshLayers()->size() == 1, "one mesh layer");
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestExportWorkspace(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestExportWorkspace <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

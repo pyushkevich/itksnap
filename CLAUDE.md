@@ -111,11 +111,17 @@ CLI flags for the GUI: `-g` (main image), `-s` (segmentation), `-o` (overlays), 
 
 Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes three files next to it in `Testing/`:
 
-- **`UnitTests.cmake`** — test programs of their own (logic, models, Qt pieces), and programs that are run by hand.
+- **`UnitTests.cmake`** — tests of logic, models and Qt pieces that do not run ITK-SNAP itself, and programs that are run by hand.
 - **`RemoteTests.cmake`** — images and workspaces at remote URLs, including the tests against `remote_test_server.py`.
 - **`GUITests.cmake`** — the `GUI_TESTS` list and `ADD_SNAP_GUI_TEST` (ITK-SNAP run with a test script), and the `itksnap-wt` tests.
 
 These files are included, not added as subdirectories, so paths in them are relative to the top of the source tree. Anything that must apply to every test (e.g., the Windows `PATH` block) goes at the end of `SnapTesting.cmake`.
+
+**Do not add an executable per test**: with static libraries each one takes a lot of disk space (#353). Unit tests are built into `itksnap_logic_tests` (logic library only, no Qt), `itksnap_model_tests` (UI models) and `itksnap_qt_tests` (Qt), and run as `itksnap_logic_tests <test> [args]`. To add one:
+
+1. Write `MyTest.cxx` with `int MyTest(int argc, char *argv[])` instead of `main()`. The function has the name of the file. Arguments start at `argv[1]`, and `argv[0]` is the path of the executable.
+2. Put everything else in the file in an anonymous namespace. Many tests define classes with the same name (e.g., `SimpleSystemInfoDelegate`), and the linker silently mixes them up otherwise.
+3. Add the file to `TESTS` of the `SNAP_ADD_TEST_DRIVER` call, and an `add_test` with `COMMAND itksnap_logic_tests MyTest ...`.
 
 ## CMakeLists.txt: Registering New Headers
 

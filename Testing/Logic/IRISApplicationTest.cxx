@@ -2,6 +2,9 @@
 #include "UIReporterDelegates.h"
 #include "itksys/SystemTools.hxx"
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -64,8 +67,9 @@ public:
   }
 };
 
+} // namespace
 
-int main(int argc, char *argv[])
+int IRISApplicationTest(int argc, char *argv[])
 {
   DummySystemInfoDelegate sidel(argv[0]);
   SystemInterface::SetSystemInfoDelegate(&sidel);
@@ -74,4 +78,5 @@ int main(int argc, char *argv[])
   ColorMap::SetColorMapPresetNameSource(&color_map_source);
 
   IRISApplication::Pointer app = IRISApplication::New();
+  return 0;
 }

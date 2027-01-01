@@ -32,6 +32,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -165,11 +168,13 @@ static void CheckOverlay(IRISApplication *app, const std::string &fn, const std:
   app->UnloadOverlay(ov);
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestLarge2DSlicing(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestLarge2DSlicing <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

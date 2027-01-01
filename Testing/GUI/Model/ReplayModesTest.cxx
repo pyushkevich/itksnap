@@ -24,6 +24,9 @@
 #include "itksys/SystemTools.hxx"
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -63,11 +66,13 @@ static void check(bool condition, const std::string &what)
     n_failures++;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int ReplayModesTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " ReplayModesTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 
