@@ -3,6 +3,7 @@
 
 #include "AbstractModel.h"
 #include "AbstractDLSBackend.h"
+#include "Task.h"
 #include "LabelImageWrapper.h"
 
 class GlobalUIModel;
@@ -61,14 +62,18 @@ public:
   };
 
   /** What an interaction did: nothing, selected an object without running
-      the model, applied a result to the segmentation, or was cancelled by
-      the user */
-  enum Outcome { NOTHING, SELECTED, APPLIED, CANCELLED };
+      the model, applied a result to the segmentation, was cancelled by the
+      user, or is waiting for the user to answer a question */
+  enum Outcome { NOTHING, SELECTED, APPLIED, CANCELLED, WAITING };
 
   /**
     Handle an interaction. Interactions that come in while one is running
     (the progress display processes events while the server works) are
-    ignored. Throws if the server fails
+    ignored. Throws if the server fails.
+
+    If the user has to be asked something first (see UserRequestQueue), this
+    returns WAITING, and the interaction goes on when there is an answer. If
+    the server fails then, it is the call that gives the answer that throws
     */
   Outcome Interact(const Interaction &it);
 
@@ -122,7 +127,7 @@ protected:
 
   /** What each kind of model does with an interaction. This is called by
       Interact(), which makes sure only one interaction runs at a time */
-  virtual Outcome DoInteract(const Interaction &it) = 0;
+  virtual Task<Outcome> DoInteract(Interaction it) = 0;
 
   /**
     The voxels of a drawing that painting with the active label would change:
@@ -138,8 +143,13 @@ protected:
   GlobalUIModel *m_Parent = nullptr;
   AbstractDLSBackend *m_Backend = nullptr;
 
-  // An interaction is running (see Interact), and what is being drawn
+  // The interaction, with what we do before and after each one
+  Task<> RunInteraction(Interaction it);
+
+  // An interaction is running (see Interact), how the last one ended, and what
+  // is being drawn
   bool m_InteractionInProgress = false;
+  Outcome m_LastOutcome = NOTHING;
   DLSMask m_Drawing;
   bool m_DrawingForeground = true;
   unsigned int m_DrawingView = 0;

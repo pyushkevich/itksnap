@@ -1,6 +1,7 @@
 #include "DLSObjectChoicePopup.h"
 #include "MainImageWindow.h"
 #include "SliceViewPanel.h"
+#include "DLSObjectInteractionModel.h"
 #include "GlobalUIModel.h"
 #include "GenericSliceModel.h"
 #include "ui_DLSObjectChoicePopup.h"
@@ -35,11 +36,11 @@ DLSObjectChoicePopup::DLSObjectChoicePopup(QWidget *parent, bool lasso)
   ui->btnHelp->setFixedWidth(ui->btnHelp->sizeHint().height());
 
   connect(ui->btnAdd, &QPushButton::clicked, this, [this]() {
-    m_Choice = DLSObjectChoiceDelegate::ADD;
+    m_Choice = AddOrNewObjectRequest::Answer::ADD;
     accept();
   });
   connect(ui->btnNew, &QPushButton::clicked, this, [this]() {
-    m_Choice = DLSObjectChoiceDelegate::NEW;
+    m_Choice = AddOrNewObjectRequest::Answer::NEW;
     accept();
   });
   connect(ui->btnCancel, &QPushButton::clicked, this, &QDialog::reject);
@@ -191,13 +192,4 @@ DLSObjectChoicePopup::PlaceNearInteraction(MainImageWindow *window, const DLSInt
     avoid.push_back(box(it.drawing));
 
   this->PlaceNear(where, avoid, window->frameGeometry());
-}
-
-DLSObjectChoiceDelegate::Choice
-QtDLSObjectChoiceDelegate::AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &it)
-{
-  DLSObjectChoicePopup popup(m_Window, it.prompt.type == AbstractDLSBackend::Prompt::LASSO);
-  popup.PlaceNearInteraction(m_Window, it);
-  popup.exec();
-  return popup.result() == QDialog::Accepted ? popup.GetChoice() : CANCEL;
 }

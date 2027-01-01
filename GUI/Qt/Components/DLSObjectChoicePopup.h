@@ -3,7 +3,8 @@
 
 #include <QDialog>
 #include <vector>
-#include "DLSObjectInteractionModel.h"
+#include "UserRequest.h"
+#include <optional>
 
 class MainImageWindow;
 
@@ -28,9 +29,9 @@ public:
   DLSObjectChoicePopup(QWidget *parent, bool lasso);
   ~DLSObjectChoicePopup();
 
-  /** What the user chose. It is cancel until one of the buttons is pressed,
+  /** What the user chose. It is nothing until one of the buttons is pressed,
       so closing the popup with Esc cancels */
-  DLSObjectChoiceDelegate::Choice GetChoice() const { return m_Choice; }
+  std::optional<AddOrNewObjectRequest::Answer> GetChoice() const { return m_Choice; }
 
   /**
     Put the popup next to a point, on the side where it covers the least of
@@ -52,7 +53,7 @@ private:
   void FitHeight();
 
   // The user's choice (see GetChoice)
-  DLSObjectChoiceDelegate::Choice m_Choice = DLSObjectChoiceDelegate::CANCEL;
+  std::optional<AddOrNewObjectRequest::Answer> m_Choice;
 
   // The widgets of the popup
   Ui::DLSObjectChoicePopup *ui;
@@ -65,27 +66,6 @@ private:
   QPoint             m_Where;
   std::vector<QRect> m_Avoid;
   QRect              m_Bounds;
-};
-
-/**
-  Asks with the popup above, next to where the interaction was made in its
-  slice view
-*/
-class QtDLSObjectChoiceDelegate : public DLSObjectChoiceDelegate
-{
-public:
-  // The main window has the slice views, and the popup is kept inside it
-  QtDLSObjectChoiceDelegate(MainImageWindow *window)
-    : m_Window(window)
-  {}
-
-  /** Show the popup and wait for the user to choose */
-  Choice AskAddOrNew(DLSObjectInteractionModel                 *model,
-                     const DLSInteractionModel::Interaction &it) override;
-
-private:
-  // The main window (see the constructor)
-  MainImageWindow *m_Window;
 };
 
 #endif // DLSOBJECTCHOICEPOPUP_H

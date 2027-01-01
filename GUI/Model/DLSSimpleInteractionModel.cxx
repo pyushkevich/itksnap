@@ -5,7 +5,7 @@
 #include "SegmentationUpdateIterator.h"
 #include <vector>
 
-DLSSimpleInteractionModel::Outcome DLSSimpleInteractionModel::DoInteract(const Interaction &it)
+Task<DLSSimpleInteractionModel::Outcome> DLSSimpleInteractionModel::DoInteract(Interaction it)
 {
   IRISApplication *driver = m_Parent->GetDriver();
   if(!driver->GetSelectedSegmentationLayer())
@@ -36,7 +36,7 @@ DLSSimpleInteractionModel::Outcome DLSSimpleInteractionModel::DoInteract(const I
   m_ServerGeneration = m_Backend->GetStateGeneration();
   m_ServerLabel = label;
 
-  return this->ApplyResult(result, UndoName(it.prompt.type)) ? APPLIED : NOTHING;
+  co_return this->ApplyResult(result, UndoName(it.prompt.type)) ? APPLIED : NOTHING;
 }
 
 bool DLSSimpleInteractionModel::ApplyResult(const DLSMask &result, const char *undo_name)

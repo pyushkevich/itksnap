@@ -4,6 +4,7 @@
 #include "GlobalState.h"
 #include "ColorLabelTable.h"
 #include "DisplayMappingPolicy.h"
+#include "UserRequestQueue.h"
 
 DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it)
 {
@@ -14,7 +15,15 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
   // click can come in before the last one is done: it is ignored
   if(m_InteractionInProgress)
     return NOTHING;
-  // While the server works, what was drawn is shown (the drawing tools don't
+
+  m_LastOutcome = WAITING;
+  m_Parent->GetUserRequestQueue()->Run(this->RunInteraction(it));
+  return m_LastOutcome;
+}
+
+Task<> DLSInteractionModel::RunInteraction(Interaction it)
+{
+  // While the user is asked and the server works, what was drawn is shown (the drawing tools don't
   // paint it), until the result comes in or the interaction fails
   struct InProgress
   {
@@ -31,7 +40,7 @@ DLSInteractionModel::Outcome DLSInteractionModel::Interact(const Interaction &it
     }
   } in_progress(this, it);
 
-  return this->DoInteract(it);
+  m_LastOutcome = co_await this->DoInteract(it);
 }
 
 void DLSInteractionModel::SetDrawingInProgress(const DLSMask &drawing, bool foreground, unsigned int view)

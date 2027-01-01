@@ -34,6 +34,10 @@
 //  16. The list of models a server sends is read with the models' information
 //      cards (itksnap-dls 0.1.8), which may be missing or partial, and the
 //      card of the model chosen in the preferences is there to show.
+//  17. While the add-or-new question is open, other prompts are ignored. The
+//      prompt is dropped if the selection, the label or the segmentation
+//      changes before the answer, and a server that fails after the answer is
+//      reported to whoever gave it.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -52,6 +56,7 @@
 #include "PaintbrushSettingsModel.h"
 #include "PolygonSettingsModel.h"
 #include "UndoDataManager.h"
+#include "UserRequestQueue.h"
 #include "DLSObjectRenderer.h"
 #include "ImageCoordinateTransform.h"
 #include <chrono>
@@ -239,20 +244,44 @@ private:
   unsigned long m_Generation = 0;
 };
 
-// Answers the add-or-new question from a script
-class ScriptedChoices : public DLSObjectChoiceDelegate
+typedef AddOrNewObjectRequest::Answer Choice;
+
+// Answers the add-or-new question from a script, right away, or leaves it open
+class ScriptedChoices
 {
 public:
-  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override
+  explicit ScriptedChoices(UserRequestQueue *queue) : m_Queue(queue)
   {
-    asked++;
-    Choice c = answers.empty() ? ADD : answers.front();
-    if(!answers.empty())
-      answers.pop_front();
-    return c;
+    m_Tag = queue->AddObserver(UserRequestChangeEvent(), [this](const itk::EventObject &) {
+      if(!m_Queue->GetCurrentRequest())
+        return;
+      asked++;
+      if(!hold)
+        this->Reply();
+    });
   }
-  std::deque<Choice> answers;
+  ~ScriptedChoices() { m_Queue->RemoveObserver(m_Tag); }
+
+  // Give the next answer in the script. An empty one cancels
+  bool Reply()
+  {
+    std::optional<Choice> c = Choice::ADD;
+    if(!answers.empty())
+      {
+      c = answers.front();
+      answers.pop_front();
+      }
+    unsigned long id = m_Queue->GetCurrentId();
+    return c ? m_Queue->Answer<AddOrNewObjectRequest>(id, *c) : m_Queue->Cancel(id);
+  }
+
+  std::deque<std::optional<Choice>> answers;
   int asked = 0;
+  bool hold = false;
+
+private:
+  SmartPtr<UserRequestQueue> m_Queue;
+  unsigned long m_Tag;
 };
 
 static int n_failures = 0;
@@ -315,11 +344,10 @@ int main(int argc, char *argv[])
 
     FakeBackend backend(ref);
     backend.driver = driver;
-    ScriptedChoices choices;
+    ScriptedChoices choices(gui->GetUserRequestQueue());
     SmartPtr<Model> model = Model::New();
     model->SetParentModel(gui);
     model->SetBackend(&backend);
-    model->SetChoiceDelegate(&choices);
 
     auto label_at = [&](const Vector3i &p) { return seg->GetImage()->GetPixel(to_itkIndex(p)); };
     auto id_at = [&](const Vector3i &p) {
@@ -418,7 +446,7 @@ int main(int argc, char *argv[])
     check(seg->GetUndoManager()->PeekCommit(seg->GetUndoManager()->GetNumberOfCommits() - 1).GetPayload() != nullptr,
           "its undo point has a payload");
 
-    choices.answers = { DLSObjectChoiceDelegate::NEW };
+    choices.answers = { Choice::NEW };
     check(model->Interact(Click(B)) == Model::APPLIED && choices.asked == 1,
           "a click on background with an object selected asks (" + model->GetLastReason() + ")");
     int idB = id_at(B);
@@ -503,7 +531,7 @@ int main(int argc, char *argv[])
     // A step of the label 2 object, then back to label 1, then undo that step
     model->Pick(C);
     Vector3i C2(C[0] + 4, C[1], C[2]);
-    choices.answers = { DLSObjectChoiceDelegate::ADD };
+    choices.answers = { Choice::ADD };
     check(model->Interact(Click(C2)) == Model::APPLIED && id_at(C2) == idC && model->GetSelectedObject()->k == 2,
           "a second step on the label 2 object");
     gs->SetDrawingColorLabel(1);
@@ -584,9 +612,64 @@ int main(int argc, char *argv[])
     check(model->Interact(Click(Vector3i(10, 90, 10), false)) == Model::NOTHING && label_count(1) == before,
           "an exclude click with nothing selected does nothing");
     model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));  // select A (its middle was erased)
-    choices.answers = { DLSObjectChoiceDelegate::CANCEL };
+    choices.answers = { std::nullopt };
     check(model->Interact(Click(Vector3i(10, 90, 10))) == Model::CANCELLED && label_count(1) == before,
           "cancelling the question does nothing");
+
+    std::cout << "While the question is open" << std::endl;
+    {
+    const Vector3i   far_away(10, 90, 10);
+    size_t           n_calls = backend.calls.size();
+    UserRequestQueue *queue = gui->GetUserRequestQueue();
+    auto unchanged = [&]() { return backend.calls.size() == n_calls && label_count(1) == before; };
+    auto ask = [&]() { return model->Interact(Click(far_away)) == Model::WAITING; };
+    choices.hold = true;
+    int id_before = selected_id(), n_asked = choices.asked;
+
+    Model::Interaction shown = Click(far_away);
+    shown.drawing = Stroke(ref, far_away, 3).prompt.mask;
+    check(model->Interact(shown) == Model::WAITING && model->IsInteractionInProgress() && unchanged(),
+          "a prompt waits for the answer before the server is used");
+    check(model->GetDrawingInProgress() != nullptr, "and what was drawn is shown");
+    const auto *r = queue->GetCurrentRequest() ? std::get_if<AddOrNewObjectRequest>(queue->GetCurrentRequest()) : nullptr;
+    check(r && r->interaction.prompt.point == far_away, "the view is told where it was made");
+    check(model->Interact(Click(A)) == Model::NOTHING && choices.asked == n_asked + 1 && unchanged(),
+          "another prompt is ignored meanwhile");
+    choices.answers = { std::nullopt };
+    choices.Reply();
+    check(!model->IsInteractionInProgress() && !model->GetDrawingInProgress() && unchanged(), "cancel ends it");
+
+    check(ask(), "asked again");
+    model->Deselect();
+    choices.Reply();
+    check(unchanged() && !model->IsInteractionInProgress(), "the prompt is dropped if the object was deselected");
+    model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));
+    check(selected_id() == id_before && ask(), "asked again");
+    gs->SetDrawingColorLabel(2);
+    choices.Reply();
+    check(unchanged(), "or if there is another active label");
+    gs->SetDrawingColorLabel(1);
+    if(selected_id() != id_before)
+      model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));
+    check(ask(), "asked again");
+    seg->PixelsModified();
+    choices.Reply();
+    check(unchanged(), "or if the segmentation changed");
+
+    check(ask(), "asked again");
+    backend.on_interact = []() { throw IRISException("server failed"); };
+    bool thrown = false;
+    try { choices.Reply(); }
+    catch(IRISException &) { thrown = true; }
+    backend.on_interact = nullptr;
+    check(thrown && label_count(1) == before && !model->IsInteractionInProgress(),
+          "if the server fails after the answer, whoever answered hears about it");
+
+    check(ask(), "asked again");
+    queue->DropAll();
+    check(!model->IsInteractionInProgress() && !queue->GetCurrentRequest(), "quitting drops the prompt");
+    choices.hold = false;
+    }
 
     std::cout << "The add modifier" << std::endl;
     // A scribble or lasso that touches no object, drawn with Shift held, adds

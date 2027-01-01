@@ -176,27 +176,6 @@ protected:
 };
 
 /**
-  When the user makes a prompt that doesn't touch any object of the active
-  label while an object is selected, we can't tell whether the prompt is meant
-  to extend the selected object or start a new one, so we ask. This delegate
-  does the asking, so that the model doesn't need to know about the GUI. In Qt
-  it is a small popup next to where the prompt was made, i.e., next to the
-  interaction's point in its slice view.
-  */
-class DLSObjectChoiceDelegate
-{
-public:
-  /** Add to the selected object, start a new one, or drop the interaction */
-  enum Choice { ADD, NEW, CANCEL };
-  virtual ~DLSObjectChoiceDelegate() {}
-
-  /** Ask the user. The model waits for the answer, and the interaction tells
-      where it was made, so that the question can be shown next to it */
-  virtual Choice AskAddOrNew(DLSObjectInteractionModel *model,
-                             const DLSInteractionModel::Interaction &it) = 0;
-};
-
-/**
   This model lets the AI brush and AI lasso work on one object at a time
   (#217). Before this, every result from the deep learning model replaced the
   whole active label, so segmenting a second lesion with the same label could
@@ -220,7 +199,7 @@ public:
     selects that object, and the prompt goes to it.
   - A prompt that doesn't touch any object of the active label starts a new
     object if nothing is selected. If an object is selected, the user is asked
-    whether to add to it or start a new one (see DLSObjectChoiceDelegate),
+    whether to add to it or start a new one (see AddOrNewObjectRequest),
     unless the add modifier (Shift) is held, in which case we just add.
   - Exclude prompts (right click) always act on the selected object.
 
@@ -258,9 +237,6 @@ public:
   /** The model also listens to the changes that can make the objects or the
       selection out of date (see OnUpdate) */
   void SetParentModel(GlobalUIModel *parent) override;
-
-  /** The delegate that asks the user whether to add or start a new object */
-  irisGetSetMacro(ChoiceDelegate, DLSObjectChoiceDelegate *)
 
   /** This is the model that works with objects */
   bool UsesObjects() const override { return true; }
@@ -382,17 +358,17 @@ protected:
   /** Decide which object the interaction is for (see Decide), and run its
       prompt on that object. Edits made to the object with other tools since
       its last step are added to its history first */
-  Outcome DoInteract(const Interaction &it) override;
+  Task<Outcome> DoInteract(Interaction it) override;
 
   /**
     What to do with an interaction: send its prompt to the server, for the
     selected object (ADD) or for a new one (NEW), or nothing more, because the
-    click only selected an object (ONLY_SELECTED), there was nothing to do
-    (NOTHING_TO_DO), or the user cancelled (USER_CANCELLED). Decide() works
-    this out using the rules in the class description, and may change the
-    selection or ask the user along the way.
+    click only selected an object (ONLY_SELECTED) or there was nothing to do
+    (NOTHING_TO_DO). If we can't tell whether to add or start a new one, the
+    user has to be asked (ASK_USER). Decide() works this out using the rules in
+    the class description, and may change the selection along the way.
     */
-  enum Decision { ADD, NEW, ONLY_SELECTED, NOTHING_TO_DO, USER_CANCELLED };
+  enum Decision { ADD, NEW, ONLY_SELECTED, NOTHING_TO_DO, ASK_USER };
   Decision Decide(const Interaction &it);
 
   /** Record why a decision was made (see GetLastReason), and return it */
@@ -478,8 +454,6 @@ protected:
   size_t ApplyResult(DLSObject *obj, const DLSMask &result, const DLSObject::Step &step,
                      const char *undo_name, const SelectionState &before);
 
-  // Asks the add or new question. If there is none, we just add
-  DLSObjectChoiceDelegate *m_ChoiceDelegate = nullptr;
 
   // All the objects, by id, and the one that is selected. Ids are never
   // reused. The object generation changes when the objects are forgotten

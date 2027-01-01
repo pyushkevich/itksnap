@@ -28,7 +28,7 @@ protected:
 
   /** Send the prompt to the server and paint the result. The server is
       told to start over first, if the active label has changed */
-  Outcome DoInteract(const Interaction &it) override;
+  Task<Outcome> DoInteract(Interaction it) override;
 
   /**
     Paint a result from the server with the active label, with an undo point.

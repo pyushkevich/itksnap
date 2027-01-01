@@ -6,6 +6,8 @@
 #include "MainImageWindow.h"
 #include "SliceViewPanel.h"
 #include "SNAPQtCommon.h"
+#include "QtWarningDialog.h"
+#include "IRISException.h"
 #include <QInputDialog>
 
 QtUserRequestHost::QtUserRequestHost(MainImageWindow *window, UserRequestQueue *queue)
@@ -50,10 +52,14 @@ QtUserRequestHost::AskCurrent()
         else
           m_Queue->Cancel(id);
       }
+      catch (IRISUserCancelException &)
+      {
+        // E.g., a request to a deep learning server. There is nothing to report
+      }
       catch (std::exception &exc)
       {
         // This is from the command that went on with the answer
-        ReportNonLethalException(m_Window, exc, tr("Error"), tr("The operation could not be completed"));
+        QtWarningDialog::show({ IRISWarning("%s", exc.what()) });
       }
     },
     request);
@@ -83,8 +89,5 @@ QtUserRequestHost::Ask(const AddOrNewObjectRequest &request)
 {
   DLSObjectChoicePopup popup(m_Window, request.interaction.prompt.type == AbstractDLSBackend::Prompt::LASSO);
   popup.PlaceNearInteraction(m_Window, request.interaction);
-  if (!this->Execute(&popup) || popup.GetChoice() == DLSObjectChoiceDelegate::CANCEL)
-    return std::nullopt;
-  return popup.GetChoice() == DLSObjectChoiceDelegate::ADD ? AddOrNewObjectRequest::Answer::ADD
-                                                           : AddOrNewObjectRequest::Answer::NEW;
+  return this->Execute(&popup) ? popup.GetChoice() : std::nullopt;
 }

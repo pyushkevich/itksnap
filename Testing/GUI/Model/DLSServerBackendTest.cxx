@@ -22,6 +22,7 @@
 #include "DLSSimpleInteractionModel.h"
 #include "GlobalState.h"
 #include "UIReporterDelegates.h"
+#include "UserRequestQueue.h"
 #include "ImageIODelegates.h"
 #include "IRISException.h"
 #include "SystemInterface.h"
@@ -61,13 +62,6 @@ class DummyColorMapPresetNameSource : public AbstractColorMapPresetNameSource
 public:
   std::string GetPresetName(ColorMap::SystemPreset preset, bool) override
   { return "Color Map " + std::to_string(static_cast<int>(preset)); }
-};
-
-// Always adds to the selected object
-class AlwaysAdd : public DLSObjectChoiceDelegate
-{
-public:
-  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override { return ADD; }
 };
 
 typedef DLSObjectInteractionModel Model;
@@ -193,10 +187,14 @@ int main(int argc, char *argv[])
           "nnInteractive is a 3D model that can restore its state");
 
     SmartPtr<Model> model = Model::New();
-    AlwaysAdd add;
     model->SetParentModel(gui);
     model->SetBackend(dls);
-    model->SetChoiceDelegate(&add);
+
+    // Always add to the selected object
+    UserRequestQueue *queue = gui->GetUserRequestQueue();
+    queue->AddObserver(UserRequestChangeEvent(), [queue](const itk::EventObject &) {
+      queue->Answer<AddOrNewObjectRequest>(queue->GetCurrentId(), AddOrNewObjectRequest::Answer::ADD);
+    });
     main_layer = driver->GetCurrentImageData()->GetMain();
 
     std::cout << "Interactions" << std::endl;
