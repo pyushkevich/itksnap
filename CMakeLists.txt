@@ -582,6 +582,7 @@ SET(UI_GENERIC_CXX
   GUI/Model/AnnotationModel.cxx
   GUI/Model/ColorLabelQuickListModel.cxx
   GUI/Model/ColorMapModel.cxx
+  GUI/Model/CrosshairsInteractionModel.cxx
   GUI/Model/CursorHistoryModel.cxx
   GUI/Model/CursorInspectionModel.cxx
   GUI/Model/DeepLearningSegmentationModel.cxx
@@ -616,6 +617,8 @@ SET(UI_GENERIC_CXX
   GUI/Model/RegistrationModel.cxx
   GUI/Model/ReorientImageModel.cxx
   GUI/Model/SaveModifiedLayersModel.cxx
+  GUI/Model/SliceInteractionCoordinator.cxx
+  GUI/Model/SliceInteractionModel.cxx
   GUI/Model/SliceWindowCoordinator.cxx
   GUI/Model/SmoothLabelsModel.cxx
   GUI/Model/SnakeParameterModel.cxx
@@ -624,8 +627,11 @@ SET(UI_GENERIC_CXX
   GUI/Model/SnakeWizardModel.cxx
   GUI/Model/StateManagement.cxx
   GUI/Model/SynchronizationModel.cxx
+  GUI/Model/ThumbnailInteractionModel.cxx
   GUI/Model/UIAction.cxx
   GUI/Model/UIReporterDelegates.cxx
+  GUI/Model/UIStateSnapshot.cxx
+  GUI/Model/UserRequestQueue.cxx
   GUI/Model/VoxelChangeReportModel.cxx
   GUI/Renderer/AbstractRenderer.cxx
   GUI/Renderer/AbstractVTKRenderer.cxx
@@ -648,6 +654,7 @@ SET(UI_GENERIC_CXX
   GUI/Renderer/PolygonDrawingRenderer.cxx
   GUI/Renderer/PolygonVTKProp2D.cxx
   GUI/Renderer/RegistrationRenderer.cxx
+  GUI/Renderer/SliceViewRenderer.cxx
   GUI/Renderer/SliceWindowDecorationRenderer.cxx
   GUI/Renderer/SnakeParameterPreviewRenderer.cxx
   GUI/Renderer/SnakeROIRenderer.cxx
@@ -671,6 +678,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/AnnotationModel.h
   GUI/Model/ColorMapModel.h
   GUI/Model/ColorLabelQuickListModel.h
+  GUI/Model/CrosshairsInteractionModel.h
   GUI/Model/CursorHistoryModel.h
   GUI/Model/CursorInspectionModel.h
   GUI/Model/DeepLearningSegmentationModel.h
@@ -708,6 +716,9 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/SaveModifiedLayersModel.h
   GUI/Model/SNAPUIFlag.h
   GUI/Model/SNAPUIFlag.txx
+  GUI/Model/SliceInteractionCoordinator.h
+  GUI/Model/SliceInteractionModel.h
+  GUI/Model/SlicePointerEvent.h
   GUI/Model/SliceWindowCoordinator.h
   GUI/Model/SmoothLabelsModel.h
   GUI/Model/SnakeParameterModel.h
@@ -716,9 +727,14 @@ SET(UI_GENERIC_HEADERS
   GUI/Model/SnakeWizardModel.h
   GUI/Model/StateManagement.h
   GUI/Model/SynchronizationModel.h
+  GUI/Model/Task.h
+  GUI/Model/ThumbnailInteractionModel.h
   GUI/Model/UIAction.h
   GUI/Model/UIReporterDelegates.h
   GUI/Model/UIState.h
+  GUI/Model/UIStateSnapshot.h
+  GUI/Model/UserRequest.h
+  GUI/Model/UserRequestQueue.h
   GUI/Model/VoxelChangeReportModel.h
   GUI/Renderer/AbstractRenderer.h
   GUI/Renderer/AbstractContextBasedRenderer.h
@@ -742,6 +758,7 @@ SET(UI_GENERIC_HEADERS
   GUI/Renderer/PolygonDrawingRenderer.h
   GUI/Renderer/PolygonScanConvert.h
   GUI/Renderer/RegistrationRenderer.h
+  GUI/Renderer/SliceViewRenderer.h
   GUI/Renderer/SliceWindowDecorationRenderer.h
   GUI/Renderer/SnakeParameterPreviewRenderer.h
   GUI/Renderer/SnakeROIRenderer.h
@@ -801,6 +818,7 @@ SET(UI_QT_CXX
   GUI/Qt/Components/QtReporterDelegates.cxx
   GUI/Qt/Components/QtTranslationLocale.cxx
   GUI/Qt/Components/QProcessOutputTextWidget.cxx
+  GUI/Qt/Components/QtUserRequestHost.cxx
   GUI/Qt/Components/QtWarningDialog.cxx
   GUI/Qt/Components/QtWidgetActivator.cxx
   GUI/Qt/Components/RecentHistoryItemsView.cxx
@@ -823,20 +841,12 @@ SET(UI_QT_CXX
   GUI/Qt/Components/ZoomInspector.cxx
   GUI/Qt/External/ColorWheel/ColorWheel.cxx
   GUI/Qt/ModelView/GMMTableModel.cxx
-  GUI/Qt/View/AnnotationInteractionMode.cxx
   GUI/Qt/View/ColorMapInteractionDelegate.cxx
-  GUI/Qt/View/CrosshairsInteractionMode.cxx
   GUI/Qt/View/GenericView3D.cxx
-  GUI/Qt/View/InteractionModeClient.cxx
   GUI/Qt/View/QtInteractionDelegateWidget.cxx
   GUI/Qt/View/QtVTKInteractionDelegateWidget.cxx
   GUI/Qt/View/QtVTKRenderWindowBox.cxx
-  GUI/Qt/View/PaintbrushInteractionMode.cxx
-  GUI/Qt/View/PolygonDrawingInteractionMode.cxx
-  GUI/Qt/View/RegistrationInteractionMode.cxx
-  GUI/Qt/View/SliceWindowInteractionDelegateWidget.cxx
-  GUI/Qt/View/SnakeROIInteractionMode.cxx
-  GUI/Qt/View/ThumbnailInteractionMode.cxx
+  GUI/Qt/View/SliceInteractionEventFilter.cxx
   GUI/Qt/Windows/AboutDialog.cxx
   GUI/Qt/Windows/AnnotationEditDialog.cxx
   GUI/Qt/Windows/DeepLearningInfoDialog.cxx
@@ -917,6 +927,7 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Components/QtIPCManager.h
   GUI/Qt/Components/QtLocalDeepLearningServerDelegate.h
   GUI/Qt/Components/QProcessOutputTextWidget.h
+  GUI/Qt/Components/QtUserRequestHost.h
   GUI/Qt/Components/QtWarningDialog.h
   GUI/Qt/Components/QtWidgetActivator.h
   GUI/Qt/Components/RecentHistoryItemsView.h
@@ -939,19 +950,12 @@ SET(UI_MOC_HEADERS
   GUI/Qt/Coupling/QtWidgetCoupling.h
   GUI/Qt/External/ColorWheel/ColorWheel.h
   GUI/Qt/ModelView/GMMTableModel.h
-  GUI/Qt/View/AnnotationInteractionMode.h
   GUI/Qt/View/ColorMapInteractionDelegate.h
-  GUI/Qt/View/CrosshairsInteractionMode.h
   GUI/Qt/View/GenericView3D.h
   GUI/Qt/View/QtInteractionDelegateWidget.h
   GUI/Qt/View/QtVTKInteractionDelegateWidget.h
   GUI/Qt/View/QtVTKRenderWindowBox.h
-  GUI/Qt/View/PaintbrushInteractionMode.h
-  GUI/Qt/View/PolygonDrawingInteractionMode.h
-  GUI/Qt/View/RegistrationInteractionMode.h
-  GUI/Qt/View/SliceWindowInteractionDelegateWidget.h
-  GUI/Qt/View/SnakeROIInteractionMode.h
-  GUI/Qt/View/ThumbnailInteractionMode.h
+  GUI/Qt/View/SliceInteractionEventFilter.h
   GUI/Qt/Windows/AboutDialog.h
   GUI/Qt/Windows/AnnotationEditDialog.h
   GUI/Qt/Windows/DeepLearningInfoDialog.h

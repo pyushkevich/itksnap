@@ -5,36 +5,12 @@
 #include <GlobalState.h>
 
 class QMenu;
-class QtInteractionDelegateWidget;
-class SnakeModeRenderer;
-class SliceWindowDecorationRenderer;
-class DeformationGridRenderer;
 class GenericSliceModel;
 class QCursor;
 class QToolButton;
-
-class SliceWindowDecorationRenderer;
-
-class CrosshairsInteractionMode;
-class ThumbnailInteractionMode;
-class PolygonDrawingInteractionMode;
-class SnakeROIInteractionMode;
-class PaintbrushInteractionMode;
-class AnnotationInteractionMode;
-class RegistrationInteractionMode;
-
-class SliceRendererDelegate;
-class GenericSliceRenderer;
-class CrosshairsRenderer;
-class PolygonDrawingRenderer;
-class PaintbrushRenderer;
-class AnnotationRenderer;
-class DeformationGridRenderer;
-class SnakeModeRenderer;
-class SnakeROIRenderer;
-class RegistrationRenderer;
+class SliceInteractionEventFilter;
+class SliceViewRenderer;
 class QtViewportReporter;
-class SliceViewDelegateChain;
 
 namespace Ui {
     class SliceViewPanel;
@@ -62,6 +38,10 @@ public:
   // a mouse that does not move (e.g., when an image is opened)
   void TakeKeyboardFocusIfUnderMouse();
 
+protected:
+  void contextMenuEvent(QContextMenuEvent *ev) override;
+  void keyPressEvent(QKeyEvent *ev) override;
+
 private slots:
   void on_actionAnnotationEdit_triggered();
 
@@ -71,9 +51,12 @@ private slots:
   // Update the menu of the zoom to fit button before it is shown
   void UpdateZoomMenu();
 
-  void onModelUpdate(const EventBucket &eb);
+  void onModelUpdate(const EventBucket &eb) override;
 
   void OnToolbarModeChange();
+
+  // Paint the polygon into the segmentation, and show the warnings
+  void AcceptPolygon();
 
   void onContextMenu();
 
@@ -114,20 +97,17 @@ private:
   // Slice model
   GenericSliceModel *m_SliceModel;
 
-  // Custom cursor for drawing operations
-  QCursor *m_DrawingCrosshairCursor;
-
   // Context menu tool button
   QToolButton *m_ContextToolButton;
 
   // Main renderer - owns this
-  SmartPtr<GenericSliceRenderer> m_Renderer;
+  SmartPtr<SliceViewRenderer> m_Renderer;
 
   // Canvas on which we are rendering
   QWidget *m_RendererCanvas;
 
-  // Collection of interaction modes
-  SliceViewDelegateChain *m_DelegateChain;
+  // Passes the events of the canvas to the interaction modes
+  SliceInteractionEventFilter *m_EventFilter;
 
   // A size reporter for the area being painted by the renderers
   SmartPtr<QtViewportReporter> m_ViewportReporter;

@@ -1,7 +1,7 @@
 #ifndef POLYGONDRAWINGMODEL_H
 #define POLYGONDRAWINGMODEL_H
 
-#include "AbstractModel.h"
+#include "SliceInteractionModel.h"
 #include "PropertyModel.h"
 #include <SNAPCommon.h>
 #include <IRISException.h>
@@ -38,16 +38,13 @@ enum PolygonDrawingUIState {
 class DLSMask;
 class LabelImageWrapper;
 
-class PolygonDrawingModel : public AbstractModel
+class PolygonDrawingModel : public SliceInteractionModel
 {
 public:
 
-  irisITKObjectMacro(PolygonDrawingModel, AbstractModel)
+  irisITKObjectMacro(PolygonDrawingModel, SliceInteractionModel)
 
   FIRES(StateMachineChangeEvent)
-
-  irisSetMacro(Parent, GenericSliceModel *)
-  irisGetMacro(Parent, GenericSliceModel *)
 
   /** Vertex structure */
   typedef PolygonVertex Vertex;
@@ -150,7 +147,23 @@ protected:
   PolygonDrawingModel();
   virtual ~PolygonDrawingModel();
 
-  GenericSliceModel *m_Parent;
+  // The mouse and the keys. All drawing and editing is with the left button,
+  // and Esc deselects the object of the AI lasso
+  bool OnLabelPick(LabelPickKind kind) override;
+  bool OnPress(const SlicePointerEvent &ev) override;
+  bool OnMove(const SlicePointerEvent &ev) override;
+  bool OnRelease(const SlicePointerEvent &ev) override;
+  bool OnEnter(const SlicePointerEvent &ev) override;
+  bool OnLeave(const SlicePointerEvent &ev) override;
+  bool OnKey(const SliceKeyEvent &ev) override;
+  void OnModifiers(int modifiers) override;
+
+  // Highlight what a Ctrl/Cmd+click of the AI lasso would select, under the
+  // mouse, while the modifier is held
+  void UpdateHover(int modifiers);
+
+  // Whether the mouse is in this view
+  bool m_MouseInView = false;
 
   // Array of vertices, cached vertices from last operation
 

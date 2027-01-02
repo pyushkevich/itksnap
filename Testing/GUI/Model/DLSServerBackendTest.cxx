@@ -22,6 +22,7 @@
 #include "DLSSimpleInteractionModel.h"
 #include "GlobalState.h"
 #include "UIReporterDelegates.h"
+#include "UserRequestQueue.h"
 #include "ImageIODelegates.h"
 #include "IRISException.h"
 #include "SystemInterface.h"
@@ -32,6 +33,9 @@
 #include <chrono>
 #include <cstdlib>
 #include <iostream>
+
+namespace
+{
 
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
@@ -61,13 +65,6 @@ class DummyColorMapPresetNameSource : public AbstractColorMapPresetNameSource
 public:
   std::string GetPresetName(ColorMap::SystemPreset preset, bool) override
   { return "Color Map " + std::to_string(static_cast<int>(preset)); }
-};
-
-// Always adds to the selected object
-class AlwaysAdd : public DLSObjectChoiceDelegate
-{
-public:
-  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override { return ADD; }
 };
 
 typedef DLSObjectInteractionModel Model;
@@ -141,11 +138,13 @@ static bool InOnePlane(LabelImageWrapper *seg, LabelType label, const Vector3i &
   return same[0] || same[1] || same[2];
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int DLSServerBackendTest(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " DLSServerBackendTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
     }
 
@@ -193,10 +192,14 @@ int main(int argc, char *argv[])
           "nnInteractive is a 3D model that can restore its state");
 
     SmartPtr<Model> model = Model::New();
-    AlwaysAdd add;
     model->SetParentModel(gui);
     model->SetBackend(dls);
-    model->SetChoiceDelegate(&add);
+
+    // Always add to the selected object
+    UserRequestQueue *queue = gui->GetUserRequestQueue();
+    queue->AddObserver(UserRequestChangeEvent(), [queue](const itk::EventObject &) {
+      queue->Answer<AddOrNewObjectRequest>(queue->GetCurrentId(), AddOrNewObjectRequest::Answer::ADD);
+    });
     main_layer = driver->GetCurrentImageData()->GetMain();
 
     std::cout << "Interactions" << std::endl;

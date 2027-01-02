@@ -37,15 +37,40 @@ DownloadTempDir::DownloadTempDir(const char *prefix)
     throw IRISException("SystemInfoDelegate::GetTempDirectory() returned an empty path");
 
 #ifdef _WIN32
-  char name[MAX_PATH + 1] = "";
-  if (!GetTempFileNameA(base.c_str(), prefix, 0, name))
-    throw IRISException("Cannot generate temp filename for remote image in: %s", base.c_str());
+  // GetTempFileName() creates an empty file, and its name is only unique while that
+  // file exists. The directory is named after the file, and may exist already: another
+  // process may have been given the same name before, or left the directory behind. In
+  // that case try another name. The files are kept until the end, because the names come
+  // from the clock and the next one could be the same again.
+  std::vector<std::string> files;
+  std::string dir;
+  DWORD error = ERROR_SUCCESS;
+  for (int attempt = 0; attempt < 100 && m_Path.empty(); attempt++)
+    {
+    char name[MAX_PATH + 1] = "";
+    if (!GetTempFileNameA(base.c_str(), prefix, 0, name))
+      {
+      error = GetLastError();
+      dir.clear();
+      break;
+      }
+    files.push_back(name);
 
-  std::string dir = std::string(name) + "_d";
-  DeleteFileA(name);
-  if (!CreateDirectoryA(dir.c_str(), nullptr))
-    throw IRISException("Cannot create temp directory: %s", dir.c_str());
-  m_Path = dir;
+    dir = files.back() + "_d";
+    if (CreateDirectoryA(dir.c_str(), nullptr))
+      m_Path = dir;
+    else if ((error = GetLastError()) != ERROR_ALREADY_EXISTS)
+      break;
+    }
+
+  for (const std::string &file : files)
+    DeleteFileA(file.c_str());
+
+  if (m_Path.empty() && dir.empty())
+    throw IRISException("Cannot generate temp filename for remote image in: %s (error %d)",
+                        base.c_str(), (int) error);
+  if (m_Path.empty())
+    throw IRISException("Cannot create temp directory: %s (error %d)", dir.c_str(), (int) error);
 #else
   std::string tmpl = base + "/" + prefix + "_XXXXXX";
   std::vector<char> buf(tmpl.begin(), tmpl.end());

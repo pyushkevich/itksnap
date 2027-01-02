@@ -58,7 +58,7 @@ AnnotationRenderer::DrawLineLength(AbstractRenderContext *context,
   double length = m_Model->GetLineLength(xSlice1, xSlice2);
 
   // Get the retina pixel ratio
-  auto *parentModel = m_Model->GetParent();
+  auto *parentModel = m_Model->GetParentModel();
 
   // Shared settings for text drawing
   auto text_offset_slice = context->MapScreenOffsetToWorldOffset(Vector2d(5., 5.));
@@ -91,7 +91,7 @@ void
 AnnotationRenderer::DrawSelectionHandle(AbstractRenderContext *context, const Vector3d &xSlice)
 {
   // Determine the width of the line
-  double vppr = m_Model->GetParent()->GetSizeReporter()->GetViewportPixelRatio();
+  double vppr = m_Model->GetParentModel()->GetSizeReporter()->GetViewportPixelRatio();
   auto offset = context->MapScreenOffsetToWorldOffset(Vector2d(4., 4.));
 
   context->SetBrush(Vector3d(1,1,1), 1.0);
@@ -106,8 +106,8 @@ AnnotationRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
                                             const SubViewport        &vp)
 {
   // Get appearance settings
-  auto *parentModel = m_Model->GetParent();
-  auto *gs = m_Model->GetParent()->GetDriver()->GetGlobalState();
+  auto *parentModel = m_Model->GetParentModel();
+  auto *gs = m_Model->GetParentModel()->GetDriver()->GetGlobalState();
 
   // Get the opacity of the annotations, and stop if it is zero
   double alpha = gs->GetAnnotationAlpha();
@@ -161,6 +161,21 @@ AnnotationRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
       DrawLineLength(context, curr_line.first, curr_line.second, ann_color, alpha);
     }
   } // Current line valid
+
+  // A text annotation that is waiting for its text looks as when it was drawn
+  const auto *pending = m_Model->GetPendingAnnotation();
+  if (pending && m_Model->IsAnnotationVisible(pending))
+  {
+    Vector3d xHead, xTail;
+    m_Model->GetLandmarkArrowPoints(pending->GetLandmark(), xHead, xTail);
+    context->SetPenColor(pending->GetColor(), alpha);
+    context->SetPenWidth(3);
+    context->DrawPoint(xHead[0], xHead[1]);
+    context->DrawPoint(xTail[0], xTail[1]);
+    context->SetPenWidth(1);
+    context->SetPenLineType(vtkPen::DOT_LINE);
+    context->DrawLine(xHead[0], xHead[1], xTail[0], xTail[1]);
+  }
 
   // Draw each annotation
   for (auto it = adata->GetAnnotations().begin(); it != adata->GetAnnotations().end(); ++it)

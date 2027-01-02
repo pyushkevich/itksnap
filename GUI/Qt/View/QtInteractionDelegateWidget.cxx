@@ -90,8 +90,29 @@ void QtInteractionDelegateWidget::preprocessEvent(QEvent *ev)
     {
     // Compute the spatial location of the event
     QMouseEvent *emouse = static_cast<QMouseEvent *>(ev);
+
+    // We don't always get the release of a button, e.g., when the press opens
+    // a context menu, which then gets it. A drag must not go on after that
+    if(ev->type() != QEvent::MouseButtonRelease)
+      ClearMissedReleases(emouse);
+
     m_XSpace = this->GetEventWorldCoordinates(emouse, true);
     }
+}
+
+void QtInteractionDelegateWidget::ClearMissedReleases(QMouseEvent *ev)
+{
+  // The button that is pressed now was not down before
+  Qt::MouseButtons down = ev->buttons();
+  if(ev->type() != QEvent::MouseMove)
+    down &= ~Qt::MouseButtons(ev->button());
+
+  if(!(down & Qt::LeftButton))
+    m_LeftStatus = NOT_PRESSED;
+  if(!(down & Qt::RightButton))
+    m_RightStatus = NOT_PRESSED;
+  if(!(down & Qt::MiddleButton))
+    m_MiddleStatus = NOT_PRESSED;
 }
 
 void QtInteractionDelegateWidget::postprocessEvent(QEvent *ev)

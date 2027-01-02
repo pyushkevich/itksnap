@@ -34,6 +34,10 @@
 //  16. The list of models a server sends is read with the models' information
 //      cards (itksnap-dls 0.1.8), which may be missing or partial, and the
 //      card of the model chosen in the preferences is there to show.
+//  17. While the add-or-new question is open, other prompts are ignored. The
+//      prompt is dropped if the selection, the label or the segmentation
+//      changes before the answer, and a server that fails after the answer is
+//      reported to whoever gave it.
 
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
@@ -47,10 +51,12 @@
 #include "GenericSliceModel.h"
 #include "SliceWindowCoordinator.h"
 #include "PaintbrushModel.h"
+#include "SliceInteractionCoordinator.h"
 #include "PolygonDrawingModel.h"
 #include "PaintbrushSettingsModel.h"
 #include "PolygonSettingsModel.h"
 #include "UndoDataManager.h"
+#include "UserRequestQueue.h"
 #include "DLSObjectRenderer.h"
 #include "ImageCoordinateTransform.h"
 #include <chrono>
@@ -66,6 +72,9 @@
 #include <random>
 #include <set>
 #include <sstream>
+
+namespace
+{
 
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
@@ -238,20 +247,44 @@ private:
   unsigned long m_Generation = 0;
 };
 
-// Answers the add-or-new question from a script
-class ScriptedChoices : public DLSObjectChoiceDelegate
+typedef AddOrNewObjectRequest::Answer Choice;
+
+// Answers the add-or-new question from a script, right away, or leaves it open
+class ScriptedChoices
 {
 public:
-  Choice AskAddOrNew(DLSObjectInteractionModel *, const DLSInteractionModel::Interaction &) override
+  explicit ScriptedChoices(UserRequestQueue *queue) : m_Queue(queue)
   {
-    asked++;
-    Choice c = answers.empty() ? ADD : answers.front();
-    if(!answers.empty())
-      answers.pop_front();
-    return c;
+    m_Tag = queue->AddObserver(UserRequestChangeEvent(), [this](const itk::EventObject &) {
+      if(!m_Queue->GetCurrentRequest())
+        return;
+      asked++;
+      if(!hold)
+        this->Reply();
+    });
   }
-  std::deque<Choice> answers;
+  ~ScriptedChoices() { m_Queue->RemoveObserver(m_Tag); }
+
+  // Give the next answer in the script. An empty one cancels
+  bool Reply()
+  {
+    std::optional<Choice> c = Choice::ADD;
+    if(!answers.empty())
+      {
+      c = answers.front();
+      answers.pop_front();
+      }
+    unsigned long id = m_Queue->GetCurrentId();
+    return c ? m_Queue->Answer<AddOrNewObjectRequest>(id, *c) : m_Queue->Cancel(id);
+  }
+
+  std::deque<std::optional<Choice>> answers;
   int asked = 0;
+  bool hold = false;
+
+private:
+  SmartPtr<UserRequestQueue> m_Queue;
+  unsigned long m_Tag;
 };
 
 static int n_failures = 0;
@@ -282,11 +315,13 @@ static Model::Interaction Stroke(const itk::ImageBase<3> *ref, const Vector3i &f
   return it;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int DLSObjectInteractionModelTest(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " DLSObjectInteractionModelTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
     }
 
@@ -314,11 +349,10 @@ int main(int argc, char *argv[])
 
     FakeBackend backend(ref);
     backend.driver = driver;
-    ScriptedChoices choices;
+    ScriptedChoices choices(gui->GetUserRequestQueue());
     SmartPtr<Model> model = Model::New();
     model->SetParentModel(gui);
     model->SetBackend(&backend);
-    model->SetChoiceDelegate(&choices);
 
     auto label_at = [&](const Vector3i &p) { return seg->GetImage()->GetPixel(to_itkIndex(p)); };
     auto id_at = [&](const Vector3i &p) {
@@ -417,7 +451,7 @@ int main(int argc, char *argv[])
     check(seg->GetUndoManager()->PeekCommit(seg->GetUndoManager()->GetNumberOfCommits() - 1).GetPayload() != nullptr,
           "its undo point has a payload");
 
-    choices.answers = { DLSObjectChoiceDelegate::NEW };
+    choices.answers = { Choice::NEW };
     check(model->Interact(Click(B)) == Model::APPLIED && choices.asked == 1,
           "a click on background with an object selected asks (" + model->GetLastReason() + ")");
     int idB = id_at(B);
@@ -502,7 +536,7 @@ int main(int argc, char *argv[])
     // A step of the label 2 object, then back to label 1, then undo that step
     model->Pick(C);
     Vector3i C2(C[0] + 4, C[1], C[2]);
-    choices.answers = { DLSObjectChoiceDelegate::ADD };
+    choices.answers = { Choice::ADD };
     check(model->Interact(Click(C2)) == Model::APPLIED && id_at(C2) == idC && model->GetSelectedObject()->k == 2,
           "a second step on the label 2 object");
     gs->SetDrawingColorLabel(1);
@@ -583,9 +617,64 @@ int main(int argc, char *argv[])
     check(model->Interact(Click(Vector3i(10, 90, 10), false)) == Model::NOTHING && label_count(1) == before,
           "an exclude click with nothing selected does nothing");
     model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));  // select A (its middle was erased)
-    choices.answers = { DLSObjectChoiceDelegate::CANCEL };
+    choices.answers = { std::nullopt };
     check(model->Interact(Click(Vector3i(10, 90, 10))) == Model::CANCELLED && label_count(1) == before,
           "cancelling the question does nothing");
+
+    std::cout << "While the question is open" << std::endl;
+    {
+    const Vector3i   far_away(10, 90, 10);
+    size_t           n_calls = backend.calls.size();
+    UserRequestQueue *queue = gui->GetUserRequestQueue();
+    auto unchanged = [&]() { return backend.calls.size() == n_calls && label_count(1) == before; };
+    auto ask = [&]() { return model->Interact(Click(far_away)) == Model::WAITING; };
+    choices.hold = true;
+    int id_before = selected_id(), n_asked = choices.asked;
+
+    Model::Interaction shown = Click(far_away);
+    shown.drawing = Stroke(ref, far_away, 3).prompt.mask;
+    check(model->Interact(shown) == Model::WAITING && model->IsInteractionInProgress() && unchanged(),
+          "a prompt waits for the answer before the server is used");
+    check(model->GetDrawingInProgress() != nullptr, "and what was drawn is shown");
+    const auto *r = queue->GetCurrentRequest() ? std::get_if<AddOrNewObjectRequest>(queue->GetCurrentRequest()) : nullptr;
+    check(r && r->interaction.prompt.point == far_away, "the view is told where it was made");
+    check(model->Interact(Click(A)) == Model::NOTHING && choices.asked == n_asked + 1 && unchanged(),
+          "another prompt is ignored meanwhile");
+    choices.answers = { std::nullopt };
+    choices.Reply();
+    check(!model->IsInteractionInProgress() && !model->GetDrawingInProgress() && unchanged(), "cancel ends it");
+
+    check(ask(), "asked again");
+    model->Deselect();
+    choices.Reply();
+    check(unchanged() && !model->IsInteractionInProgress(), "the prompt is dropped if the object was deselected");
+    model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));
+    check(selected_id() == id_before && ask(), "asked again");
+    gs->SetDrawingColorLabel(2);
+    choices.Reply();
+    check(unchanged(), "or if there is another active label");
+    gs->SetDrawingColorLabel(1);
+    if(selected_id() != id_before)
+      model->Interact(Click(Vector3i(A[0], A[1], A[2] + 2)));
+    check(ask(), "asked again");
+    seg->PixelsModified();
+    choices.Reply();
+    check(unchanged(), "or if the segmentation changed");
+
+    check(ask(), "asked again");
+    backend.on_interact = []() { throw IRISException("server failed"); };
+    bool thrown = false;
+    try { choices.Reply(); }
+    catch(IRISException &) { thrown = true; }
+    backend.on_interact = nullptr;
+    check(thrown && label_count(1) == before && !model->IsInteractionInProgress(),
+          "if the server fails after the answer, whoever answered hears about it");
+
+    check(ask(), "asked again");
+    queue->DropAll();
+    check(!model->IsInteractionInProgress() && !queue->GetCurrentRequest(), "quitting drops the prompt");
+    choices.hold = false;
+    }
 
     std::cout << "The add modifier" << std::endl;
     // A scribble or lasso that touches no object, drawn with Shift held, adds
@@ -1407,6 +1496,106 @@ int main(int argc, char *argv[])
           "the brush uses the first model of the server (" + value + ")");
     check(lasso_models->GetValueAndDomain(value, nullptr) && value == "nnInteractive",
           "the lasso uses the first model that supports it (" + value + ")");
+
+    // The mouse and the keys with a model that works with objects. A small
+    // region with a label of its own is painted by hand to begin with
+    {
+    typedef SlicePointerEvent Ev;
+    GenericSliceModel *sm = gui->GetSliceModel(0);
+    SliceInteractionCoordinator *sic = gui->GetSliceInteractionCoordinator(0);
+    DLSObjectInteractionModel *objects = gui->GetDLSObjectInteractionModel();
+    SmartPtr<DummyViewportReporter> reporter = DummyViewportReporter::New();
+    for(unsigned int i = 0; i < 3; i++)
+      gui->GetSliceModel(i)->SetSizeReporter(reporter);
+    gui->GetSliceCoordinator()->ResetViewToFitInAllWindows();
+    sm->Update();
+    Vector3i v = to_int(driver->GetCursorPosition());
+    Vector2d w = sm->MapSliceToWindow(sm->MapImageToSlice(to_double(v) + Vector3d(0.5)));
+    Vector2d x(w[0] / 2, 200 - w[1] / 2);
+    auto send = [&](Ev::Type type, Ev::Button button = Ev::NO_BUTTON, int modifiers = Ev::NO_MODIFIER)
+      { return sic->ProcessEvent(Ev(type, x, button, modifiers)); };
+    auto hover = [&]() { return objects->GetHoverMask(0) != nullptr; };
+
+    gs->SetToolbarMode(PAINTBRUSH_MODE);
+    PaintbrushSettings pbs = gs->GetPaintbrushSettings();
+    pbs.smart_mode = PAINTBRUSH_MANUAL;
+    pbs.radius = 2;
+    pbs.volumetric = false;
+    gs->SetPaintbrushSettings(pbs);
+    gs->SetDrawOverFilter(DrawOverFilter(PAINT_OVER_ALL, 0));
+    gs->SetDrawingColorLabel(12);
+    send(Ev::ENTER);
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    check(label_at(v) == 12, "a region is painted by hand");
+    gs->SetDrawingColorLabel(13);
+
+    pbs.smart_mode = PAINTBRUSH_DLS;
+    gs->SetPaintbrushSettings(pbs);
+    gui->GetPaintbrushSettingsModel()->GetDeepLearningPipelineModel()->SetValue("nnInteractive");
+    check(gui->GetActiveDLSInteractionModel() == objects, "the brush works with objects");
+    objects->Deselect();
+    send(Ev::MOVE);
+    check(!hover(), "a region with another label is not highlighted");
+    sic->ProcessModifiers(Ev::CTRL);
+    check(hover() && sic->GetMouseCursor() == MOUSE_CURSOR_POINTING_HAND,
+          "until Ctrl is pressed, and the mouse cursor is a pointing hand");
+    sic->ProcessModifiers(Ev::NO_MODIFIER);
+    check(!hover() && sic->GetMouseCursor() == MOUSE_CURSOR_DEFAULT, "and not after it is let go");
+    send(Ev::MOVE, Ev::NO_BUTTON, Ev::CTRL);
+    bool before = hover();
+    send(Ev::LEAVE);
+    check(before && !hover(), "nothing is highlighted once the mouse leaves");
+
+    send(Ev::ENTER);
+    send(Ev::PRESS, Ev::LEFT, Ev::CTRL);
+    send(Ev::RELEASE, Ev::LEFT, Ev::CTRL);
+    check(objects->GetSelectedObject() && gs->GetDrawingColorLabel() == 12, "Ctrl+click selects the region and its label");
+    check(sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && !objects->GetSelectedObject(),
+          "and Esc deselects it");
+
+    // Nobody listens at the server's port, so a click on a clear voxel fails,
+    // and the view is asked to show a warning. The next click works as usual
+    int n_warnings = 0;
+    auto tag = sic->AddObserver(SliceInteractionModel::InteractionWarningEvent(),
+                                [&](const itk::EventObject &) { n_warnings++; });
+    Vector2d x_region = x;
+    x = x + Vector2d(30, 0);
+    size_t n_commits = seg->GetUndoManager()->GetNumberOfCommits();
+    send(Ev::MOVE);
+    Vector3i v_clear = gui->GetPaintbrushModel(0)->GetMousePosition();
+    bool clear = label_at(v_clear) == 0;
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    check(clear && n_warnings == 1 && label_at(v_clear) == 0 && seg->GetUndoManager()->GetNumberOfCommits() == n_commits,
+          "a click that fails on the server gives one warning (" + std::string(sic->GetLastWarning().what()) + ")");
+    sic->RemoveObserver(tag);
+    x = x_region;
+
+    // The lasso only highlights while Ctrl is held and no polygon is drawn
+    gs->SetToolbarMode(POLYGON_DRAWING_MODE);
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(true);
+    check(gui->GetActiveDLSInteractionModel() == objects, "the lasso works with objects");
+    send(Ev::ENTER);
+    send(Ev::MOVE);
+    before = hover();
+    sic->ProcessModifiers(Ev::CTRL);
+    check(!before && hover(), "the lasso highlights the region when Ctrl is pressed");
+    send(Ev::PRESS, Ev::LEFT, Ev::CTRL);
+    send(Ev::RELEASE, Ev::LEFT, Ev::CTRL);
+    check(objects->GetSelectedObject() != nullptr, "Ctrl+click selects it");
+    sic->ProcessModifiers(Ev::NO_MODIFIER);
+    send(Ev::PRESS, Ev::LEFT);
+    send(Ev::RELEASE, Ev::LEFT);
+    sic->ProcessModifiers(Ev::CTRL);
+    check(!hover() && !sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && objects->GetSelectedObject(),
+          "with a polygon started, nothing is highlighted, and Esc is left to the polygon");
+    gui->GetPolygonDrawingModel(0)->Reset();
+    check(sic->ProcessKeyEvent(SliceKeyEvent(SliceKeyEvent::KEY_ESCAPE)) && !objects->GetSelectedObject(),
+          "without one, Esc deselects the region");
+    gui->GetPolygonSettingsModel()->SetDeepLearningMode(false);
+    gs->SetToolbarMode(CROSSHAIRS_MODE);
+    }
 
     // They hear about it when the server's models change
     int n_brush_events = 0, n_lasso_events = 0;

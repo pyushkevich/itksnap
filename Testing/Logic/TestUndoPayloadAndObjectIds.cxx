@@ -24,6 +24,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -117,11 +120,13 @@ static bool LastCommitHasPayload(LabelImageWrapper *seg)
   return um->GetNumberOfCommits() > 0 && um->PeekCommit(um->GetNumberOfCommits() - 1).GetPayload();
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int TestUndoPayloadAndObjectIds(int argc, char *argv[])
 {
   if(argc < 3)
     {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " TestUndoPayloadAndObjectIds <testdata_dir> <temp_dir>" << std::endl;
     return 1;
     }
 

@@ -1,18 +1,20 @@
-# Tests of pieces of the Qt GUI that are programs of their own. This file is
-# included by Testing/SnapTesting.cmake when the Qt GUI is built, so paths are
-# relative to the top of the source tree.
+# Tests of pieces of the Qt GUI that do not run ITK-SNAP itself. This file is
+# included by Testing/SnapTesting.cmake after UnitTests.cmake, when the Qt GUI is
+# built, so paths are relative to the top of the source tree.
+
+SNAP_ADD_TEST_DRIVER(itksnap_qt_tests
+  TESTS
+    Testing/GUI/Qt/TestTranslationLocale.cxx
+  SOURCES
+    GUI/Qt/Components/QtTranslationLocale.cxx
+  LIBS Qt6::Core)
+IF(APPLE)
+  # For QtTranslationLocale.cxx
+  TARGET_LINK_LIBRARIES(itksnap_qt_tests "-framework CoreFoundation")
+ENDIF(APPLE)
 
 # Test: the UI language follows the user's preferred languages, not the region (#210)
-ADD_EXECUTABLE(TestTranslationLocale
-    Testing/GUI/Qt/TestTranslationLocale.cxx
-    GUI/Qt/Components/QtTranslationLocale.cxx)
-TARGET_LINK_LIBRARIES(TestTranslationLocale Qt6::Core)
-IF(APPLE)
-  TARGET_LINK_LIBRARIES(TestTranslationLocale "-framework CoreFoundation")
-ENDIF(APPLE)
-TARGET_INCLUDE_DIRECTORIES(TestTranslationLocale PUBLIC ${SNAP_SOURCE_DIR}/GUI/Qt/Components)
-
-add_test(NAME TestTranslationLocale COMMAND TestTranslationLocale)
+add_test(NAME TestTranslationLocale COMMAND itksnap_qt_tests TestTranslationLocale)
 
 #--------------------------------------------------------------------------------
 # Programs that are built with the tests but are run by hand

@@ -1,4 +1,5 @@
 #include "DLSObjectInteractionModel.h"
+#include "UserRequestQueue.h"
 #include "GlobalUIModel.h"
 #include "IRISApplication.h"
 #include "GenericImageData.h"
@@ -788,13 +789,7 @@ DLSObjectInteractionModel::Decision DLSObjectInteractionModel::Decide(const Inte
   if(it.add)
     return Because(ADD, "touches no object of the active label: add modifier");
 
-  DLSObjectChoiceDelegate::Choice choice =
-    m_ChoiceDelegate ? m_ChoiceDelegate->AskAddOrNew(this, it) : DLSObjectChoiceDelegate::ADD;
-  if(choice == DLSObjectChoiceDelegate::ADD)
-    return Because(ADD, "touches no object of the active label: asked, add");
-  if(choice == DLSObjectChoiceDelegate::NEW)
-    return Because(NEW, "touches no object of the active label: asked, new");
-  return Because(USER_CANCELLED, "touches no object of the active label: asked, cancelled");
+  return Because(ASK_USER, "touches no object of the active label: asked");
 }
 
 void DLSObjectInteractionModel::SyncServer(DLSObject *obj)
@@ -834,7 +829,7 @@ void DLSObjectInteractionModel::ServerIsAt(const DLSObject *obj)
   m_ServerAt.generation = m_Backend->GetStateGeneration();
 }
 
-DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const Interaction &it)
+Task<DLSObjectInteractionModel::Outcome> DLSObjectInteractionModel::DoInteract(Interaction it)
 {
   LabelImageWrapper *seg = m_Parent->GetDriver()->GetSelectedSegmentationLayer();
   if(!seg)
@@ -845,12 +840,35 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   m_LastReason.clear();
 
   // Work out which object the interaction is about. If it was only a
-  // selection, there was nothing to do, or the user cancelled, we are done
+  // selection, or there was nothing to do, we are done
   Decision d = this->Decide(it);
-  if(d != ADD && d != NEW)
+  if(d == ONLY_SELECTED || d == NOTHING_TO_DO)
     {
     this->InvokeEvent(SelectionChangeEvent());
-    return d == ONLY_SELECTED ? SELECTED : d == USER_CANCELLED ? CANCELLED : NOTHING;
+    co_return d == ONLY_SELECTED ? SELECTED : NOTHING;
+    }
+
+  if(d == ASK_USER)
+    {
+    // The question is about the selected object, and everything that we looked
+    // at above. If any of that changes before the answer, we drop the
+    // interaction, as if the user cancelled. This also means that the layer in
+    // the interaction and the segmentation are still there after the wait
+    SmartPtr<DLSObject> asked_about = m_Selected;
+    auto answer = co_await m_Parent->GetUserRequestQueue()->Ask(
+      AddOrNewObjectRequest{ it },
+      UIStateSnapshot::MAIN_IMAGE | UIStateSnapshot::LAYERS | UIStateSnapshot::SEGMENTATION |
+        UIStateSnapshot::TIME_POINT | UIStateSnapshot::ACTIVE_LABEL);
+
+    this->Update();
+    if(!answer || m_Selected != asked_about)
+      {
+      m_LastReason += ", cancelled";
+      this->InvokeEvent(SelectionChangeEvent());
+      co_return CANCELLED;
+      }
+    d = *answer == AddOrNewObjectRequest::Answer::ADD ? ADD : NEW;
+    m_LastReason += d == ADD ? ", add" : ", new";
     }
 
   DLSObject *obj;
@@ -886,7 +904,7 @@ DLSObjectInteractionModel::Outcome DLSObjectInteractionModel::DoInteract(const I
   size_t changed = this->RunPrompt(obj, it, before);
   m_LastReason += ", " + std::to_string(changed) + " voxels changed";
   this->InvokeEvent(SelectionChangeEvent());
-  return APPLIED;
+  co_return APPLIED;
 }
 
 size_t DLSObjectInteractionModel::RunPrompt(DLSObject *obj, const Interaction &it, const SelectionState &before)

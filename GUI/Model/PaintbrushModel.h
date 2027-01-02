@@ -1,7 +1,7 @@
 #ifndef PAINTBRUSHMODEL_H
 #define PAINTBRUSHMODEL_H
 
-#include "AbstractModel.h"
+#include "SliceInteractionModel.h"
 #include "GlobalState.h"
 #include <vtkSmartPointer.h>
 #include <vtkPoints2D.h>
@@ -9,14 +9,12 @@
 class GenericSliceModel;
 class BrushWatershedPipeline;
 
-class PaintbrushModel : public AbstractModel
+class PaintbrushModel : public SliceInteractionModel
 {
 public:
-  irisITKObjectMacro(PaintbrushModel, AbstractModel)
+  irisITKObjectMacro(PaintbrushModel, SliceInteractionModel)
 
   itkEventMacro(PaintbrushMovedEvent, IRISEvent)
-
-  irisGetSetMacro(Parent, GenericSliceModel *)
 
   irisIsMacro(MouseInside)
 
@@ -60,6 +58,17 @@ public:
   const std::vector<Vector2d> &GetBrushOutline();
 
 protected:
+  // The mouse and the keys: the left button paints, the right button erases,
+  // the space bar paints at the cursor, and Esc deselects the object of the AI
+  // brush
+  bool OnLabelPick(LabelPickKind kind) override;
+  bool OnPress(const SlicePointerEvent &ev) override;
+  bool OnMove(const SlicePointerEvent &ev) override;
+  bool OnRelease(const SlicePointerEvent &ev) override;
+  bool OnLeave(const SlicePointerEvent &ev) override;
+  bool OnKey(const SliceKeyEvent &ev) override;
+  void OnModifiers(int modifiers) override;
+
   // Whether we are inverting the paintbrush when drawing
   bool m_ReverseMode;
 
@@ -100,7 +109,6 @@ protected:
   // depending on deep learning mode
   PaintbrushSettings GetEffectivePaintbrushSettings();
 
-  GenericSliceModel      *m_Parent;
   BrushWatershedPipeline *m_Watershed;
 
   // The brush outline, and the settings and spacing it was computed for

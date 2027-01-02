@@ -5,232 +5,43 @@
 #include "SNAPEvents.h"
 #include "IRISApplication.h"
 #include "GenericImageData.h"
-#include "CrosshairsRenderer.h"
-#include "PolygonDrawingRenderer.h"
-#include "DeformationGridRenderer.h"
-#include "PaintbrushRenderer.h"
-#include "DLSObjectRenderer.h"
 #include "DLSObjectInteractionModel.h"
 #include "DLSSimpleInteractionModel.h"
-#include "SnakeROIRenderer.h"
 #include "SnakeROIModel.h"
 #include "SliceWindowCoordinator.h"
 #include "PolygonDrawingModel.h"
-#include "PolygonDrawingRenderer.h"
 #include "AnnotationModel.h"
 #include "InteractiveRegistrationModel.h"
-#include "AnnotationRenderer.h"
 #include "QtWidgetActivator.h"
-#include "SnakeModeRenderer.h"
 #include "SnakeWizardModel.h"
 #include "DisplayLayoutModel.h"
 #include "PaintbrushModel.h"
-#include "SliceWindowDecorationRenderer.h"
 #include "LayerInspectorDialog.h"
 #include "MainImageWindow.h"
-#include "RegistrationRenderer.h"
 #include "SNAPQtCommon.h"
+#include "QtWarningDialog.h"
 #include "QtScrollbarCoupling.h"
 #include "QtSliderCoupling.h"
 #include "QtLabelCoupling.h"
 #include <QCursor>
-#include <QBitmap>
 #include <QToolButton>
 #include "AnnotationEditDialog.h"
 #include <vtkRenderWindow.h>
 
 
-#include "CrosshairsInteractionMode.h"
-#include "ThumbnailInteractionMode.h"
-#include "PolygonDrawingInteractionMode.h"
-#include "SnakeROIInteractionMode.h"
-#include "PaintbrushInteractionMode.h"
-#include "AnnotationInteractionMode.h"
-#include "RegistrationInteractionMode.h"
+#include "SliceInteractionCoordinator.h"
+#include "SliceInteractionEventFilter.h"
 
-#include "GenericSliceRenderer.h"
+#include "SliceViewRenderer.h"
 #include "QtReporterDelegates.h"
+#include <QContextMenuEvent>
+#include <QKeyEvent>
+#include <QMessageBox>
 #include <QStackedLayout>
 #include <QMenu>
 #include <algorithm>
 
 #include "QtFrameBufferOpenGLWidget.h"
-
-
-/**
- * Chain of interaction mode delegates and render delegates for the slice view.
- * They are in their own class to keep the code a bit more tidy.
- */
-class SliceViewDelegateChain
-{
-  friend class SliceViewPanel;
-
-public:
-  SliceViewDelegateChain(QWidget *sliceView, QWidget *canvasWidget, GenericSliceRenderer *mainRenderer)
-    : m_SliceView(sliceView)
-    , m_CanvasWidget(canvasWidget)
-    , m_MainRenderer(mainRenderer)
-  {
-    // Create the interaction modes
-    m_CrosshairsMode = new CrosshairsInteractionMode(sliceView, canvasWidget);
-    m_ZoomPanMode = new CrosshairsInteractionMode(sliceView, canvasWidget);
-    m_ThumbnailMode = new ThumbnailInteractionMode(sliceView, canvasWidget);
-    m_PolygonMode = new PolygonDrawingInteractionMode(sliceView, canvasWidget);
-    m_SnakeROIMode = new SnakeROIInteractionMode(sliceView, canvasWidget);
-    m_PaintbrushMode = new PaintbrushInteractionMode(sliceView, canvasWidget);
-    m_AnnotationMode = new AnnotationInteractionMode(sliceView, canvasWidget);
-    m_RegistrationMode = new RegistrationInteractionMode(sliceView, canvasWidget);
-
-    // Create the renderers
-    m_CrosshairsRenderer = CrosshairsRenderer::New();
-    m_DecorationRenderer = SliceWindowDecorationRenderer::New();
-    m_PolygonDrawingRenderer = PolygonDrawingRenderer::New();
-    m_PaintbrushRenderer = PaintbrushRenderer::New();
-    m_DLSObjectRenderer = DLSObjectRenderer::New();
-    m_AnnotationRenderer = AnnotationRenderer::New();
-    m_DeformationGridRenderer = DeformationGridRenderer::New();
-    m_SnakeModeRenderer = SnakeModeRenderer::New();
-    m_SnakeROIRenderer = SnakeROIRenderer::New();
-    m_RegistrationRenderer = RegistrationRenderer::New();
-
-    // Configure mode map
-    m_ToolbarModeMap[POLYGON_DRAWING_MODE] = std::make_pair(m_PolygonMode, nullptr);
-    m_ToolbarModeMap[PAINTBRUSH_MODE] = std::make_pair(m_PaintbrushMode, m_PaintbrushRenderer);
-    m_ToolbarModeMap[ANNOTATION_MODE] = std::make_pair(m_AnnotationMode, nullptr);
-    m_ToolbarModeMap[REGISTRATION_MODE] = std::make_pair(m_RegistrationMode, m_RegistrationRenderer);
-    m_ToolbarModeMap[ROI_MODE] = std::make_pair(m_SnakeROIMode, m_SnakeROIRenderer);
-    m_ToolbarModeMap[CROSSHAIRS_MODE] = std::make_pair(m_CrosshairsMode, nullptr);
-    m_ToolbarModeMap[NAVIGATION_MODE] = std::make_pair(m_ZoomPanMode, nullptr);
-
-    // Create list of all modes
-    m_AllModes.push_back(m_ThumbnailMode);
-    for (auto it : m_ToolbarModeMap)
-      m_AllModes.push_back(it.second.first);
-
-    // Add the interaction modes to the main slice view's layout
-    for (auto *widget : m_AllModes)
-      m_SliceView->layout()->addWidget(widget);
-
-    // Configure default chain
-    ConfigureEventChain(CROSSHAIRS_MODE);
-  }
-
-  virtual ~SliceViewDelegateChain() {}
-
-  void ConfigureEventChain(ToolbarModeType mode)
-  {
-    auto &active_ir = m_ToolbarModeMap[mode];
-
-    // Remove all event filters from the slice view
-    for (auto *widget : m_AllModes)
-      m_CanvasWidget->removeEventFilter(widget);
-
-    // Now add the event filters in the order in which we want them to react
-    // to events. The last event filter is first to receive events, and should
-    // thus be the thumbnail interaction mode. The first event filter is always
-    // the crosshairs interaction mode, which is the fallback for all others.
-    m_CanvasWidget->installEventFilter(this->m_CrosshairsMode);
-
-    // If the current mode is not crosshairs mode, add it as the filter
-    if (active_ir.first != this->m_CrosshairsMode)
-      m_CanvasWidget->installEventFilter(active_ir.first);
-
-    // Modes that draw or edit let Option+click through, and then the
-    // crosshairs mode moves the cursor with it (in crosshairs mode itself,
-    // Option+click pans)
-    auto *active = qobject_cast<SliceWindowInteractionDelegateWidget *>(active_ir.first);
-    m_CrosshairsMode->SetAltClickMovesCursor(active && active != m_CrosshairsMode &&
-                                             active->GetPassCursorClicks());
-
-    // The last guy in the chain is the thumbnail interactor
-    m_CanvasWidget->installEventFilter(this->m_ThumbnailMode);
-
-    // Configure the renderers in desired order
-    GenericSliceRenderer::RendererDelegateList renderer_delegates;
-
-    // These renderers render below everything else
-    renderer_delegates.push_back(m_SnakeModeRenderer);
-    renderer_delegates.push_back(m_DeformationGridRenderer);
-    renderer_delegates.push_back(m_CrosshairsRenderer);
-    renderer_delegates.push_back(m_PolygonDrawingRenderer);
-    renderer_delegates.push_back(m_AnnotationRenderer);
-
-    // The AI brush's objects, with the brush and the lasso (it draws nothing
-    // otherwise)
-    renderer_delegates.push_back(m_DLSObjectRenderer);
-
-    // This is the mode-specific renderer
-    if(active_ir.second)
-      renderer_delegates.push_back(active_ir.second);
-
-    // These renderers render on top of everything else
-    renderer_delegates.push_back(m_DecorationRenderer);
-
-    // Send the delegates
-    m_MainRenderer->SetDelegates(renderer_delegates);
-  }
-
-  void SetModel(GlobalUIModel *model, unsigned int index)
-  {
-    // Initialize the interaction modes
-    m_CrosshairsMode->SetModel(model->GetCursorNavigationModel(index));
-    m_ZoomPanMode->SetModel(model->GetCursorNavigationModel(index));
-    m_ZoomPanMode->SetMouseButtonBehaviorToZoomPanMode();
-    m_ThumbnailMode->SetModel(model->GetCursorNavigationModel(index));
-    m_PolygonMode->SetModel(model->GetPolygonDrawingModel(index));
-    m_SnakeROIMode->SetModel(model->GetSnakeROIModel(index));
-    m_PaintbrushMode->SetModel(model->GetPaintbrushModel(index));
-    m_AnnotationMode->SetModel(model->GetAnnotationModel(index));
-    m_RegistrationMode->SetModel(model->GetInteractiveRegistrationModel(index));
-
-    // Initialize the renderers
-    m_CrosshairsRenderer->SetModel(model->GetSliceModel(index));
-    m_DecorationRenderer->SetModel(model->GetSliceModel(index));
-    m_PaintbrushRenderer->SetModel(model->GetPaintbrushModel(index));
-    m_DLSObjectRenderer->SetModel(model->GetSliceModel(index));
-    m_PolygonDrawingRenderer->SetModel(model->GetPolygonDrawingModel(index));
-    m_AnnotationRenderer->SetModel(model->GetAnnotationModel(index));
-    m_DeformationGridRenderer->SetModel(model->GetSliceModel(index)->GetDeformationGridModel());
-    m_SnakeModeRenderer->SetModel(model->GetSliceModel(index));
-    m_SnakeROIRenderer->SetModel(model->GetSnakeROIModel(index));
-    m_RegistrationRenderer->SetModel(model->GetInteractiveRegistrationModel(index));
-  }
-
-private:
-  // Client widget, widget that actually is rendered on
-  QWidget *m_SliceView, *m_CanvasWidget;
-
-  // Renderer that does the main rendering and accepts delegates
-  GenericSliceRenderer *m_MainRenderer;
-
-  // Interaction modes
-  CrosshairsInteractionMode     *m_CrosshairsMode, *m_ZoomPanMode;
-  ThumbnailInteractionMode      *m_ThumbnailMode;
-  PolygonDrawingInteractionMode *m_PolygonMode;
-  SnakeROIInteractionMode       *m_SnakeROIMode;
-  PaintbrushInteractionMode     *m_PaintbrushMode;
-  AnnotationInteractionMode     *m_AnnotationMode;
-  RegistrationInteractionMode   *m_RegistrationMode;
-
-  // Renderers
-  SmartPtr<CrosshairsRenderer>            m_CrosshairsRenderer;
-  SmartPtr<PolygonDrawingRenderer>        m_PolygonDrawingRenderer;
-  SmartPtr<PaintbrushRenderer>            m_PaintbrushRenderer;
-  SmartPtr<DLSObjectRenderer>             m_DLSObjectRenderer;
-  SmartPtr<AnnotationRenderer>            m_AnnotationRenderer;
-  SmartPtr<DeformationGridRenderer>       m_DeformationGridRenderer;
-  SmartPtr<SnakeModeRenderer>             m_SnakeModeRenderer;
-  SmartPtr<SnakeROIRenderer>              m_SnakeROIRenderer;
-  SmartPtr<RegistrationRenderer>          m_RegistrationRenderer;
-  SmartPtr<SliceWindowDecorationRenderer> m_DecorationRenderer;
-
-  // Map from toolbar mode to interaction mode
-  using IRPair = std::pair<QWidget *, SliceRendererDelegate *>;
-  std::map<ToolbarModeType, IRPair> m_ToolbarModeMap;
-
-  // All modes including those that don't correspond to a toolbar mode
-  std::list<QWidget *> m_AllModes;
-};
 
 
 SliceViewPanel::SliceViewPanel(QWidget *parent) :
@@ -257,11 +68,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   // Set page size on the slice position widget
   ui->inSlicePosition->setPageStep(5);
 
-  // Set up the drawing cursor
-  QBitmap bmBitmap(":/root/crosshair_cursor_bitmap.png");
-  QBitmap bmMask(":/root/crosshair_cursor_mask.png");
-  m_DrawingCrosshairCursor = new QCursor(bmBitmap, bmMask, 7, 7);
-
   // New stuff - set up the target panel for QPainter
   QHBoxLayout *lo = new QHBoxLayout(ui->sliceViewNew);
   lo->setContentsMargins(0,0,0,0);
@@ -269,10 +75,11 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   ui->sliceViewNew->setLayout(lo);
   auto *canvas = new QtFrameBufferOpenGLWidget(ui->sliceViewNew); //  FrameBufferOpenGLWidget(ui->sliceViewNew);
   canvas->grabGesture(Qt::PinchGesture);
+  this->grabGesture(Qt::PinchGesture);
   lo->addWidget(canvas);
 
   // Create a renderer
-  m_Renderer = GenericSliceRenderer::New();
+  m_Renderer = SliceViewRenderer::New();
   canvas->SetRenderer(m_Renderer.GetPointer());
   m_RendererCanvas = canvas;
   m_RendererCanvas->setObjectName("sliceViewCanvas");
@@ -282,49 +89,52 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
   m_ViewportReporter = QtViewportReporter::New();
   m_ViewportReporter->SetClientWidget(m_RendererCanvas);
 
-  // Create the interaction modes
-  m_DelegateChain = new SliceViewDelegateChain(ui->sliceViewNew, m_RendererCanvas, m_Renderer);
-
-  // Configure wheel event target on crosshairs mode
-  m_DelegateChain->m_CrosshairsMode->SetWheelEventTargetWidget(ui->inSlicePosition);
-
-  // Connect the context menu signal from polygon mode to this widget
-  connect(m_DelegateChain->m_PolygonMode, SIGNAL(contextMenuRequested()), SLOT(onContextMenu()));
+  // The interaction modes get the events of the canvas. The wheel goes through
+  // the slices when they don't use it
+  m_EventFilter = new SliceInteractionEventFilter(m_RendererCanvas);
+  m_EventFilter->SetWheelEventTargetWidget(ui->inSlicePosition);
+  m_RendererCanvas->installEventFilter(m_EventFilter);
 
   // Configure the context tool button
   m_ContextToolButton = CreateContextToolButton(m_RendererCanvas);
 
-  // And also connect toolbar buttons to the corresponding slots in polygon mode
-  auto *polygon_mode = m_DelegateChain->m_PolygonMode;
-  connect(ui->actionAccept, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onAcceptPolygon);
-  connect(ui->actionPaste, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onPastePolygon);
-  connect(ui->actionClearDrawing, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCancelDrawing);
-  connect(ui->actionComplete, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndEdit);
-  connect(ui->actionCompleteAndAccept, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onCloseLoopAndAccept);
+  // Connect the toolbar buttons and the menu items of the polygon mode
+  auto connect_polygon = [this](QAction *action, void (PolygonDrawingModel::*method)()) {
+    connect(action, &QAction::triggered, this,
+            [this, method]() { (m_GlobalUI->GetPolygonDrawingModel(m_Index)->*method)(); });
+  };
+  connect_polygon(ui->actionPaste, &PolygonDrawingModel::PastePolygon);
+  connect_polygon(ui->actionClearDrawing, &PolygonDrawingModel::Reset);
+  connect_polygon(ui->actionComplete, &PolygonDrawingModel::ClosePolygon);
+  connect_polygon(ui->actionDeleteSelected, &PolygonDrawingModel::DeleteSelected);
+  connect_polygon(ui->actionClearPolygon, &PolygonDrawingModel::Reset);
+  connect_polygon(ui->actionSplitSelected, &PolygonDrawingModel::SplitSelectedEdges);
+  connect_polygon(ui->actionUndo, &PolygonDrawingModel::DropLastPoint);
+  connect(ui->actionAccept, &QAction::triggered, this, &SliceViewPanel::AcceptPolygon);
+
+  // First close the polygon, then accept it
+  connect_polygon(ui->actionCompleteAndAccept, &PolygonDrawingModel::ClosePolygon);
+  connect(ui->actionCompleteAndAccept, &QAction::triggered, this, &SliceViewPanel::AcceptPolygon);
 
   // This action has no button, so we add it to the panel for its Ctrl+Return
   // to work. Each slice view has its own copy, hence the narrower context
   ui->actionCompleteAndAccept->setShortcutContext(Qt::WidgetWithChildrenShortcut);
   addAction(ui->actionCompleteAndAccept);
-  connect(ui->actionDeleteSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onDeleteSelected);
-  connect(ui->actionClearPolygon, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onClearPolygon);
-  connect(ui->actionSplitSelected, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onSplitSelected);
-  connect(ui->actionUndo, &QAction::triggered, polygon_mode, &PolygonDrawingInteractionMode::onUndoLastPoint);
 
   // Create the popup menus for the polygon mode
   QString menuStyle = "font-size: 12px;";
-  m_MenuPolyInactive = new QMenu(polygon_mode);
+  m_MenuPolyInactive = new QMenu(this);
   m_MenuPolyInactive->setStyleSheet(menuStyle);
   m_MenuPolyInactive->addAction(ui->actionPaste);
 
-  m_MenuPolyDrawing = new QMenu(polygon_mode);
+  m_MenuPolyDrawing = new QMenu(this);
   m_MenuPolyDrawing->setStyleSheet(menuStyle);
   m_MenuPolyDrawing->addAction(ui->actionComplete);
   m_MenuPolyDrawing->addAction(ui->actionCompleteAndAccept);
   m_MenuPolyDrawing->addAction(ui->actionUndo);
   m_MenuPolyDrawing->addAction(ui->actionClearDrawing);
 
-  m_MenuPolyEditing = new QMenu(polygon_mode);
+  m_MenuPolyEditing = new QMenu(this);
   m_MenuPolyEditing->setStyleSheet(menuStyle);
   m_MenuPolyEditing->addAction(ui->actionAccept);
   m_MenuPolyEditing->addAction(ui->actionDeleteSelected);
@@ -353,8 +163,6 @@ SliceViewPanel::SliceViewPanel(QWidget *parent) :
 SliceViewPanel::~SliceViewPanel()
 {
   delete ui;
-  delete m_DrawingCrosshairCursor;
-  delete m_DelegateChain;
 }
 
 void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
@@ -405,7 +213,7 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   ui->btnZoomToFit->setPopupMode(QToolButton::MenuButtonPopup);
 
   // Initialize the interaction modes
-  m_DelegateChain->SetModel(model, index);
+  m_EventFilter->SetModel(model->GetSliceInteractionCoordinator(index));
 
   // Listen to cursor change events, which require a repaint of the slice view
   connectITK(m_GlobalUI->GetDriver(), CursorUpdateEvent());
@@ -414,11 +222,17 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
   // Add listener for changes to the model
   connectITK(m_SliceModel, ModelUpdateEvent());
 
+  // Listen to the interaction modes, for the mouse cursor and the warnings
+  SliceInteractionCoordinator *sic = m_GlobalUI->GetSliceInteractionCoordinator(index);
+  connectITK(sic, SliceInteractionModel::MouseCursorChangeEvent());
+  connectITK(sic, SliceInteractionModel::InteractionWarningEvent());
+
   // Listen to toolbar change events
   connectITK(m_GlobalUI, ToolbarModeChangeEvent());
 
   // Listen to polygon and annotation model state change events
   connectITK(m_GlobalUI->GetPolygonDrawingModel(index), StateMachineChangeEvent());
+  connectITK(m_GlobalUI->GetPolygonDrawingModel(index), ModelUpdateEvent());
   connectITK(m_GlobalUI->GetAnnotationModel(index), StateMachineChangeEvent());
 
   // Listen to the Snake ROI model too
@@ -506,10 +320,70 @@ void SliceViewPanel::Initialize(GlobalUIModel *model, unsigned int index)
              SLOT(OnHoveredLayerChange(const EventBucket &)));
 
   // Connect renderer to model
-  m_Renderer->SetModel(m_SliceModel);
+  m_Renderer->SetModel(model, index);
   connectITK(m_Renderer, IRISEvent());
+}
 
-  // Correct all the subrenderers to their models
+void SliceViewPanel::contextMenuEvent(QContextMenuEvent *ev)
+{
+  // Over the thumbnail of a layer, we show the context menu from the row of
+  // the layer in the layer inspector
+  QPoint pos = m_RendererCanvas->mapFromGlobal(ev->globalPos());
+  bool is_thumbnail = false;
+  ImageWrapperBase *layer = nullptr;
+  if(m_SliceModel && m_SliceModel->IsSliceInitialized() && m_RendererCanvas->rect().contains(pos))
+    layer = m_SliceModel->GetContextLayerAtPosition(
+      pos.x(), (int) m_ViewportReporter->GetLogicalViewportSize()[1] - pos.y(), is_thumbnail);
+
+  if(layer && is_thumbnail)
+    {
+    LayerInspectorDialog *inspector = findParentWidget<MainImageWindow>(this)->GetLayerInspector();
+    if(QMenu *menu = inspector->GetLayerContextMenu(layer))
+      menu->popup(QCursor::pos());
+    return;
+    }
+
+  // The polygon mode has menus too. We bring them up on the right click only if
+  // the option is enabled. But we always bring them up if there are modifiers
+  GlobalState *gs = m_GlobalUI ? m_GlobalUI->GetGlobalState() : nullptr;
+  if(gs && gs->GetToolbarMode() == POLYGON_DRAWING_MODE && m_RendererCanvas->rect().contains(pos) &&
+     (gs->GetPolygonDrawingContextMenu() || (ev->modifiers() & (Qt::ControlModifier | Qt::MetaModifier))))
+    {
+    this->onContextMenu();
+    return;
+    }
+
+  SNAPComponent::contextMenuEvent(ev);
+}
+
+void SliceViewPanel::AcceptPolygon()
+{
+  PolygonDrawingModel *model = m_GlobalUI->GetPolygonDrawingModel(m_Index);
+  std::vector<IRISWarning> warnings;
+
+  // Shift adds the AI lasso to the selected object without asking
+  model->SetAddModifier(QGuiApplication::keyboardModifiers().testFlag(Qt::ShiftModifier));
+  model->AcceptPolygon(warnings);
+  if(warnings.size())
+    QtWarningDialog::show(warnings);
+}
+
+void SliceViewPanel::keyPressEvent(QKeyEvent *ev)
+{
+  // Keys that the slice view does not use come here
+  if(ev->key() == Qt::Key_G && (ev->modifiers() & Qt::AltModifier) && (ev->modifiers() & Qt::ShiftModifier))
+    {
+    QMessageBox::StandardButton reply = QMessageBox::question(
+      this,
+      tr("Crash simulation"),
+      tr("This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?"),
+      QMessageBox::Yes | QMessageBox::No);
+    if(reply == QMessageBox::Yes)
+      throw std::runtime_error("Simulated uncaught exception");
+    return;
+    }
+
+  SNAPComponent::keyPressEvent(ev);
 }
 
 void
@@ -523,6 +397,27 @@ SliceViewPanel::onModelUpdate(const EventBucket &eb)
       eb.HasEvent(DisplayLayoutModel::LayerLayoutChangeEvent()))
   {
     UpdateExpandViewButton();
+  }
+
+  // The mouse cursor of the tool
+  SliceInteractionCoordinator *sic = m_GlobalUI->GetSliceInteractionCoordinator(m_Index);
+  if (eb.HasEvent(SliceInteractionModel::MouseCursorChangeEvent(), sic))
+  {
+    switch (sic->GetMouseCursor())
+    {
+      case MOUSE_CURSOR_POINTING_HAND: m_RendererCanvas->setCursor(Qt::PointingHandCursor); break;
+      case MOUSE_CURSOR_OPEN_HAND: m_RendererCanvas->setCursor(Qt::OpenHandCursor); break;
+      case MOUSE_CURSOR_CLOSED_HAND: m_RendererCanvas->setCursor(Qt::ClosedHandCursor); break;
+      default: m_RendererCanvas->setCursor(Qt::ArrowCursor); break;
+    }
+  }
+
+  // The warning is shown once we are done here, since the dialog has an event
+  // loop of its own
+  if (eb.HasEvent(SliceInteractionModel::InteractionWarningEvent(), sic))
+  {
+    IRISWarning warning = sic->GetLastWarning();
+    QMetaObject::invokeMethod(this, [warning]() { QtWarningDialog::show({ warning }); }, Qt::QueuedConnection);
   }
 
   // The drawing in progress of the AI brush or lasso changes with every mouse
@@ -586,12 +481,6 @@ SliceViewPanel::SaveScreenshot(const std::string &filename)
 
 void SliceViewPanel::OnToolbarModeChange()
 {
-  auto tb_mode = m_GlobalUI->GetGlobalState()->GetToolbarMode();
-
-  // Configure the interaction mode widgets' event chain and the renderer
-  // order
-  m_DelegateChain->ConfigureEventChain(tb_mode);
-
   // Need to change to the appropriate page
   QStackedLayout *loPages =
       static_cast<QStackedLayout *>(ui->toolbar->layout());

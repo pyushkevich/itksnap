@@ -103,9 +103,13 @@ Typical usage is a one-liner: `makeCoupling(ui->mySpinBox, myModel)`.
 
 **RLE Label Images** (`Logic/RLEImage/`): Custom ITK-compatible image type using run-length encoding for memory-efficient storage of segmentation label images. Fully interoperable with ITK iterators.
 
-**Slice Rendering** (`GUI/Renderer/`): `AbstractVTKRenderer` / `AbstractVTKSceneRenderer` decouple VTK pipelines from Qt widgets. 2D slices use a custom OpenGL2 renderer (new in 4.4); 3D view uses VTK.
+**Slice Rendering** (`GUI/Renderer/`): `AbstractVTKRenderer` / `AbstractVTKSceneRenderer` decouple VTK pipelines from Qt widgets. 2D slices use a custom OpenGL2 renderer (new in 4.4): `SliceViewRenderer` draws one slice view, the layers and then the overlays (crosshairs, polygons, the active tool, ...), and doesn't depend on Qt; 3D view uses VTK.
 
-**Interaction Modes**: Slice views use a strategy pattern — `CrosshairsInteractionMode`, `PaintbrushInteractionMode`, etc., all inherit from a common interface; `InteractionModeClient` manages the active mode.
+**Interaction Modes**: What the mouse and the keys do in a slice view is in `GUI/Model`, so that the web version can share it. The modes (`CrosshairsInteractionModel` for crosshairs and zoom/pan, `ThumbnailInteractionModel`, `SnakeROIModel`, `InteractiveRegistrationModel`, `PaintbrushModel`, `PolygonDrawingModel`, `AnnotationModel`) inherit from `SliceInteractionModel`, and `SliceInteractionCoordinator` holds them, one coordinator per view. The coordinator passes each event to the thumbnails, the active tool, then the crosshairs, until one of them uses it. In Qt, `SliceInteractionEventFilter` converts events for it. `SliceViewPanel` shows the mouse cursors and warnings that the models ask for, and the context menus.
+
+**Questions to the user** (`GUI/Model/UserRequestQueue.h`): a command in `GUI/Model` that has to ask something is a coroutine (`Task<>`, given to `UserRequestQueue::Run()`), and waits with `co_await queue->Ask(...)`. `UserRequest.h` lists the questions, with the facts and the type of the answer but no text. The wording, buttons and layout are in the view: `QtUserRequestHost` has one `Ask()` per question. Each question names the parts of the UI state that it depends on (`UIStateSnapshot`), and gets no answer if one of them changed.
+- Only use coroutines in commands that wait for the user, not in Logic or in property models. Long computations still need a thread, and SSH passwords stay blocking.
+- Take parameters by value. After each `co_await`, look up layers again by id. Don't hold a wait cursor or a lock across one.
 
 **Workspace / Remote** (`Logic/WorkspaceAPI/`): Workspace file format, REST client, and SSH tunneling for the distributed deep learning segmentation (DLS) framework.
 
@@ -129,12 +133,18 @@ CLI flags for the GUI: `-g` (main image), `-s` (segmentation), `-o` (overlays), 
 
 Tests are not in `CMakeLists.txt`. It includes `Testing/SnapTesting.cmake` (options, test data paths), which includes four files next to it in `Testing/`:
 
-- **`UnitTests.cmake`** — test programs of their own for the logic and models. They must build without Qt.
-- **`QtTests.cmake`** — test programs of their own for pieces of the Qt GUI, and programs that are run by hand. Only used when `SNAP_BUILD_QT_GUI` is ON, like `GUITests.cmake`.
+- **`UnitTests.cmake`** — tests of logic and models that do not run ITK-SNAP itself. They must build without Qt.
+- **`QtTests.cmake`** — tests of pieces of the Qt GUI that do not run ITK-SNAP itself, and programs that are run by hand. Only used when `SNAP_BUILD_QT_GUI` is ON, like `GUITests.cmake`.
 - **`RemoteTests.cmake`** — images and workspaces at remote URLs, including the tests against `remote_test_server.py`.
 - **`GUITests.cmake`** — the `GUI_TESTS` list and `ADD_SNAP_GUI_TEST` (ITK-SNAP run with a test script), and the `itksnap-wt` tests.
 
 These files are included, not added as subdirectories, so paths in them are relative to the top of the source tree. Anything that must apply to every test (e.g., the Windows `PATH` block) goes at the end of `SnapTesting.cmake`.
+
+**Do not add an executable per test**: with static libraries each one takes a lot of disk space (#353). Unit tests are built into `itksnap_logic_tests` (logic library only, no Qt), `itksnap_model_tests` (UI models) and `itksnap_qt_tests` (Qt), and run as `itksnap_logic_tests <test> [args]`. To add one:
+
+1. Write `MyTest.cxx` with `int MyTest(int argc, char *argv[])` instead of `main()`. The function has the name of the file. Arguments start at `argv[1]`, and `argv[0]` is the path of the executable.
+2. Put everything else in the file in an anonymous namespace. Many tests define classes with the same name (e.g., `SimpleSystemInfoDelegate`), and the linker silently mixes them up otherwise.
+3. Add the file to `TESTS` of the `SNAP_ADD_TEST_DRIVER` call, and an `add_test` with `COMMAND itksnap_logic_tests MyTest ...`.
 
 ## CMakeLists.txt: Registering New Headers
 
@@ -161,7 +171,7 @@ The Deep Learning Segmentation (DLS) subsystem (`GUI/Model/DeepLearningSegmentat
 The AI brush and AI lasso (the paintbrush and polygon tools in AI mode) turn each click, scribble or lasso into a `DLSInteractionModel::Interaction` and hand it to an interaction model. `GlobalUIModel::GetDLSInteractionModel(model_id)` picks the model, and `GetActiveDLSInteractionModel()` works out the active one from the toolbar mode and the tool settings.
 
 - `DLSInteractionModel` (`GUI/Model/`) is the base: `Interact()` ignores re-entrant calls and shows the drawing in progress while the server works.
-- `DLSObjectInteractionModel` is for 3D models that can restore their state (`restore_state` in `/v3/models`). The brush works on one object at a time: a prompt adds to the selected object or starts a new one, and asks with `DLSObjectChoiceDelegate` (a popup in Qt) when it can't tell. Each result only changes its own object.
+- `DLSObjectInteractionModel` is for 3D models that can restore their state (`restore_state` in `/v3/models`). The brush works on one object at a time: a prompt adds to the selected object or starts a new one, and asks through the `UserRequestQueue` (`AddOrNewObjectRequest`, a popup in Qt) when it can't tell. `Interact()` then returns `WAITING`, and goes on when there is an answer, unless the selection, label or segmentation changed. Each result only changes its own object.
 - `DLSSimpleInteractionModel` is for the other models (2D models like SAM2): each result replaces the voxels of the active label, as the AI brush always did, and the server starts over when the active label changes.
 - `AbstractDLSBackend` (`DeepLearningSegmentationModel`) only talks to the server: `Prepare()` (session and image), `Interact()`, `Reset()`, `RestoreState()`. It never touches the segmentation. A 2D model's mask comes back as voxels of the slice, with the slice as the mask's image region.
 

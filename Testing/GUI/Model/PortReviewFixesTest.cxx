@@ -55,6 +55,9 @@
 #include <cmath>
 #include <iostream>
 
+namespace
+{
+
 class DummySystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -481,11 +484,13 @@ static void TestVoxBoGzip(GlobalUIModel *gui, const std::string &datadir, const 
   gui->GetDriver()->UnloadMainImage();
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int PortReviewFixesTest(int argc, char *argv[])
 {
   if (argc < 3)
   {
-    std::cerr << "Usage: " << argv[0] << " <testdata_dir> <temp_dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " PortReviewFixesTest <testdata_dir> <temp_dir>" << std::endl;
     return EXIT_FAILURE;
   }
 

@@ -7,6 +7,9 @@
 #include <iostream>
 #include <string>
 
+namespace
+{
+
 static int n_failures = 0;
 
 static void Check(const std::string &filename, const std::string &expected)
@@ -20,7 +23,9 @@ static void Check(const std::string &filename, const std::string &expected)
   }
 }
 
-int main(int, char *[])
+} // namespace
+
+int TestStripFilenameExtension(int, char *[])
 {
   // Periods in the name are kept
   Check("T1_3D_0.8x0.8x0.8_20260914112029_3.nii.gz", "T1_3D_0.8x0.8x0.8_20260914112029_3");

@@ -4,12 +4,13 @@
 #include "GenericImageData.h"
 #include "ImageAnnotationData.h"
 #include "GlobalUIModel.h"
+#include "UserRequestQueue.h"
 #include <limits>
 
-void AnnotationModel::SetParent(GenericSliceModel *model)
+void AnnotationModel::SetParentModel(GenericSliceModel *model)
 {
-  m_Parent = model;
-  Rebroadcast(m_Parent->GetDriver()->GetGlobalState()->GetAnnotationModeModel(),
+  Superclass::SetParentModel(model);
+  Rebroadcast(m_ParentModel->GetDriver()->GetGlobalState()->GetAnnotationModeModel(),
               ValueChangedEvent(), ModelUpdateEvent());
 
   // Which annotations are in this view and on this slice depends on the
@@ -17,7 +18,7 @@ void AnnotationModel::SetParent(GenericSliceModel *model)
   // reference space (the active segmentation) and on the cursor. Update the
   // UI state flags (e.g., for the next/previous annotation buttons) when
   // these change.
-  IRISApplication *driver = m_Parent->GetDriver();
+  IRISApplication *driver = m_ParentModel->GetDriver();
   Rebroadcast(driver, AnnotationChangeEvent(), ModelUpdateEvent());
   Rebroadcast(driver, LayerChangeEvent(), ModelUpdateEvent());
   Rebroadcast(driver, ReferenceSpaceGeometryChangeEvent(), ModelUpdateEvent());
@@ -26,8 +27,8 @@ void AnnotationModel::SetParent(GenericSliceModel *model)
 
 double AnnotationModel::GetLineLength(const Vector3d &xSliceA, const Vector3d &xSliceB)
 {
-  Vector2d pt1InAna = m_Parent->MapSliceToPhysicalWindow(xSliceA);
-  Vector2d pt2InAna = m_Parent->MapSliceToPhysicalWindow(xSliceB);
+  Vector2d pt1InAna = m_ParentModel->MapSliceToPhysicalWindow(xSliceA);
+  Vector2d pt2InAna = m_ParentModel->MapSliceToPhysicalWindow(xSliceB);
   double length = (pt1InAna[0] - pt2InAna[0]) * (pt1InAna[0] - pt2InAna[0])
                 + (pt1InAna[1] - pt2InAna[1]) * (pt1InAna[1] - pt2InAna[1]);
   length = sqrt(length);
@@ -42,25 +43,25 @@ double AnnotationModel::GetCurrentLineLength()
 double AnnotationModel::GetCurrentLineLengthInPixels()
 {
   Vector2d screen_offset =
-      m_Parent->MapSliceToWindow(m_CurrentLine.first) -
-      m_Parent->MapSliceToWindow(m_CurrentLine.second);
+      m_ParentModel->MapSliceToWindow(m_CurrentLine.first) -
+      m_ParentModel->MapSliceToWindow(m_CurrentLine.second);
 
-  return screen_offset.magnitude() / m_Parent->GetSizeReporter()->GetViewportPixelRatio();
+  return screen_offset.magnitude() / m_ParentModel->GetSizeReporter()->GetViewportPixelRatio();
 }
 
 double AnnotationModel::GetAngleWithCurrentLine(const annot::LineSegmentAnnotation *lsa)
 {
   // Process the current line
-  Vector2d v1 = m_Parent->MapSliceToPhysicalWindow(m_CurrentLine.first)
-                - m_Parent->MapSliceToPhysicalWindow(m_CurrentLine.second);
+  Vector2d v1 = m_ParentModel->MapSliceToPhysicalWindow(m_CurrentLine.first)
+                - m_ParentModel->MapSliceToPhysicalWindow(m_CurrentLine.second);
   v1 /= sqrt(v1[0]*v1[0] + v1[1]*v1[1]);
 
   // Process the annotation
-  Vector2d v2 = m_Parent->MapSliceToPhysicalWindow(
-                  m_Parent->MapMainImageToSlice(lsa->GetSegment().first))
+  Vector2d v2 = m_ParentModel->MapSliceToPhysicalWindow(
+                  m_ParentModel->MapMainImageToSlice(lsa->GetSegment().first))
                 -
-                m_Parent->MapSliceToPhysicalWindow(
-                  m_Parent->MapMainImageToSlice(lsa->GetSegment().second));
+                m_ParentModel->MapSliceToPhysicalWindow(
+                  m_ParentModel->MapMainImageToSlice(lsa->GetSegment().second));
   v2 /= sqrt(v2[0]*v2[0] + v2[1]*v2[1]);
 
   // Compute the dot product and no need for the third components that are zeros
@@ -74,8 +75,8 @@ void AnnotationModel::AdjustAngleToRoundDegree(LineSegment &line, int n_degrees)
 
   // Map the line segment from slice coordinates to window physical, where angles are
   // computed
-  Vector2d p1 = m_Parent->MapSliceToPhysicalWindow(line.first);
-  Vector2d p2 = m_Parent->MapSliceToPhysicalWindow(line.second);
+  Vector2d p1 = m_ParentModel->MapSliceToPhysicalWindow(line.first);
+  Vector2d p2 = m_ParentModel->MapSliceToPhysicalWindow(line.second);
 
   // Express the vector of the line in polar coordinates
   double p_rad = (p2 - p1).magnitude();
@@ -94,10 +95,10 @@ void AnnotationModel::AdjustAngleToRoundDegree(LineSegment &line, int n_degrees)
     if(lsa && this->IsAnnotationVisible(lsa))
       {
       // Normalize the annotated line
-      Vector2d q1 = m_Parent->MapSliceToPhysicalWindow(
-                      m_Parent->MapMainImageToSlice(lsa->GetSegment().first));
-      Vector2d q2 = m_Parent->MapSliceToPhysicalWindow(
-                      m_Parent->MapMainImageToSlice(lsa->GetSegment().second));
+      Vector2d q1 = m_ParentModel->MapSliceToPhysicalWindow(
+                      m_ParentModel->MapMainImageToSlice(lsa->GetSegment().first));
+      Vector2d q2 = m_ParentModel->MapSliceToPhysicalWindow(
+                      m_ParentModel->MapMainImageToSlice(lsa->GetSegment().second));
 
       // Get the phase of the line
       double q_phase = atan2(q2[1] - q1[1], q2[0] - q1[0]) * 180.0 / vnl_math::pi;
@@ -121,7 +122,7 @@ void AnnotationModel::AdjustAngleToRoundDegree(LineSegment &line, int n_degrees)
     }
 
   // Map back
-  line.second = m_Parent->MapPhysicalWindowToSlice(p2_rot_best);
+  line.second = m_ParentModel->MapPhysicalWindowToSlice(p2_rot_best);
 }
 
 Vector3d AnnotationModel::GetAnnotationCenter(const AbstractAnnotation *annot)
@@ -129,8 +130,8 @@ Vector3d AnnotationModel::GetAnnotationCenter(const AbstractAnnotation *annot)
   const annot::LineSegmentAnnotation *lsa = dynamic_cast<const annot::LineSegmentAnnotation *>(annot);
   if(lsa)
     {
-    return (m_Parent->MapMainImageToSlice(lsa->GetSegment().first)
-            + m_Parent->MapMainImageToSlice(lsa->GetSegment().second)) * 0.5;
+    return (m_ParentModel->MapMainImageToSlice(lsa->GetSegment().first)
+            + m_ParentModel->MapMainImageToSlice(lsa->GetSegment().second)) * 0.5;
     }
 
 
@@ -139,9 +140,9 @@ Vector3d AnnotationModel::GetAnnotationCenter(const AbstractAnnotation *annot)
 
 double AnnotationModel::GetDistanceToLine(const Vector3d &x1, const Vector3d &x2, const Vector3d &point)
 {
-  Vector2d p0 = m_Parent->MapSliceToWindow(x1);
-  Vector2d p1 = m_Parent->MapSliceToWindow(x2);
-  Vector2d x = m_Parent->MapSliceToWindow(point);
+  Vector2d p0 = m_ParentModel->MapSliceToWindow(x1);
+  Vector2d p1 = m_ParentModel->MapSliceToWindow(x2);
+  Vector2d x = m_ParentModel->MapSliceToWindow(point);
 
   double alpha = dot_product(x - p0, p1 - p0) / dot_product(p1 - p0, p1 - p0);
   if(alpha < 0)
@@ -162,18 +163,18 @@ double AnnotationModel::GetDistanceToLine(LineSegment &line, const Vector3d &poi
 
 AnnotationMode AnnotationModel::GetAnnotationMode() const
 {
-  return m_Parent->GetDriver()->GetGlobalState()->GetAnnotationMode();
+  return m_ParentModel->GetDriver()->GetGlobalState()->GetAnnotationMode();
 }
 
 bool AnnotationModel::IsAnnotationModeActive() const
 {
-  GlobalState *gs = this->GetParent()->GetParentUI()->GetGlobalState();
+  GlobalState *gs = m_ParentModel->GetParentUI()->GetGlobalState();
   return gs->GetToolbarMode() == ANNOTATION_MODE;
 }
 
 ImageAnnotationData *AnnotationModel::GetAnnotations() const
 {
-  return m_Parent->GetDriver()->GetCurrentImageData()->GetAnnotations();
+  return m_ParentModel->GetDriver()->GetCurrentImageData()->GetAnnotations();
 }
 
 bool AnnotationModel::IsAnnotationVisible(const AnnotationModel::AbstractAnnotation *annot) const
@@ -182,7 +183,7 @@ bool AnnotationModel::IsAnnotationVisible(const AnnotationModel::AbstractAnnotat
     return false;
 
   if(!annot->GetVisibleInAllSlices() &&
-     this->GetAnnotationSliceIndex(annot) != m_Parent->GetSliceIndex())
+     this->GetAnnotationSliceIndex(annot) != m_ParentModel->GetSliceIndex())
     return false;
 
   return true;
@@ -193,9 +194,9 @@ int AnnotationModel::GetViewPlaneInMainImage() const
   // Step one slice along the view normal and see which main image axis
   // changes the most. If the main image is the reference space, this is the
   // slice direction in image space.
-  Vector3d c = m_Parent->GetCursorPositionInSliceCoordinates();
-  Vector3d d = m_Parent->MapSliceToMainImage(c + Vector3d(0.0, 0.0, 1.0))
-               - m_Parent->MapSliceToMainImage(c);
+  Vector3d c = m_ParentModel->GetCursorPositionInSliceCoordinates();
+  Vector3d d = m_ParentModel->MapSliceToMainImage(c + Vector3d(0.0, 0.0, 1.0))
+               - m_ParentModel->MapSliceToMainImage(c);
 
   int best = 0;
   for(int i = 1; i < 3; i++)
@@ -213,8 +214,8 @@ int AnnotationModel::GetAnnotationSliceIndex(const AbstractAnnotation *annot) co
 {
   // Find the reference space voxel that contains the annotation's anchor point
   Vector3d anchor = annot->GetAnchorPoint(annot->GetPlane());
-  Vector3d xRef = m_Parent->MapSliceToImage(m_Parent->MapMainImageToSlice(anchor));
-  return (int) floor(xRef[m_Parent->GetSliceDirectionInImageSpace()]);
+  Vector3d xRef = m_ParentModel->MapSliceToImage(m_ParentModel->MapMainImageToSlice(anchor));
+  return (int) floor(xRef[m_ParentModel->GetSliceDirectionInImageSpace()]);
 }
 
 double AnnotationModel
@@ -226,8 +227,8 @@ double AnnotationModel
   if(lsa)
     {
     const annot::LineSegment &seg = lsa->GetSegment();
-    Vector3d s1 = m_Parent->MapMainImageToSlice(seg.first);
-    Vector3d s2 = m_Parent->MapMainImageToSlice(seg.second);
+    Vector3d s1 = m_ParentModel->MapMainImageToSlice(seg.first);
+    Vector3d s2 = m_ParentModel->MapMainImageToSlice(seg.second);
     return GetDistanceToLine(s1, s2, point);
     }
 
@@ -251,7 +252,7 @@ AnnotationModel::GetAnnotationUnderCursor(const Vector3d &xSlice)
   // Current best annotation
   AbstractAnnotation *asel = NULL;
   double dist_min = std::numeric_limits<double>::infinity();
-  double dist_thresh = 5 * m_Parent->GetSizeReporter()->GetViewportPixelRatio();
+  double dist_thresh = 5 * m_ParentModel->GetSizeReporter()->GetViewportPixelRatio();
 
   // Loop over all annotations
   for(ImageAnnotationData::AnnotationConstIterator it = adata->GetAnnotations().begin();
@@ -377,8 +378,8 @@ bool AnnotationModel::ProcessMoveEvent(const Vector3d &xSlice, bool shift_mod, b
     {
 
     // Compute the amount to move the annotation by
-    Vector3d p_last = m_Parent->MapSliceToMainImage(m_DragLast);
-    Vector3d p_now = m_Parent->MapSliceToMainImage(xSlice);
+    Vector3d p_last = m_ParentModel->MapSliceToMainImage(m_DragLast);
+    Vector3d p_now = m_ParentModel->MapSliceToMainImage(xSlice);
     Vector3d p_delta = p_now - p_last;
 
     // Process the move command on selected annotations
@@ -446,8 +447,8 @@ void AnnotationModel::AcceptLine()
     // holds exactly unless the main image is oblique to the reference space.
     int plane = this->GetViewPlaneInMainImage();
     annot::LineSegment ls = std::make_pair(
-                              m_Parent->MapSliceToMainImage(m_CurrentLine.first),
-                              m_Parent->MapSliceToMainImage(m_CurrentLine.second));
+                              m_ParentModel->MapSliceToMainImage(m_CurrentLine.first),
+                              m_ParentModel->MapSliceToMainImage(m_CurrentLine.second));
     ls.second[plane] = ls.first[plane];
 
     // Add the line
@@ -456,7 +457,7 @@ void AnnotationModel::AcceptLine()
     lsa->SetPlane(plane);
     lsa->SetVisibleInAllPlanes(false);
     lsa->SetVisibleInAllSlices(false);
-    lsa->SetColor(m_Parent->GetParentUI()->GetGlobalState()->GetAnnotationColor());
+    lsa->SetColor(m_ParentModel->GetParentUI()->GetGlobalState()->GetAnnotationColor());
     lsa->SetSelected(false);
 
     this->GetAnnotations()->AddAnnotation(lsa);
@@ -469,30 +470,61 @@ void AnnotationModel::AcceptLine()
     {
     // Create the line in image space
     annot::Landmark lm;
-    lm.Text = this->GetCurrentAnnotationText();
-    lm.Pos = m_Parent->MapSliceToMainImage(m_CurrentLine.first);
+    lm.Pos = m_ParentModel->MapSliceToMainImage(m_CurrentLine.first);
 
     // Set the default offset. The default offset corresponds to 5 screen pixels
     // to the top right. We need to map this into image units
-    Vector2d xHeadWin = m_Parent->MapSliceToWindow(m_CurrentLine.first);
-    Vector2d xTailWin = m_Parent->MapSliceToWindow(m_CurrentLine.second);
-    Vector2d xHeadWinPhys = m_Parent->MapSliceToPhysicalWindow(m_CurrentLine.first);
-    Vector2d xTailWinPhys = m_Parent->MapSliceToPhysicalWindow(m_Parent->MapWindowToSlice(xTailWin));
+    Vector2d xHeadWin = m_ParentModel->MapSliceToWindow(m_CurrentLine.first);
+    Vector2d xTailWin = m_ParentModel->MapSliceToWindow(m_CurrentLine.second);
+    Vector2d xHeadWinPhys = m_ParentModel->MapSliceToPhysicalWindow(m_CurrentLine.first);
+    Vector2d xTailWinPhys = m_ParentModel->MapSliceToPhysicalWindow(m_ParentModel->MapWindowToSlice(xTailWin));
     lm.Offset = xTailWinPhys - xHeadWinPhys;
 
-    // Add the line
+    // Create the annotation, which is added once it has a text
     SmartPtr<annot::LandmarkAnnotation> lma = annot::LandmarkAnnotation::New();
     lma->SetLandmark(lm);
     lma->SetPlane(this->GetViewPlaneInMainImage());
     lma->SetVisibleInAllPlanes(false);
     lma->SetVisibleInAllSlices(false);
-    lma->SetColor(m_Parent->GetParentUI()->GetGlobalState()->GetAnnotationColor());
+    lma->SetColor(m_ParentModel->GetParentUI()->GetGlobalState()->GetAnnotationColor());
     lma->SetSelected(false);
 
-    this->GetAnnotations()->AddAnnotation(lma);
-
-    this->InvokeEvent(ModelUpdateEvent());
+    m_FlagDrawingLine = false;
+    m_ParentModel->GetParentUI()->GetUserRequestQueue()->Run(this->AskForText(lma));
     }
+}
+
+const AnnotationModel::LandmarkAnnotation *AnnotationModel::GetPendingAnnotation() const
+{
+  ImageWrapperBase *main = m_ParentModel->GetDriver()->GetMainImage();
+  return main && main->GetUniqueId() == m_PendingImageId ? m_PendingAnnotation.GetPointer() : nullptr;
+}
+
+Task<> AnnotationModel::AskForText(SmartPtr<LandmarkAnnotation> lma)
+{
+  // Show what was drawn while we ask
+  m_PendingAnnotation = lma;
+  m_PendingImageId = m_ParentModel->GetDriver()->GetMainImage()->GetUniqueId();
+  this->InvokeEvent(ModelUpdateEvent());
+
+  // There is no answer if the image was closed in the meantime
+  UserRequestQueue *queue = m_ParentModel->GetParentUI()->GetUserRequestQueue();
+  auto              text = co_await queue->Ask(AnnotationTextRequest{ (unsigned int)m_ParentModel->GetId() });
+
+  // Another one may have been drawn since, where the question does not block
+  if (m_PendingAnnotation == lma)
+  {
+    m_PendingAnnotation = nullptr;
+    this->InvokeEvent(ModelUpdateEvent());
+  }
+  if (!text || text->empty())
+    co_return;
+
+  annot::Landmark lm = lma->GetLandmark();
+  lm.Text = *text;
+  lma->SetLandmark(lm);
+  this->GetAnnotations()->AddAnnotation(lma);
+  this->InvokeEvent(ModelUpdateEvent());
 }
 
 void AnnotationModel::CancelLine()
@@ -612,7 +644,7 @@ void AnnotationModel::GoToNextOrPrevAnnotation(int direction)
       {
       // Create a pair for the current annotation
       Vector3d ank_img = a->GetAnchorPoint(a->GetPlane());
-      Vector3d ank_slice = m_Parent->MapMainImageToSlice(ank_img);
+      Vector3d ank_slice = m_ParentModel->MapMainImageToSlice(ank_img);
 
       long hash = ank_slice[2] * 100000000l + ank_slice[1] * 10000l + ank_slice[0];
 
@@ -667,7 +699,7 @@ void AnnotationModel::GoToNextOrPrevAnnotation(int direction)
       // Start from the beginning and find something on the current slice or after it
       for(AnnotIter it = annot_list.begin(); it!=annot_list.end(); ++it)
         if(this->GetAnnotationSliceIndex(it->second) >=
-           m_Parent->GetSliceIndex())
+           m_ParentModel->GetSliceIndex())
           {
           selected = it->second;
           break;
@@ -681,7 +713,7 @@ void AnnotationModel::GoToNextOrPrevAnnotation(int direction)
       // Start from the end and find something on the current slice or before it
       for(AnnotRevIter it = annot_list.rbegin(); it!=annot_list.rend(); ++it)
         if(this->GetAnnotationSliceIndex(it->second) <=
-           m_Parent->GetSliceIndex())
+           m_ParentModel->GetSliceIndex())
           {
           selected = it->second;
           break;
@@ -706,9 +738,9 @@ void AnnotationModel::GoToNextOrPrevAnnotation(int direction)
     selected->SetSelected(true);
 
     // Go to its plane
-    Vector3i cursor = m_Parent->GetDriver()->GetCursorPosition();
-    cursor[m_Parent->GetSliceDirectionInImageSpace()] = this->GetAnnotationSliceIndex(selected);
-    m_Parent->GetDriver()->SetCursorPosition(cursor);
+    Vector3i cursor = m_ParentModel->GetDriver()->GetCursorPosition();
+    cursor[m_ParentModel->GetSliceDirectionInImageSpace()] = this->GetAnnotationSliceIndex(selected);
+    m_ParentModel->GetDriver()->SetCursorPosition(cursor);
     }
 
   // Fire event
@@ -719,9 +751,9 @@ bool AnnotationModel::TestPointInClickRadius(const Vector3d &xClickSlice,
                                              const Vector3d &xPointSlice,
                                              int logical_pixels)
 {
-  Vector2d clickW = m_Parent->MapSliceToWindow(xClickSlice);
-  Vector2d pointW = m_Parent->MapSliceToWindow(xPointSlice);
-  int vppr = m_Parent->GetSizeReporter()->GetViewportPixelRatio();
+  Vector2d clickW = m_ParentModel->MapSliceToWindow(xClickSlice);
+  Vector2d pointW = m_ParentModel->MapSliceToWindow(xPointSlice);
+  int vppr = m_ParentModel->GetSizeReporter()->GetViewportPixelRatio();
 
   return
       fabs(clickW[0] - pointW[0]) <= logical_pixels * vppr
@@ -763,14 +795,14 @@ void AnnotationModel::MoveAnnotationHandle(AnnotationModel::AbstractAnnotation *
       }
     else if(handle == 1)
       {
-      Vector3d headXSlice = m_Parent->MapMainImageToSlice(lm.Pos);
-      Vector3d tailXSlice = m_Parent->MapPhysicalWindowToSlice(
-            m_Parent->MapSliceToPhysicalWindow(headXSlice) + lm.Offset);
-      Vector3d tailXImage = m_Parent->MapSliceToMainImage(tailXSlice);
+      Vector3d headXSlice = m_ParentModel->MapMainImageToSlice(lm.Pos);
+      Vector3d tailXSlice = m_ParentModel->MapPhysicalWindowToSlice(
+            m_ParentModel->MapSliceToPhysicalWindow(headXSlice) + lm.Offset);
+      Vector3d tailXImage = m_ParentModel->MapSliceToMainImage(tailXSlice);
       Vector3d tailXImageMoved = tailXImage + deltaPhys;
-      Vector3d tailXSliceMoved = m_Parent->MapMainImageToSlice(tailXImageMoved);
-      Vector2d tailXPhysWinMoved = m_Parent->MapSliceToPhysicalWindow(tailXSliceMoved);
-      lm.Offset = tailXPhysWinMoved - m_Parent->MapSliceToPhysicalWindow(headXSlice);
+      Vector3d tailXSliceMoved = m_ParentModel->MapMainImageToSlice(tailXImageMoved);
+      Vector2d tailXPhysWinMoved = m_ParentModel->MapSliceToPhysicalWindow(tailXSliceMoved);
+      lm.Offset = tailXPhysWinMoved - m_ParentModel->MapSliceToPhysicalWindow(headXSlice);
       }
 
     lma->SetLandmark(lm);
@@ -859,8 +891,8 @@ AnnotationModel::GetSelectedHandleUnderCusror(const Vector3d &xSlice, int &out_h
       if(lsa)
         {
         // Draw the line
-        Vector3d p1 = m_Parent->MapMainImageToSlice(lsa->GetSegment().first);
-        Vector3d p2 = m_Parent->MapMainImageToSlice(lsa->GetSegment().second);
+        Vector3d p1 = m_ParentModel->MapMainImageToSlice(lsa->GetSegment().first);
+        Vector3d p2 = m_ParentModel->MapMainImageToSlice(lsa->GetSegment().second);
 
         // Test if either of these points is close to the cursor
         if(this->TestPointInClickRadius(xSlice, p1, 5))
@@ -925,16 +957,23 @@ void AnnotationModel::GetLandmarkArrowPoints(const annot::Landmark &lm,
                                              Vector3d &outHeadXSlice, Vector3d &outTailXSlice)
 {
   // Get the head coordinates in slice units
-  outHeadXSlice = m_Parent->MapMainImageToSlice(lm.Pos);
+  outHeadXSlice = m_ParentModel->MapMainImageToSlice(lm.Pos);
 
   // Get the tail coordinate in slice units
-  outTailXSlice = m_Parent->MapPhysicalWindowToSlice(
-        m_Parent->MapSliceToPhysicalWindow(outHeadXSlice) + lm.Offset);
+  outTailXSlice = m_ParentModel->MapPhysicalWindowToSlice(
+        m_ParentModel->MapSliceToPhysicalWindow(outHeadXSlice) + lm.Offset);
 }
 
 AnnotationModel::AnnotationModel()
 {
   m_FlagDrawingLine = false;
+  m_MovingSelection = false;
+  m_MovingSelectionHandle = -1;
+  m_MovingSelectionHandleAnnot = nullptr;
+
+  // Option+click moves the cursor rather than drawing an annotation
+  m_PassCursorClicks = true;
+
   Rebroadcast(this, ModelUpdateEvent(), StateMachineChangeEvent());
 
   // Create abstract models
@@ -957,4 +996,51 @@ AnnotationModel::AnnotationModel()
 AnnotationModel::~AnnotationModel()
 {
 
+}
+
+bool AnnotationModel::OnPress(const SlicePointerEvent &ev)
+{
+  if (ev.button != SlicePointerEvent::LEFT)
+    return false;
+
+  bool used = this->ProcessPushEvent(m_XSlice, ev.modifiers == SlicePointerEvent::SHIFT);
+  if (this->GetAnnotationMode() == ANNOTATION_SELECT && m_MovingSelection)
+    this->SetMouseCursor(MOUSE_CURSOR_CLOSED_HAND);
+  return used;
+}
+
+bool AnnotationModel::OnMove(const SlicePointerEvent &ev)
+{
+  if (this->IsDragging())
+    return this->ProcessMoveEvent(m_XSlice, ev.modifiers == SlicePointerEvent::SHIFT, true);
+
+  if (!this->IsHovering())
+    return false;
+
+  bool used = this->ProcessMoveEvent(m_XSlice, false, false);
+  this->UpdateHoverCursor();
+  return used;
+}
+
+bool AnnotationModel::OnRelease(const SlicePointerEvent &ev)
+{
+  if (ev.button != SlicePointerEvent::LEFT)
+    return false;
+
+  bool was_drawing = m_FlagDrawingLine;
+  bool used = this->ProcessReleaseEvent(m_XSlice, ev.modifiers == SlicePointerEvent::SHIFT);
+
+  // The line is drawn, unless it is still too short
+  if (was_drawing && !m_FlagDrawingLine)
+    this->AcceptLine();
+
+  this->UpdateHoverCursor();
+  return used;
+}
+
+void AnnotationModel::UpdateHoverCursor()
+{
+  // An annotation under the mouse can be selected and moved
+  bool over = this->GetAnnotationMode() == ANNOTATION_SELECT && this->IsHoveringOverAnnotation(m_XSlice);
+  this->SetMouseCursor(over ? MOUSE_CURSOR_OPEN_HAND : MOUSE_CURSOR_DEFAULT);
 }

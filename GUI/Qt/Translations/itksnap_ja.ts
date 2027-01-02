@@ -74,19 +74,6 @@
     </message>
 </context>
 <context>
-    <name>AnnotationInteractionMode</name>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Text Annotation</source>
-        <translation>テキスト注釈</translation>
-    </message>
-    <message>
-        <location filename="../View/AnnotationInteractionMode.cxx" line="122" />
-        <source>Enter annotation text:</source>
-        <translation>注釈テキストを入力してください:</translation>
-    </message>
-</context>
-<context>
     <name>AnnotationToolPanel</name>
     <message>
         <location filename="../Components/AnnotationToolPanel.ui" line="14" />
@@ -741,19 +728,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../../../../xc64dbg/ui_ContrastInspector.h" line="496" />
         <source>Histogram display preferences ...</source>
         <translation>ヒストグラム表示設定...</translation>
-    </message>
-</context>
-<context>
-    <name>CrosshairsInteractionMode</name>
-    <message>
-        <location filename="../View/CrosshairsInteractionMode.cxx" line="296" />
-        <source>Crash simulation</source>
-        <translation>クラッシュシミュレーション</translation>
-    </message>
-    <message>
-        <location filename="../View/CrosshairsInteractionMode.cxx" line="297" />
-        <source>This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?</source>
-        <translation>このキーの組み合わせはITK-SNAPのクラッシュをシミュレートします。ITK-SNAPを今クラッシュさせますか？</translation>
     </message>
 </context>
 <context>
@@ -9702,6 +9676,26 @@ the context menu.</source>
 </context>
 <context>
     <name>SliceViewPanel</name>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Text Annotation</source>
+        <translation>テキスト注釈</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="122" />
+        <source>Enter annotation text:</source>
+        <translation>注釈テキストを入力してください:</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="296" />
+        <source>Crash simulation</source>
+        <translation>クラッシュシミュレーション</translation>
+    </message>
+    <message>
+        <location filename="../Components/SliceViewPanel.cxx" line="297" />
+        <source>This key combination simulates a crash in ITK-SNAP. Do you want ITK-SNAP to crash now?</source>
+        <translation>このキーの組み合わせはITK-SNAPのクラッシュをシミュレートします。ITK-SNAPを今クラッシュさせますか？</translation>
+    </message>
     <message>
         <location filename="../Components/SliceViewPanel.ui" line="14" />
         <location filename="../../../../xc64dbg/ui_SliceViewPanel.h" line="519" />

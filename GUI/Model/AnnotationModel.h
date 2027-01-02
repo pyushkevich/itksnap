@@ -1,13 +1,14 @@
 #ifndef ANNOTATIONMODEL_H
 #define ANNOTATIONMODEL_H
 
-#include "AbstractModel.h"
+#include "SliceInteractionModel.h"
 #include "PropertyModel.h"
 #include "SNAPCommon.h"
 #include "IRISException.h"
 #include "GlobalState.h"
 #include "ImageAnnotationData.h"
 #include "TagList.h"
+#include "Task.h"
 
 #include <list>
 #include <utility>
@@ -19,7 +20,7 @@ class GenericSliceModel;
 /**
  * @brief The UI model for slice annotation
  */
-class AnnotationModel : public AbstractModel
+class AnnotationModel : public SliceInteractionModel
 {
 public:
 
@@ -29,7 +30,7 @@ public:
 
   typedef annot::LineSegment LineSegment;
 
-  irisITKObjectMacro(AnnotationModel, AbstractModel)
+  irisITKObjectMacro(AnnotationModel, SliceInteractionModel)
 
   // States
   enum UIState {
@@ -45,9 +46,7 @@ public:
 
   FIRES(StateMachineChangeEvent)
 
-  irisGetMacro(Parent, GenericSliceModel *)
-
-  void SetParent(GenericSliceModel *model);
+  void SetParentModel(GenericSliceModel *model) override;
 
   /** Get the line drawing state */
   irisGetMacro(FlagDrawingLine, bool)
@@ -100,9 +99,15 @@ public:
 
   bool IsDrawingRuler();
 
+  /** Make an annotation from the line that was drawn. For a text annotation, we
+      first ask the user for the text (see UserRequestQueue) */
   void AcceptLine();
 
   void CancelLine();
+
+  /** The text annotation that was drawn and is waiting for its text, or null. It
+      is not in the image yet, but it is shown while the user is asked */
+  const LandmarkAnnotation *GetPendingAnnotation() const;
 
   void SelectAllOnSlice();
 
@@ -122,9 +127,6 @@ public:
 
   bool IsHoveringOverAnnotation(const Vector3d &xSlice);
 
-  /** Set the text assigned to the current annotation */
-  irisGetSetMacro(CurrentAnnotationText, std::string)
-
   Vector3d GetAnnotationCenter(const AbstractAnnotation *annot);
 
   void GetLandmarkArrowPoints(const annot::Landmark &lm, Vector3d &outHeadXSlice, Vector3d &outTailXSlice);
@@ -136,8 +138,13 @@ protected:
   AnnotationModel();
   virtual ~AnnotationModel();
 
-  // Parent model
-  GenericSliceModel *m_Parent;
+  // The mouse. Annotations are drawn, selected and moved with the left button
+  bool OnPress(const SlicePointerEvent &ev) override;
+  bool OnMove(const SlicePointerEvent &ev) override;
+  bool OnRelease(const SlicePointerEvent &ev) override;
+
+  // An open hand over an annotation that can be selected
+  void UpdateHoverCursor();
 
   // Current state for line drawing
   bool m_FlagDrawingLine;
@@ -149,8 +156,14 @@ protected:
   int m_MovingSelectionHandle;
   annot::AbstractAnnotation *m_MovingSelectionHandleAnnot;
 
-  // Text assigned to the currently drawn annotation
-  std::string m_CurrentAnnotationText;
+  // Ask for the text of an annotation, and then add it to the image. All the
+  // rest is already set, so the user may change the slice, the tool or the
+  // color before answering
+  Task<> AskForText(SmartPtr<LandmarkAnnotation> lma);
+
+  // The annotation that is waiting for its text, and the main image it is for
+  SmartPtr<LandmarkAnnotation> m_PendingAnnotation;
+  unsigned long                m_PendingImageId = 0;
 
   double GetDistanceToLine(const Vector3d &x1, const Vector3d &x2, const Vector3d &point);
   double GetDistanceToLine(LineSegment &line, const Vector3d &point);

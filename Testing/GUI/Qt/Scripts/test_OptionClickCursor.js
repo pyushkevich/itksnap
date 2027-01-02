@@ -66,6 +66,16 @@ if (A === null || B === null)
   engine.testFailed("could not find two background points in the slice view");
 setForegroundLabel("Label 1");
 
+//=== In crosshair mode, the cursor moves when the button is pressed. It should
+//=== not wait for the release, or go to the place of the last click first
+goTo(A);
+engine.postMouseEvent(canvas, B[0], B[1], "press", "left");
+engine.sleep(300);
+engine.validateValue(getCursor(), cursorB);
+engine.postMouseEvent(canvas, B[0], B[1], "release", "left");
+engine.sleep(300);
+engine.validateValue(getCursor(), cursorB);
+
 //=== In each mode, Option+click at B moves the cursor there from A
 var modes = ["actionZoomPan", "actionPaintbrush", "actionPolygon", "actionSnake", "actionAnnotation"];
 for (var i = 0; i < modes.length; i++)

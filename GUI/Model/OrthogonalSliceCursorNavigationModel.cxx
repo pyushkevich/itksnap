@@ -149,30 +149,6 @@ OrthogonalSliceCursorNavigationModel
   m_Parent->SetViewPosition(m_StartViewPosition - xOffset);
 }
 
-void OrthogonalSliceCursorNavigationModel
-::ProcessScrollGesture(double scrollAmount)
-{
-  // Get the cross-hairs position in image space
-  Vector3i xCrossImage = m_Parent->GetDriver()->GetCursorPosition();
-
-  // Map it into slice space
-  Vector3d xCrossSlice =
-    m_Parent->MapImageToSlice(to_double(xCrossImage) + Vector3d(0.5));
-
-  // Advance by the scroll amount
-  xCrossSlice[2] += scrollAmount;
-
-  // Map back into display space
-  xCrossImage = to_int(m_Parent->MapSliceToImage(xCrossSlice));
-
-  // Clamp by the image size
-  auto fe_region = m_Parent->GetDriver()->GetCurrentImageData()->GetFullExtentImageRegion();
-  auto xCrossClamped = xCrossImage.clamp(fe_region.GetIndex(), fe_region.GetUpperIndex());
-
-  // Update the crosshairs position in the global state
-  m_Parent->GetDriver()->SetCursorPosition(xCrossClamped);
-}
-
 bool OrthogonalSliceCursorNavigationModel::CheckZoomThumbnail(Vector2i xCanvas)
 {
   // Check if the event is inside of the thumbnail boundaries

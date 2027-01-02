@@ -26,6 +26,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 class SimpleSystemInfoDelegate : public SystemInfoDelegate
 {
 public:
@@ -161,11 +164,13 @@ static void Check(const std::string &layout, IRISApplication *app)
   std::cout << std::endl;
 }
 
-int main(int argc, char *argv[])
+} // namespace
+
+int FullExtentRegionTest(int argc, char *argv[])
 {
   if (argc < 2)
     {
-    std::cerr << "Usage: " << argv[0] << " <scratch dir>" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " FullExtentRegionTest <scratch dir>" << std::endl;
     return 1;
     }
 

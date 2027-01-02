@@ -11,7 +11,7 @@ SnakeROIRenderer::RenderOverTiledLayer(AbstractRenderContext *context,
                                           const SubViewport        &vp)
 {
   // Get some global information
-  GenericSliceModel *slice_model = m_Model->GetParent();
+  GenericSliceModel *slice_model = m_Model->GetParentModel();
   IRISApplication *app = slice_model->GetDriver();
   GlobalState *gs = app->GetGlobalState();
   SNAPAppearanceSettings *as = slice_model->GetParentUI()->GetAppearanceSettings();

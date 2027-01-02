@@ -25,7 +25,6 @@
 =========================================================================*/
 
 #include "CrosshairsRenderer.h"
-#include "OrthogonalSliceCursorNavigationModel.h"
 #include "GenericSliceModel.h"
 #include "SNAPAppearanceSettings.h"
 #include "GlobalUIModel.h"

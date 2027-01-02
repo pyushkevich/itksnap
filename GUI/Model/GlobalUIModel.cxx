@@ -36,7 +36,11 @@
 #include <PolygonDrawingModel.h>
 #include <AnnotationModel.h>
 #include <SnakeROIModel.h>
+#include "SliceInteractionCoordinator.h"
+#include "CrosshairsInteractionModel.h"
+#include "ThumbnailInteractionModel.h"
 #include <SliceWindowCoordinator.h>
+#include "UserRequestQueue.h"
 #include <GenericImageData.h>
 #include <GuidedNativeImageIO.h>
 #include <ImageIODelegates.h>
@@ -141,30 +145,55 @@ GlobalUIModel::GlobalUIModel()
   m_RegistrationModel = RegistrationModel::New();
   m_RegistrationModel->SetParentModel(this);
 
+  // The questions that the models ask the user
+  m_UserRequestQueue = UserRequestQueue::New();
+  m_UserRequestQueue->SetDriver(m_Driver);
+
   // Create the slice models
   for (unsigned int i = 0; i < 3; i++)
     {
     m_SliceModel[i] = GenericSliceModel::New();
     m_SliceModel[i]->Initialize(this, i);
+    m_SliceInteractionCoordinator[i] = SliceInteractionCoordinator::New();
+    m_SliceInteractionCoordinator[i]->SetParentModel(this);
     m_CursorNavigationModel[i] =
         OrthogonalSliceCursorNavigationModel::New();
     m_CursorNavigationModel[i]->SetParent(m_SliceModel[i]);
 
+    // What the mouse does over the thumbnails, and with each of the tools
+    auto thumbnail = ThumbnailInteractionModel::New();
+    thumbnail->SetNavigationModel(m_CursorNavigationModel[i]);
+    m_SliceInteractionCoordinator[i]->SetThumbnailMode(thumbnail);
+
+    auto crosshairs = CrosshairsInteractionModel::New();
+    crosshairs->SetNavigationModel(m_CursorNavigationModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(CROSSHAIRS_MODE, crosshairs);
+
+    auto zoom_pan = CrosshairsInteractionModel::New();
+    zoom_pan->SetNavigationModel(m_CursorNavigationModel[i]);
+    zoom_pan->SetButtonsForZoomPanMode();
+    m_SliceInteractionCoordinator[i]->SetMode(NAVIGATION_MODE, zoom_pan);
+
     m_PolygonDrawingModel[i] = PolygonDrawingModel::New();
-    m_PolygonDrawingModel[i]->SetParent(m_SliceModel[i]);
+    m_PolygonDrawingModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(POLYGON_DRAWING_MODE, m_PolygonDrawingModel[i]);
 
     m_SnakeROIModel[i] = SnakeROIModel::New();
-    m_SnakeROIModel[i]->SetParent(m_SliceModel[i]);
+    m_SnakeROIModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(ROI_MODE, m_SnakeROIModel[i]);
 
     m_PaintbrushModel[i] = PaintbrushModel::New();
-    m_PaintbrushModel[i]->SetParent(m_SliceModel[i]);
+    m_PaintbrushModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(PAINTBRUSH_MODE, m_PaintbrushModel[i]);
 
     m_AnnotationModel[i] = AnnotationModel::New();
-    m_AnnotationModel[i]->SetParent(m_SliceModel[i]);
+    m_AnnotationModel[i]->SetParentModel(m_SliceModel[i]);
+    m_SliceInteractionCoordinator[i]->SetMode(ANNOTATION_MODE, m_AnnotationModel[i]);
 
     m_InteractiveRegistrationModel[i] = InteractiveRegistrationModel::New();
-    m_InteractiveRegistrationModel[i]->SetParent(m_SliceModel[i]);
+    m_InteractiveRegistrationModel[i]->SetParentModel(m_SliceModel[i]);
     m_InteractiveRegistrationModel[i]->SetRegistrationModel(m_RegistrationModel);
+    m_SliceInteractionCoordinator[i]->SetMode(REGISTRATION_MODE, m_InteractiveRegistrationModel[i]);
     }
 
 
@@ -401,6 +430,8 @@ GlobalUIModel::GlobalUIModel()
 
 GlobalUIModel::~GlobalUIModel()
 {
+  // Commands that still wait for an answer use the other models
+  m_UserRequestQueue->DropAll();
 }
 
 bool GlobalUIModel::CheckState(UIState state)
