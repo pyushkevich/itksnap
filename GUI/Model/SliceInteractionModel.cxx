@@ -37,7 +37,7 @@ bool SliceInteractionModel::ProcessEvent(const SlicePointerEvent &ev)
 
 void SliceInteractionModel::HandleMissedReleases(const SlicePointerEvent &ev)
 {
-  bool press = ev.type == SlicePointerEvent::PRESS || ev.type == SlicePointerEvent::DOUBLE_CLICK;
+  bool press = ev.type == SlicePointerEvent::PRESS || ev.type == SlicePointerEvent::DOUBLE_PRESS;
   if (!press && ev.type != SlicePointerEvent::MOVE)
     return;
 
@@ -74,7 +74,7 @@ bool SliceInteractionModel::IsPassedCursorClick(const SlicePointerEvent &ev)
   switch (ev.type)
   {
     case SlicePointerEvent::PRESS:
-    case SlicePointerEvent::DOUBLE_CLICK:
+    case SlicePointerEvent::DOUBLE_PRESS:
       m_CursorClickInProgress =
         ev.button == SlicePointerEvent::LEFT && ev.modifiers == SlicePointerEvent::ALT;
       return m_CursorClickInProgress;
@@ -98,7 +98,7 @@ void SliceInteractionModel::LocateEvent(const SlicePointerEvent &ev)
   // Entering, leaving and pinching don't happen at a place that matters
   bool wheel = ev.type == SlicePointerEvent::WHEEL;
   if (!wheel && ev.type != SlicePointerEvent::PRESS && ev.type != SlicePointerEvent::RELEASE &&
-      ev.type != SlicePointerEvent::MOVE && ev.type != SlicePointerEvent::DOUBLE_CLICK)
+      ev.type != SlicePointerEvent::MOVE && ev.type != SlicePointerEvent::DOUBLE_PRESS)
     return;
 
   // The layer under the pointer. The layout has y pointing up
@@ -150,7 +150,7 @@ bool SliceInteractionModel::Dispatch(const SlicePointerEvent &ev)
   {
     case SlicePointerEvent::PRESS: return this->OnPress(ev);
     case SlicePointerEvent::RELEASE: return this->OnRelease(ev);
-    case SlicePointerEvent::DOUBLE_CLICK: return this->OnDoubleClick(ev);
+    case SlicePointerEvent::DOUBLE_PRESS: return this->OnDoubleClick(ev);
     case SlicePointerEvent::MOVE: return this->OnMove(ev);
     case SlicePointerEvent::ENTER: return this->OnEnter(ev);
     case SlicePointerEvent::LEAVE: return this->OnLeave(ev);
@@ -241,7 +241,7 @@ bool SliceInteractionModel::HandleLabelPick(const SlicePointerEvent &ev)
   switch (ev.type)
   {
     case SlicePointerEvent::PRESS:
-    case SlicePointerEvent::DOUBLE_CLICK:
+    case SlicePointerEvent::DOUBLE_PRESS:
     {
       LabelPickKind kind = this->GetLabelPickKind(ev);
       if (kind == NO_LABEL_PICK || !this->OnLabelPick(kind))

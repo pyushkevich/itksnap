@@ -120,7 +120,7 @@ bool SliceInteractionEventFilter::PassEvent(QEvent *ev)
       out.type = ev->type() == QEvent::MouseButtonPress     ? SlicePointerEvent::PRESS
                  : ev->type() == QEvent::MouseButtonRelease ? SlicePointerEvent::RELEASE
                  : ev->type() == QEvent::MouseButtonDblClick
-                   ? SlicePointerEvent::DOUBLE_CLICK
+                   ? SlicePointerEvent::DOUBLE_PRESS
                    : SlicePointerEvent::MOVE;
       out.position = Vector2d(mouse->position().x(), mouse->position().y());
       out.button = ConvertButton(mouse->button());

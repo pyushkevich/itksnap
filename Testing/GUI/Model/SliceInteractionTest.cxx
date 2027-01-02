@@ -197,7 +197,7 @@ static void TestCrosshairsAndZoomPan(GlobalUIModel *gui, const Vector3i &va, con
   };
   auto cursor = [driver]() { return driver->GetCursorPosition(); };
   auto on_screen = [sm](const Vector3i &v) { return VoxelOnScreen(sm, v); };
-  auto near = [](double x, double y, double tol) { return std::abs(x - y) <= tol; };
+  auto is_near = [](double x, double y, double tol) { return std::abs(x - y) <= tol; };
 
   for (ToolbarModeType tool : { CROSSHAIRS_MODE, NAVIGATION_MODE })
   {
@@ -218,21 +218,21 @@ static void TestCrosshairsAndZoomPan(GlobalUIModel *gui, const Vector3i &va, con
 
     double zoom = sm->GetViewZoom();
     drag(a, up, Ev::RIGHT);
-    check(near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "dragging up with the right button zooms in");
+    check(is_near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "dragging up with the right button zooms in");
     drag(a, a + Vector2d(0, 20), Ev::RIGHT);
-    check(near(sm->GetViewZoom(), zoom, 0.03 * zoom) && cursor() == va, "and dragging down zooms out");
+    check(is_near(sm->GetViewZoom(), zoom, 0.03 * zoom) && cursor() == va, "and dragging down zooms out");
     sm->ResetViewToFit();
     drag(a, up, Ev::LEFT, Ev::CTRL);
-    check(near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "Ctrl and the left button zoom too");
+    check(is_near(sm->GetViewZoom(), zoom * std::pow(1.02, 40), 0.02 * zoom), "Ctrl and the left button zoom too");
     sm->ResetViewToFit();
 
     drag(a, b, pan_button);
     Vector2d moved = on_screen(va);
-    check(near(moved[0], b[0], 1) && near(moved[1], b[1], 1) && cursor() == va && sm->GetViewZoom() == zoom,
+    check(is_near(moved[0], b[0], 1) && is_near(moved[1], b[1], 1) && cursor() == va && sm->GetViewZoom() == zoom,
           "dragging with the pan button moves the image along");
     sm->ResetViewToFit();
     drag(a, b, Ev::LEFT, Ev::ALT);
-    check(cross ? cursor() == va && near(on_screen(va)[0], b[0], 1) : cursor() == vb,
+    check(cross ? cursor() == va && is_near(on_screen(va)[0], b[0], 1) : cursor() == vb,
           "Alt and the left button are the middle button");
     sm->ResetViewToFit();
     driver->SetCursorPosition(va);
@@ -254,7 +254,7 @@ static void TestCrosshairsAndZoomPan(GlobalUIModel *gui, const Vector3i &va, con
   sic->ProcessEvent(pinch);
   pinch.type = Ev::PINCH_END;
   pinch.pinch_scale = 2.0;
-  check(sic->ProcessEvent(pinch) && near(sm->GetViewZoom(), 2 * zoom, 0.02 * zoom), "a pinch zooms by its scale");
+  check(sic->ProcessEvent(pinch) && is_near(sm->GetViewZoom(), 2 * zoom, 0.02 * zoom), "a pinch zooms by its scale");
   sm->ResetViewToFit();
 
   Ev wheel(Ev::WHEEL, Vector2d(150, 100));
@@ -270,17 +270,17 @@ static void TestCrosshairsAndZoomPan(GlobalUIModel *gui, const Vector3i &va, con
   };
   key(SliceKeyEvent::KEY_RIGHT);
   Vector2d x1 = on_screen(cursor());
-  check((cursor() - va).inf_norm() == 1 && x1[0] > x0[0] && near(x1[1], x0[1], 1e-6), "the right key moves the cursor");
+  check((cursor() - va).inf_norm() == 1 && x1[0] > x0[0] && is_near(x1[1], x0[1], 1e-6), "the right key moves the cursor");
   key(SliceKeyEvent::KEY_LEFT);
   key(SliceKeyEvent::KEY_UP, Ev::SHIFT);
   check((cursor() - va).inf_norm() == 5 && on_screen(cursor())[1] < x0[1], "by five voxels with Shift");
   driver->SetCursorPosition(va);
   key(SliceKeyEvent::KEY_PAGE_UP);
   Vector2d x2 = on_screen(cursor());
-  check((cursor() - va).inf_norm() == 1 && near(x2[0], x0[0], 1e-6), "Page Up goes to the next slice");
+  check((cursor() - va).inf_norm() == 1 && is_near(x2[0], x0[0], 1e-6), "Page Up goes to the next slice");
   driver->SetCursorPosition(va);
   key(SliceKeyEvent::KEY_RIGHT, Ev::CTRL);
-  check(cursor() == va && !near(on_screen(va)[0], x0[0], 5), "with Ctrl, the arrow keys pan the view");
+  check(cursor() == va && !is_near(on_screen(va)[0], x0[0], 5), "with Ctrl, the arrow keys pan the view");
   sm->ResetViewToFit();
 }
 
@@ -831,7 +831,7 @@ int SliceInteractionTest(int argc, char *argv[])
     mode->log = "";
     send(mode, Ev::PRESS, a, Ev::LEFT);
     send(mode, Ev::RELEASE, a, Ev::LEFT);
-    check(send(mode, Ev::DOUBLE_CLICK, a, Ev::LEFT) && mode->log == "PRP", "it is another press");
+    check(send(mode, Ev::DOUBLE_PRESS, a, Ev::LEFT) && mode->log == "PRP", "it is another press");
     check(!send(mode, Ev::MOVE, b) && !mode->dragging, "but does not start a drag");
     send(mode, Ev::RELEASE, b, Ev::LEFT);
 

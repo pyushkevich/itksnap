@@ -14,7 +14,8 @@ struct SlicePointerEvent
   {
     PRESS,
     RELEASE,
-    DOUBLE_CLICK,   // The second press of a double click
+    DOUBLE_PRESS,   // The second press of a double click. Windows headers have a
+                    // macro called DOUBLE_CLICK, so we can't use that name
     MOVE,           // With or without buttons down
     ENTER,          // The pointer enters or leaves the view
     LEAVE,
